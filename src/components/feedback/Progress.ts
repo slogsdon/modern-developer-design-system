@@ -1,0 +1,168 @@
+import { BaseComponent } from '../../base';
+import { colors, typography, spacing, borderRadius } from '../../tokens';
+
+export class Progress extends BaseComponent {
+  // Numeric progress state and optional label/value display flag.
+  private _value: number = 0;
+  private _max: number = 100;
+  private _label: string = '';
+  private _showValue: boolean = true;
+
+  static get observedAttributes(): string[] {
+    return [
+      ...super.observedAttributes,
+      'value',
+      'max',
+      'label',
+      'show-value',
+    ];
+  }
+
+  attributeChangedCallback(name: string, oldValue: string, newValue: string) {
+    super.attributeChangedCallback(name, oldValue, newValue);
+
+    switch (name) {
+      case 'value': {
+        const parsed = parseFloat(newValue);
+        if (!Number.isNaN(parsed)) {
+          this._value = parsed;
+          this.render();
+        }
+        break;
+      }
+      case 'max': {
+        const parsed = parseFloat(newValue);
+        if (!Number.isNaN(parsed) && parsed > 0) {
+          this._max = parsed;
+          this.render();
+        }
+        break;
+      }
+      case 'label':
+        this._label = newValue || '';
+        this.render();
+        break;
+      case 'show-value':
+        this._showValue = newValue !== 'false';
+        this.render();
+        break;
+    }
+  }
+
+  get value(): number {
+    return this._value;
+  }
+
+  set value(val: number) {
+    this.setAttribute('value', String(val));
+  }
+
+  get max(): number {
+    return this._max;
+  }
+
+  set max(val: number) {
+    this.setAttribute('max', String(val));
+  }
+
+  get label(): string {
+    return this._label;
+  }
+
+  set label(val: string) {
+    this.setAttribute('label', val);
+  }
+
+  get showValue(): boolean {
+    return this._showValue;
+  }
+
+  set showValue(val: boolean) {
+    this.setAttribute('show-value', String(val));
+  }
+
+  protected render(): void {
+    const theme = colors[this._theme];
+    const max = this._max > 0 ? this._max : 100;
+    const clampedValue = Math.min(Math.max(this._value, 0), max);
+    const percentage = max === 0 ? 0 : (clampedValue / max) * 100;
+    const formatted = Math.round(percentage);
+
+    // Re-render to reflect value/max/label/theme changes in both UI and aria attrs.
+    this._shadowRoot.innerHTML = `
+      <style>
+        :host {
+          display: block;
+          font-family: ${typography.fonts.sans};
+        }
+
+        .label-row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-bottom: ${spacing[2]};
+          color: ${theme.text.secondary};
+          font-size: ${typography.sizes.sm};
+          font-weight: ${typography.weights.medium};
+        }
+
+        .label {
+          color: ${theme.text.primary};
+          font-size: ${typography.sizes.base};
+          font-weight: ${typography.weights.semibold};
+        }
+
+        .value {
+          color: ${theme.text.secondary};
+        }
+
+        .track {
+          width: 100%;
+          height: 0.75rem;
+          border-radius: ${borderRadius.md};
+          background: ${theme.background.secondary};
+          border: 1px solid ${theme.border.subtle};
+          overflow: hidden;
+        }
+
+        .fill {
+          height: 100%;
+          background: ${theme.accent.primary};
+          width: ${percentage}%;
+          transition: width 0.15s ease;
+        }
+      </style>
+      <div
+        role="progressbar"
+        aria-valuemin="0"
+        aria-valuemax="${max}"
+        aria-valuenow="${clampedValue}"
+        aria-label="${this.escapeHtml(this._label || 'Progress')}"
+      >
+        <div class="label-row">
+          ${
+            this._label
+              ? `<span class="label">${this.escapeHtml(this._label)}</span>`
+              : '<span></span>'
+          }
+          ${
+            this._showValue
+              ? `<span class="value">${formatted}%</span>`
+              : ''
+          }
+        </div>
+        <div class="track">
+          <div class="fill"></div>
+        </div>
+      </div>
+    `;
+  }
+
+  private escapeHtml(text: string): string {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+}
+
+customElements.define('dev-progress', Progress);

@@ -78,6 +78,8 @@
 
     .sb-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
     .sb-item { margin-bottom: 0.25rem; }
+    .sb-heading { margin: 0.75rem 0 0.25rem; font-weight: 600; font-size: 0.95rem; letter-spacing: -0.01em; }
+    .sb-heading:first-child { margin-top: 0.25rem; }
     .sb-button {
       width: 100%;
       background: transparent;
@@ -161,116 +163,33 @@
 
   <script type="module" src="/src/index.ts"></script>
   <script>
-    const components = {
-      accordion: {
-        title: 'Accordion',
-        description: 'Collapsible sections for FAQs and dense docs.',
-        usage: `<dev-accordion theme="light" multiple>
-  <div data-label="Setup">
-    <p>Install the CLI and log in with your API key.</p>
-  </div>
-  <div data-label="Billing">
-    <p>Track invoices, payouts, and tax settings in one place.</p>
-  </div>
-  <div data-label="Security">
-    <p>Rotate signing keys every 24 hours with one click.</p>
-  </div>
-</dev-accordion>`.trim(),
-      },
-      alert: {
-        title: 'Alert',
-        description: 'Status messaging with optional heading and dismiss.',
-        usage: `<div style="display:grid; gap: 1rem;">
-  <dev-alert theme="light" variant="info" heading="Heads up">We rotate keys every 24 hours.</dev-alert>
-  <dev-alert theme="light" variant="success" heading="Shipped" closable>New billing API is live.</dev-alert>
-  <dev-alert theme="light" variant="danger" heading="Action required" closable>Update your webhook URL.</dev-alert>
-</div>`.trim(),
-      },
-      avatar: {
-        title: 'Avatar',
-        description: 'User identity with image or initials and grouping support.',
-        usage: `<div style="display:flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
-  <dev-avatar theme="light" name="Ada Lovelace"></dev-avatar>
-  <dev-avatar theme="light" name="Grace Hopper" src="https://i.pravatar.cc/64?img=1"></dev-avatar>
-  <dev-avatar theme="light" name="Linus Torvalds" size="lg"></dev-avatar>
-  <dev-avatar-group theme="light" max="3">
-    <dev-avatar theme="light" name="Alex Kim"></dev-avatar>
-    <dev-avatar theme="light" name="Morgan Lee"></dev-avatar>
-    <dev-avatar theme="light" name="Jordan Smith"></dev-avatar>
-    <dev-avatar theme="light" name="Taylor Shaw"></dev-avatar>
-  </dev-avatar-group>
-</div>`.trim(),
-      },
-      badge: {
-        title: 'Badge',
-        description: 'Inline status chips for quick context.',
-        usage: `<div style="display:flex; gap: 0.5rem; flex-wrap: wrap;">
-  <dev-badge theme="light" variant="neutral">Beta</dev-badge>
-  <dev-badge theme="light" variant="info">Preview</dev-badge>
-  <dev-badge theme="light" variant="success">Deployed</dev-badge>
-  <dev-badge theme="light" variant="warning">Limited</dev-badge>
-  <dev-badge theme="light" variant="danger">Breaking</dev-badge>
-</div>`.trim(),
-      },
-      breadcrumbs: {
-        title: 'Breadcrumbs',
-        description: 'Hierarchical navigation for deep pages.',
-        usage: `<dev-breadcrumbs theme="light">
-  <a href="/">Home</a>
-  <a href="/billing">Billing</a>
-  <a aria-current="page">Invoices</a>
-</dev-breadcrumbs>`.trim(),
-      },
-      button: {
-        title: 'Button',
-        description: 'Clean, minimal buttons with primary/secondary/ghost variants and size options.',
-        usage: `<div style="display:flex; gap: 1rem; flex-wrap: wrap;">
+    const componentCatalog = {
+      forms: {
+        title: 'Forms',
+        items: {
+          button: {
+            title: 'Button',
+            description: 'Primary, secondary, and ghost buttons with sizes.',
+            usage: `<div style="display:flex; gap: 1rem; flex-wrap: wrap;">
   <dev-button theme="light" variant="primary">Primary</dev-button>
   <dev-button theme="light" variant="secondary">Secondary</dev-button>
   <dev-button theme="light" variant="ghost">Ghost</dev-button>
   <dev-button theme="light" variant="primary" size="sm">Small</dev-button>
   <dev-button theme="light" variant="primary" size="lg">Large</dev-button>
 </div>`.trim(),
-      },
-      callout: {
-        title: 'Callout',
-        description: 'Wide announcement surface distinct from alerts.',
-        usage: `<dev-callout theme="light" tone="info" title="Preview tier launched">
-  Use the new preview tier for test tenants without touching production billing.
-</dev-callout>`.trim(),
-      },
-      card: {
-        title: 'Card',
-        description: 'Simple containers with clean borders and optional elevation.',
-        usage: `<dev-card theme="light">
-  <div slot="header"><strong>Card Header</strong></div>
-  <div>
-    <p>Card content lives here. Keep it simple and readable.</p>
-  </div>
-  <div slot="footer">Footer actions</div>
-</dev-card>`.trim(),
-      },
-      checkbox: {
-        title: 'Checkbox',
-        description: 'Accessible checkbox for binary selections.',
-        usage: `<div style="display:grid; gap: 0.75rem;">
+          },
+          checkbox: {
+            title: 'Checkbox',
+            description: 'Accessible checkbox for binary selections.',
+            usage: `<div style="display:grid; gap: 0.75rem;">
   <dev-checkbox theme="light" checked>Remember me</dev-checkbox>
   <dev-checkbox theme="light">Email updates</dev-checkbox>
 </div>`.trim(),
-      },
-      'code-block': {
-        title: 'Code Block',
-        description: 'IDE-style code blocks with optional filename and line numbers.',
-        usage: `<dev-code-block theme="light" language="typescript" filename="example.ts">
-const greet = (name: string) => {
-  return 'Hello, ' + name + '!';
-};
-</dev-code-block>`.trim(),
-      },
-      dropdown: {
-        title: 'Dropdown',
-        description: 'Keyboard-friendly select with single and multi modes.',
-        usage: `<div style="display:grid; gap: 1rem; max-width: 320px;">
+          },
+          dropdown: {
+            title: 'Dropdown',
+            description: 'Keyboard-friendly select with single and multi modes.',
+            usage: `<div style="display:grid; gap: 1rem; max-width: 320px;">
   <dev-dropdown theme="light" placeholder="Choose region">
     <option value="us">US East</option>
     <option value="eu">EU West</option>
@@ -283,94 +202,25 @@ const greet = (name: string) => {
     <option value="solid">Solid</option>
   </dev-dropdown>
 </div>`.trim(),
-      },
-      input: {
-        title: 'Input',
-        description: 'Text inputs with labels, help text, multiline support, and success/error states.',
-        usage: `<div style="display:grid; gap: 1rem;">
+          },
+          input: {
+            title: 'Input',
+            description: 'Text inputs with labels and help text.',
+            usage: `<div style="display:grid; gap: 1rem;">
   <dev-input theme="light" label="Email" placeholder="you@example.com"></dev-input>
   <dev-input theme="light" label="Notes" multiline rows="4" help-text="Keep it concise."></dev-input>
   <dev-input theme="light" label="API Key" state="error" help-text="Key is required."></dev-input>
 </div>`.trim(),
-      },
-      layout: {
-        title: 'Layout primitives',
-        description: 'Stack, cluster, grid, split, and spacing helpers.',
-        usage: `<dev-page-section theme="light">
-  <dev-stack theme="light" gap="1rem">
-    <dev-toolbar theme="light">
-      <span slot="title">Billing</span>
-      <div slot="actions">
-        <dev-button theme="light" variant="secondary" size="sm">Cancel</dev-button>
-        <dev-button theme="light" size="sm">Save</dev-button>
-      </div>
-    </dev-toolbar>
-    <dev-split theme="light" ratio="2fr 1fr">
-      <dev-card theme="light"><p>Primary content area.</p></dev-card>
-      <dev-stack theme="light">
-        <dev-card theme="light"><p>Side content.</p></dev-card>
-        <dev-card theme="light"><p>Another module.</p></dev-card>
-      </dev-stack>
-    </dev-split>
-    <dev-card-layout theme="light">
-      <dev-card theme="light"><p>Card A</p></dev-card>
-      <dev-card theme="light"><p>Card B</p></dev-card>
-      <dev-card theme="light"><p>Card C</p></dev-card>
-    </dev-card-layout>
-    <dev-sticky-footer theme="light">
-      <span>Need a hand? Chat with support.</span>
-      <div slot="actions">
-        <dev-button theme="light" variant="secondary" size="sm">Later</dev-button>
-        <dev-button theme="light" size="sm">Contact</dev-button>
-      </div>
-    </dev-sticky-footer>
-  </dev-stack>
-</dev-page-section>`.trim(),
-      },
-      loader: {
-        title: 'Loaders',
-        description: 'Skeletons and spinners for pending states.',
-        usage: `<div style="display:grid; gap: 1rem; max-width: 420px;">
-  <dev-skeleton theme="light" width="100%" height="16px"></dev-skeleton>
-  <dev-skeleton theme="light" width="70%" height="16px"></dev-skeleton>
-  <div style="display:flex; gap: 0.75rem; align-items: center;">
-    <dev-spinner theme="light"></dev-spinner>
-    <span style="color:#6f6658;">Fetching data...</span>
-  </div>
-</div>`.trim(),
-      },
-      modal: {
-        title: 'Modal',
-        description: 'Dialog with ESC/overlay close, sizes, and focus trap.',
-        usage: `<dev-modal theme="light" title="Create API key" open size="md">
-  <p>Generate a scoped key for CI usage and rotation.</p>
-  <dev-stack theme="light" gap="0.75rem">
-    <dev-input theme="light" label="Name" placeholder="CI deploy key"></dev-input>
-    <dev-input theme="light" label="Scope" placeholder="billing.write"></dev-input>
-    <div style="display:flex; gap: 0.75rem; justify-content: flex-end;">
-      <dev-button theme="light" variant="secondary" size="sm">Cancel</dev-button>
-      <dev-button theme="light" size="sm">Create key</dev-button>
-    </div>
-  </dev-stack>
-</dev-modal>`.trim(),
-      },
-      pagination: {
-        title: 'Pagination',
-        description: 'Simple pager for tabular or list results.',
-        usage: `<dev-pagination theme="light" page="3" total-pages="9"></dev-pagination>`.trim(),
-      },
-      progress: {
-        title: 'Progress',
-        description: 'Linear progress bars for background tasks and onboarding.',
-        usage: `<div style="display:grid; gap: 1rem;">
-  <dev-progress theme="light" label="Provisioning" value="64"></dev-progress>
-  <dev-progress theme="light" label="Integration tests" value="18" max="24" show-value="true"></dev-progress>
-</div>`.trim(),
-      },
-      'radio-group': {
-        title: 'Radio Group',
-        description: 'Mutually exclusive choices including segmented control.',
-        usage: `<div style="display:grid; gap: 1rem;">
+          },
+          'number-stepper': {
+            title: 'Number Stepper',
+            description: 'Input with increment and decrement controls.',
+            usage: `<dev-number-stepper theme="light" label="Concurrency" min="1" max="32" step="1" value="6"></dev-number-stepper>`.trim(),
+          },
+          'radio-group': {
+            title: 'Radio Group',
+            description: 'Mutually exclusive choices with inline and segmented variants.',
+            usage: `<div style="display:grid; gap: 1rem;">
   <dev-radio-group theme="light" value="pro">
     <option value="free">Free</option>
     <option value="pro">Pro</option>
@@ -382,37 +232,52 @@ const greet = (name: string) => {
     <option value="monthly">Monthly</option>
   </dev-radio-group>
 </div>`.trim(),
-      },
-      slider: {
-        title: 'Slider & Stepper',
-        description: 'Numeric adjustment with range and step controls.',
-        usage: `<div style="display:grid; gap: 1rem; max-width: 360px;">
-  <dev-slider theme="light" label="Retention days" min="7" max="90" value="30"></dev-slider>
-  <dev-number-stepper theme="light" label="Concurrency" min="1" max="32" step="1" value="6"></dev-number-stepper>
+          },
+          slider: {
+            title: 'Slider',
+            description: 'Numeric adjustment with range and step controls.',
+            usage: `<dev-slider theme="light" label="Retention days" min="7" max="90" value="30"></dev-slider>`.trim(),
+          },
+          toggle: {
+            title: 'Toggle',
+            description: 'Switch control for on/off states.',
+            usage: `<div style="display:grid; gap: 0.75rem;">
+  <dev-toggle theme="light" checked>Live mode</dev-toggle>
+  <dev-toggle theme="light">Preview mode</dev-toggle>
 </div>`.trim(),
+          },
+        },
       },
-      steps: {
-        title: 'Steps',
-        description: 'Process indicator for onboarding or wizards.',
-        usage: `<dev-steps
+      navigation: {
+        title: 'Navigation',
+        items: {
+          breadcrumbs: {
+            title: 'Breadcrumbs',
+            description: 'Hierarchical navigation for deep pages.',
+            usage: `<dev-breadcrumbs theme="light">
+  <a href="/">Home</a>
+  <a href="/billing">Billing</a>
+  <a aria-current="page">Invoices</a>
+</dev-breadcrumbs>`.trim(),
+          },
+          pagination: {
+            title: 'Pagination',
+            description: 'Simple pager for tabular or list results.',
+            usage: `<dev-pagination theme="light" page="3" total-pages="9"></dev-pagination>`.trim(),
+          },
+          steps: {
+            title: 'Steps',
+            description: 'Process indicator for onboarding or wizards.',
+            usage: `<dev-steps
   theme="light"
   current="1"
   steps='[{"label":"Create project"},{"label":"Connect billing"},{"label":"Deploy"}]'>
 </dev-steps>`.trim(),
-      },
-      table: {
-        title: 'Table',
-        description: 'Lightweight table with sorting and empty/loading states.',
-        usage: `<dev-table
-  theme="light"
-  columns='[{"key":"name","label":"Name","sortable":true},{"key":"role","label":"Role"},{"key":"status","label":"Status","sortable":true}]'
-  rows='[{"name":"api.gateway","role":"Service","status":"Healthy"},{"name":"billing.worker","role":"Worker","status":"Degraded"},{"name":"docs","role":"Static","status":"Healthy"}]'>
-</dev-table>`.trim(),
-      },
-      tabs: {
-        title: 'Tabs',
-        description: 'Organize content without leaving the page.',
-        usage: `<dev-tabs theme="light">
+          },
+          tabs: {
+            title: 'Tabs',
+            description: 'Organize content without leaving the page.',
+            usage: `<dev-tabs theme="light">
   <div data-label="Overview">
     <p>Keep pricing, roadmap, and API docs close together.</p>
   </div>
@@ -428,20 +293,83 @@ await client.deploy();
     <p>Ship weekly updates with clear notes for your team.</p>
   </div>
 </dev-tabs>`.trim(),
+          },
+          toolbar: {
+            title: 'Toolbar',
+            description: 'Top bar with title and action slots.',
+            usage: `<dev-toolbar theme="light">
+  <span slot="title">Billing</span>
+  <dev-cluster slot="actions" gap="0.5rem">
+    <dev-button theme="light" variant="secondary" size="sm">Cancel</dev-button>
+    <dev-button theme="light" size="sm">Save</dev-button>
+  </dev-cluster>
+</dev-toolbar>`.trim(),
+          },
+        },
       },
-      tag: {
-        title: 'Tag',
-        description: 'Filterable/dismissible chips for metadata.',
-        usage: `<div style="display:flex; gap: 0.5rem; flex-wrap: wrap;">
-  <dev-tag theme="light">Runtime</dev-tag>
-  <dev-tag theme="light" variant="outline" filter selected>Serverless</dev-tag>
-  <dev-tag theme="light" dismissible>Clear</dev-tag>
+      feedback: {
+        title: 'Feedback',
+        items: {
+          alert: {
+            title: 'Alert',
+            description: 'Status messaging with optional heading and dismiss.',
+            usage: `<div style="display:grid; gap: 1rem;">
+  <dev-alert theme="light" variant="info" heading="Heads up">We rotate keys every 24 hours.</dev-alert>
+  <dev-alert theme="light" variant="success" heading="Shipped" closable>New billing API is live.</dev-alert>
+  <dev-alert theme="light" variant="danger" heading="Action required" closable>Update your webhook URL.</dev-alert>
 </div>`.trim(),
-      },
-      toast: {
-        title: 'Toast',
-        description: 'Queued notifications with auto-dismiss.',
-        usage: `<dev-toast-stack id="toastStack" theme="light"></dev-toast-stack>
+          },
+          callout: {
+            title: 'Callout',
+            description: 'Wide announcement surface distinct from alerts.',
+            usage: `<dev-callout theme="light" tone="info" title="Preview tier launched">
+  Use the new preview tier for test tenants without touching production billing.
+</dev-callout>`.trim(),
+          },
+          modal: {
+            title: 'Modal',
+            description: 'Dialog with ESC/overlay close, sizes, and focus trap.',
+            usage: `<dev-modal theme="light" title="Create API key" open size="md">
+  <p>Generate a scoped key for CI usage and rotation.</p>
+  <dev-stack theme="light" gap="0.75rem">
+    <dev-input theme="light" label="Name" placeholder="CI deploy key"></dev-input>
+    <dev-input theme="light" label="Scope" placeholder="billing.write"></dev-input>
+    <div style="display:flex; gap: 0.75rem; justify-content: flex-end;">
+      <dev-button theme="light" variant="secondary" size="sm">Cancel</dev-button>
+      <dev-button theme="light" size="sm">Create key</dev-button>
+    </div>
+  </dev-stack>
+</dev-modal>`.trim(),
+          },
+          progress: {
+            title: 'Progress',
+            description: 'Linear progress bars for background tasks.',
+            usage: `<div style="display:grid; gap: 1rem;">
+  <dev-progress theme="light" label="Provisioning" value="64"></dev-progress>
+  <dev-progress theme="light" label="Integration tests" value="18" max="24" show-value="true"></dev-progress>
+</div>`.trim(),
+          },
+          skeleton: {
+            title: 'Skeleton',
+            description: 'Placeholder loading blocks for content.',
+            usage: `<div style="display:grid; gap: 0.75rem; max-width: 420px;">
+  <dev-skeleton theme="light" width="100%" height="16px"></dev-skeleton>
+  <dev-skeleton theme="light" width="70%" height="16px"></dev-skeleton>
+  <dev-skeleton theme="light" width="90%" height="48px"></dev-skeleton>
+</div>`.trim(),
+          },
+          spinner: {
+            title: 'Spinner',
+            description: 'Animated spinner for inline async tasks.',
+            usage: `<div style="display:flex; align-items:center; gap: 0.75rem;">
+  <dev-spinner theme="light"></dev-spinner>
+  <span style="color:#6f6658;">Fetching data...</span>
+</div>`.trim(),
+          },
+          toast: {
+            title: 'Toast Stack',
+            description: 'Queued notifications with auto-dismiss.',
+            usage: `<dev-toast-stack id="toastStack" theme="light"></dev-toast-stack>
 <div style="display:flex; gap: 0.75rem; flex-wrap: wrap;">
   <dev-button theme="light" size="sm" id="toastSuccess">Success</dev-button>
   <dev-button theme="light" size="sm" variant="secondary" id="toastInfo">Info</dev-button>
@@ -453,44 +381,205 @@ await client.deploy();
   success?.addEventListener('click', () => stack?.dispatchEvent(new CustomEvent('queue-toast', { detail: { title: 'Saved', message: 'Settings updated', variant: 'success' }, bubbles: true })));
   info?.addEventListener('click', () => stack?.dispatchEvent(new CustomEvent('queue-toast', { detail: { title: 'Heads up', message: 'Deploy queued', variant: 'info' }, bubbles: true })));
 <\/script>`.trim(),
-      },
-      tooltip: {
-        title: 'Tooltip',
-        description: 'Hover/focus hints with placements.',
-        usage: `<dev-tooltip theme="light" text="Copy to clipboard">
+          },
+          tooltip: {
+            title: 'Tooltip',
+            description: 'Hover/focus hints with placements.',
+            usage: `<dev-tooltip theme="light" text="Copy to clipboard">
   <dev-button slot="trigger" theme="light" variant="secondary" size="sm">Hover me</dev-button>
 </dev-tooltip>`.trim(),
+          },
+        },
       },
-      toggle: {
-        title: 'Toggle',
-        description: 'Switch control for on/off states.',
-        usage: `<div style="display:grid; gap: 0.75rem;">
-  <dev-toggle theme="light" checked>Live mode</dev-toggle>
-  <dev-toggle theme="light">Preview mode</dev-toggle>
+      'data-display': {
+        title: 'Data Display',
+        items: {
+          accordion: {
+            title: 'Accordion',
+            description: 'Collapsible sections for FAQs and dense docs.',
+            usage: `<dev-accordion theme="light" multiple>
+  <div data-label="Setup"><p>Install the CLI and log in with your API key.</p></div>
+  <div data-label="Billing"><p>Track invoices, payouts, and tax settings in one place.</p></div>
+  <div data-label="Security"><p>Rotate signing keys every 24 hours with one click.</p></div>
+</dev-accordion>`.trim(),
+          },
+          avatar: {
+            title: 'Avatar',
+            description: 'User identity with image or initials.',
+            usage: `<div style="display:flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+  <dev-avatar theme="light" name="Ada Lovelace"></dev-avatar>
+  <dev-avatar theme="light" name="Grace Hopper" src="https://i.pravatar.cc/64?img=1"></dev-avatar>
+  <dev-avatar theme="light" name="Linus Torvalds" size="lg"></dev-avatar>
 </div>`.trim(),
-      },
-      'radio-group-segmented': {
-        title: 'Segmented Control',
-        description: 'Compact segment buttons for mutually exclusive options.',
-        usage: `<dev-radio-group theme="light" variant="segmented" value="all">
-  <option value="all">All</option>
-  <option value="active">Active</option>
-  <option value="paused">Paused</option>
-</dev-radio-group>`.trim(),
-      },
-      paginationCompact: {
-        title: 'Breadcrumb + Pagination combo',
-        description: 'Navigation patterns together for dense data.',
-        usage: `<div style="display:grid; gap: 0.75rem; max-width: 360px;">
-  <dev-breadcrumbs theme="light">
-    <a href="/">Home</a>
-    <a href="/datasets">Datasets</a>
-    <a aria-current="page">Logs</a>
-  </dev-breadcrumbs>
-  <dev-pagination theme="light" page="2" total-pages="6"></dev-pagination>
+          },
+          'avatar-group': {
+            title: 'Avatar Group',
+            description: 'Stacked avatars with overflow counter.',
+            usage: `<dev-avatar-group theme="light" max="3">
+  <dev-avatar theme="light" name="Alex Kim"></dev-avatar>
+  <dev-avatar theme="light" name="Morgan Lee"></dev-avatar>
+  <dev-avatar theme="light" name="Jordan Smith"></dev-avatar>
+  <dev-avatar theme="light" name="Taylor Shaw"></dev-avatar>
+</dev-avatar-group>`.trim(),
+          },
+          badge: {
+            title: 'Badge',
+            description: 'Inline status chips for quick context.',
+            usage: `<div style="display:flex; gap: 0.5rem; flex-wrap: wrap;">
+  <dev-badge theme="light" variant="neutral">Beta</dev-badge>
+  <dev-badge theme="light" variant="info">Preview</dev-badge>
+  <dev-badge theme="light" variant="success">Deployed</dev-badge>
+  <dev-badge theme="light" variant="warning">Limited</dev-badge>
+  <dev-badge theme="light" variant="danger">Breaking</dev-badge>
 </div>`.trim(),
+          },
+          card: {
+            title: 'Card',
+            description: 'Container with header and footer slots.',
+            usage: `<dev-card theme="light">
+  <div slot="header"><strong>Card Header</strong></div>
+  <div><p>Card content lives here. Keep it simple and readable.</p></div>
+  <div slot="footer">Footer actions</div>
+</dev-card>`.trim(),
+          },
+          'code-block': {
+            title: 'Code Block',
+            description: 'IDE-style code blocks with filename and language.',
+            usage: `<dev-code-block theme="light" language="typescript" filename="example.ts">
+const greet = (name: string) => {
+  return 'Hello, ' + name + '!';
+};
+</dev-code-block>`.trim(),
+          },
+          'empty-state': {
+            title: 'Empty State',
+            description: 'Gentle zero-data state with icon and actions.',
+            usage: `<dev-empty-state theme="light" title="No monitors yet" description="Create your first check to keep uptime in sight." icon="⏱">
+  <dev-button slot="actions" theme="light">Create monitor</dev-button>
+  <dev-button slot="actions" theme="light" variant="secondary">View docs</dev-button>
+</dev-empty-state>`.trim(),
+          },
+          table: {
+            title: 'Table',
+            description: 'Lightweight table with sorting and empty/loading states.',
+            usage: `<dev-table
+  theme="light"
+  columns='[{"key":"name","label":"Name","sortable":true},{"key":"role","label":"Role"},{"key":"status","label":"Status","sortable":true}]'
+  rows='[{"name":"api.gateway","role":"Service","status":"Healthy"},{"name":"billing.worker","role":"Worker","status":"Degraded"},{"name":"docs","role":"Static","status":"Healthy"}]'>
+</dev-table>`.trim(),
+          },
+          tag: {
+            title: 'Tag',
+            description: 'Filterable/dismissible chips for metadata.',
+            usage: `<div style="display:flex; gap: 0.5rem; flex-wrap: wrap;">
+  <dev-tag theme="light">Runtime</dev-tag>
+  <dev-tag theme="light" variant="outline" filter selected>Serverless</dev-tag>
+  <dev-tag theme="light" dismissible>Clear</dev-tag>
+</div>`.trim(),
+          },
+        },
+      },
+      layout: {
+        title: 'Layout',
+        items: {
+          'card-layout': {
+            title: 'Card Layout',
+            description: 'Responsive grid of cards with consistent gaps.',
+            usage: `<dev-card-layout theme="light">
+  <dev-card theme="light"><p>Card A</p></dev-card>
+  <dev-card theme="light"><p>Card B</p></dev-card>
+  <dev-card theme="light"><p>Card C</p></dev-card>
+</dev-card-layout>`.trim(),
+          },
+          cluster: {
+            title: 'Cluster',
+            description: 'Inline cluster with consistent gap and wrap.',
+            usage: `<dev-cluster theme="light" gap="0.75rem">
+  <dev-button theme="light" size="sm">Save</dev-button>
+  <dev-button theme="light" variant="secondary" size="sm">Cancel</dev-button>
+  <dev-button theme="light" variant="ghost" size="sm">Help</dev-button>
+</dev-cluster>`.trim(),
+          },
+          grid: {
+            title: 'Grid',
+            description: 'Auto-fit grid with min column width and gap.',
+            usage: `<dev-grid theme="light" gap="1rem" min="180px">
+  <dev-card theme="light"><p>Tile A</p></dev-card>
+  <dev-card theme="light"><p>Tile B</p></dev-card>
+  <dev-card theme="light"><p>Tile C</p></dev-card>
+  <dev-card theme="light"><p>Tile D</p></dev-card>
+</dev-grid>`.trim(),
+          },
+          'page-section': {
+            title: 'Page Section',
+            description: 'Outer wrapper with consistent padding and max width.',
+            usage: `<dev-page-section theme="light">
+  <h2 style="margin:0;">Deployments</h2>
+  <p style="margin:0;">Ship production ready releases with review gates.</p>
+</dev-page-section>`.trim(),
+          },
+          sidebar: {
+            title: 'Sidebar',
+            description: 'Two-column shell with collapsible nav.',
+            usage: `<dev-sidebar theme="light">
+  <a slot="nav" data-active="true" href="#overview">Overview</a>
+  <a slot="nav" href="#usage">Usage</a>
+  <a slot="nav" href="#settings">Settings</a>
+  <dev-card theme="light"><p>Page content lives here.</p></dev-card>
+</dev-sidebar>`.trim(),
+          },
+          spacer: {
+            title: 'Spacer',
+            description: 'Responsive spacer to add breathing room.',
+            usage: `<div>
+  <dev-card theme="light"><p>Block above spacer</p></dev-card>
+  <dev-spacer theme="light" size="24px"></dev-spacer>
+  <dev-card theme="light"><p>Block below spacer</p></dev-card>
+</div>`.trim(),
+          },
+          split: {
+            title: 'Split',
+            description: 'Two-column split layout with adjustable ratio.',
+            usage: `<dev-split theme="light" ratio="2fr 1fr">
+  <dev-card theme="light"><p>Primary content area.</p></dev-card>
+  <dev-card theme="light"><p>Side content.</p></dev-card>
+</dev-split>`.trim(),
+          },
+          stack: {
+            title: 'Stack',
+            description: 'Vertical stacking with gap and align controls.',
+            usage: `<dev-stack theme="light" gap="1rem" align="start">
+  <dev-button theme="light" variant="primary">Primary</dev-button>
+  <dev-button theme="light" variant="secondary">Secondary</dev-button>
+  <dev-button theme="light" variant="ghost">Ghost</dev-button>
+</dev-stack>`.trim(),
+          },
+          'sticky-footer': {
+            title: 'Sticky Footer',
+            description: 'Persistent footer bar for inline help or actions.',
+            usage: `<dev-sticky-footer theme="light">
+  <span>Need a hand? Chat with support.</span>
+  <div slot="actions">
+    <dev-button theme="light" variant="secondary" size="sm">Later</dev-button>
+    <dev-button theme="light" size="sm">Contact</dev-button>
+  </div>
+</dev-sticky-footer>`.trim(),
+          },
+        },
       },
     };
+
+    const componentDomains = [
+      { key: 'forms', title: 'Forms' },
+      { key: 'navigation', title: 'Navigation' },
+      { key: 'feedback', title: 'Feedback' },
+      { key: 'data-display', title: 'Data Display' },
+      { key: 'layout', title: 'Layout' },
+    ];
+
+    const componentLookup = Object.fromEntries(
+      componentDomains.flatMap((domain) => Object.entries(componentCatalog[domain.key].items))
+    );
 
     const patterns = {
       heroProof: {
@@ -643,7 +732,7 @@ deploy:
     };
 
     const catalogs = {
-      components,
+      components: componentLookup,
       patterns,
     };
 
@@ -661,22 +750,52 @@ deploy:
     let theme = 'light';
     let mode = 'components';
 
-    const getSortedKeys = () => Object.keys(catalogs[mode]).sort();
+    const getOrderedKeys = () => {
+      if (mode === 'components') {
+        return componentDomains.flatMap((domain) =>
+          Object.keys(componentCatalog[domain.key].items).sort()
+        );
+      }
+      return Object.keys(patterns).sort();
+    };
 
     function buildSidebar() {
       sbList.innerHTML = '';
       sbLabel.textContent = mode === 'components' ? 'Components' : 'Patterns';
-      getSortedKeys().forEach((key) => {
-        const meta = catalogs[mode][key];
-        const li = document.createElement('li');
-        li.className = 'sb-item';
-        const btn = document.createElement('button');
-        btn.className = 'sb-button';
-        btn.textContent = meta.title;
-        btn.addEventListener('click', () => selectDemo(key));
-        li.appendChild(btn);
-        sbList.appendChild(li);
-      });
+      if (mode === 'components') {
+        componentDomains.forEach((domain) => {
+          const heading = document.createElement('li');
+          heading.className = 'sb-heading';
+          heading.textContent = componentCatalog[domain.key].title;
+          sbList.appendChild(heading);
+
+          Object.keys(componentCatalog[domain.key].items)
+            .sort()
+            .forEach((key) => {
+              const meta = componentCatalog[domain.key].items[key];
+              const li = document.createElement('li');
+              li.className = 'sb-item';
+              const btn = document.createElement('button');
+              btn.className = 'sb-button';
+              btn.textContent = meta.title;
+              btn.addEventListener('click', () => selectDemo(key));
+              li.appendChild(btn);
+              sbList.appendChild(li);
+            });
+        });
+      } else {
+        getOrderedKeys().forEach((key) => {
+          const meta = catalogs[mode][key];
+          const li = document.createElement('li');
+          li.className = 'sb-item';
+          const btn = document.createElement('button');
+          btn.className = 'sb-button';
+          btn.textContent = meta.title;
+          btn.addEventListener('click', () => selectDemo(key));
+          li.appendChild(btn);
+          sbList.appendChild(li);
+        });
+      }
     }
 
     function selectDemo(key) {
@@ -687,7 +806,7 @@ deploy:
 
       // Highlight active
       [...sbList.querySelectorAll('.sb-button')].forEach((b) => b.classList.remove('active'));
-      const orderedKeys = getSortedKeys();
+      const orderedKeys = getOrderedKeys();
       const idx = orderedKeys.indexOf(key);
       const activeBtn = sbList.querySelectorAll('.sb-button')[idx];
       if (activeBtn) activeBtn.classList.add('active');
@@ -740,7 +859,7 @@ deploy:
         modeComponents?.classList.toggle('active', mode === 'components');
         modePatterns?.classList.toggle('active', mode === 'patterns');
         buildSidebar();
-        const first = getSortedKeys()[0];
+        const first = getOrderedKeys()[0];
         if (first) selectDemo(first);
       };
 
