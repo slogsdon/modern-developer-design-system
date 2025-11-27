@@ -8,6 +8,7 @@ type StepItem = {
 };
 
 export class Steps extends BaseComponent {
+  // Steps source (JSON or child nodes), current index, and orientation flag.
   private _steps: StepItem[] = [];
   private _current: number = 0;
   private _orientation: 'horizontal' | 'vertical' = 'horizontal';
@@ -44,6 +45,7 @@ export class Steps extends BaseComponent {
     const theme = colors[this._theme];
     const steps = this._steps.length ? this._steps : this.collectFromChildren();
 
+    // Re-render to apply orientation, state, and theme tokens across markers/labels.
     this._shadowRoot.innerHTML = `
       <style>
         :host {
@@ -133,6 +135,7 @@ export class Steps extends BaseComponent {
     `;
   }
 
+  // Parse a JSON steps array from attribute.
   private parseSteps(value: string | null): StepItem[] {
     if (!value) return [];
     try {
@@ -152,6 +155,7 @@ export class Steps extends BaseComponent {
     return [];
   }
 
+  // Fallback: derive steps from child elements with data-label/description/state.
   private collectFromChildren(): StepItem[] {
     const steps = Array.from(this.children).filter(
       child => child.nodeType === Node.ELEMENT_NODE

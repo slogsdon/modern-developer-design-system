@@ -9,8 +9,10 @@ type AccordionItem = {
 };
 
 export class Accordion extends BaseComponent {
+  // Controls whether multiple sections can be open and which indexes are expanded.
   private _allowMultiple: boolean = false;
   private _openItems: Set<number> = new Set([0]);
+  // Base id used to tie triggers and panels together for accessibility.
   private _id: string = `accordion-${Math.random().toString(36).slice(2)}`;
 
   static get observedAttributes(): string[] {
@@ -64,6 +66,7 @@ export class Accordion extends BaseComponent {
       this._openItems.add(0);
     }
 
+    // Re-render to keep aria-expanded/panel visibility in sync with open indexes.
     this._shadowRoot.innerHTML = `
       <style>
         :host {
@@ -167,6 +170,7 @@ export class Accordion extends BaseComponent {
     this.attachEvents(items);
   }
 
+  // Build accordion item metadata from light-DOM children, attaching per-section slots.
   private collectItems(): AccordionItem[] {
     const nodes = Array.from(this.children).filter(
       node => node.nodeType === Node.ELEMENT_NODE
@@ -189,6 +193,7 @@ export class Accordion extends BaseComponent {
     });
   }
 
+  // Attach click handlers to toggles; emits composed toggle events and re-renders.
   private attachEvents(items: AccordionItem[]): void {
     const triggers = Array.from(
       this._shadowRoot.querySelectorAll<HTMLButtonElement>('.trigger')
@@ -227,6 +232,7 @@ export class Accordion extends BaseComponent {
     });
   }
 
+  // Parse comma-delimited open indexes into a Set for state tracking.
   private parseOpenIndexes(value: string): Set<number> {
     if (!value) return new Set();
     const parsed = value

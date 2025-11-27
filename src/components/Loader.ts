@@ -2,6 +2,7 @@ import { BaseComponent } from '../base';
 import { colors, spacing, borderRadius } from '../tokens';
 
 export class Skeleton extends BaseComponent {
+  // Dimensional and shape controls for the skeleton block.
   private _width: string = '100%';
   private _height: string = spacing[6];
   private _rounded: boolean = true;
@@ -33,6 +34,7 @@ export class Skeleton extends BaseComponent {
 
   protected render(): void {
     const theme = colors[this._theme];
+    // Re-render to apply theme or dimension changes; purely decorative.
     this._shadowRoot.innerHTML = `
       <style>
         :host {
@@ -59,6 +61,7 @@ export class Skeleton extends BaseComponent {
 }
 
 export class Spinner extends BaseComponent {
+  // Diameter of the spinner; accepts any CSS length string.
   private _size: string = spacing[6];
 
   static get observedAttributes(): string[] {
@@ -80,6 +83,7 @@ export class Spinner extends BaseComponent {
 
   protected render(): void {
     const theme = colors[this._theme];
+    // Re-render to apply size or theme changes; exposes polite status semantics.
     this._shadowRoot.innerHTML = `
       <style>
         :host {

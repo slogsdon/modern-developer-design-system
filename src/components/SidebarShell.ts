@@ -2,6 +2,7 @@ import { BaseComponent } from '../base';
 import { colors, typography, spacing, borderRadius } from '../tokens';
 
 export class SidebarShell extends BaseComponent {
+  // Collapsed flag and sidebar width token; collapsed overrides width to compact size.
   private _collapsed: boolean = false;
   private _width: string = '260px';
 
@@ -28,6 +29,7 @@ export class SidebarShell extends BaseComponent {
 
   protected render(): void {
     const theme = colors[this._theme];
+    // Re-render to sync layout grid, toggle label, and token-driven colors when state changes.
     this._shadowRoot.innerHTML = `
       <style>
         :host {

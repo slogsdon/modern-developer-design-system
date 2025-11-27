@@ -2,6 +2,7 @@ import { BaseComponent } from '../base';
 import { colors, typography, spacing, borderRadius } from '../tokens';
 
 export class EmptyState extends BaseComponent {
+  // Text/icon content for the empty state surface.
   private _title: string = '';
   private _description: string = '';
   private _icon: string = 'O';
@@ -25,6 +26,7 @@ export class EmptyState extends BaseComponent {
 
   protected render(): void {
     const theme = colors[this._theme];
+    // Re-render to apply content/theme updates; slot reserved for actions.
     this._shadowRoot.innerHTML = `
       <style>
         :host {

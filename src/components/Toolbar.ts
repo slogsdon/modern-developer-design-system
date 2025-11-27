@@ -9,6 +9,7 @@ export class Toolbar extends BaseComponent {
 
   protected render(): void {
     const theme = colors[this._theme];
+    // Re-render to apply theme tokens to layout and text slots.
     this._shadowRoot.innerHTML = `
       <style>
         :host {

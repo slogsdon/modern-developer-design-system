@@ -4,6 +4,7 @@ import { colors, typography, spacing, borderRadius } from '../tokens';
 export type TagVariant = 'solid' | 'outline';
 
 export class Tag extends BaseComponent {
+  // Visual style, dismiss affordance, selection state, and filter behavior flag.
   private _variant: TagVariant = 'solid';
   private _dismissible: boolean = false;
   private _selected: boolean = false;
@@ -65,6 +66,7 @@ export class Tag extends BaseComponent {
       ? `border-color: ${theme.accent.primary}; color: ${theme.accent.primary};`
       : '';
 
+    // Re-render to apply variant/selection/filter states with token-driven styles.
     this._shadowRoot.innerHTML = `
       <style>
         :host {

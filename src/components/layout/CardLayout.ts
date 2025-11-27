@@ -2,6 +2,7 @@ import { BaseComponent } from '../../base';
 import { spacing } from '../../tokens';
 
 export class CardLayout extends BaseComponent {
+  // Gap between cards, column count hint, and masonry toggle.
   private _gap: string = spacing[4];
   private _columns: number = 3;
   private _masonry: boolean = false;

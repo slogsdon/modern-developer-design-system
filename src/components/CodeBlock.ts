@@ -8,6 +8,7 @@ import { BaseComponent } from '../base';
 import { colors, typography, spacing, borderRadius } from '../tokens';
 
 export class CodeBlock extends BaseComponent {
+  // Language hint, line-number toggle, filename label, and observer for content changes.
   private _language: string = 'typescript';
   private _showLineNumbers: boolean = true;
   private _filename: string = '';
@@ -195,6 +196,7 @@ export class CodeBlock extends BaseComponent {
     `;
   }
 
+  // Basic syntax highlighting; escapes first, then applies minimal token spans.
   private highlightSyntax(line: string): string {
     // Basic syntax highlighting - conservative for HTML to avoid breaking attributes
     const lang = (this._language || '').toLowerCase();

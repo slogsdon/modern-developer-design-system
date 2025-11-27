@@ -4,6 +4,7 @@ import { colors, typography, spacing, borderRadius, shadows } from '../tokens';
 type AvatarSize = 'sm' | 'md' | 'lg';
 
 export class Avatar extends BaseComponent {
+  // Source image, fallback name for initials/aria, and size token.
   private _src: string = '';
   private _name: string = '';
   private _size: AvatarSize = 'md';
@@ -43,6 +44,7 @@ export class Avatar extends BaseComponent {
       lg: '56px',
     }[this._size];
 
+    // Re-render to apply theme, size, and source/name changes to the avatar surface.
     this._shadowRoot.innerHTML = `
       <style>
         :host {
@@ -85,6 +87,7 @@ export class Avatar extends BaseComponent {
 
     const img = this._shadowRoot.querySelector('img');
     if (img) {
+      // Fallback to initials if the image fails to load.
       img.addEventListener('error', () => {
         img.remove();
         this.render();
@@ -107,6 +110,7 @@ export class Avatar extends BaseComponent {
 }
 
 export class AvatarGroup extends BaseComponent {
+  // Maximum avatars to display before showing a "+N" counter.
   private _max: number = 4;
 
   static get observedAttributes(): string[] {
@@ -137,6 +141,7 @@ export class AvatarGroup extends BaseComponent {
     const visible = avatars.slice(0, this._max);
     const remaining = avatars.length - visible.length;
 
+    // Re-render to update overlap spacing and overflow count based on children/max.
     this._shadowRoot.innerHTML = `
       <style>
         :host {

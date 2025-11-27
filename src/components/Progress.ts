@@ -2,6 +2,7 @@ import { BaseComponent } from '../base';
 import { colors, typography, spacing, borderRadius } from '../tokens';
 
 export class Progress extends BaseComponent {
+  // Numeric progress state and optional label/value display flag.
   private _value: number = 0;
   private _max: number = 100;
   private _label: string = '';
@@ -87,6 +88,7 @@ export class Progress extends BaseComponent {
     const percentage = max === 0 ? 0 : (clampedValue / max) * 100;
     const formatted = Math.round(percentage);
 
+    // Re-render to reflect value/max/label/theme changes in both UI and aria attrs.
     this._shadowRoot.innerHTML = `
       <style>
         :host {

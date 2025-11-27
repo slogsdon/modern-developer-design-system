@@ -2,6 +2,7 @@ import { BaseComponent } from '../../base';
 import { spacing } from '../../tokens';
 
 export class Cluster extends BaseComponent {
+  // Flex gap/alignment/justification controls for clustered content.
   private _gap: string = spacing[3];
   private _align: string = 'center';
   private _justify: string = 'flex-start';
@@ -24,6 +25,7 @@ export class Cluster extends BaseComponent {
   }
 
   protected render(): void {
+    // Re-render to apply updated flex layout values.
     this._shadowRoot.innerHTML = `
       <style>
         :host {

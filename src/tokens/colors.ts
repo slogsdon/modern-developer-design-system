@@ -1,7 +1,9 @@
 /**
- * Color tokens based on Flowglad (light-first) and Zed (dark-first) design systems
+ * Design-system color tokens for light/dark themes.
+ * Organized by semantic buckets (background, text, accent, status, border, syntax)
+ * so components consume intent rather than raw hex values. Keep values aligned to
+ * the anti-bootstrap guidance: single accent, warm neutrals, minimal contrast swings.
  */
-
 export const colors = {
   // Light theme — warmer neutrals, softer contrast
   light: {
@@ -121,4 +123,5 @@ export const colors = {
   },
 } as const;
 
+// Allowed theme modes; used by BaseComponent to gate theme switching.
 export type ColorTheme = 'light' | 'dark';

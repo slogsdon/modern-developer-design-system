@@ -2,6 +2,7 @@ import { BaseComponent } from '../../base';
 import { spacing } from '../../tokens';
 
 export class Grid extends BaseComponent {
+  // Column count hint, gap, and min column width for the responsive grid.
   private _columns: number = 3;
   private _gap: string = spacing[4];
   private _min: string = '240px';
@@ -27,6 +28,7 @@ export class Grid extends BaseComponent {
   }
 
   protected render(): void {
+    // Re-render to apply gap/min width changes; uses auto-fit responsive template.
     this._shadowRoot.innerHTML = `
       <style>
         :host {

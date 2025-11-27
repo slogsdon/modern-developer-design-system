@@ -4,6 +4,7 @@ import { colors, typography, spacing, borderRadius, shadows } from '../tokens';
 export type TooltipPlacement = 'top' | 'bottom' | 'left' | 'right';
 
 export class Tooltip extends BaseComponent {
+  // Tooltip content, placement, open flag, and id for aria-describedby wiring.
   private _text: string = '';
   private _placement: TooltipPlacement = 'top';
   private _open: boolean = false;
@@ -68,6 +69,7 @@ export class Tooltip extends BaseComponent {
       `,
     };
 
+    // Re-render to apply placement, text, and theme tokens to the tooltip UI.
     this._shadowRoot.innerHTML = `
       <style>
         :host {
@@ -112,6 +114,7 @@ export class Tooltip extends BaseComponent {
     this.attachEvents();
   }
 
+  // Wire trigger slot elements for hover/focus show/hide and aria-describedby linkage.
   private attachEvents(): void {
     const triggerSlot = this._shadowRoot.querySelector(
       'slot[name="trigger"]'

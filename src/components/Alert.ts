@@ -4,8 +4,11 @@ import { colors, typography, spacing, borderRadius } from '../tokens';
 export type AlertVariant = 'info' | 'success' | 'warning' | 'danger' | 'neutral';
 
 export class Alert extends BaseComponent {
+  // Variant controls palette selection from status tokens.
   private _variant: AlertVariant = 'info';
+  // Renders a dismiss button when true.
   private _closable: boolean = false;
+  // Optional heading text rendered above the slot content.
   private _heading: string = '';
 
   static get observedAttributes(): string[] {
@@ -61,6 +64,7 @@ export class Alert extends BaseComponent {
   protected render(): void {
     const palette = this.getVariantColors();
 
+    // Re-render shadow DOM to apply palette, heading, and close affordance changes.
     this._shadowRoot.innerHTML = `
       <style>
         :host {
@@ -132,6 +136,7 @@ export class Alert extends BaseComponent {
     ) as HTMLButtonElement | null;
 
     if (dismiss) {
+      // Emit a composed close event and remove the element when dismissed.
       dismiss.addEventListener('click', () => {
         this.dispatchEvent(
           new CustomEvent('close', { bubbles: true, composed: true })

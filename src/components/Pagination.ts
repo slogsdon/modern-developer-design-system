@@ -2,6 +2,7 @@ import { BaseComponent } from '../base';
 import { colors, typography, spacing, borderRadius } from '../tokens';
 
 export class Pagination extends BaseComponent {
+  // Total page count and current page position.
   private _totalPages: number = 1;
   private _page: number = 1;
 
@@ -50,6 +51,7 @@ export class Pagination extends BaseComponent {
 
   protected render(): void {
     const theme = colors[this._theme];
+    // Re-render to rebuild page buttons/ellipses based on current pagination state.
     this._shadowRoot.innerHTML = `
       <style>
         :host {
@@ -106,6 +108,7 @@ export class Pagination extends BaseComponent {
     this.attachEvents();
   }
 
+  // Build a compact page list with leading/trailing pages and ellipses around the current page.
   private renderPages(): string {
     const pages: number[] = [];
     const total = this._totalPages;
@@ -129,6 +132,7 @@ export class Pagination extends BaseComponent {
       .join('');
   }
 
+  // Wire navigation/button handlers after each render.
   private attachEvents(): void {
     const buttons = Array.from(
       this._shadowRoot.querySelectorAll<HTMLButtonElement>('button')
@@ -147,6 +151,7 @@ export class Pagination extends BaseComponent {
     });
   }
 
+  // Clamp page changes, emit composed change events, and re-render.
   private changePage(next: number): void {
     const clamped = Math.min(Math.max(next, 1), this._totalPages);
     if (clamped === this._page) return;

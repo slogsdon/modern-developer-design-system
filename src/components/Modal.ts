@@ -4,6 +4,7 @@ import { colors, typography, spacing, borderRadius, shadows } from '../tokens';
 export type ModalSize = 'sm' | 'md' | 'lg';
 
 export class Modal extends BaseComponent {
+  // Visibility, sizing, dismissability, title text, and id for aria labeling.
   private _open: boolean = false;
   private _size: ModalSize = 'md';
   private _closable: boolean = true;
@@ -93,6 +94,7 @@ export class Modal extends BaseComponent {
       lg: 'max-width: 840px;',
     }[this._size];
 
+    // Re-render to apply open state, size, title, and theme tokens to the dialog/overlay.
     this._shadowRoot.innerHTML = `
       <style>
         :host {
@@ -188,6 +190,7 @@ export class Modal extends BaseComponent {
     return `<button class="close" aria-label="Close dialog" type="button">&times;</button>`;
   }
 
+  // Bind overlay/close interactions and tab-trap handling inside the dialog.
   private bindEvents(): void {
     const overlay = this._shadowRoot.querySelector('.overlay');
     const close = this._shadowRoot.querySelector('.close');
@@ -234,6 +237,7 @@ export class Modal extends BaseComponent {
     }
   };
 
+  // Try to focus the first focusable slotted/inner element after open; fallback to dialog.
   private focusInitial(): void {
     requestAnimationFrame(() => {
       const focusables = this.getFocusableElements();

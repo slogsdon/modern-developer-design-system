@@ -13,8 +13,10 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 export class Button extends BaseComponent {
+  // Visual variant and size defaults; synced to attributes for styling decisions.
   private _variant: ButtonVariant = 'primary';
   private _size: ButtonSize = 'md';
+  // Mirrors the disabled state to the internal <button>.
   private _disabled: boolean = false;
 
   static get observedAttributes(): string[] {
@@ -73,6 +75,7 @@ export class Button extends BaseComponent {
     const sizeStyles = this.getSizeStyles();
     const variantStyles = this.getVariantStyles();
 
+    // Inline render to keep the Shadow DOM deterministic on attribute changes.
     this._shadowRoot.innerHTML = `
       <style>
         :host {
@@ -114,6 +117,7 @@ export class Button extends BaseComponent {
     `;
   }
 
+  // Map size token to padding and font size; avoids per-render conditionals in markup.
   private getSizeStyles(): string {
     const sizes = {
       sm: `
@@ -133,6 +137,7 @@ export class Button extends BaseComponent {
     return sizes[this._size];
   }
 
+  // Generate variant-specific fills, text colors, and hover states using theme tokens.
   private getVariantStyles(): string {
     const theme = colors[this._theme];
 

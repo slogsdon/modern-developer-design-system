@@ -15,6 +15,7 @@ export class Breadcrumbs extends BaseComponent {
   protected render(): void {
     const theme = colors[this._theme];
     const items = this.collectItems();
+    // Re-render to reflect current items from light DOM anchors or JSON attr.
     this._shadowRoot.innerHTML = `
       <style>
         :host {
@@ -63,6 +64,7 @@ export class Breadcrumbs extends BaseComponent {
     `;
   }
 
+  // Collect crumbs from slotted <a> children or from JSON in the `items` attribute.
   private collectItems(): Crumb[] {
     const anchors = Array.from(this.querySelectorAll('a'));
     if (anchors.length) {

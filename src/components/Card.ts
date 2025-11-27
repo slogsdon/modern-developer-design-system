@@ -10,6 +10,7 @@ import { colors, spacing, borderRadius, shadows } from '../tokens';
 export type CardElevation = 'none' | 'sm' | 'md' | 'lg';
 
 export class Card extends BaseComponent {
+  // Visual depth and padding scale for the container.
   private _elevation: CardElevation = 'md';
   private _padding: keyof typeof spacing = 6;
 
@@ -52,6 +53,7 @@ export class Card extends BaseComponent {
     const theme = colors[this._theme];
     const shadow = shadows[this._elevation] || shadows.md;
 
+    // Re-render to apply elevation, padding, and theme token updates.
     this._shadowRoot.innerHTML = `
       <style>
         :host {

@@ -2,7 +2,9 @@ import { BaseComponent } from '../base';
 import { colors, typography, spacing, borderRadius } from '../tokens';
 
 export class Checkbox extends BaseComponent {
+  // Mirrors the native checkbox checked state.
   private _checked: boolean = false;
+  // Disable interactions and style cues when set.
   private _disabled: boolean = false;
 
   static get observedAttributes(): string[] {
@@ -50,6 +52,7 @@ export class Checkbox extends BaseComponent {
   protected render(): void {
     const theme = colors[this._theme];
 
+    // Full re-render to align shadow DOM with current checked/disabled/theme state.
     this._shadowRoot.innerHTML = `
       <style>
         :host {
@@ -131,6 +134,7 @@ export class Checkbox extends BaseComponent {
     ) as HTMLInputElement | null;
 
     if (input) {
+      // Sync internal state to attribute and emit a composed change event for hosts.
       input.addEventListener('change', event => {
         const target = event.target as HTMLInputElement;
         this._checked = target.checked;

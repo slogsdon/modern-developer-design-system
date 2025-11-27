@@ -4,13 +4,20 @@ import { colors, typography, spacing, borderRadius } from '../tokens';
 export type InputState = 'default' | 'success' | 'error';
 
 export class Input extends BaseComponent {
+  // Visual state for border/help tone; defaults to neutral.
   private _state: InputState = 'default';
+  // Optional label/help copy rendered above/below the control.
   private _label: string = '';
   private _helpText: string = '';
+  // Whether to render a textarea instead of a single-line input.
   private _multiline: boolean = false;
+  // Disabled state mirrored to the underlying control.
   private _disabled: boolean = false;
+  // Textarea rows when multiline.
   private _rows: number = 3;
+  // Current value reflected to attribute for external syncing.
   private _value: string = '';
+  // Placeholder text for the control.
   private _placeholder: string = '';
 
   static get observedAttributes(): string[] {
@@ -114,6 +121,7 @@ export class Input extends BaseComponent {
     const theme = colors[this._theme];
     const stateTokens = this.getStateTokens();
 
+    // Re-render Shadow DOM on every relevant attribute change to keep markup/styles aligned.
     this._shadowRoot.innerHTML = `
       <style>
         :host {
@@ -183,6 +191,7 @@ export class Input extends BaseComponent {
     ) as HTMLInputElement | HTMLTextAreaElement | null;
 
     if (control) {
+      // Mirror value to state and emit composed events so hosts can listen outside the shadow root.
       control.addEventListener('input', event => {
         const target = event.target as HTMLInputElement | HTMLTextAreaElement;
         this._value = target.value;
@@ -209,6 +218,7 @@ export class Input extends BaseComponent {
     }
   }
 
+  // Resolve colors for borders, backgrounds, focus outlines, and help text per state.
   private getStateTokens(): {
     border: string;
     background: string;

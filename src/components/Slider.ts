@@ -2,6 +2,7 @@ import { BaseComponent } from '../base';
 import { colors, typography, spacing, borderRadius } from '../tokens';
 
 export class Slider extends BaseComponent {
+  // Range bounds, step, current value, and optional label.
   private _min: number = 0;
   private _max: number = 100;
   private _step: number = 1;
@@ -36,6 +37,7 @@ export class Slider extends BaseComponent {
     const theme = colors[this._theme];
     const percent =
       ((this._value - this._min) / (this._max - this._min || 1)) * 100;
+    // Re-render to update fill width/value display whenever attrs/state change.
     this._shadowRoot.innerHTML = `
       <style>
         :host {
@@ -135,6 +137,7 @@ export class Slider extends BaseComponent {
 }
 
 export class NumberStepper extends BaseComponent {
+  // Numeric bounds, step, current value, and optional label.
   private _min: number = 0;
   private _max: number = 100;
   private _step: number = 1;
@@ -167,6 +170,7 @@ export class NumberStepper extends BaseComponent {
 
   protected render(): void {
     const theme = colors[this._theme];
+    // Re-render on attribute/state changes to update disabled button state and value.
     this._shadowRoot.innerHTML = `
       <style>
         :host {
@@ -251,6 +255,7 @@ export class NumberStepper extends BaseComponent {
     );
   }
 
+  // Clamp and emit value changes, then re-render to reflect new UI state.
   private commitValue(value: number): void {
     const next = Math.min(Math.max(value, this._min), this._max);
     if (next === this._value) return;

@@ -2,6 +2,7 @@ import { BaseComponent } from '../../base';
 import { spacing } from '../../tokens';
 
 export class Split extends BaseComponent {
+  // Gap between columns and grid template ratio for the split layout.
   private _gap: string = spacing[6];
   private _ratio: string = '1fr 1fr';
 
@@ -22,6 +23,7 @@ export class Split extends BaseComponent {
   }
 
   protected render(): void {
+    // Re-render to apply ratio/gap updates; collapses to single column on narrow viewports.
     this._shadowRoot.innerHTML = `
       <style>
         :host {

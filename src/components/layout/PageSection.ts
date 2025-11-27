@@ -2,6 +2,7 @@ import { BaseComponent } from '../../base';
 import { spacing } from '../../tokens';
 
 export class PageSection extends BaseComponent {
+  // Max container width and padding around the section.
   private _maxWidth: string = '1280px';
   private _padding: string = `${spacing[20]} ${spacing[4]}`;
 
@@ -22,6 +23,7 @@ export class PageSection extends BaseComponent {
   }
 
   protected render(): void {
+    // Re-render to apply padding/width updates; inner container centers content.
     this._shadowRoot.innerHTML = `
       <style>
         :host {

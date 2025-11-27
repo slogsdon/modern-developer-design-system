@@ -10,11 +10,15 @@ type DropdownOption = {
 };
 
 export class Dropdown extends BaseComponent {
+  // UI state and behavior flags.
   private _open: boolean = false;
   private _multiple: boolean = false;
   private _placeholder: string = 'Select';
+  // Option cache derived from light DOM <option> children.
   private _options: DropdownOption[] = [];
+  // Active index used for keyboard navigation/typeahead.
   private _activeIndex: number = 0;
+  // Typeahead buffer/timer for quick jumps.
   private typeaheadBuffer: string = '';
   private typeaheadTimeout: number | null = null;
 
@@ -91,6 +95,7 @@ export class Dropdown extends BaseComponent {
         ? `${selected.length} selected`
         : this.escapeHtml(selected[0]?.label || '');
 
+    // Re-render shadow DOM to align menu state, selected values, and tokens on changes.
     this._shadowRoot.innerHTML = `
       <style>
         :host {
@@ -238,6 +243,7 @@ export class Dropdown extends BaseComponent {
     this.attachEvents();
   }
 
+  // Bind click/keyboard handlers to control/menu options after each render.
   private attachEvents(): void {
     const control = this._shadowRoot.querySelector('.control') as
       | HTMLButtonElement
@@ -298,6 +304,7 @@ export class Dropdown extends BaseComponent {
     }
   }
 
+  // Type-to-select support; buffers keystrokes briefly to match option labels.
   private handleTypeahead(char: string): void {
     const letter = char.toLowerCase();
     this.typeaheadBuffer += letter;
@@ -316,12 +323,14 @@ export class Dropdown extends BaseComponent {
     }
   }
 
+  // Close without changing selection and remove `open` attribute sync.
   private closeMenu(): void {
     this._open = false;
     this.removeAttribute('open');
     this.render();
   }
 
+  // Apply selection logic (single or multi), sync back to light DOM, emit change, and re-render.
   private selectOption(index: number): void {
     const option = this._options[index];
     if (!option || option.disabled) return;
@@ -357,6 +366,7 @@ export class Dropdown extends BaseComponent {
     });
   }
 
+  // Collect display/value/disabled data from light DOM <option> elements each render.
   private collectOptions(): DropdownOption[] {
     const options = Array.from(this.querySelectorAll('option'));
     return options.map(option => ({

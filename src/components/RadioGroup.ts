@@ -12,10 +12,13 @@ type RadioOption = {
 };
 
 export class RadioGroup extends BaseComponent {
+  // Currently selected value and visual presentation flags.
   private _value: string = '';
   private _variant: RadioVariant = 'radio';
   private _orientation: RadioOrientation = 'horizontal';
+  // Shared name for the native-like grouping semantics.
   private _name: string = `radio-${Math.random().toString(36).slice(2)}`;
+  // Options are derived from slotted <option> children on each render.
   private _options: RadioOption[] = [];
 
   static get observedAttributes(): string[] {
@@ -75,6 +78,7 @@ export class RadioGroup extends BaseComponent {
 
     const isSegmented = this._variant === 'segmented';
 
+    // Re-render the entire group to keep aria/checked state aligned with children.
     this._shadowRoot.innerHTML = `
       <style>
         :host {
@@ -195,6 +199,7 @@ export class RadioGroup extends BaseComponent {
     this.attachEvents();
   }
 
+  // Pull option metadata from light DOM <option> children each render.
   private collectOptions(): RadioOption[] {
     const options = Array.from(this.querySelectorAll('option'));
     return options.map(option => ({
@@ -205,6 +210,7 @@ export class RadioGroup extends BaseComponent {
     }));
   }
 
+  // Wire click/keyboard handlers to mimic native radio keyboarding and update value.
   private attachEvents(): void {
     const buttons = Array.from(
       this._shadowRoot.querySelectorAll<HTMLButtonElement>('button')
@@ -241,6 +247,7 @@ export class RadioGroup extends BaseComponent {
     buttons[index]?.focus();
   }
 
+  // Update selected value, mirror to child <option> selection, emit change, and re-render.
   private updateValue(value: string): void {
     this._value = value;
     Array.from(this.querySelectorAll('option')).forEach(option => {

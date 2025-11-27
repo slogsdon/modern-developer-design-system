@@ -2,6 +2,7 @@ import { BaseComponent } from '../../base';
 import { spacing } from '../../tokens';
 
 export class Spacer extends BaseComponent {
+  // Height token for the spacer block.
   private _size: string = spacing[6];
 
   static get observedAttributes(): string[] {
@@ -22,6 +23,7 @@ export class Spacer extends BaseComponent {
   }
 
   protected render(): void {
+    // Re-render to apply updated height; spans full width by default.
     this._shadowRoot.innerHTML = `
       <style>
         :host {

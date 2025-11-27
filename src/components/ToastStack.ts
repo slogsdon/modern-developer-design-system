@@ -12,12 +12,14 @@ type ToastItem = {
 };
 
 export class ToastStack extends BaseComponent {
+  // In-memory queue of toast items and timeout handles for auto-dismiss.
   private _toasts: ToastItem[] = [];
   private timeouts: Map<string, number> = new Map();
 
   connectedCallback() {
     super.connectedCallback();
     this.render();
+    // Listen for bubbled queue requests so hosts can dispatch CustomEvents.
     this.addEventListener('queue-toast', this.handleQueueEvent as EventListener);
   }
 
@@ -46,6 +48,7 @@ export class ToastStack extends BaseComponent {
 
   protected render(): void {
     const theme = colors[this._theme];
+    // Render the current stack; capped to 4, newest first.
     this._shadowRoot.innerHTML = `
       <style>
         :host {
@@ -154,6 +157,7 @@ export class ToastStack extends BaseComponent {
     this.attachEvents();
   }
 
+  // Attach click handlers to dismiss buttons after each render.
   private attachEvents(): void {
     const closes = Array.from(
       this._shadowRoot.querySelectorAll<HTMLButtonElement>('.close')
@@ -176,12 +180,14 @@ export class ToastStack extends BaseComponent {
     this.render();
   }
 
+  // Schedule automatic removal; no-op for non-positive durations.
   private scheduleDismiss(id: string, duration: number): void {
     if (duration <= 0) return;
     const timeout = window.setTimeout(() => this.removeToast(id), duration);
     this.timeouts.set(id, timeout);
   }
 
+  // Handle external queue events to add toasts without directly calling pushToast.
   private handleQueueEvent = (event: CustomEvent<Partial<ToastItem>>) => {
     event.stopPropagation();
     this.pushToast(event.detail || {});

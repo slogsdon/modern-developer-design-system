@@ -6,7 +6,9 @@
 import { ColorTheme } from '../tokens';
 
 export abstract class BaseComponent extends HTMLElement {
+  // Current theme reflected on the host; defaults to light until a `theme` attribute is set.
   protected _theme: ColorTheme = 'light';
+  // Shared open shadow root for all components to encapsulate styles and markup.
   protected _shadowRoot: ShadowRoot;
 
   constructor() {
@@ -19,6 +21,7 @@ export abstract class BaseComponent extends HTMLElement {
   }
 
   connectedCallback() {
+    // Initial render happens on connect so subclasses can set up their shadow DOM once attached.
     this.render();
   }
 
@@ -27,6 +30,7 @@ export abstract class BaseComponent extends HTMLElement {
 
     switch (name) {
       case 'theme':
+        // Keep internal theme in sync with the host attribute and re-render to apply token changes.
         this._theme = (newValue as ColorTheme) || 'light';
         this.render();
         break;
@@ -38,17 +42,18 @@ export abstract class BaseComponent extends HTMLElement {
   }
 
   set theme(value: ColorTheme) {
+    // Writing via the property updates the attribute so attributeChangedCallback drives renders.
     this.setAttribute('theme', value);
   }
 
   /**
-   * Abstract method that must be implemented by child components
-   * Renders the component's HTML and styles
+   * Contract for subclasses: render shadow DOM content and styles.
+   * Should be idempotent since lifecycle and theme changes call it repeatedly.
    */
   protected abstract render(): void;
 
   /**
-   * Helper to create CSS from template literals
+   * Lightweight tagged template helper to build inline CSS strings without extra dependencies.
    */
   protected css(strings: TemplateStringsArray, ...values: unknown[]): string {
     return strings.reduce(

@@ -1,7 +1,8 @@
 /**
- * Typography tokens based on Inter/IBM Plex Sans for UI and monospace for code
+ * Typography tokens consumed by components for consistent sizing and stacks.
+ * Keep key names stable (`sans`, `mono`, size aliases) so existing components
+ * can swap stacks without code changes.
  */
-
 export const typography = {
   fonts: {
     // Default UI font: serif stack for a more natural, editorial feel
@@ -11,6 +12,7 @@ export const typography = {
   },
 
   sizes: {
+    // Rem-based scale that steps up gradually for headings and UI chrome.
     xs: '0.75rem', // 12px
     sm: '0.875rem', // 14px
     base: '1rem', // 16px
@@ -25,6 +27,7 @@ export const typography = {
   },
 
   weights: {
+    // Numeric strings for use directly in CSS custom properties.
     normal: '400',
     medium: '500',
     semibold: '600',
@@ -33,6 +36,7 @@ export const typography = {
   },
 
   lineHeights: {
+    // Ratios chosen for comfortable reading; `tight` works for controls/labels.
     tight: '1.2',
     normal: '1.5',
     relaxed: '1.618', // Golden ratio

@@ -10,6 +10,7 @@ type ColumnConfig = {
 type SortDirection = 'asc' | 'desc' | null;
 
 export class Table extends BaseComponent {
+  // Column definitions, row data, loading/empty states, and current sort state.
   private _columns: ColumnConfig[] = [];
   private _rows: Record<string, unknown>[] = [];
   private _loading: boolean = false;
@@ -58,6 +59,7 @@ export class Table extends BaseComponent {
     const theme = colors[this._theme];
     const sortedRows = this.getSortedRows();
 
+    // Re-render to reflect sorted data, status rows, and token-styled headers/body.
     this._shadowRoot.innerHTML = `
       <style>
         :host {
@@ -160,6 +162,7 @@ export class Table extends BaseComponent {
     this.attachEvents();
   }
 
+  // Render loading/empty placeholders or row cells with simple pill for missing values.
   private renderBody(rows: Record<string, unknown>[]): string {
     if (this._loading) {
       return `<tr><td class="status-row" colspan="${this._columns.length}">Loading...</td></tr>`;
@@ -202,6 +205,7 @@ export class Table extends BaseComponent {
     );
   }
 
+  // Toggle sort direction for a column; cycles asc -> desc -> none.
   private toggleSort(key: string): void {
     if (this._sortKey === key) {
       this._sortDirection =
@@ -217,6 +221,7 @@ export class Table extends BaseComponent {
     this.render();
   }
 
+  // Sort rows lexically by the active column; leaves unsorted when no sort set.
   private getSortedRows(): Record<string, unknown>[] {
     if (!this._sortKey || !this._sortDirection) return this._rows;
     const sorted = [...this._rows].sort((a, b) => {

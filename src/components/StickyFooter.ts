@@ -9,6 +9,7 @@ export class StickyFooter extends BaseComponent {
 
   protected render(): void {
     const theme = colors[this._theme];
+    // Re-render to apply token-driven styling for content/actions within the sticky bar.
     this._shadowRoot.innerHTML = `
       <style>
         :host {

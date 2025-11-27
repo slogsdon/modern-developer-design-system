@@ -2,6 +2,7 @@ import { BaseComponent } from '../../base';
 import { spacing } from '../../tokens';
 
 export class Stack extends BaseComponent {
+  // Gap and alignment controls for the grid-based stack.
   private _gap: string = spacing[4];
   private _align: string = 'stretch';
 
@@ -27,6 +28,7 @@ export class Stack extends BaseComponent {
   }
 
   protected render(): void {
+    // Re-render to apply gap/align changes; layout handled with CSS grid.
     this._shadowRoot.innerHTML = `
       <style>
         :host {

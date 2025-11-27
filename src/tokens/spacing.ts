@@ -1,8 +1,7 @@
 /**
- * Spacing tokens for consistent layout rhythm
- * Based on 80-120px section spacing from analysis
+ * Spacing tokens that enforce a consistent rhythm across layout primitives.
+ * Values are rem-based so components scale with root font size.
  */
-
 export const spacing = {
   px: '1px',
   0: '0',
@@ -22,6 +21,9 @@ export const spacing = {
   32: '8rem', // 128px
 } as const;
 
+/**
+ * Corner radius scale for surfaces; keyed for predictable component usage.
+ */
 export const borderRadius = {
   none: '0',
   sm: '0.25rem', // 4px
@@ -31,6 +33,10 @@ export const borderRadius = {
   full: '9999px',
 } as const;
 
+/**
+ * Shadow presets tuned for low-elevation UI; multiple keys intentionally
+ * share the same value to discourage heavy depth in the anti-bootstrap style.
+ */
 export const shadows = {
   none: 'none',
   sm: '0px 2px 8px rgba(0, 0, 0, 0.04)',

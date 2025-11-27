@@ -9,6 +9,7 @@ type TabItem = {
 };
 
 export class Tabs extends BaseComponent {
+  // Currently selected tab index and base id for tab/panel associations.
   private _selectedIndex: number = 0;
   private _id: string = `tabs-${Math.random().toString(36).slice(2)}`;
 
@@ -50,6 +51,7 @@ export class Tabs extends BaseComponent {
     );
     this._selectedIndex = clampedIndex;
 
+    // Re-render to sync selected tab/panel states and aria bindings.
     this._shadowRoot.innerHTML = `
       <style>
         :host {
@@ -168,6 +170,7 @@ export class Tabs extends BaseComponent {
     this.attachEvents(items);
   }
 
+  // Derive tab metadata from light-DOM children, assigning per-panel slots and IDs.
   private collectItems(): TabItem[] {
     const nodes = Array.from(this.children).filter(
       node => node.nodeType === Node.ELEMENT_NODE
@@ -190,6 +193,7 @@ export class Tabs extends BaseComponent {
     });
   }
 
+  // Wire click/keyboard handlers; emits composed change events and supports arrow/home/end navigation.
   private attachEvents(items: TabItem[]): void {
     const tabs = Array.from(
       this._shadowRoot.querySelectorAll<HTMLButtonElement>('.tab')

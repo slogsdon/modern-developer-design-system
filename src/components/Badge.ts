@@ -10,6 +10,7 @@ export type BadgeVariant =
   | 'danger';
 
 export class Badge extends BaseComponent {
+  // Visual tone of the badge surface/text.
   private _variant: BadgeVariant = 'neutral';
 
   static get observedAttributes(): string[] {
@@ -35,6 +36,7 @@ export class Badge extends BaseComponent {
   protected render(): void {
     const palette = this.getVariantColors();
 
+    // Re-render to apply tone/theme updates; simple slot for inline content.
     this._shadowRoot.innerHTML = `
       <style>
         :host {

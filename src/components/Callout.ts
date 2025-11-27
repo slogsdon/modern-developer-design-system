@@ -4,7 +4,9 @@ import { colors, typography, spacing, borderRadius } from '../tokens';
 export type CalloutTone = 'info' | 'success' | 'warning' | 'danger' | 'neutral';
 
 export class Callout extends BaseComponent {
+  // Tone drives status palette selection.
   private _tone: CalloutTone = 'info';
+  // Optional heading displayed above the body slot.
   private _title: string = '';
 
   static get observedAttributes(): string[] {
@@ -30,6 +32,7 @@ export class Callout extends BaseComponent {
 
   protected render(): void {
     const palette = this.getToneColors();
+    // Re-render to apply tone/title changes and keep styles token-driven.
     this._shadowRoot.innerHTML = `
       <style>
         :host {
