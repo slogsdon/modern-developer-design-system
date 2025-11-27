@@ -19,7 +19,20 @@ export class Slider extends BaseComponent {
     if (['min', 'max', 'step', 'value'].includes(name)) {
       const parsed = parseFloat(newValue);
       if (!Number.isNaN(parsed)) {
-        (this as any)[`_${name}`] = parsed;
+        switch (name) {
+          case 'min':
+            this._min = parsed;
+            break;
+          case 'max':
+            this._max = parsed;
+            break;
+          case 'step':
+            this._step = parsed;
+            break;
+          case 'value':
+            this._value = parsed;
+            break;
+        }
         this.render();
       }
     }
@@ -148,7 +161,20 @@ export class NumberStepper extends BaseComponent {
     if (['min', 'max', 'step', 'value'].includes(name)) {
       const parsed = parseFloat(newValue);
       if (!Number.isNaN(parsed)) {
-        (this as any)[`_${name}`] = parsed;
+        switch (name) {
+          case 'min':
+            this._min = parsed;
+            break;
+          case 'max':
+            this._max = parsed;
+            break;
+          case 'step':
+            this._step = parsed;
+            break;
+          case 'value':
+            this._value = parsed;
+            break;
+        }
         this.render();
       }
     }

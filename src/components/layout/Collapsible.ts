@@ -176,7 +176,7 @@ export class Collapsible extends BaseComponent {
         const fullHeight = content.scrollHeight;
 
         // Trigger reflow
-        contentWrapper.offsetHeight;
+        (() => contentWrapper.offsetHeight)();
 
         // Animate to full height
         contentWrapper.style.height = `${fullHeight}px`;
@@ -198,7 +198,7 @@ export class Collapsible extends BaseComponent {
         contentWrapper.style.height = `${currentHeight}px`;
 
         // Trigger reflow
-        contentWrapper.offsetHeight;
+        (() => contentWrapper.offsetHeight)();
 
         // Animate to 0
         contentWrapper.style.height = '0';

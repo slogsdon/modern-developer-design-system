@@ -1,5 +1,5 @@
 import { BaseComponent } from '../../base';
-import { colors, typography, spacing, borderRadius } from '../../tokens';
+import { colors, typography, spacing } from '../../tokens';
 import { escapeHtml, restoreFocus } from '../../utils';
 
 type TabItem = {

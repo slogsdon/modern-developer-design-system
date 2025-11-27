@@ -5,7 +5,7 @@
  */
 
 import { BaseComponent } from '../../base';
-import { colors, spacing, borderRadius, shadows } from '../../tokens';
+import { colors, spacing, borderRadius } from '../../tokens';
 
 export type CardElevation = 'none' | 'sm' | 'md' | 'lg';
 
@@ -51,7 +51,6 @@ export class Card extends BaseComponent {
 
   protected render(): void {
     const theme = colors[this._theme];
-    const shadow = shadows[this._elevation] || shadows.md;
 
     // Re-render to apply elevation, padding, and theme token updates.
     this._shadowRoot.innerHTML = `
