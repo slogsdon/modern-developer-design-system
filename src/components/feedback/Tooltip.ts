@@ -1,5 +1,6 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
+import { escapeHtml } from '../../utils';
 
 export type TooltipPlacement = 'top' | 'bottom' | 'left' | 'right';
 
@@ -107,7 +108,7 @@ export class Tooltip extends BaseComponent {
         <slot name="trigger"></slot>
       </span>
       <div class="tooltip" role="tooltip" id="${this._id}">
-        ${this._text ? this.escapeHtml(this._text) : '<slot></slot>'}
+        ${this._text ? escapeHtml(this._text) : '<slot></slot>'}
       </div>
     `;
 
@@ -149,11 +150,6 @@ export class Tooltip extends BaseComponent {
     triggerSlot?.addEventListener('slotchange', assignAria);
   }
 
-  private escapeHtml(text: string): string {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
-  }
 }
 
 customElements.define('dev-tooltip', Tooltip);

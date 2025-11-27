@@ -6,6 +6,7 @@
 
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
+import { escapeHtml } from '../../utils';
 
 export class CodeBlock extends BaseComponent {
   // Language hint, line-number toggle, filename label, and observer for content changes.
@@ -202,7 +203,7 @@ export class CodeBlock extends BaseComponent {
     const lang = (this._language || '').toLowerCase();
 
     // Always escape first
-    let highlighted = this.escapeHtml(line);
+    let highlighted = escapeHtml(line);
 
     // For HTML/XML-like content, return escaped only (no inline token spans)
     if (lang === 'html' || lang === 'xml' || lang === 'svg') {
@@ -308,11 +309,6 @@ export class CodeBlock extends BaseComponent {
     return highlighted;
   }
 
-  private escapeHtml(text: string): string {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
-  }
 }
 
 customElements.define('dev-code-block', CodeBlock);

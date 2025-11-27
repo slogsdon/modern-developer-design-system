@@ -1,5 +1,6 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
+import { escapeHtml } from '../../utils';
 
 export type AlertVariant = 'info' | 'success' | 'warning' | 'danger' | 'neutral';
 
@@ -124,7 +125,7 @@ export class Alert extends BaseComponent {
       </style>
       <div class="alert">
         <div class="content">
-          ${this._heading ? `<p class="heading">${this.escapeHtml(this._heading)}</p>` : ''}
+          ${this._heading ? `<p class="heading">${escapeHtml(this._heading)}</p>` : ''}
           <div class="body"><slot></slot></div>
         </div>
         ${this._closable ? `<button class="dismiss" aria-label="Dismiss alert" type="button">&times;</button>` : ''}
@@ -162,11 +163,6 @@ export class Alert extends BaseComponent {
     return map[this._variant] || theme.status.info;
   }
 
-  private escapeHtml(text: string): string {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
-  }
 }
 
 customElements.define('dev-alert', Alert);

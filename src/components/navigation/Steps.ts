@@ -1,5 +1,6 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
+import { escapeHtml } from '../../utils';
 
 type StepItem = {
   label: string;
@@ -119,10 +120,10 @@ export class Steps extends BaseComponent {
                 <span class="marker">${
                   state === 'complete' ? '&#10003;' : index + 1
                 }</span>
-                <span class="label">${this.escapeHtml(step.label)}</span>
+                <span class="label">${escapeHtml(step.label)}</span>
                 ${
                   step.description
-                    ? `<span class="description">${this.escapeHtml(
+                    ? `<span class="description">${escapeHtml(
                         step.description
                       )}</span>`
                     : ''
@@ -167,11 +168,6 @@ export class Steps extends BaseComponent {
     }));
   }
 
-  private escapeHtml(text: string): string {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
-  }
 }
 
 customElements.define('dev-steps', Steps);

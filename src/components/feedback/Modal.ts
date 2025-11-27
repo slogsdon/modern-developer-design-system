@@ -1,5 +1,6 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
+import { escapeHtml, restoreFocus } from '../../utils';
 
 export type ModalSize = 'sm' | 'md' | 'lg';
 
@@ -172,7 +173,7 @@ export class Modal extends BaseComponent {
       </style>
       <div class="overlay" part="overlay"></div>
       <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="${this._title ? `${this._id}-title` : ''}">
-        ${this._title ? `<div class="header"><h2 class="title" id="${this._id}-title">${this.escapeHtml(this._title)}</h2>${this.renderClose()}</div>` : `<div class="header" style="justify-content: flex-end;">${this.renderClose()}</div>`}
+        ${this._title ? `<div class="header"><h2 class="title" id="${this._id}-title">${escapeHtml(this._title)}</h2>${this.renderClose()}</div>` : `<div class="header" style="justify-content: flex-end;">${this.renderClose()}</div>`}
         <div class="content">
           <slot></slot>
         </div>
@@ -239,13 +240,12 @@ export class Modal extends BaseComponent {
 
   // Try to focus the first focusable slotted/inner element after open; fallback to dialog.
   private focusInitial(): void {
-    requestAnimationFrame(() => {
+    restoreFocus(() => {
       const focusables = this.getFocusableElements();
       if (focusables.length) {
-        focusables[0].focus();
-      } else {
-        (this._shadowRoot.querySelector('.dialog') as HTMLElement | null)?.focus();
+        return focusables[0];
       }
+      return this._shadowRoot.querySelector('.dialog') as HTMLElement | null;
     });
   }
 
@@ -277,11 +277,6 @@ export class Modal extends BaseComponent {
     return [...internal, ...slotted];
   }
 
-  private escapeHtml(text: string): string {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
-  }
 }
 
 customElements.define('dev-modal', Modal);

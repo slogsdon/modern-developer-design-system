@@ -1,5 +1,6 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
+import { escapeHtml } from '../../utils';
 
 export type RadioVariant = 'radio' | 'segmented';
 export type RadioOrientation = 'horizontal' | 'vertical';
@@ -178,7 +179,7 @@ export class RadioGroup extends BaseComponent {
                 class="${isSegmented ? 'segment segmented' : 'segment'}"
                 role="radio"
                 data-index="${index}"
-                data-value="${this.escapeHtml(option.value)}"
+                data-value="${escapeHtml(option.value)}"
                 aria-checked="${option.value === this._value}"
                 data-disabled="${option.disabled}"
                 type="button"
@@ -186,8 +187,8 @@ export class RadioGroup extends BaseComponent {
               >
                 ${isSegmented ? '' : '<span class="dot" aria-hidden="true"></span>'}
                 <span class="label">
-                  ${this.escapeHtml(option.label)}
-                  ${option.hint ? `<span class="hint">${this.escapeHtml(option.hint)}</span>` : ''}
+                  ${escapeHtml(option.label)}
+                  ${option.hint ? `<span class="hint">${escapeHtml(option.hint)}</span>` : ''}
                 </span>
               </button>
             `
@@ -263,11 +264,6 @@ export class RadioGroup extends BaseComponent {
     this.render();
   }
 
-  private escapeHtml(text: string): string {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
-  }
 }
 
 customElements.define('dev-radio-group', RadioGroup);

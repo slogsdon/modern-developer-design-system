@@ -1,5 +1,6 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
+import { escapeHtml, restoreFocus } from '../../utils';
 
 type DropdownOption = {
   label: string;
@@ -90,10 +91,10 @@ export class Dropdown extends BaseComponent {
     const selected = this._options.filter(option => option.selected);
     const displayValue =
       selected.length === 0
-        ? `<span class="placeholder">${this.escapeHtml(this._placeholder)}</span>`
+        ? `<span class="placeholder">${escapeHtml(this._placeholder)}</span>`
         : this._multiple
         ? `${selected.length} selected`
-        : this.escapeHtml(selected[0]?.label || '');
+        : escapeHtml(selected[0]?.label || '');
 
     // Re-render shadow DOM to align menu state, selected values, and tokens on changes.
     this._shadowRoot.innerHTML = `
@@ -222,15 +223,15 @@ export class Dropdown extends BaseComponent {
                 class="option"
                 role="option"
                 data-index="${index}"
-                data-value="${this.escapeHtml(option.value)}"
+                data-value="${escapeHtml(option.value)}"
                 data-disabled="${option.disabled}"
                 aria-selected="${option.selected}"
                 data-active="${index === this._activeIndex}"
                 type="button"
               >
                 <span>
-                  ${this.escapeHtml(option.label)}
-                  ${option.hint ? `<span class="hint">${this.escapeHtml(option.hint)}</span>` : ''}
+                  ${escapeHtml(option.label)}
+                  ${option.hint ? `<span class="hint">${escapeHtml(option.hint)}</span>` : ''}
                 </span>
                 <span class="check">&#10003;</span>
               </button>
@@ -261,7 +262,7 @@ export class Dropdown extends BaseComponent {
         event.preventDefault();
         this.open = true;
         this.render();
-        requestAnimationFrame(() => this.focusOption(this._activeIndex));
+        this.focusOption(this._activeIndex);
       } else if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
         this.toggleMenu();
@@ -293,7 +294,7 @@ export class Dropdown extends BaseComponent {
       const next = (index + delta + this._options.length) % this._options.length;
       this._activeIndex = next;
       this.render();
-      requestAnimationFrame(() => this.focusOption(next));
+      this.focusOption(next);
     } else if (key === 'Enter' || key === ' ') {
       event.preventDefault();
       this.selectOption(index);
@@ -319,7 +320,7 @@ export class Dropdown extends BaseComponent {
     if (matchIndex >= 0) {
       this._activeIndex = matchIndex;
       this.render();
-      requestAnimationFrame(() => this.focusOption(matchIndex));
+      this.focusOption(matchIndex);
     }
   }
 
@@ -379,10 +380,12 @@ export class Dropdown extends BaseComponent {
   }
 
   private focusOption(index: number): void {
-    const list = Array.from(
-      this._shadowRoot.querySelectorAll<HTMLButtonElement>('.option')
-    );
-    list[index]?.focus();
+    restoreFocus(() => {
+      const list = Array.from(
+        this._shadowRoot.querySelectorAll<HTMLButtonElement>('.option')
+      );
+      return list[index] || null;
+    });
   }
 
   private handleDocumentClick = (event: MouseEvent) => {
@@ -392,12 +395,6 @@ export class Dropdown extends BaseComponent {
       this.closeMenu();
     }
   };
-
-  private escapeHtml(text: string): string {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
-  }
 }
 
 customElements.define('dev-dropdown', Dropdown);

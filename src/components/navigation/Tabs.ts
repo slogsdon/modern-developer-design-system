@@ -1,5 +1,6 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
+import { escapeHtml, restoreFocus } from '../../utils';
 
 type TabItem = {
   label: string;
@@ -139,7 +140,7 @@ export class Tabs extends BaseComponent {
                 tabindex="${isSelected ? '0' : '-1'}"
                 data-index="${index}"
               >
-                ${this.escapeHtml(item.label)}
+                ${escapeHtml(item.label)}
               </button>
             `;
           })
@@ -213,11 +214,11 @@ export class Tabs extends BaseComponent {
       );
       this.render();
       if (focusAfterRender) {
-        requestAnimationFrame(() => {
+        restoreFocus(() => {
           const nextTabs = Array.from(
             this._shadowRoot.querySelectorAll<HTMLButtonElement>('.tab')
           );
-          nextTabs[index]?.focus();
+          return nextTabs[index] || null;
         });
       }
     };
@@ -251,11 +252,6 @@ export class Tabs extends BaseComponent {
     });
   }
 
-  private escapeHtml(text: string): string {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
-  }
 }
 
 customElements.define('dev-tabs', Tabs);

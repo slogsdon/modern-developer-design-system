@@ -1,5 +1,6 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
+import { escapeHtml } from '../../utils';
 
 export class Slider extends BaseComponent {
   // Range bounds, step, current value, and optional label.
@@ -105,7 +106,7 @@ export class Slider extends BaseComponent {
         }
       </style>
       <label>
-        ${this._label ? this.escapeHtml(this._label) : ''}
+        ${this._label ? escapeHtml(this._label) : ''}
         <div class="track">
           <span class="fill"></span>
           <input type="range" min="${this._min}" max="${this._max}" step="${this._step}" value="${this._value}" aria-valuemin="${this._min}" aria-valuemax="${this._max}" aria-valuenow="${this._value}">
@@ -127,12 +128,6 @@ export class Slider extends BaseComponent {
       );
       this.render();
     });
-  }
-
-  private escapeHtml(text: string): string {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
   }
 }
 
@@ -230,7 +225,7 @@ export class NumberStepper extends BaseComponent {
         }
       </style>
       <label>
-        ${this._label ? this.escapeHtml(this._label) : ''}
+        ${this._label ? escapeHtml(this._label) : ''}
         <div class="control">
           <button type="button" data-dir="-1" aria-label="Decrease value" ${this._value <= this._min ? 'disabled' : ''}>-</button>
           <input type="number" value="${this._value}" min="${this._min}" max="${this._max}" step="${this._step}">
@@ -268,12 +263,6 @@ export class NumberStepper extends BaseComponent {
       })
     );
     this.render();
-  }
-
-  private escapeHtml(text: string): string {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
   }
 }
 

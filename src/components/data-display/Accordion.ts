@@ -1,5 +1,6 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
+import { escapeHtml } from '../../utils';
 
 type AccordionItem = {
   label: string;
@@ -146,7 +147,7 @@ export class Accordion extends BaseComponent {
                   id="${item.triggerId}"
                   data-index="${index}"
                 >
-                  <span>${this.escapeHtml(item.label)}</span>
+                  <span>${escapeHtml(item.label)}</span>
                   <span class="chevron">></span>
                 </button>
                 <div
@@ -242,11 +243,6 @@ export class Accordion extends BaseComponent {
     return new Set(parsed);
   }
 
-  private escapeHtml(text: string): string {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
-  }
 }
 
 customElements.define('dev-accordion', Accordion);

@@ -1,5 +1,6 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
+import { escapeHtml } from '../../utils';
 
 export class Progress extends BaseComponent {
   // Numeric progress state and optional label/value display flag.
@@ -137,12 +138,12 @@ export class Progress extends BaseComponent {
         aria-valuemin="0"
         aria-valuemax="${max}"
         aria-valuenow="${clampedValue}"
-        aria-label="${this.escapeHtml(this._label || 'Progress')}"
+        aria-label="${escapeHtml(this._label || 'Progress')}"
       >
         <div class="label-row">
           ${
             this._label
-              ? `<span class="label">${this.escapeHtml(this._label)}</span>`
+              ? `<span class="label">${escapeHtml(this._label)}</span>`
               : '<span></span>'
           }
           ${
@@ -158,11 +159,6 @@ export class Progress extends BaseComponent {
     `;
   }
 
-  private escapeHtml(text: string): string {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
-  }
 }
 
 customElements.define('dev-progress', Progress);

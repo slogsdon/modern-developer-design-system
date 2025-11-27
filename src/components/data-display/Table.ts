@@ -1,5 +1,6 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
+import { escapeHtml } from '../../utils';
 
 type ColumnConfig = {
   key: string;
@@ -141,13 +142,11 @@ export class Table extends BaseComponent {
                     ? 'v'
                     : '<>';
                 const content = column.sortable
-                  ? `<button type="button" data-key="${this.escapeHtml(
-                      column.key
-                    )}">
-                        ${this.escapeHtml(column.label)}
+                  ? `<button type="button" data-key="${escapeHtml(column.key)}">
+                        ${escapeHtml(column.label)}
                         <span class="arrow" aria-hidden="true">${icon}</span>
                       </button>`
-                  : this.escapeHtml(column.label);
+                  : escapeHtml(column.label);
                 return `<th scope="col">${content}</th>`;
               })
               .join('')}
@@ -169,7 +168,7 @@ export class Table extends BaseComponent {
     }
 
     if (!rows.length) {
-      return `<tr><td class="status-row" colspan="${this._columns.length}">${this.escapeHtml(
+      return `<tr><td class="status-row" colspan="${this._columns.length}">${escapeHtml(
         this._emptyText
       )}</td></tr>`;
     }
@@ -184,7 +183,7 @@ export class Table extends BaseComponent {
                 if (value === undefined || value === null) {
                   return `<td><span class="pill">-</span></td>`;
                 }
-                return `<td>${this.escapeHtml(String(value))}</td>`;
+                return `<td>${escapeHtml(String(value))}</td>`;
               })
               .join('')}
           </tr>
@@ -242,12 +241,6 @@ export class Table extends BaseComponent {
     } catch {
       return null;
     }
-  }
-
-  private escapeHtml(text: string): string {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
   }
 }
 

@@ -9,6 +9,9 @@ export * from './tokens';
 // Export base component
 export * from './base';
 
+// Export shared utils
+export * from './utils';
+
 // Export components
 export * from './components';
 

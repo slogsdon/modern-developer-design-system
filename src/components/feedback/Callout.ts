@@ -1,5 +1,6 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
+import { escapeHtml } from '../../utils';
 
 export type CalloutTone = 'info' | 'success' | 'warning' | 'danger' | 'neutral';
 
@@ -63,7 +64,7 @@ export class Callout extends BaseComponent {
         }
       </style>
       <section class="callout" role="status">
-        ${this._title ? `<h2 class="title">${this.escapeHtml(this._title)}</h2>` : ''}
+        ${this._title ? `<h2 class="title">${escapeHtml(this._title)}</h2>` : ''}
         <div class="body"><slot></slot></div>
       </section>
     `;
@@ -81,11 +82,6 @@ export class Callout extends BaseComponent {
     return map[this._tone] || theme.status.info;
   }
 
-  private escapeHtml(text: string): string {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
-  }
 }
 
 customElements.define('dev-callout', Callout);

@@ -1,5 +1,6 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing } from '../../tokens';
+import { escapeHtml } from '../../utils';
 
 type Crumb = {
   label: string;
@@ -54,8 +55,8 @@ export class Breadcrumbs extends BaseComponent {
           .map((item, index) => {
             const isLast = index === items.length - 1;
             const content = item.href && !isLast
-              ? `<a href="${this.escapeHtml(item.href)}">${this.escapeHtml(item.label)}</a>`
-              : `<span class="${isLast ? 'current' : ''}">${this.escapeHtml(item.label)}</span>`;
+              ? `<a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`
+              : `<span class="${isLast ? 'current' : ''}">${escapeHtml(item.label)}</span>`;
             const separator = isLast ? '' : `<span class="separator">/</span>`;
             return `${content}${separator}`;
           })
@@ -93,11 +94,6 @@ export class Breadcrumbs extends BaseComponent {
     return [];
   }
 
-  private escapeHtml(text: string): string {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
-  }
 }
 
 customElements.define('dev-breadcrumbs', Breadcrumbs);

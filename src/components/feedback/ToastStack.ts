@@ -1,5 +1,6 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
+import { escapeHtml } from '../../utils';
 
 type ToastVariant = 'info' | 'success' | 'warning' | 'danger';
 
@@ -141,12 +142,12 @@ export class ToastStack extends BaseComponent {
           toast => `
             <div class="toast" data-id="${toast.id}" data-variant="${toast.variant}">
               <div class="header">
-                <p class="title">${this.escapeHtml(
+                <p class="title">${escapeHtml(
                   toast.title || toast.variant.toUpperCase()
                 )}</p>
                 <button class="close" type="button" aria-label="Dismiss notification" data-id="${toast.id}">&times;</button>
               </div>
-              <p class="message">${this.escapeHtml(toast.message)}</p>
+              <p class="message">${escapeHtml(toast.message)}</p>
               <span class="bar" aria-hidden="true"></span>
             </div>
           `
@@ -193,11 +194,6 @@ export class ToastStack extends BaseComponent {
     this.pushToast(event.detail || {});
   };
 
-  private escapeHtml(text: string): string {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
-  }
 }
 
 customElements.define('dev-toast-stack', ToastStack);

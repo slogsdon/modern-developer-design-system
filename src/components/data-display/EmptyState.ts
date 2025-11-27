@@ -1,5 +1,6 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
+import { escapeHtml } from '../../utils';
 
 export class EmptyState extends BaseComponent {
   // Text/icon content for the empty state surface.
@@ -71,20 +72,14 @@ export class EmptyState extends BaseComponent {
         }
       </style>
       <div class="empty" role="status">
-        <div class="icon" aria-hidden="true">${this.escapeHtml(this._icon)}</div>
-        ${this._title ? `<h3 class="title">${this.escapeHtml(this._title)}</h3>` : ''}
-        ${this._description ? `<p class="description">${this.escapeHtml(this._description)}</p>` : ''}
+        <div class="icon" aria-hidden="true">${escapeHtml(this._icon)}</div>
+        ${this._title ? `<h3 class="title">${escapeHtml(this._title)}</h3>` : ''}
+        ${this._description ? `<p class="description">${escapeHtml(this._description)}</p>` : ''}
         <div class="actions">
           <slot name="actions"></slot>
         </div>
       </div>
     `;
-  }
-
-  private escapeHtml(text: string): string {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
   }
 }
 

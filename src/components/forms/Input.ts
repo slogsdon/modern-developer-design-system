@@ -1,5 +1,6 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
+import { escapeHtml } from '../../utils';
 
 export type InputState = 'default' | 'success' | 'error';
 
@@ -178,11 +179,11 @@ export class Input extends BaseComponent {
         }
       </style>
       <div class="field">
-        ${this._label ? `<label>${this.escapeHtml(this._label)}</label>` : ''}
+        ${this._label ? `<label>${escapeHtml(this._label)}</label>` : ''}
         ${this._multiline
-          ? `<textarea class="control" rows="${this._rows}" ${this._disabled ? 'disabled' : ''} placeholder="${this.escapeHtml(this._placeholder)}">${this.escapeHtml(this._value)}</textarea>`
-          : `<input class="control" type="text" ${this._disabled ? 'disabled' : ''} placeholder="${this.escapeHtml(this._placeholder)}" value="${this.escapeHtml(this._value)}" />`}
-        ${this._helpText ? `<div class="help">${this.escapeHtml(this._helpText)}</div>` : ''}
+          ? `<textarea class="control" rows="${this._rows}" ${this._disabled ? 'disabled' : ''} placeholder="${escapeHtml(this._placeholder)}">${escapeHtml(this._value)}</textarea>`
+          : `<input class="control" type="text" ${this._disabled ? 'disabled' : ''} placeholder="${escapeHtml(this._placeholder)}" value="${escapeHtml(this._value)}" />`}
+        ${this._helpText ? `<div class="help">${escapeHtml(this._helpText)}</div>` : ''}
       </div>
     `;
 
@@ -254,11 +255,6 @@ export class Input extends BaseComponent {
     return defaults;
   }
 
-  private escapeHtml(text: string): string {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
-  }
 }
 
 customElements.define('dev-input', Input);

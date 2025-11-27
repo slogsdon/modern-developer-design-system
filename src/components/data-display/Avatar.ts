@@ -1,5 +1,6 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
+import { escapeHtml } from '../../utils';
 
 type AvatarSize = 'sm' | 'md' | 'lg';
 
@@ -80,8 +81,8 @@ export class Avatar extends BaseComponent {
           letter-spacing: 0.02em;
         }
       </style>
-      <div class="avatar" aria-label="${this.escapeHtml(this._name)}">
-        ${this._src ? `<img src="${this.escapeHtml(this._src)}" alt="${this.escapeHtml(this._name)}">` : `<span class="initials">${this.initials()}</span>`}
+      <div class="avatar" aria-label="${escapeHtml(this._name)}">
+        ${this._src ? `<img src="${escapeHtml(this._src)}" alt="${escapeHtml(this._name)}">` : `<span class="initials">${this.initials()}</span>`}
       </div>
     `;
 
@@ -100,12 +101,6 @@ export class Avatar extends BaseComponent {
     const parts = this._name.split(' ').filter(Boolean);
     const initials = parts.slice(0, 2).map(part => part[0]?.toUpperCase() || '');
     return initials.join('') || '?';
-  }
-
-  private escapeHtml(text: string): string {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
   }
 }
 
