@@ -1,0 +1,173 @@
+import { BaseComponent } from '../base';
+import { colors, typography, spacing, borderRadius } from '../tokens';
+
+type StepItem = {
+  label: string;
+  description?: string;
+  state?: 'complete' | 'current' | 'upcoming';
+};
+
+export class Steps extends BaseComponent {
+  private _steps: StepItem[] = [];
+  private _current: number = 0;
+  private _orientation: 'horizontal' | 'vertical' = 'horizontal';
+
+  static get observedAttributes(): string[] {
+    return [...super.observedAttributes, 'steps', 'current', 'orientation'];
+  }
+
+  attributeChangedCallback(name: string, oldValue: string, newValue: string) {
+    super.attributeChangedCallback(name, oldValue, newValue);
+    if (name === 'steps') {
+      this._steps = this.parseSteps(newValue);
+      this.render();
+    }
+    if (name === 'current') {
+      const parsed = parseInt(newValue, 10);
+      if (!Number.isNaN(parsed)) {
+        this._current = parsed;
+        this.render();
+      }
+    }
+    if (name === 'orientation') {
+      this._orientation = (newValue as 'horizontal' | 'vertical') || 'horizontal';
+      this.render();
+    }
+  }
+
+  connectedCallback() {
+    super.connectedCallback();
+    this.render();
+  }
+
+  protected render(): void {
+    const theme = colors[this._theme];
+    const steps = this._steps.length ? this._steps : this.collectFromChildren();
+
+    this._shadowRoot.innerHTML = `
+      <style>
+        :host {
+          display: block;
+          font-family: ${typography.fonts.sans};
+        }
+
+        .steps {
+          display: ${this._orientation === 'horizontal' ? 'grid' : 'grid'};
+          grid-auto-flow: ${this._orientation === 'horizontal' ? 'column' : 'row'};
+          gap: ${spacing[4]};
+        }
+
+        .step {
+          display: grid;
+          gap: ${spacing[1]};
+          align-items: start;
+          grid-template-columns: auto 1fr;
+          column-gap: ${spacing[2]};
+        }
+
+        .marker {
+          width: 22px;
+          height: 22px;
+          border-radius: ${borderRadius.full};
+          border: 1px solid ${theme.border.subtle};
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          font-size: ${typography.sizes.sm};
+          color: ${theme.text.secondary};
+          background: ${theme.background.primary};
+        }
+
+        .step[data-state="complete"] .marker {
+          background: ${theme.accent.primary};
+          color: ${theme.text.inverse};
+          border-color: ${theme.accent.primary};
+        }
+
+        .step[data-state="current"] .marker {
+          border-color: ${theme.accent.primary};
+          color: ${theme.accent.primary};
+        }
+
+        .label {
+          font-size: ${typography.sizes.base};
+          font-weight: ${typography.weights.medium};
+          color: ${theme.text.primary};
+        }
+
+        .description {
+          grid-column: 2;
+          color: ${theme.text.secondary};
+          font-size: ${typography.sizes.sm};
+          line-height: ${typography.lineHeights.normal};
+        }
+      </style>
+      <div class="steps" role="list">
+        ${steps
+          .map((step, index) => {
+            const state =
+              step.state ||
+              (index < this._current
+                ? 'complete'
+                : index === this._current
+                ? 'current'
+                : 'upcoming');
+            return `
+              <div class="step" data-state="${state}" role="listitem">
+                <span class="marker">${
+                  state === 'complete' ? '&#10003;' : index + 1
+                }</span>
+                <span class="label">${this.escapeHtml(step.label)}</span>
+                ${
+                  step.description
+                    ? `<span class="description">${this.escapeHtml(
+                        step.description
+                      )}</span>`
+                    : ''
+                }
+              </div>
+            `;
+          })
+          .join('')}
+      </div>
+    `;
+  }
+
+  private parseSteps(value: string | null): StepItem[] {
+    if (!value) return [];
+    try {
+      const parsed = JSON.parse(value);
+      if (Array.isArray(parsed)) {
+        return parsed
+          .map(item => ({
+            label: item.label || '',
+            description: item.description,
+            state: item.state,
+          }))
+          .filter(item => item.label);
+      }
+    } catch {
+      return [];
+    }
+    return [];
+  }
+
+  private collectFromChildren(): StepItem[] {
+    const steps = Array.from(this.children).filter(
+      child => child.nodeType === Node.ELEMENT_NODE
+    ) as HTMLElement[];
+    return steps.map(step => ({
+      label: step.getAttribute('data-label') || step.textContent?.trim() || '',
+      description: step.getAttribute('data-description') || undefined,
+      state: (step.getAttribute('data-state') as StepItem['state']) || undefined,
+    }));
+  }
+
+  private escapeHtml(text: string): string {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+}
+
+customElements.define('dev-steps', Steps);

@@ -1,0 +1,37 @@
+import { BaseComponent } from '../../base';
+import { spacing } from '../../tokens';
+
+export class Spacer extends BaseComponent {
+  private _size: string = spacing[6];
+
+  static get observedAttributes(): string[] {
+    return [...super.observedAttributes, 'size'];
+  }
+
+  attributeChangedCallback(name: string, oldValue: string, newValue: string) {
+    super.attributeChangedCallback(name, oldValue, newValue);
+    if (name === 'size' && newValue) {
+      this._size = newValue;
+      this.render();
+    }
+  }
+
+  connectedCallback() {
+    super.connectedCallback();
+    this.render();
+  }
+
+  protected render(): void {
+    this._shadowRoot.innerHTML = `
+      <style>
+        :host {
+          display: block;
+          height: ${this._size};
+          width: 100%;
+        }
+      </style>
+    `;
+  }
+}
+
+customElements.define('dev-spacer', Spacer);

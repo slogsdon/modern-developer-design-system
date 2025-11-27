@@ -1,0 +1,45 @@
+import { BaseComponent } from '../../base';
+import { spacing } from '../../tokens';
+
+export class Split extends BaseComponent {
+  private _gap: string = spacing[6];
+  private _ratio: string = '1fr 1fr';
+
+  static get observedAttributes(): string[] {
+    return [...super.observedAttributes, 'gap', 'ratio'];
+  }
+
+  attributeChangedCallback(name: string, oldValue: string, newValue: string) {
+    super.attributeChangedCallback(name, oldValue, newValue);
+    if (name === 'gap' && newValue) this._gap = newValue;
+    if (name === 'ratio' && newValue) this._ratio = newValue;
+    this.render();
+  }
+
+  connectedCallback() {
+    super.connectedCallback();
+    this.render();
+  }
+
+  protected render(): void {
+    this._shadowRoot.innerHTML = `
+      <style>
+        :host {
+          display: grid;
+          grid-template-columns: ${this._ratio};
+          gap: ${this._gap};
+          align-items: start;
+        }
+
+        @media (max-width: 768px) {
+          :host {
+            grid-template-columns: 1fr;
+          }
+        }
+      </style>
+      <slot></slot>
+    `;
+  }
+}
+
+customElements.define('dev-split', Split);

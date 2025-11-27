@@ -1,0 +1,64 @@
+import { BaseComponent } from '../../base';
+import { spacing } from '../../tokens';
+
+export class CardLayout extends BaseComponent {
+  private _gap: string = spacing[4];
+  private _columns: number = 3;
+  private _masonry: boolean = false;
+
+  static get observedAttributes(): string[] {
+    return [...super.observedAttributes, 'gap', 'columns', 'masonry'];
+  }
+
+  attributeChangedCallback(name: string, oldValue: string, newValue: string) {
+    super.attributeChangedCallback(name, oldValue, newValue);
+    if (name === 'gap' && newValue) this._gap = newValue;
+    if (name === 'columns') {
+      const parsed = parseInt(newValue, 10);
+      if (!Number.isNaN(parsed)) this._columns = parsed;
+    }
+    if (name === 'masonry') {
+      this._masonry = newValue !== null;
+    }
+    this.render();
+  }
+
+  connectedCallback() {
+    super.connectedCallback();
+    this.render();
+  }
+
+  protected render(): void {
+    const layoutStyle = this._masonry
+      ? `
+          column-count: ${this._columns};
+          column-gap: ${this._gap};
+        `
+      : `
+          display: grid;
+          gap: ${this._gap};
+          grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        `;
+    this._shadowRoot.innerHTML = `
+      <style>
+        :host {
+          display: block;
+        }
+
+        .layout {
+          ${layoutStyle}
+        }
+
+        ::slotted(*) {
+          break-inside: avoid;
+          margin-bottom: ${this._masonry ? this._gap : '0'};
+        }
+      </style>
+      <div class="layout">
+        <slot></slot>
+      </div>
+    `;
+  }
+}
+
+customElements.define('dev-card-layout', CardLayout);
