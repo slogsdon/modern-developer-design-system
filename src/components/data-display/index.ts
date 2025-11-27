@@ -4,5 +4,7 @@ export * from './Badge';
 export * from './Card';
 export * from './CodeBlock';
 export * from './EmptyState';
+export * from './Kbd';
 export * from './Table';
 export * from './Tag';
+export * from './Typography';
