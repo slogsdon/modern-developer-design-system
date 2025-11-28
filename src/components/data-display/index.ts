@@ -3,6 +3,7 @@ export * from './AspectRatio';
 export * from './Avatar';
 export * from './Badge';
 export * from './Card';
+export * from './Carousel';
 export * from './CodeBlock';
 export * from './EmptyState';
 export * from './Kbd';
