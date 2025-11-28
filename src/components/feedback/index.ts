@@ -7,6 +7,7 @@ export * from './Loader';
 export * from './Modal';
 export * from './Popover';
 export * from './Progress';
+export * from './Sheet';
 export * from './Skeleton';
 export * from './ToastStack';
 export * from './Tooltip';

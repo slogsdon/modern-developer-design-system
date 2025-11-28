@@ -396,6 +396,47 @@
   </dev-toggle-group>
 </div>`.trim(),
           },
+          select: {
+            title: 'Select',
+            description: 'Custom select component with keyboard navigation.',
+            usage: `<div style="display:grid; gap: 1rem; max-width: 320px;">
+  <dev-select theme="light" placeholder="Choose a framework" value="react">
+    <option value="react">React</option>
+    <option value="vue">Vue</option>
+    <option value="svelte">Svelte</option>
+    <option value="solid">Solid</option>
+  </dev-select>
+  <dev-select theme="light" placeholder="Choose languages" multiple value="ts,js">
+    <option value="ts">TypeScript</option>
+    <option value="js">JavaScript</option>
+    <option value="py">Python</option>
+    <option value="go">Go</option>
+  </dev-select>
+</div>`.trim(),
+          },
+          combobox: {
+            title: 'Combobox',
+            description: 'Searchable select with filtering.',
+            usage: `<div style="max-width: 320px;">
+  <dev-combobox theme="light" placeholder="Search frameworks..." value="react">
+    <option value="react">React</option>
+    <option value="vue">Vue</option>
+    <option value="angular">Angular</option>
+    <option value="svelte">Svelte</option>
+    <option value="solid">Solid</option>
+    <option value="preact">Preact</option>
+    <option value="lit">Lit</option>
+  </dev-combobox>
+</div>`.trim(),
+          },
+          'input-otp': {
+            title: 'Input OTP',
+            description: 'Multi-slot input for one-time passwords.',
+            usage: `<div style="display:grid; gap: 1rem;">
+  <dev-input-otp theme="light" length="6" type="number"></dev-input-otp>
+  <dev-input-otp theme="light" length="4" type="number"></dev-input-otp>
+</div>`.trim(),
+          },
         },
       },
       navigation: {
@@ -571,6 +612,29 @@ await client.deploy();
   const trigger = document.getElementById('hoverTrigger');
   const card = document.getElementById('userCard');
   if (trigger && card) card.setTrigger(trigger);
+<\/script>`.trim(),
+          },
+          sheet: {
+            title: 'Sheet',
+            description: 'Side or bottom sheet overlay for additional content.',
+            usage: `<div style="display:flex; gap: 0.75rem; flex-wrap: wrap;">
+  <dev-button id="sheetBtn1" theme="light" variant="secondary" size="sm">Open Right Sheet</dev-button>
+  <dev-button id="sheetBtn2" theme="light" variant="secondary" size="sm">Open Bottom Sheet</dev-button>
+  <dev-sheet id="sheet1" theme="light" side="right" title="Sheet Title">
+    <p style="margin:0 0 1rem 0;">This is a sheet that slides in from the right side.</p>
+    <p style="margin:0;">Use sheets for secondary content, forms, or detail views.</p>
+  </dev-sheet>
+  <dev-sheet id="sheet2" theme="light" side="bottom" title="Bottom Sheet">
+    <p style="margin:0;">This sheet slides in from the bottom.</p>
+  </dev-sheet>
+</div>
+<script type="module">
+  document.getElementById('sheetBtn1')?.addEventListener('click', () => {
+    document.getElementById('sheet1').open = true;
+  });
+  document.getElementById('sheetBtn2')?.addEventListener('click', () => {
+    document.getElementById('sheet2').open = true;
+  });
 <\/script>`.trim(),
           },
         },
@@ -779,6 +843,48 @@ const greet = (name: string) => {
     </div>
   </dev-scroll-area>
 </div>`.trim(),
+          },
+          command: {
+            title: 'Command',
+            description: 'Command palette for keyboard-driven navigation (Cmd/Ctrl+K).',
+            usage: `<div>
+  <dev-button id="cmdBtn" theme="light" variant="secondary" size="sm">Open Command Palette</dev-button>
+  <dev-command id="cmdPalette" theme="light" placeholder="Type a command...">
+    <div data-command-item data-id="new" data-label="Create new file" data-icon="📄" data-group="File" data-shortcut="Cmd+N"></div>
+    <div data-command-item data-id="save" data-label="Save file" data-icon="💾" data-group="File" data-shortcut="Cmd+S"></div>
+    <div data-command-item data-id="search" data-label="Search files" data-icon="🔍" data-group="Edit" data-shortcut="Cmd+P"></div>
+    <div data-command-item data-id="settings" data-label="Open settings" data-icon="⚙️" data-group="View"></div>
+  </dev-command>
+</div>
+<script type="module">
+  document.getElementById('cmdBtn')?.addEventListener('click', () => {
+    document.getElementById('cmdPalette').open = true;
+  });
+<\/script>`.trim(),
+          },
+          'context-menu': {
+            title: 'Context Menu',
+            description: 'Right-click menu with customizable items.',
+            usage: `<div>
+  <div id="contextTarget" style="padding: 2rem; border: 2px dashed #2e7d6e; border-radius: 0.5rem; text-align: center; cursor: default;">
+    Right-click me to open context menu
+  </div>
+  <dev-context-menu id="ctxMenu" theme="light"></dev-context-menu>
+</div>
+<script type="module">
+  const menu = document.getElementById('ctxMenu');
+  const target = document.getElementById('contextTarget');
+  if (menu && target) {
+    menu.setTrigger(target);
+    menu.setItems([
+      { label: 'Copy', icon: '📋', shortcut: 'Cmd+C' },
+      { label: 'Cut', icon: '✂️', shortcut: 'Cmd+X' },
+      { label: 'Paste', icon: '📄', shortcut: 'Cmd+V' },
+      { separator: true },
+      { label: 'Delete', icon: '🗑️', shortcut: 'Del' },
+    ]);
+  }
+<\/script>`.trim(),
           },
         },
       },
@@ -1379,6 +1485,61 @@ deploy:
           { name: 'max-width', type: 'string', default: '""', description: 'Maximum width for horizontal scrolling.' },
         ],
         slots: [{ name: 'default', description: 'Scrollable content.' }],
+      },
+      select: {
+        stories: [{ id: 'default', label: 'Select', usage: componentLookup.select.usage }],
+        props: [
+          { name: 'placeholder', type: 'string', default: 'Select option', description: 'Text shown when no value is selected.' },
+          { name: 'value', type: 'string | string[]', default: '""', description: 'Selected value(s). Comma-separated for multiple.' },
+          { name: 'disabled', type: 'boolean', default: 'false', description: 'Prevents interaction with the select.' },
+          { name: 'multiple', type: 'boolean', default: 'false', description: 'Enables multi-select mode with checkmarks.' },
+          { name: 'open', type: 'boolean', default: 'false', description: 'Controls dropdown visibility.' },
+        ],
+        slots: [{ name: '<option>', description: 'Option elements provide label and value for selection.' }],
+      },
+      combobox: {
+        stories: [{ id: 'default', label: 'Combobox', usage: componentLookup.combobox.usage }],
+        props: [
+          { name: 'placeholder', type: 'string', default: 'Search...', description: 'Placeholder text for the search input.' },
+          { name: 'value', type: 'string', default: '""', description: 'Currently selected value.' },
+          { name: 'disabled', type: 'boolean', default: 'false', description: 'Prevents interaction with the combobox.' },
+          { name: 'open', type: 'boolean', default: 'false', description: 'Controls dropdown visibility.' },
+        ],
+        slots: [{ name: '<option>', description: 'Option elements provide searchable items with label and value.' }],
+      },
+      'input-otp': {
+        stories: [{ id: 'default', label: 'Input OTP', usage: componentLookup['input-otp'].usage }],
+        props: [
+          { name: 'length', type: 'number', default: '6', description: 'Number of character slots for the OTP.' },
+          { name: 'type', type: 'text | number', default: 'number', description: 'Input type (numeric or alphanumeric).' },
+          { name: 'value', type: 'string', default: '""', description: 'Current OTP value.' },
+          { name: 'disabled', type: 'boolean', default: 'false', description: 'Prevents input interaction.' },
+        ],
+        slots: [{ name: 'default', description: 'No slots; controlled by attributes.' }],
+      },
+      sheet: {
+        stories: [{ id: 'default', label: 'Sheet', usage: componentLookup.sheet.usage }],
+        props: [
+          { name: 'open', type: 'boolean', default: 'false', description: 'Controls visibility of the sheet.' },
+          { name: 'side', type: 'left | right | top | bottom', default: 'right', description: 'Edge from which the sheet slides in.' },
+          { name: 'title', type: 'string', default: '""', description: 'Optional title for the sheet header.' },
+        ],
+        slots: [{ name: 'default', description: 'Sheet content area.' }],
+      },
+      command: {
+        stories: [{ id: 'default', label: 'Command', usage: componentLookup.command.usage }],
+        props: [
+          { name: 'open', type: 'boolean', default: 'false', description: 'Controls visibility of the command palette.' },
+          { name: 'placeholder', type: 'string', default: 'Type a command...', description: 'Placeholder text for the search input.' },
+        ],
+        slots: [{ name: '<div data-command-item>', description: 'Command items with data attributes (id, label, icon, group, shortcut).' }],
+      },
+      'context-menu': {
+        stories: [{ id: 'default', label: 'Context menu', usage: componentLookup['context-menu'].usage }],
+        props: [
+          { name: 'open', type: 'boolean', default: 'false', description: 'Controls visibility of the menu.' },
+        ],
+        slots: [{ name: 'default', description: 'No slots; items controlled via setItems() and setTrigger() methods.' }],
       },
     };
 
