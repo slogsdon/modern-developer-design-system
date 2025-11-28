@@ -1,0 +1,326 @@
+/**
+ * Toggle Group Component
+ * Group of toggle buttons with single or multiple selection
+ * - Supports single and multiple selection modes
+ * - Connected button styling
+ * - Keyboard navigation support
+ */
+
+import { BaseComponent } from '../../base';
+import { colors, typography, spacing, borderRadius } from '../../tokens';
+
+export type ToggleGroupType = 'single' | 'multiple';
+export type ToggleGroupOrientation = 'horizontal' | 'vertical';
+
+export class ToggleGroup extends BaseComponent {
+  private _type: ToggleGroupType = 'single';
+  private _orientation: ToggleGroupOrientation = 'horizontal';
+  private _value: string | string[] = '';
+  private _disabled: boolean = false;
+
+  static get observedAttributes(): string[] {
+    return [
+      ...super.observedAttributes,
+      'type',
+      'orientation',
+      'value',
+      'disabled',
+    ];
+  }
+
+  attributeChangedCallback(name: string, oldValue: string, newValue: string) {
+    super.attributeChangedCallback(name, oldValue, newValue);
+
+    switch (name) {
+      case 'type':
+        this._type = (newValue as ToggleGroupType) || 'single';
+        this.render();
+        break;
+      case 'orientation':
+        this._orientation = (newValue as ToggleGroupOrientation) || 'horizontal';
+        this.render();
+        break;
+      case 'value':
+        this._value = this._type === 'multiple' && newValue
+          ? newValue.split(',').map(v => v.trim())
+          : newValue || '';
+        this.render();
+        break;
+      case 'disabled':
+        this._disabled = newValue !== null;
+        this.render();
+        break;
+    }
+  }
+
+  connectedCallback() {
+    super.connectedCallback();
+    this.addEventListener('click', this.handleClick);
+    this.addEventListener('keydown', this.handleKeyDown);
+  }
+
+  disconnectedCallback() {
+    this.removeEventListener('click', this.handleClick);
+    this.removeEventListener('keydown', this.handleKeyDown);
+  }
+
+  get type(): ToggleGroupType {
+    return this._type;
+  }
+
+  set type(value: ToggleGroupType) {
+    this.setAttribute('type', value);
+  }
+
+  get orientation(): ToggleGroupOrientation {
+    return this._orientation;
+  }
+
+  set orientation(value: ToggleGroupOrientation) {
+    this.setAttribute('orientation', value);
+  }
+
+  get value(): string | string[] {
+    return this._value;
+  }
+
+  set value(val: string | string[]) {
+    const stringValue = Array.isArray(val) ? val.join(',') : val;
+    this.setAttribute('value', stringValue);
+  }
+
+  get disabled(): boolean {
+    return this._disabled;
+  }
+
+  set disabled(value: boolean) {
+    if (value) {
+      this.setAttribute('disabled', '');
+    } else {
+      this.removeAttribute('disabled');
+    }
+  }
+
+  private handleClick = (e: Event) => {
+    if (this._disabled) return;
+
+    const target = e.target as HTMLElement;
+    const button = target.closest('button');
+
+    if (!button) return;
+
+    const buttonValue = button.dataset.value;
+    if (!buttonValue) return;
+
+    if (this._type === 'single') {
+      this._value = buttonValue;
+    } else {
+      const values = Array.isArray(this._value) ? this._value : [];
+      const index = values.indexOf(buttonValue);
+
+      if (index > -1) {
+        values.splice(index, 1);
+      } else {
+        values.push(buttonValue);
+      }
+
+      this._value = values;
+    }
+
+    this.value = this._value;
+    this.dispatchEvent(new CustomEvent('valuechange', {
+      detail: { value: this._value },
+      bubbles: true,
+      composed: true,
+    }));
+  };
+
+  private handleKeyDown = (e: KeyboardEvent) => {
+    if (this._disabled) return;
+
+    const buttons = Array.from(
+      this._shadowRoot.querySelectorAll('button:not([disabled])')
+    ) as HTMLButtonElement[];
+
+    const currentIndex = buttons.findIndex(
+      btn => btn === this._shadowRoot.activeElement
+    );
+
+    let nextIndex = currentIndex;
+
+    const isVertical = this._orientation === 'vertical';
+
+    switch (e.key) {
+      case 'ArrowRight':
+      case 'ArrowDown':
+        if ((e.key === 'ArrowRight' && !isVertical) ||
+            (e.key === 'ArrowDown' && isVertical)) {
+          e.preventDefault();
+          nextIndex = (currentIndex + 1) % buttons.length;
+        }
+        break;
+      case 'ArrowLeft':
+      case 'ArrowUp':
+        if ((e.key === 'ArrowLeft' && !isVertical) ||
+            (e.key === 'ArrowUp' && isVertical)) {
+          e.preventDefault();
+          nextIndex = (currentIndex - 1 + buttons.length) % buttons.length;
+        }
+        break;
+      case 'Home':
+        e.preventDefault();
+        nextIndex = 0;
+        break;
+      case 'End':
+        e.preventDefault();
+        nextIndex = buttons.length - 1;
+        break;
+    }
+
+    if (nextIndex !== currentIndex && buttons[nextIndex]) {
+      buttons[nextIndex].focus();
+    }
+  };
+
+  protected render(): void {
+    const theme = colors[this._theme];
+    const isVertical = this._orientation === 'vertical';
+    const currentValues = Array.isArray(this._value)
+      ? this._value
+      : [this._value].filter(Boolean);
+
+    this._shadowRoot.innerHTML = `
+      <style>
+        :host {
+          display: inline-flex;
+        }
+
+        .toggle-group {
+          display: flex;
+          flex-direction: ${isVertical ? 'column' : 'row'};
+          gap: 0;
+          position: relative;
+        }
+
+        button {
+          font-family: ${typography.fonts.sans};
+          font-size: ${typography.sizes.sm};
+          font-weight: ${typography.weights.medium};
+          padding: ${spacing[2]} ${spacing[4]};
+          border: 1px solid ${theme.border.default};
+          background: ${theme.background.primary};
+          color: ${theme.text.primary};
+          cursor: pointer;
+          transition: all 0.2s ease;
+          position: relative;
+          flex-shrink: 0;
+        }
+
+        button:not(:first-child):not(:last-child) {
+          border-radius: 0;
+        }
+
+        ${isVertical ? `
+          button:first-child {
+            border-radius: ${borderRadius.sm} ${borderRadius.sm} 0 0;
+          }
+
+          button:last-child {
+            border-radius: 0 0 ${borderRadius.sm} ${borderRadius.sm};
+          }
+
+          button:not(:last-child) {
+            border-bottom: none;
+          }
+        ` : `
+          button:first-child {
+            border-radius: ${borderRadius.sm} 0 0 ${borderRadius.sm};
+          }
+
+          button:last-child {
+            border-radius: 0 ${borderRadius.sm} ${borderRadius.sm} 0;
+          }
+
+          button:not(:last-child) {
+            border-right: none;
+          }
+        `}
+
+        button:only-child {
+          border-radius: ${borderRadius.sm};
+          border: 1px solid ${theme.border.default};
+        }
+
+        button:hover:not(:disabled):not(.active) {
+          background: ${theme.background.elevated};
+        }
+
+        button.active {
+          background: ${theme.accent.primary};
+          color: #FFFFFF;
+          border-color: ${theme.accent.primary};
+          z-index: 1;
+        }
+
+        button:focus-visible {
+          outline: 2px solid ${theme.accent.primary};
+          outline-offset: 2px;
+          z-index: 2;
+        }
+
+        button:disabled {
+          opacity: 0.4;
+          cursor: not-allowed;
+        }
+
+        ::slotted(*) {
+          pointer-events: none;
+        }
+      </style>
+      <div
+        class="toggle-group"
+        role="${this._type === 'single' ? 'radiogroup' : 'group'}"
+        aria-orientation="${this._orientation}"
+      >
+        <slot></slot>
+      </div>
+    `;
+
+    // Update button states based on value
+    const slot = this._shadowRoot.querySelector('slot');
+    if (slot) {
+      const items = slot.assignedElements() as HTMLElement[];
+      items.forEach((item, index) => {
+        const button = document.createElement('button');
+        const value = item.getAttribute('value') || String(index);
+        const isActive = currentValues.includes(value);
+
+        button.dataset.value = value;
+        button.setAttribute('type', 'button');
+        button.setAttribute(
+          'role',
+          this._type === 'single' ? 'radio' : 'checkbox'
+        );
+        button.setAttribute('aria-checked', String(isActive));
+        button.setAttribute('tabindex', index === 0 ? '0' : '-1');
+
+        if (this._disabled) {
+          button.disabled = true;
+        }
+
+        if (isActive) {
+          button.classList.add('active');
+        }
+
+        button.appendChild(item.cloneNode(true));
+
+        const groupElement = this._shadowRoot.querySelector('.toggle-group');
+        if (groupElement) {
+          groupElement.appendChild(button);
+        }
+      });
+    }
+  }
+}
+
+customElements.define('dev-toggle-group', ToggleGroup);

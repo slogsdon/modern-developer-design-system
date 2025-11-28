@@ -338,6 +338,64 @@
   <dev-toggle theme="light">Preview mode</dev-toggle>
 </div>`.trim(),
           },
+          'button-group': {
+            title: 'Button Group',
+            description: 'Groups buttons with connected styling.',
+            usage: `<div style="display:grid; gap: 1rem;">
+  <dev-button-group theme="light">
+    <dev-button theme="light" variant="secondary">Left</dev-button>
+    <dev-button theme="light" variant="secondary">Center</dev-button>
+    <dev-button theme="light" variant="secondary">Right</dev-button>
+  </dev-button-group>
+  <dev-button-group theme="light" orientation="vertical">
+    <dev-button theme="light" variant="secondary">Top</dev-button>
+    <dev-button theme="light" variant="secondary">Middle</dev-button>
+    <dev-button theme="light" variant="secondary">Bottom</dev-button>
+  </dev-button-group>
+</div>`.trim(),
+          },
+          field: {
+            title: 'Field',
+            description: 'Form field wrapper combining label, control, description, and error.',
+            usage: `<div style="display:grid; gap: 1rem;">
+  <dev-field theme="light" label="Email address" description="We'll never share your email.">
+    <dev-input theme="light" placeholder="you@example.com"></dev-input>
+  </dev-field>
+  <dev-field theme="light" label="Username" required error="Username is already taken">
+    <dev-input theme="light" placeholder="johndoe"></dev-input>
+  </dev-field>
+</div>`.trim(),
+          },
+          'input-group': {
+            title: 'Input Group',
+            description: 'Groups inputs with prefix/suffix elements like icons or text.',
+            usage: `<div style="display:grid; gap: 1rem;">
+  <dev-input-group theme="light">
+    <span slot="prefix">https://</span>
+    <input type="text" placeholder="example.com" style="border:none; outline:none; padding: 0.75rem;" />
+  </dev-input-group>
+  <dev-input-group theme="light">
+    <input type="number" placeholder="0.00" style="border:none; outline:none; padding: 0.75rem;" />
+    <span slot="suffix">USD</span>
+  </dev-input-group>
+</div>`.trim(),
+          },
+          'toggle-group': {
+            title: 'Toggle Group',
+            description: 'Group of toggle buttons with single or multiple selection.',
+            usage: `<div style="display:grid; gap: 1rem;">
+  <dev-toggle-group theme="light" type="single" value="center">
+    <span value="left">Left</span>
+    <span value="center">Center</span>
+    <span value="right">Right</span>
+  </dev-toggle-group>
+  <dev-toggle-group theme="light" type="multiple" value="bold,italic">
+    <span value="bold">B</span>
+    <span value="italic">I</span>
+    <span value="underline">U</span>
+  </dev-toggle-group>
+</div>`.trim(),
+          },
         },
       },
       navigation: {
@@ -481,6 +539,40 @@ await client.deploy();
   <dev-button slot="trigger" theme="light" variant="secondary" size="sm">Hover me</dev-button>
 </dev-tooltip>`.trim(),
           },
+          popover: {
+            title: 'Popover',
+            description: 'Floating content anchored to a trigger element.',
+            usage: `<div style="display:flex; gap: 1rem; flex-wrap: wrap;">
+  <dev-button id="popoverBtn" theme="light" variant="secondary" size="sm">Open Popover</dev-button>
+  <dev-popover id="myPopover" theme="light" placement="bottom">
+    <p style="margin:0;">This is a popover with additional content and actions.</p>
+  </dev-popover>
+</div>
+<script type="module">
+  const btn = document.getElementById('popoverBtn');
+  const popover = document.getElementById('myPopover');
+  if (btn && popover) {
+    popover.setTrigger(btn);
+    btn.addEventListener('click', () => popover.toggle());
+  }
+<\/script>`.trim(),
+          },
+          'hover-card': {
+            title: 'Hover Card',
+            description: 'Rich content card that appears on hover.',
+            usage: `<div style="display:flex; gap: 0.5rem; align-items: center;">
+  <span id="hoverTrigger" style="text-decoration:underline; cursor:pointer;">@username</span>
+  <dev-hover-card id="userCard" theme="light" placement="top">
+    <div slot="title" style="font-weight:600; margin-bottom:0.5rem;">User Profile</div>
+    <p style="margin:0; font-size:0.9rem; color:#6f6658;">Full-stack developer with 5 years of experience building web applications.</p>
+  </dev-hover-card>
+</div>
+<script type="module">
+  const trigger = document.getElementById('hoverTrigger');
+  const card = document.getElementById('userCard');
+  if (trigger && card) card.setTrigger(trigger);
+<\/script>`.trim(),
+          },
         },
       },
       'data-display': {
@@ -567,6 +659,22 @@ const greet = (name: string) => {
   <dev-tag theme="light">Runtime</dev-tag>
   <dev-tag theme="light" variant="outline" filter selected>Serverless</dev-tag>
   <dev-tag theme="light" dismissible>Clear</dev-tag>
+</div>`.trim(),
+          },
+          'aspect-ratio': {
+            title: 'Aspect Ratio',
+            description: 'Maintains consistent aspect ratio for content.',
+            usage: `<div style="display:grid; gap: 1rem; max-width: 600px;">
+  <dev-aspect-ratio theme="light" ratio="16/9">
+    <div style="width:100%; height:100%; background: linear-gradient(135deg, #2e7d6e 0%, #276a5e 100%); display:flex; align-items:center; justify-content:center; color:white;">
+      16:9 Aspect Ratio
+    </div>
+  </dev-aspect-ratio>
+  <dev-aspect-ratio theme="light" ratio="4/3">
+    <div style="width:100%; height:100%; background: linear-gradient(135deg, #6f6658 0%, #4a433a 100%); display:flex; align-items:center; justify-content:center; color:white;">
+      4:3 Aspect Ratio
+    </div>
+  </dev-aspect-ratio>
 </div>`.trim(),
           },
         },
@@ -656,6 +764,21 @@ const greet = (name: string) => {
     <dev-button theme="light" size="sm">Contact</dev-button>
   </div>
 </dev-sticky-footer>`.trim(),
+          },
+          'scroll-area': {
+            title: 'Scroll Area',
+            description: 'Scrollable container with custom-styled scrollbars.',
+            usage: `<div style="max-width: 500px;">
+  <dev-scroll-area theme="light" max-height="200px" orientation="vertical">
+    <div style="padding: 1rem;">
+      <h3 style="margin:0 0 0.75rem 0;">Scrollable Content</h3>
+      <p style="margin:0 0 0.5rem 0;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <p style="margin:0 0 0.5rem 0;">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+      <p style="margin:0 0 0.5rem 0;">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+      <p style="margin:0;">Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+    </div>
+  </dev-scroll-area>
+</div>`.trim(),
           },
         },
       },
@@ -912,6 +1035,45 @@ deploy:
         ],
         slots: [{ name: 'default', description: 'Label text.' }],
       },
+      'button-group': {
+        stories: [{ id: 'default', label: 'Button group', usage: componentLookup['button-group'].usage }],
+        props: [
+          { name: 'orientation', type: 'horizontal | vertical', default: 'horizontal', description: 'Layout direction for the group.' },
+        ],
+        slots: [{ name: 'default', description: 'Button children to group together.' }],
+      },
+      field: {
+        stories: [{ id: 'default', label: 'Field', usage: componentLookup.field.usage }],
+        props: [
+          { name: 'label', type: 'string', default: '""', description: 'Label text for the field.' },
+          { name: 'description', type: 'string', default: '""', description: 'Help text displayed below the control.' },
+          { name: 'error', type: 'string', default: '""', description: 'Error message (overrides description when set).' },
+          { name: 'required', type: 'boolean', default: 'false', description: 'Shows required indicator on label.' },
+          { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the field visually.' },
+        ],
+        slots: [{ name: 'default', description: 'Form control (input, select, etc).' }],
+      },
+      'input-group': {
+        stories: [{ id: 'default', label: 'Input group', usage: componentLookup['input-group'].usage }],
+        props: [
+          { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the entire group.' },
+        ],
+        slots: [
+          { name: 'prefix', description: 'Content shown before the input.' },
+          { name: 'default', description: 'Input element in the middle.' },
+          { name: 'suffix', description: 'Content shown after the input.' },
+        ],
+      },
+      'toggle-group': {
+        stories: [{ id: 'default', label: 'Toggle group', usage: componentLookup['toggle-group'].usage }],
+        props: [
+          { name: 'type', type: 'single | multiple', default: 'single', description: 'Selection mode for the group.' },
+          { name: 'orientation', type: 'horizontal | vertical', default: 'horizontal', description: 'Layout direction.' },
+          { name: 'value', type: 'string | string[]', default: '""', description: 'Selected value(s). Comma-separated for multiple.' },
+          { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables all buttons in the group.' },
+        ],
+        slots: [{ name: 'default', description: 'Elements with value attributes to toggle.' }],
+      },
       breadcrumbs: {
         stories: [{ id: 'default', label: 'Breadcrumbs', usage: componentLookup.breadcrumbs.usage }],
         props: [
@@ -1022,6 +1184,30 @@ deploy:
           { name: 'default', description: 'Optional custom tooltip body instead of text attr.' },
         ],
       },
+      popover: {
+        stories: [{ id: 'default', label: 'Popover', usage: componentLookup.popover.usage }],
+        props: [
+          { name: 'open', type: 'boolean', default: 'false', description: 'Controls visibility of the popover.' },
+          { name: 'placement', type: 'top | top-start | top-end | bottom | bottom-start | bottom-end | left | left-start | left-end | right | right-start | right-end', default: 'bottom', description: 'Position relative to trigger.' },
+          { name: 'offset', type: 'number', default: '8', description: 'Distance from trigger in pixels.' },
+        ],
+        slots: [{ name: 'default', description: 'Popover content.' }],
+      },
+      'hover-card': {
+        stories: [{ id: 'default', label: 'Hover card', usage: componentLookup['hover-card'].usage }],
+        props: [
+          { name: 'open', type: 'boolean', default: 'false', description: 'Controls visibility of the card.' },
+          { name: 'placement', type: 'top | bottom | left | right', default: 'top', description: 'Position relative to trigger.' },
+          { name: 'open-delay', type: 'number', default: '200', description: 'Delay in ms before opening.' },
+          { name: 'close-delay', type: 'number', default: '300', description: 'Delay in ms before closing.' },
+        ],
+        slots: [
+          { name: 'trigger', description: 'Element that triggers the hover card.' },
+          { name: 'title', description: 'Card title content.' },
+          { name: 'description', description: 'Card description content.' },
+          { name: 'default', description: 'Additional card content.' },
+        ],
+      },
       accordion: {
         stories: [{ id: 'default', label: 'Accordion', usage: componentLookup.accordion.usage }],
         props: [
@@ -1101,6 +1287,13 @@ deploy:
         ],
         slots: [{ name: 'default', description: 'Tag label.' }],
       },
+      'aspect-ratio': {
+        stories: [{ id: 'default', label: 'Aspect ratio', usage: componentLookup['aspect-ratio'].usage }],
+        props: [
+          { name: 'ratio', type: 'string', default: '16/9', description: 'Aspect ratio as fraction (16/9) or decimal (1.77).' },
+        ],
+        slots: [{ name: 'default', description: 'Content to maintain aspect ratio for.' }],
+      },
       'card-layout': {
         stories: [{ id: 'default', label: 'Card layout', usage: componentLookup['card-layout'].usage }],
         props: [
@@ -1177,6 +1370,15 @@ deploy:
           { name: 'default', description: 'Left-aligned content.' },
           { name: 'actions', description: 'Right-aligned action buttons.' },
         ],
+      },
+      'scroll-area': {
+        stories: [{ id: 'default', label: 'Scroll area', usage: componentLookup['scroll-area'].usage }],
+        props: [
+          { name: 'orientation', type: 'vertical | horizontal | both', default: 'vertical', description: 'Scroll direction(s).' },
+          { name: 'max-height', type: 'string', default: '""', description: 'Maximum height for vertical scrolling.' },
+          { name: 'max-width', type: 'string', default: '""', description: 'Maximum width for horizontal scrolling.' },
+        ],
+        slots: [{ name: 'default', description: 'Scrollable content.' }],
       },
     };
 

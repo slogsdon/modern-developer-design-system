@@ -3,6 +3,7 @@ export * from './Cluster';
 export * from './Collapsible';
 export * from './Grid';
 export * from './PageSection';
+export * from './ScrollArea';
 export * from './Separator';
 export * from './SidebarShell';
 export * from './Spacer';
