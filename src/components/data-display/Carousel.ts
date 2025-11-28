@@ -15,7 +15,7 @@ export class Carousel extends BaseComponent {
   private _currentIndex: number = 0;
   private _autoPlay: boolean = false;
   private _interval: number = 3000;
-  private _loop: boolean = true;
+  private _loop: boolean = false;
   private _showIndicators: boolean = true;
   private _showControls: boolean = true;
   private autoPlayInterval?: number;
@@ -379,14 +379,14 @@ export class Carousel extends BaseComponent {
       container.addEventListener('touchend', () => this.handleTouchEnd());
     }
 
-    // Handle slot changes
-    const slot = this._shadowRoot.querySelector('slot');
-    if (slot) {
-      slot.addEventListener('slotchange', () => {
-        this.countSlides();
-        this.render();
-      });
-    }
+    // // Handle slot changes
+    // const slot = this._shadowRoot.querySelector('slot');
+    // if (slot) {
+    //   slot.addEventListener('slotchange', () => {
+    //     this.countSlides();
+    //     this.render();
+    //   });
+    // }
 
     // Dispatch change event
     this.dispatchEvent(new CustomEvent('slide-change', {

@@ -588,7 +588,7 @@ const greet = (name: string) => {
         title: 'Carousel',
         description: 'Content slider with navigation and auto-play.',
         usage: `<div style="max-width: 600px;">
-  <dev-carousel theme="light" show-indicators show-controls loop>
+  <dev-carousel theme="light" show-indicators show-controls>
     <div style="width:100%; height:300px; background: linear-gradient(135deg, #2e7d6e 0%, #276a5e 100%); display:flex; align-items:center; justify-content:center; color:white; font-size:2rem; font-weight:600;">
       Slide 1
     </div>
@@ -1226,6 +1226,12 @@ export const componentDocs = {
       { name: 'actions', description: 'Right-aligned action area.' },
     ],
   },
+  menubar: {
+    stories: [{ id: 'default', label: 'Menubar', usage: componentLookup.menubar.usage }],
+  },
+  'navigation-menu': {
+    stories: [{ id: 'default', label: 'Navigation menu', usage: componentLookup['navigation-menu'].usage }],
+  },
   alert: {
     stories: [{ id: 'default', label: 'Alert', usage: componentLookup.alert.usage }],
     props: [
@@ -1469,6 +1475,9 @@ export const componentDocs = {
     ],
     slots: [{ name: 'default', description: 'Content to maintain aspect ratio for.' }],
   },
+  carousel: {
+    stories: [{ id: 'default', label: 'Carousel', usage: componentLookup.carousel.usage }],
+  },
   'card-layout': {
     stories: [{ id: 'default', label: 'Card layout', usage: componentLookup['card-layout'].usage }],
     props: [
@@ -1558,6 +1567,9 @@ export const componentDocs = {
     ],
     slots: [{ name: 'default', description: 'Two (or more) children to place in the grid.' }],
   },
+  resizable: {
+    stories: [{ id: 'default', label: 'Resizable', usage: componentLookup.resizable.usage }],
+  },
   stack: {
     stories: [{ id: 'default', label: 'Stack', usage: componentLookup.stack.usage }],
     props: [
@@ -1570,6 +1582,9 @@ export const componentDocs = {
       },
     ],
     slots: [{ name: 'default', description: 'Child nodes stacked vertically.' }],
+  },
+  item: {
+    stories: [{ id: 'default', label: 'Item', usage: componentLookup.item.usage }],
   },
   'sticky-footer': {
     stories: [{ id: 'default', label: 'Sticky footer', usage: componentLookup['sticky-footer'].usage }],
@@ -1592,6 +1607,9 @@ export const componentDocs = {
       { name: 'max-width', type: 'string', default: '""', description: 'Maximum width for horizontal scrolling.' },
     ],
     slots: [{ name: 'default', description: 'Scrollable content.' }],
+  },
+  form: {
+    stories: [{ id: 'default', label: 'Form', usage: componentLookup.form.usage }],
   },
   select: {
     stories: [{ id: 'default', label: 'Select', usage: componentLookup.select.usage }],
