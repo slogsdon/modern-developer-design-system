@@ -110,7 +110,7 @@ export class Label extends BaseComponent {
           font-family: ${typography.fonts.sans};
           font-size: ${typography.sizes.sm};
           font-weight: ${typography.weights.medium};
-          color: ${this._disabled ? theme.text.disabled : theme.text.primary};
+          color: ${this._disabled ? theme.text.secondary : theme.text.primary};
           cursor: ${this._disabled ? 'not-allowed' : 'pointer'};
           user-select: none;
           display: inline-flex;
@@ -119,7 +119,7 @@ export class Label extends BaseComponent {
         }
 
         .required {
-          color: ${theme.accent.error || theme.accent.primary};
+          color: ${theme.accent.primary || theme.accent.primary};
           font-weight: ${typography.weights.semibold};
         }
 

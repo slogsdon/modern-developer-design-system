@@ -6,6 +6,5 @@ export * from './Loader';
 export * from './Modal';
 export * from './Progress';
 export * from './Skeleton';
-export * from './Spinner';
 export * from './ToastStack';
 export * from './Tooltip';

@@ -110,7 +110,7 @@ export class Kbd extends BaseComponent {
           color: ${theme.text.primary};
           background: ${theme.background.elevated};
           border: 1px solid ${theme.border.default};
-          border-radius: ${borderRadius.xs};
+          border-radius: ${borderRadius.sm};
           box-shadow: 0 1px 0 ${theme.border.default},
                       0 2px 2px ${theme.background.secondary};
           ${sizeStyles}
@@ -131,7 +131,7 @@ export class Kbd extends BaseComponent {
             ${theme.background.primary}00 0%,
             ${theme.background.secondary}20 100%
           );
-          border-radius: ${borderRadius.xs};
+          border-radius: ${borderRadius.sm};
           pointer-events: none;
         }
 
@@ -157,19 +157,19 @@ export class Kbd extends BaseComponent {
   private getSizeStyles(): string {
     const sizes = {
       sm: `
-        padding: ${spacing[0.5]} ${spacing[1.5]};
+        padding: ${spacing[2]} ${spacing[6]};
         font-size: ${typography.sizes.xs};
         min-width: ${spacing[5]};
         min-height: ${spacing[5]};
       `,
       md: `
-        padding: ${spacing[1]} ${spacing[2]};
+        padding: ${spacing[4]} ${spacing[8]};
         font-size: ${typography.sizes.sm};
         min-width: ${spacing[6]};
         min-height: ${spacing[6]};
       `,
       lg: `
-        padding: ${spacing[1.5]} ${spacing[3]};
+        padding: ${spacing[6]} ${spacing[12]};
         font-size: ${typography.sizes.base};
         min-width: ${spacing[8]};
         min-height: ${spacing[8]};

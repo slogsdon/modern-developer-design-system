@@ -4,6 +4,7 @@ export * from './Dropdown';
 export * from './Input';
 export * from './Label';
 export * from './NativeSelect';
+export * from './NumberStepper';
 export * from './RadioGroup';
 export * from './Slider';
 export * from './Textarea';

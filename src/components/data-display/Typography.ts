@@ -168,7 +168,7 @@ export class Typography extends BaseComponent {
       `,
       heading: `
         font-size: ${typography.sizes['2xl']};
-        line-height: ${typography.lineHeights.snug};
+        line-height: ${typography.lineHeights.tight};
         letter-spacing: -0.01em;
       `,
       body: `
