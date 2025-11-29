@@ -10,10 +10,22 @@ export interface CheckboxProps extends BaseComponentProps {
 }
 
 export class Checkbox extends BaseComponent {
+  static formAssociated = true;
+
+  private _internals: ElementInternals;
   // Mirrors the native checkbox checked state.
   private _checked: boolean = false;
   // Disable interactions and style cues when set.
   private _disabled: boolean = false;
+
+  constructor() {
+    super();
+    try {
+      this._internals = this.attachInternals();
+    } catch {
+      this._internals = null as unknown as ElementInternals;
+    }
+  }
 
   static get observedAttributes(): string[] {
     return [...super.observedAttributes, 'checked', 'disabled'];
@@ -24,6 +36,7 @@ export class Checkbox extends BaseComponent {
     switch (name) {
       case 'checked':
         this._checked = newValue !== null;
+        this._internals?.setFormValue(this._checked ? 'on' : null);
         this.render();
         break;
       case 'disabled':
@@ -43,6 +56,7 @@ export class Checkbox extends BaseComponent {
     } else {
       this.removeAttribute('checked');
     }
+    this._internals?.setFormValue(val ? 'on' : null);
   }
 
   get disabled(): boolean {
@@ -151,6 +165,7 @@ export class Checkbox extends BaseComponent {
         } else {
           this.removeAttribute('checked');
         }
+        this._internals?.setFormValue(this._checked ? 'on' : null);
         this.dispatchEvent(
           new CustomEvent('change', {
             detail: { checked: this._checked },
@@ -159,6 +174,63 @@ export class Checkbox extends BaseComponent {
           })
         );
       });
+    }
+  }
+
+  // Form participation API - native validation support
+  get form(): HTMLFormElement | null {
+    return this._internals?.form ?? null;
+  }
+
+  get validity(): ValidityState {
+    return this._internals?.validity ?? ({} as ValidityState);
+  }
+
+  get validationMessage(): string {
+    return this._internals?.validationMessage ?? '';
+  }
+
+  get willValidate(): boolean {
+    return this._internals?.willValidate ?? false;
+  }
+
+  checkValidity(): boolean {
+    return this._internals?.checkValidity() ?? true;
+  }
+
+  reportValidity(): boolean {
+    return this._internals?.reportValidity() ?? true;
+  }
+
+  setCustomValidity(message: string): void {
+    this._internals?.setValidity({ customError: message !== '' }, message);
+  }
+
+  // Form lifecycle callbacks
+  formAssociatedCallback(_form: HTMLFormElement | null): void {
+    // Called when element is associated with a form
+  }
+
+  formDisabledCallback(disabled: boolean): void {
+    this.disabled = disabled;
+  }
+
+  formResetCallback(): void {
+    this._checked = false;
+    this._internals?.setFormValue(null);
+    this.removeAttribute('checked');
+    this.render();
+  }
+
+  formStateRestoreCallback(state: string | FormData | File, _mode: 'restore' | 'autocomplete'): void {
+    if (typeof state === 'string') {
+      this._checked = state === 'on';
+      this._internals?.setFormValue(this._checked ? 'on' : null);
+      if (this._checked) {
+        this.setAttribute('checked', '');
+      } else {
+        this.removeAttribute('checked');
+      }
     }
   }
 }

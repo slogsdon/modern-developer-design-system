@@ -12,6 +12,9 @@ export interface SliderProps extends BaseComponentProps {
 }
 
 export class Slider extends BaseComponent {
+  static formAssociated = true;
+
+  private _internals: ElementInternals;
   // Range bounds, step, current value, and optional label.
   private _min: number = 0;
   private _max: number = 100;
@@ -28,6 +31,15 @@ export class Slider extends BaseComponent {
     );
   }, 80);
 
+  constructor() {
+    super();
+    try {
+      this._internals = this.attachInternals();
+    } catch {
+      this._internals = null as unknown as ElementInternals;
+    }
+  }
+
   static get observedAttributes(): string[] {
     return [...super.observedAttributes, 'min', 'max', 'step', 'value', 'label'];
   }
@@ -40,18 +52,28 @@ export class Slider extends BaseComponent {
         switch (name) {
           case 'min':
             this._min = parsed;
+            this.render();
             break;
           case 'max':
             this._max = parsed;
+            this.render();
             break;
           case 'step':
             this._step = parsed;
+            // Only update if already rendered, otherwise wait for initial render
+            if (this._shadowRoot.querySelector('input')) {
+              this.updateStepAttribute();
+            }
             break;
           case 'value':
             this._value = parsed;
+            this._internals?.setFormValue(String(parsed));
+            // Only update if already rendered, otherwise wait for initial render
+            if (this._shadowRoot.querySelector('input')) {
+              this.updateValue(parsed);
+            }
             break;
         }
-        this.render();
       }
     }
     if (name === 'label') {
@@ -150,9 +172,109 @@ export class Slider extends BaseComponent {
     input?.addEventListener('input', () => {
       const value = Number(input.value);
       this._value = value;
+      this.updateValue(value);
       this.emitChange(value);
-      this.render();
     });
+  }
+
+  /**
+   * Surgical DOM update for value changes
+   * Avoids full re-render during drag for 60fps performance
+   */
+  private updateValue(value: number): void {
+    const fill = this._shadowRoot.querySelector('.fill') as HTMLElement | null;
+    const valueDisplay = this._shadowRoot.querySelector('.value');
+    const input = this._shadowRoot.querySelector('input') as HTMLInputElement | null;
+
+    if (fill) {
+      const percent = ((value - this._min) / (this._max - this._min || 1)) * 100;
+      fill.style.width = `${percent}%`;
+    }
+
+    if (valueDisplay) {
+      valueDisplay.textContent = String(value);
+    }
+
+    if (input) {
+      input.value = String(value);
+      input.setAttribute('aria-valuenow', String(value));
+    }
+
+    this._internals?.setFormValue(String(value));
+  }
+
+  /**
+   * Update step attribute without full re-render
+   */
+  private updateStepAttribute(): void {
+    const input = this._shadowRoot.querySelector('input') as HTMLInputElement | null;
+    if (input) {
+      input.step = String(this._step);
+    }
+  }
+
+  // Form participation API - native validation support
+  get form(): HTMLFormElement | null {
+    return this._internals?.form ?? null;
+  }
+
+  get validity(): ValidityState {
+    return this._internals?.validity ?? ({} as ValidityState);
+  }
+
+  get validationMessage(): string {
+    return this._internals?.validationMessage ?? '';
+  }
+
+  get willValidate(): boolean {
+    return this._internals?.willValidate ?? false;
+  }
+
+  checkValidity(): boolean {
+    return this._internals?.checkValidity() ?? true;
+  }
+
+  reportValidity(): boolean {
+    return this._internals?.reportValidity() ?? true;
+  }
+
+  setCustomValidity(message: string): void {
+    this._internals?.setValidity({ customError: message !== '' }, message);
+  }
+
+  // Form lifecycle callbacks
+  formAssociatedCallback(_form: HTMLFormElement | null): void {
+    // Called when element is associated with a form
+  }
+
+  formDisabledCallback(disabled: boolean): void {
+    // Slider doesn't have a disabled state yet, but this is here for future compatibility
+    if (disabled) {
+      this.setAttribute('disabled', '');
+    } else {
+      this.removeAttribute('disabled');
+    }
+  }
+
+  formResetCallback(): void {
+    this._value = 50; // Reset to default
+    this._internals?.setFormValue('50');
+    this.setAttribute('value', '50');
+    this.updateValue(50);
+  }
+
+  formStateRestoreCallback(state: string | FormData | File, _mode: 'restore' | 'autocomplete'): void {
+    if (typeof state === 'string') {
+      const parsed = parseFloat(state);
+      if (!Number.isNaN(parsed)) {
+        this._value = parsed;
+        this._internals?.setFormValue(state);
+        this.setAttribute('value', state);
+        if (this._shadowRoot.querySelector('input')) {
+          this.updateValue(parsed);
+        }
+      }
+    }
   }
 }
 

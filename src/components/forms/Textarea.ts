@@ -28,6 +28,9 @@ export interface TextareaProps extends BaseComponentProps {
 }
 
 export class Textarea extends BaseComponent {
+  static formAssociated = true;
+
+  private _internals: ElementInternals;
   private _state: TextareaState = 'default';
   private _disabled: boolean = false;
   private _readonly: boolean = false;
@@ -38,6 +41,15 @@ export class Textarea extends BaseComponent {
   private _placeholder: string = '';
   private _resize: TextareaResize = 'vertical';
   private _name: string = '';
+
+  constructor() {
+    super();
+    try {
+      this._internals = this.attachInternals();
+    } catch {
+      this._internals = null as unknown as ElementInternals;
+    }
+  }
 
   static get observedAttributes(): string[] {
     return [
@@ -98,6 +110,7 @@ export class Textarea extends BaseComponent {
         break;
       case 'value':
         this._value = newValue || '';
+        this._internals?.setFormValue(this._value);
         this.render();
         break;
       case 'resize':
@@ -118,6 +131,7 @@ export class Textarea extends BaseComponent {
   set value(val: string) {
     this._value = val;
     this.setAttribute('value', val);
+    this._internals?.setFormValue(val);
   }
 
   get state(): TextareaState {
@@ -272,6 +286,7 @@ export class Textarea extends BaseComponent {
       textarea.addEventListener('input', event => {
         const target = event.target as HTMLTextAreaElement;
         this._value = target.value;
+        this._internals?.setFormValue(this._value);
         this.dispatchEvent(
           new CustomEvent('input', {
             detail: { value: this._value },
@@ -285,6 +300,7 @@ export class Textarea extends BaseComponent {
       textarea.addEventListener('change', event => {
         const target = event.target as HTMLTextAreaElement;
         this._value = target.value;
+        this._internals?.setFormValue(this._value);
         this.dispatchEvent(
           new CustomEvent('change', {
             detail: { value: this._value },
@@ -375,6 +391,59 @@ export class Textarea extends BaseComponent {
     const textarea = this._shadowRoot.querySelector('textarea');
     if (textarea) {
       textarea.select();
+    }
+  }
+
+  // Form participation API - native validation support
+  get form(): HTMLFormElement | null {
+    return this._internals?.form ?? null;
+  }
+
+  get validity(): ValidityState {
+    return this._internals?.validity ?? ({} as ValidityState);
+  }
+
+  get validationMessage(): string {
+    return this._internals?.validationMessage ?? '';
+  }
+
+  get willValidate(): boolean {
+    return this._internals?.willValidate ?? false;
+  }
+
+  checkValidity(): boolean {
+    return this._internals?.checkValidity() ?? true;
+  }
+
+  reportValidity(): boolean {
+    return this._internals?.reportValidity() ?? true;
+  }
+
+  setCustomValidity(message: string): void {
+    this._internals?.setValidity({ customError: message !== '' }, message);
+  }
+
+  // Form lifecycle callbacks
+  formAssociatedCallback(_form: HTMLFormElement | null): void {
+    // Called when element is associated with a form
+  }
+
+  formDisabledCallback(disabled: boolean): void {
+    this.disabled = disabled;
+  }
+
+  formResetCallback(): void {
+    this._value = '';
+    this._internals?.setFormValue('');
+    this.removeAttribute('value');
+    this.render();
+  }
+
+  formStateRestoreCallback(state: string | FormData | File, _mode: 'restore' | 'autocomplete'): void {
+    if (typeof state === 'string') {
+      this._value = state;
+      this._internals?.setFormValue(state);
+      this.setAttribute('value', state);
     }
   }
 }
