@@ -22,12 +22,20 @@ export class ToastStack extends BaseComponent {
     this.render();
     // Listen for bubbled queue requests so hosts can dispatch CustomEvents.
     this.addEventListener('queue-toast', this.handleQueueEvent as EventListener);
+    document.addEventListener(
+      'queue-toast',
+      this.handleQueueEvent as EventListener
+    );
   }
 
   disconnectedCallback() {
     this.timeouts.forEach(timeout => window.clearTimeout(timeout));
     this.timeouts.clear();
     this.removeEventListener(
+      'queue-toast',
+      this.handleQueueEvent as EventListener
+    );
+    document.removeEventListener(
       'queue-toast',
       this.handleQueueEvent as EventListener
     );
@@ -189,9 +197,10 @@ export class ToastStack extends BaseComponent {
   }
 
   // Handle external queue events to add toasts without directly calling pushToast.
-  private handleQueueEvent = (event: CustomEvent<Partial<ToastItem>>) => {
+  private handleQueueEvent = (event: Event) => {
+    if (!(event instanceof CustomEvent)) return;
     event.stopPropagation();
-    this.pushToast(event.detail || {});
+    this.pushToast((event.detail as Partial<ToastItem>) || {});
   };
 
 }

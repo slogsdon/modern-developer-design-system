@@ -27,6 +27,7 @@ export class Command extends BaseComponent {
   private _items: CommandItem[] = [];
   private _filteredItems: CommandItem[] = [];
   private _activeIndex: number = 0;
+  private _ignoreOutsideClick: boolean = false;
 
   static get observedAttributes(): string[] {
     return [...super.observedAttributes, 'open', 'placeholder'];
@@ -38,6 +39,14 @@ export class Command extends BaseComponent {
     switch (name) {
       case 'open':
         this._open = newValue !== null;
+        if (this._open) {
+          this._ignoreOutsideClick = true;
+          requestAnimationFrame(() => {
+            this._ignoreOutsideClick = false;
+          });
+        } else {
+          this._ignoreOutsideClick = false;
+        }
         this.render();
         if (this._open) {
           this.focusInput();
@@ -51,9 +60,9 @@ export class Command extends BaseComponent {
   }
 
   connectedCallback() {
-    super.connectedCallback();
     this.collectItems();
     this._filteredItems = [...this._items];
+    super.connectedCallback();
     document.addEventListener('keydown', this.handleGlobalKeyDown);
     document.addEventListener('click', this.handleClickOutside);
   }
@@ -97,6 +106,7 @@ export class Command extends BaseComponent {
 
   private collectItems() {
     // Collect items from slot children with data attributes
+    this._items = [];
     const children = Array.from(this.querySelectorAll('[data-command-item]'));
     children.forEach(child => {
       const item: CommandItem = {
@@ -133,7 +143,8 @@ export class Command extends BaseComponent {
   };
 
   private handleClickOutside = (e: Event) => {
-    if (this._open && !e.composedPath().includes(this)) {
+    if (!this._open || this._ignoreOutsideClick) return;
+    if (!e.composedPath().includes(this)) {
       this.open = false;
     }
   };

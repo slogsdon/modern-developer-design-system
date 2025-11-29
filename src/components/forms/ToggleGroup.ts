@@ -17,6 +17,7 @@ export class ToggleGroup extends BaseComponent {
   private _orientation: ToggleGroupOrientation = 'horizontal';
   private _value: string | string[] = '';
   private _disabled: boolean = false;
+  private _childObserver = new MutationObserver(() => this.render());
 
   static get observedAttributes(): string[] {
     return [
@@ -42,7 +43,10 @@ export class ToggleGroup extends BaseComponent {
         break;
       case 'value':
         this._value = this._type === 'multiple' && newValue
-          ? newValue.split(',').map(v => v.trim())
+          ? newValue
+              .split(',')
+              .map(v => v.trim())
+              .filter(Boolean)
           : newValue || '';
         this.render();
         break;
@@ -55,13 +59,15 @@ export class ToggleGroup extends BaseComponent {
 
   connectedCallback() {
     super.connectedCallback();
-    this.addEventListener('click', this.handleClick);
-    this.addEventListener('keydown', this.handleKeyDown);
+    this._childObserver.observe(this, { childList: true });
+    this._shadowRoot.addEventListener('click', this.handleClick);
+    this._shadowRoot.addEventListener('keydown', (e) => this.handleKeyDown(e as KeyboardEvent));
   }
 
   disconnectedCallback() {
-    this.removeEventListener('click', this.handleClick);
-    this.removeEventListener('keydown', this.handleKeyDown);
+    this._childObserver.disconnect();
+    this._shadowRoot.removeEventListener('click', this.handleClick);
+    this._shadowRoot.addEventListener('keydown', (e) => this.handleKeyDown(e as KeyboardEvent));
   }
 
   get type(): ToggleGroupType {
@@ -188,6 +194,9 @@ export class ToggleGroup extends BaseComponent {
     const currentValues = Array.isArray(this._value)
       ? this._value
       : [this._value].filter(Boolean);
+    const items = Array.from(this.children).filter(
+      child => child.nodeType === Node.ELEMENT_NODE
+    ) as HTMLElement[];
 
     this._shadowRoot.innerHTML = `
       <style>
@@ -211,7 +220,7 @@ export class ToggleGroup extends BaseComponent {
           background: ${theme.background.primary};
           color: ${theme.text.primary};
           cursor: pointer;
-          transition: all 0.2s ease;
+          transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
           position: relative;
           flex-shrink: 0;
         }
@@ -272,54 +281,45 @@ export class ToggleGroup extends BaseComponent {
           opacity: 0.4;
           cursor: not-allowed;
         }
-
-        ::slotted(*) {
-          pointer-events: none;
-        }
       </style>
       <div
         class="toggle-group"
         role="${this._type === 'single' ? 'radiogroup' : 'group'}"
         aria-orientation="${this._orientation}"
-      >
-        <slot></slot>
-      </div>
+      ></div>
     `;
 
-    // Update button states based on value
-    const slot = this._shadowRoot.querySelector('slot');
-    if (slot) {
-      const items = slot.assignedElements() as HTMLElement[];
-      items.forEach((item, index) => {
-        const button = document.createElement('button');
-        const value = item.getAttribute('value') || String(index);
-        const isActive = currentValues.includes(value);
+    const groupElement = this._shadowRoot.querySelector('.toggle-group');
+    items.forEach((item, index) => {
+      const button = document.createElement('button');
+      const value = item.getAttribute('value') || String(index);
+      const isActive = currentValues.includes(value);
+      const isFirstFocusable =
+        isActive || (currentValues.length === 0 && index === 0);
 
-        button.dataset.value = value;
-        button.setAttribute('type', 'button');
-        button.setAttribute(
-          'role',
-          this._type === 'single' ? 'radio' : 'checkbox'
-        );
-        button.setAttribute('aria-checked', String(isActive));
-        button.setAttribute('tabindex', index === 0 ? '0' : '-1');
+      button.dataset.value = value;
+      button.type = 'button';
+      button.setAttribute(
+        'role',
+        this._type === 'single' ? 'radio' : 'checkbox'
+      );
+      button.setAttribute('aria-checked', String(isActive));
+      button.tabIndex = isFirstFocusable ? 0 : -1;
 
-        if (this._disabled) {
-          button.disabled = true;
-        }
+      if (this._disabled) {
+        button.disabled = true;
+      }
 
-        if (isActive) {
-          button.classList.add('active');
-        }
+      if (isActive) {
+        button.classList.add('active');
+      }
 
-        button.appendChild(item.cloneNode(true));
+      button.appendChild(item.cloneNode(true));
 
-        const groupElement = this._shadowRoot.querySelector('.toggle-group');
-        if (groupElement) {
-          groupElement.appendChild(button);
-        }
-      });
-    }
+      if (groupElement) {
+        groupElement.appendChild(button);
+      }
+    });
   }
 }
 

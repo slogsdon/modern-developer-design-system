@@ -107,7 +107,6 @@ export class NavigationMenu extends BaseComponent {
   private renderMenuItem(item: NavigationMenuItem, path: string, level: number = 0): string {
     const hasChildren = item.children && item.children.length > 0;
     const isOpen = this._openMenus.has(path);
-    const theme = colors[this._theme];
 
     if (hasChildren) {
       return `

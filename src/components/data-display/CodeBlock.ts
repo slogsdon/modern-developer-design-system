@@ -122,7 +122,7 @@ export class CodeBlock extends BaseComponent {
         .filename-bar {
           background: ${theme.background.elevated};
           padding: ${spacing[3]} ${spacing[4]};
-          border-bottom: 1px solid ${theme.border.subtle};
+          border: 1px solid ${theme.border.subtle};
         }
 
         .filename {

@@ -8,7 +8,7 @@
  */
 
 import { BaseComponent } from '../../base';
-import { colors, typography, spacing } from '../../tokens';
+import { typography } from '../../tokens';
 
 export class Form extends BaseComponent {
   private _disabled: boolean = false;
@@ -156,8 +156,6 @@ export class Form extends BaseComponent {
   }
 
   protected render(): void {
-    const theme = colors[this._theme];
-
     this._shadowRoot.innerHTML = `
       <style>
         :host {

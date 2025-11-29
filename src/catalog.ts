@@ -1,3 +1,4 @@
+/* eslint-disable no-useless-escape */
 export interface ComponentCatalogItem {
   title: string;
   description: string;
@@ -412,7 +413,7 @@ await client.deploy();
       tooltip: {
         title: 'Tooltip',
         description: 'Hover/focus hints with placements.',
-        usage: `<dev-tooltip theme="light" text="Copy to clipboard">
+        usage: `<dev-tooltip theme="light" text="Copy to clipboard" placement="right">
   <dev-button slot="trigger" theme="light" variant="secondary" size="sm">Hover me</dev-button>
 </dev-tooltip>`.trim(),
       },
@@ -441,7 +442,7 @@ await client.deploy();
         description: 'Rich content card that appears on hover.',
         usage: `<div style="display:flex; gap: 0.5rem; align-items: center;">
   <span id="hoverTrigger" style="text-decoration:underline; cursor:pointer;">@username</span>
-  <dev-hover-card id="userCard" theme="light" placement="top">
+  <dev-hover-card id="userCard" theme="light" placement="right">
     <div slot="title" style="font-weight:600; margin-bottom:0.5rem;">User Profile</div>
     <p style="margin:0; font-size:0.9rem; color:#6f6658;">Full-stack developer with 5 years of experience building web applications.</p>
   </dev-hover-card>
@@ -585,7 +586,7 @@ const greet = (name: string) => {
         title: 'Carousel',
         description: 'Content slider with navigation and auto-play.',
         usage: `<div style="max-width: 600px;">
-  <dev-carousel theme="light" show-indicators show-controls>
+  <dev-carousel theme="light" show-indicators show-controls loop>
     <div style="width:100%; height:300px; background: linear-gradient(135deg, #2e7d6e 0%, #276a5e 100%); display:flex; align-items:center; justify-content:center; color:white; font-size:2rem; font-weight:600;">
       Slide 1
     </div>

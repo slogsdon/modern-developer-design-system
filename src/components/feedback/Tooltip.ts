@@ -10,6 +10,10 @@ export class Tooltip extends BaseComponent {
   private _placement: TooltipPlacement = 'top';
   private _open: boolean = false;
   private _id: string = `tooltip-${Math.random().toString(36).slice(2)}`;
+  private _triggerElements: HTMLElement[] = [];
+  private showTooltip = () => this.setOpenState(true);
+  private hideTooltip = () => this.setOpenState(false);
+  private handleResize = () => this.positionTooltip();
 
   static get observedAttributes(): string[] {
     return [...super.observedAttributes, 'text', 'placement', 'open'];
@@ -28,48 +32,23 @@ export class Tooltip extends BaseComponent {
         break;
       case 'open':
         this._open = newValue !== null;
-        this.render();
+        this.updateTooltipState();
         break;
     }
   }
 
   connectedCallback() {
     super.connectedCallback();
-    this.render();
+    window.addEventListener('resize', this.handleResize);
+  }
+
+  disconnectedCallback() {
+    this.detachTriggerEvents();
+    window.removeEventListener('resize', this.handleResize);
   }
 
   protected render(): void {
     const theme = colors[this._theme];
-    const placements: Record<TooltipPlacement, string> = {
-      top: 'translate(-50%, -8px)',
-      bottom: 'translate(-50%, 8px)',
-      left: 'translate(calc(-100% - 8px), -50%)',
-      right: 'translate(calc(100% + 8px), -50%)',
-    };
-
-    const positionStyles: Record<TooltipPlacement, string> = {
-      top: `
-        bottom: calc(100% + ${spacing[2]});
-        left: 50%;
-        transform: ${placements.top};
-      `,
-      bottom: `
-        top: calc(100% + ${spacing[2]});
-        left: 50%;
-        transform: ${placements.bottom};
-      `,
-      left: `
-        right: calc(100% + ${spacing[2]});
-        top: 50%;
-        transform: ${placements.left};
-      `,
-      right: `
-        left: calc(100% + ${spacing[2]});
-        top: 50%;
-        transform: ${placements.right};
-      `,
-    };
-
     // Re-render to apply placement, text, and theme tokens to the tooltip UI.
     this._shadowRoot.innerHTML = `
       <style>
@@ -84,7 +63,9 @@ export class Tooltip extends BaseComponent {
         }
 
         .tooltip {
-          position: absolute;
+          position: fixed;
+          inset: 0 auto auto 0;
+          transform: translate(-9999px, -9999px);
           padding: ${spacing[2]} ${spacing[3]};
           background: ${theme.background.code};
           color: ${theme.text.inverse};
@@ -94,25 +75,29 @@ export class Tooltip extends BaseComponent {
           line-height: ${typography.lineHeights.normal};
           white-space: nowrap;
           pointer-events: none;
-          opacity: ${this._open ? '1' : '0'};
+          opacity: 0;
           transform-origin: 50% 50%;
-          transform: ${this._open ? 'translate(0,0)' : 'translate(0,4px)'};
+          transform: var(--tooltip-transform) translateY(4px);
           transition: opacity 0.15s ease, transform 0.15s ease;
           border: 1px solid ${theme.border.subtle};
           box-shadow: ${shadows.sm};
           z-index: 10;
-          ${positionStyles[this._placement]}
+        }
+
+        .tooltip.open {
+          opacity: 1;
         }
       </style>
       <span class="trigger" part="trigger">
         <slot name="trigger"></slot>
       </span>
-      <div class="tooltip" role="tooltip" id="${this._id}">
+      <div class="tooltip${this._open ? ' open' : ''}" role="tooltip" id="${this._id}" aria-hidden="${this._open ? 'false' : 'true'}">
         ${this._text ? escapeHtml(this._text) : '<slot></slot>'}
       </div>
     `;
 
     this.attachEvents();
+    this.updateTooltipState();
   }
 
   // Wire trigger slot elements for hover/focus show/hide and aria-describedby linkage.
@@ -120,34 +105,100 @@ export class Tooltip extends BaseComponent {
     const triggerSlot = this._shadowRoot.querySelector(
       'slot[name="trigger"]'
     ) as HTMLSlotElement | null;
-    const tooltip = this._shadowRoot.querySelector('.tooltip') as
-      | HTMLElement
-      | null;
-
-    const show = () => {
-      this._open = true;
-      if (tooltip) tooltip.style.opacity = '1';
-    };
-    const hide = () => {
-      this._open = false;
-      if (tooltip) tooltip.style.opacity = '0';
-    };
-
     const assignAria = () => {
+      this.detachTriggerEvents();
       const assigned = triggerSlot?.assignedElements({ flatten: true }) || [];
       assigned.forEach(node => {
         if (node instanceof HTMLElement) {
           node.setAttribute('aria-describedby', this._id);
-          node.addEventListener('mouseenter', show);
-          node.addEventListener('mouseleave', hide);
-          node.addEventListener('focus', show);
-          node.addEventListener('blur', hide);
+          node.addEventListener('mouseenter', this.showTooltip);
+          node.addEventListener('mouseleave', this.hideTooltip);
+          node.addEventListener('focus', this.showTooltip);
+          node.addEventListener('blur', this.hideTooltip);
+          this._triggerElements.push(node);
         }
       });
+      this.positionTooltip();
     };
 
     assignAria();
     triggerSlot?.addEventListener('slotchange', assignAria);
+  }
+
+  private detachTriggerEvents(): void {
+    this._triggerElements.forEach(node => {
+      node.removeEventListener('mouseenter', this.showTooltip);
+      node.removeEventListener('mouseleave', this.hideTooltip);
+      node.removeEventListener('focus', this.showTooltip);
+      node.removeEventListener('blur', this.hideTooltip);
+    });
+    this._triggerElements = [];
+  }
+
+  private setOpenState(isOpen: boolean): void {
+    this._open = isOpen;
+    this.updateTooltipState();
+  }
+
+  private updateTooltipState(): void {
+    const tooltip = this._shadowRoot.querySelector('.tooltip') as
+      | HTMLElement
+      | null;
+    if (tooltip) {
+      tooltip.classList.toggle('open', this._open);
+      tooltip.setAttribute('aria-hidden', this._open ? 'false' : 'true');
+      this.positionTooltip();
+    }
+  }
+
+  private positionTooltip(): void {
+    const tooltip = this._shadowRoot.querySelector('.tooltip') as
+      | HTMLElement
+      | null;
+    if (!tooltip) return;
+
+    const trigger = this._triggerElements[0];
+    const anchor = trigger || this;
+    const hostRect = anchor.getBoundingClientRect();
+    const tooltipRect = tooltip.getBoundingClientRect();
+    const rootFont =
+      parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    const gap = (parseFloat(spacing[2]) || 0.5) * rootFont;
+    const margin = 8;
+
+    let top = 0;
+    let left = 0;
+
+    switch (this._placement) {
+      case 'top':
+        top = hostRect.top - tooltipRect.height - gap;
+        left = hostRect.left + hostRect.width / 2 - tooltipRect.width / 2;
+        break;
+      case 'bottom':
+        top = hostRect.bottom + gap;
+        left = hostRect.left + hostRect.width / 2 - tooltipRect.width / 2;
+        break;
+      case 'left':
+        top = hostRect.top + hostRect.height / 2 - tooltipRect.height / 2;
+        left = hostRect.left - tooltipRect.width - gap;
+        break;
+      case 'right':
+      default:
+        top = hostRect.top + hostRect.height / 2 - tooltipRect.height / 2;
+        left = hostRect.right + gap;
+        break;
+    }
+
+    // Clamp to viewport with a small margin to avoid off-screen positioning.
+    left = Math.max(margin, Math.min(left, window.innerWidth - tooltipRect.width - margin));
+    top = Math.max(margin, Math.min(top, window.innerHeight - tooltipRect.height - margin));
+
+    tooltip.style.left = `${left}px`;
+    tooltip.style.top = `${top}px`;
+
+    // Small translate for the fade/slide interaction.
+    const translateY = this._open ? 0 : 4;
+    tooltip.style.transform = `translate(0, ${translateY}px)`;
   }
 
 }

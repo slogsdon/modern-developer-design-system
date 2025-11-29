@@ -9,7 +9,7 @@
  */
 
 import { BaseComponent } from '../../base';
-import { colors, typography, spacing, borderRadius } from '../../tokens';
+import { colors } from '../../tokens';
 
 export class Resizable extends BaseComponent {
   private _orientation: 'horizontal' | 'vertical' = 'horizontal';

@@ -107,6 +107,7 @@ export class Avatar extends BaseComponent {
 export class AvatarGroup extends BaseComponent {
   // Maximum avatars to display before showing a "+N" counter.
   private _max: number = 4;
+  private _observer = new MutationObserver(() => this.render());
 
   static get observedAttributes(): string[] {
     return [...super.observedAttributes, 'max'];
@@ -115,17 +116,19 @@ export class AvatarGroup extends BaseComponent {
   attributeChangedCallback(name: string, oldValue: string, newValue: string) {
     super.attributeChangedCallback(name, oldValue, newValue);
     if (name === 'max') {
-      const parsed = parseInt(newValue, 10);
-      if (!Number.isNaN(parsed)) {
-        this._max = parsed;
-        this.render();
-      }
+      this._max = newValue !== null ? parseInt(newValue, 10) : 4;
+      this.render();
     }
   }
 
   connectedCallback() {
     super.connectedCallback();
+    this._observer.observe(this, { childList: true });
     this.render();
+  }
+
+  disconnectedCallback() {
+    this._observer.disconnect();
   }
 
   protected render(): void {
@@ -133,8 +136,9 @@ export class AvatarGroup extends BaseComponent {
     const avatars = Array.from(this.children).filter(
       child => child.nodeType === Node.ELEMENT_NODE
     ) as HTMLElement[];
-    const visible = avatars.slice(0, this._max);
-    const remaining = avatars.length - visible.length;
+    const maxVisible = Math.max(0, this._max);
+    const visibleCount = Math.min(maxVisible, avatars.length);
+    const remaining = Math.max(avatars.length - visibleCount, 0);
 
     // Re-render to update overlap spacing and overflow count based on children/max.
     this._shadowRoot.innerHTML = `
@@ -155,6 +159,10 @@ export class AvatarGroup extends BaseComponent {
 
         ::slotted(dev-avatar:first-of-type) {
           margin-left: 0;
+        }
+
+        ::slotted(dev-avatar:nth-child(n + ${maxVisible + 1})) {
+          display: none;
         }
 
         .count {
