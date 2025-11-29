@@ -1,4 +1,24 @@
-export const componentCatalog = {
+export interface ComponentCatalogItem {
+  title: string;
+  description: string;
+  usage: string;
+};
+
+export interface DomainComponentCatalog {
+  title: string;
+  items: { [key: string]: ComponentCatalogItem; }
+};
+
+export interface ComponentCatalog {
+  forms: DomainComponentCatalog;
+  navigation: DomainComponentCatalog;
+  feedback: DomainComponentCatalog;
+  'data-display': DomainComponentCatalog;
+  layout: DomainComponentCatalog;
+  [key: string]: DomainComponentCatalog;
+};
+
+export const componentCatalog: ComponentCatalog = {
   forms: {
     title: 'Forms',
     items: {
@@ -786,7 +806,7 @@ export const componentDomains = [
   { key: 'layout', title: 'Layout' },
 ];
 
-export const componentLookup = Object.fromEntries(
+export const componentLookup: { [key: string]: ComponentCatalogItem; } = Object.fromEntries(
   componentDomains.flatMap((domain) => Object.entries(componentCatalog[domain.key].items))
 );
 
@@ -954,7 +974,36 @@ export const baseProps = [
   },
 ];
 
-export const componentDocs = {
+export type ComponentStory = {
+  id: string;
+  label: string;
+  description?: string;
+  usage: string;
+};
+
+export type ComponentProp = {
+  name: string;
+  type: string;
+  default?: string;
+  description?: string;
+};
+
+export type ComponentSlot = {
+  name: string;
+  description: string;
+};
+
+export type ComponentDoc = {
+  stories: ComponentStory[];
+  props?: ComponentProp[];
+  slots?: ComponentSlot[];
+};
+
+export type ComponentDocs = {
+  [key: string]: ComponentDoc;
+};
+
+export const componentDocs: ComponentDocs = {
   button: {
     stories: [
       {
