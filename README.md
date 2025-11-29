@@ -52,7 +52,7 @@ Need ready-made layouts? See `patterns.md` for composition examples built from t
 
 #### Button
 
-Primary, secondary, and ghost buttons with sizes.
+Interactive buttons with three visual variants and sizes. Use primary for main actions (submit, save), secondary for supporting actions (cancel, back), and ghost for low-emphasis actions (help, dismiss). Ideal for forms, modals, toolbars, and CTAs.
 
 ```html
 <div style="display:flex; gap: 1rem; flex-wrap: wrap;">
@@ -75,7 +75,7 @@ Primary, secondary, and ghost buttons with sizes.
 
 #### Checkbox
 
-Accessible checkbox for binary selections.
+Accessible checkbox for binary yes/no selections. Perfect for settings, preferences, terms acceptance, and multi-select lists. Supports keyboard navigation and screen readers. Use for independent options where multiple selections are allowed.
 
 ```html
 <div style="display:grid; gap: 0.75rem;">
@@ -94,7 +94,7 @@ Accessible checkbox for binary selections.
 
 #### Input
 
-Text inputs with labels and help text.
+Versatile text input with built-in label, description, and error states. Supports single-line text or multiline textarea mode. Use for forms, search, user profile fields, and data entry. Includes validation states (success/error) and required field indicators.
 
 ```html
 <div style="display:grid; gap: 1rem;">
@@ -125,7 +125,7 @@ Text inputs with labels and help text.
 
 #### Number Stepper
 
-Input with increment and decrement controls.
+Numeric input with +/- buttons for precise value control. Ideal for quantities, settings with bounded ranges (threads, retry counts), or any numeric value where users need fine-grained control. Prevents invalid input and respects min/max boundaries.
 
 ```html
 <dev-number-stepper theme="light" label="Concurrency" min="1" max="32" step="1" value="6"></dev-number-stepper>
@@ -143,7 +143,7 @@ Input with increment and decrement controls.
 
 #### Radio Group
 
-Mutually exclusive choices with inline and segmented variants.
+Mutually exclusive single-choice selector. Use standard radio style for forms/surveys, or segmented variant (pill-shaped buttons) for filter controls and view switchers. Perfect for pricing tiers, time intervals, and any scenario requiring exactly one selection.
 
 ```html
 <div style="display:grid; gap: 1rem;">
@@ -171,7 +171,7 @@ Mutually exclusive choices with inline and segmented variants.
 
 #### Slider
 
-Numeric adjustment with range and step controls.
+Visual range input for selecting numeric values by dragging. Best for approximate values, settings with visual feedback (volume, brightness, retention periods), or when the relative position matters more than exact numbers. More intuitive than steppers for large ranges.
 
 ```html
 <dev-slider theme="light" label="Retention days" min="7" max="90" value="30"></dev-slider>
@@ -189,7 +189,7 @@ Numeric adjustment with range and step controls.
 
 #### Toggle
 
-Switch control for on/off states.
+On/off switch for instant state changes. Use instead of checkbox when the action takes immediate effect (like enabling a feature or switching modes). Common in settings panels, feature flags, and environment switchers. Provides clear visual feedback for binary states.
 
 ```html
 <div style="display:grid; gap: 0.75rem;">
@@ -208,7 +208,7 @@ Switch control for on/off states.
 
 #### Button Group
 
-Groups buttons with connected styling.
+Visually connects related buttons with shared borders. Perfect for alignment controls, view switchers (list/grid/gallery), or formatting toolbars. Groups logically related actions to reduce visual clutter. Supports horizontal or vertical orientation.
 
 ```html
 <div style="display:grid; gap: 1rem;">
@@ -234,7 +234,7 @@ Groups buttons with connected styling.
 
 #### Input Group
 
-Groups inputs with prefix/suffix elements like icons or text.
+Combines text inputs with prefix/suffix labels or icons. Essential for URLs (https://), currency ($ USD), units (%, GB, ms), or decorative icons (search magnifying glass). Creates clear context for input values and reduces user confusion.
 
 ```html
 <div style="display:grid; gap: 1rem;">
@@ -260,7 +260,7 @@ Groups inputs with prefix/suffix elements like icons or text.
 
 #### Toggle Group
 
-Group of toggle buttons with single or multiple selection.
+Toggle buttons supporting single or multiple selections. Use single mode for alignment/view controls (mutually exclusive). Use multiple mode for text formatting (bold + italic + underline) or filter tags. More visual than radio groups or checkboxes.
 
 ```html
 <div style="display:grid; gap: 1rem;">
@@ -289,7 +289,7 @@ Group of toggle buttons with single or multiple selection.
 
 #### Select
 
-Custom select component with keyboard navigation.
+Dropdown menu for choosing from predefined options. Use for small-to-medium lists (under 20 items) where users pick one or multiple values. Supports keyboard navigation (arrows, Enter, Esc). For searchable lists, use Combobox instead. Common in filters, settings, and forms.
 
 ```html
 <div style="display:grid; gap: 1rem; max-width: 320px;">
@@ -321,11 +321,11 @@ Custom select component with keyboard navigation.
 
 #### Combobox
 
-Searchable select with filtering.
+Searchable dropdown with live filtering. Essential for long lists (countries, timezones, libraries) where typing is faster than scrolling. Combines text input with select functionality. Use when users know what they're looking for or lists exceed 20+ items.
 
 ```html
 <div style="max-width: 320px;">
-  <dev-combobox theme="light" placeholder="Search frameworks..." value="react">
+  <dev-combobox theme="light" placeholder="Search frameworks&hellip;" value="react">
     <option value="react">React</option>
     <option value="vue">Vue</option>
     <option value="angular">Angular</option>
@@ -339,7 +339,7 @@ Searchable select with filtering.
 
 **Attributes:**
 - `theme` - `light | dark` (default: `light`) - Token palette applied inside the shadow DOM.
-- `placeholder` - `string` (default: `Search...`) - Placeholder text for the search input.
+- `placeholder` - `string` (default: `Search&hellip;`) - Placeholder text for the search input.
 - `value` - `string` (default: `""`) - Currently selected value.
 - `disabled` - `boolean` (default: `false`) - Prevents interaction with the combobox.
 - `open` - `boolean` (default: `false`) - Controls dropdown visibility.
@@ -347,9 +347,36 @@ Searchable select with filtering.
 **Slots:**
 - `<option>` - Option elements provide searchable items with label and value.
 
+#### Date Picker
+
+Visual calendar for selecting dates. Supports single dates (appointments, deadlines), multiple dates (recurring events), or date ranges (booking systems, reports). Better UX than manual text entry. Prevents invalid dates and formats consistently as ISO strings.
+
+```html
+<div style="display:grid; gap: 1rem; max-width: 340px;">
+  <dev-date-picker theme="light" label="Availability" mode="range" value='["2024-08-05","2024-08-09"]'></dev-date-picker>
+  <dev-date-picker theme="light" placeholder="Pick a launch date"></dev-date-picker>
+</div>
+<script type="module">
+  document.querySelector('dev-date-picker')?.addEventListener('date-change', (e) => {
+    console.log('Date changed', e.detail);
+  });
+</script>
+```
+
+**Attributes:**
+- `theme` - `light | dark` (default: `light`) - Token palette applied inside the shadow DOM.
+- `mode` - `single | multiple | range` (default: `single`) - Selection behavior.
+- `value` - `string | JSON` (default: `""`) - ISO string for single, JSON array for multiple/range.
+- `placeholder` - `string` (default: `Select date`) - Text when no value is selected.
+- `label` - `string` (default: `""`) - Optional top label.
+- `disabled` - `boolean` (default: `false`) - Prevents toggling the calendar and input focus.
+
+**Slots:**
+- `default` - Not used; controlled via attributes.
+
 #### Input OTP
 
-Multi-slot input for one-time passwords.
+Specialized input for one-time passwords and verification codes. Auto-advances between character slots for seamless entry. Perfect for 2FA flows, SMS verification, or security codes. Handles paste events intelligently and provides clear visual feedback per digit.
 
 ```html
 <div style="display:grid; gap: 1rem;">
@@ -370,7 +397,7 @@ Multi-slot input for one-time passwords.
 
 #### Form
 
-Form wrapper with validation and state management.
+Container for managing form state, validation, and submissions. Automatically collects values from named inputs and dispatches form-submit events with structured data. Handles reset/submit buttons. Use for login, signup, settings, or any multi-field data entry.
 
 ```html
 <dev-form id="demoForm" theme="light">
@@ -396,7 +423,7 @@ Form wrapper with validation and state management.
 
 #### Breadcrumbs
 
-Hierarchical navigation for deep pages.
+Shows hierarchical page location for easy navigation. Essential for deep page structures (docs, admin panels, e-commerce categories). Helps users understand where they are and provides quick back-navigation. Uses aria-current for accessibility.
 
 ```html
 <dev-breadcrumbs theme="light">
@@ -415,7 +442,7 @@ Hierarchical navigation for deep pages.
 
 #### Pagination
 
-Simple pager for tabular or list results.
+Navigate through multi-page datasets. Use for tables, search results, or any list exceeding 10-50 items. Shows current page, total pages, and prev/next controls. Dispatches page-change events for easy integration with data fetching.
 
 ```html
 <dev-pagination theme="light" page="3" total-pages="9"></dev-pagination>
@@ -431,7 +458,7 @@ Simple pager for tabular or list results.
 
 #### Steps
 
-Process indicator for onboarding or wizards.
+Visual progress tracker for multi-step processes. Perfect for onboarding flows, checkout funnels, setup wizards, or form wizards. Shows completed/current/upcoming steps clearly. Helps users understand progress and reduces abandonment.
 
 ```html
 <dev-steps
@@ -452,7 +479,7 @@ Process indicator for onboarding or wizards.
 
 #### Tabs
 
-Organize content without leaving the page.
+Switch between related content panels without page reload. Use for dashboards (Overview/Analytics/Settings), product pages (Details/Reviews/Specs), or documentation (Guide/API/Examples). Keeps context while reducing scroll and clutter.
 
 ```html
 <dev-tabs theme="light">
@@ -482,7 +509,7 @@ await client.deploy();
 
 #### Toolbar
 
-Top bar with title and action slots.
+Page or section header with title and action buttons. Common in admin interfaces, detail pages, and modals. Provides consistent header pattern with clear hierarchy: title on left, actions on right. Supports optional eyebrow text for context.
 
 ```html
 <dev-toolbar theme="light">
@@ -504,7 +531,7 @@ Top bar with title and action slots.
 
 #### Menubar
 
-Horizontal application menu with dropdown submenus.
+Desktop-style horizontal menu bar with nested dropdowns and keyboard shortcuts. Use for app navigation (File/Edit/View), developer tools, or content editors. Provides familiar desktop UX with full keyboard support (arrows, Enter, Esc).
 
 ```html
 <div>
@@ -522,7 +549,7 @@ Horizontal application menu with dropdown submenus.
             { label: 'Open File', shortcut: 'Cmd+O' },
             { separator: true },
             { label: 'Save', shortcut: 'Cmd+S' },
-            { label: 'Save As...', shortcut: 'Cmd+Shift+S' },
+            { label: 'Save As&hellip;', shortcut: 'Cmd+Shift+S' },
           ],
         },
         {
@@ -552,7 +579,7 @@ Horizontal application menu with dropdown submenus.
 
 #### Navigation Menu
 
-Complex navigation menu with multi-level dropdowns.
+Multi-level navigation with nested dropdown menus. Perfect for marketing sites, e-commerce (category hierarchies), or knowledge bases. Supports unlimited nesting depth. More web-native than Menubar, less desktop-focused.
 
 ```html
 <div>
@@ -591,7 +618,7 @@ Complex navigation menu with multi-level dropdowns.
 
 #### Alert
 
-Status messaging with optional heading and dismiss.
+Inline status messages for contextual feedback. Use info for tips, success for confirmations, warning for cautions, danger for errors. Place near related content (forms, sections). Supports dismissal for non-critical messages. More subtle than modals.
 
 ```html
 <div style="display:grid; gap: 1rem;">
@@ -612,7 +639,7 @@ Status messaging with optional heading and dismiss.
 
 #### Callout
 
-Wide announcement surface distinct from alerts.
+Prominent announcement banner for page-level messaging. Use for feature announcements, breaking changes, or important notices that apply to the entire page/section. More prominent than Alert but less intrusive than Modal. Great for changelogs.
 
 ```html
 <dev-callout theme="light" tone="info" title="Preview tier launched">
@@ -630,7 +657,7 @@ Wide announcement surface distinct from alerts.
 
 #### Modal
 
-Dialog with ESC/overlay close, sizes, and focus trap.
+Centered overlay dialog requiring user action before dismissal. Use for confirmations (delete account), forms (create resource), or critical decisions. Blocks page interaction until closed. Includes focus trap for accessibility. Choose Sheet for less critical content.
 
 ```html
 <dev-modal theme="light" title="Create API key" open size="md">
@@ -658,7 +685,7 @@ Dialog with ESC/overlay close, sizes, and focus trap.
 
 #### Progress
 
-Linear progress bars for background tasks.
+Linear progress indicator for determinate tasks. Shows completion percentage for uploads, downloads, builds, or multi-step processes. Use when you know total duration/steps. For indeterminate loading, use Spinner instead.
 
 ```html
 <div style="display:grid; gap: 1rem;">
@@ -679,7 +706,7 @@ Linear progress bars for background tasks.
 
 #### Skeleton
 
-Placeholder loading blocks for content.
+Placeholder blocks mimicking content structure during load. Better UX than blank space or spinners for content-heavy pages. Shows approximate layout before data arrives. Use for cards, lists, profiles, or text blocks.
 
 ```html
 <div style="display:grid; gap: 0.75rem; max-width: 420px;">
@@ -700,12 +727,12 @@ Placeholder loading blocks for content.
 
 #### Spinner
 
-Animated spinner for inline async tasks.
+Indeterminate loading indicator for unknown durations. Use inline with text (saving changes&hellip;) or centered in loading states. Smaller footprint than Progress for quick operations. Signals activity without specific progress.
 
 ```html
 <div style="display:flex; align-items:center; gap: 0.75rem;">
   <dev-spinner theme="light"></dev-spinner>
-  <span style="color:#6f6658;">Fetching data...</span>
+  <span style="color:#6f6658;">Fetching data&hellip;</span>
 </div>
 ```
 
@@ -718,7 +745,7 @@ Animated spinner for inline async tasks.
 
 #### Toast Stack
 
-Queued notifications with auto-dismiss.
+Non-blocking notifications that auto-dismiss. Perfect for confirmations (saved, copied, sent), errors (network timeout), or background task updates. Stacks multiple toasts and queues them intelligently. Doesn't interrupt workflow like modals.
 
 ```html
 <dev-toast-stack id="toastStack" theme="light"></dev-toast-stack>
@@ -745,7 +772,7 @@ Queued notifications with auto-dismiss.
 
 #### Tooltip
 
-Hover/focus hints with placements.
+Contextual hints shown on hover or focus. Use for icon buttons (what does this do?), truncated text, or supplementary info. Keep text brief (under 10 words). Accessible via keyboard. Don't hide critical info in tooltips.
 
 ```html
 <dev-tooltip theme="light" text="Copy to clipboard" placement="right">
@@ -765,7 +792,7 @@ Hover/focus hints with placements.
 
 #### Popover
 
-Floating content anchored to a trigger element.
+Rich content overlay anchored to trigger element. Use for menus, option pickers, or content that needs more space than tooltips. Click-triggered (vs tooltip's hover). Great for filter panels, color pickers, or inline forms.
 
 ```html
 <div style="display:flex; gap: 1rem; flex-wrap: wrap;">
@@ -797,7 +824,7 @@ Floating content anchored to a trigger element.
 
 #### Hover Card
 
-Rich content card that appears on hover.
+Preview card triggered by hover (with delay). Perfect for user profiles (@mentions), link previews, or item details in lists. Provides rich context without navigation. More patient than tooltips (waits before showing).
 
 ```html
 <div style="display:flex; gap: 0.5rem; align-items: center;">
@@ -831,7 +858,7 @@ Rich content card that appears on hover.
 
 #### Sheet
 
-Side or bottom sheet overlay for additional content.
+Slide-in panel from screen edges (right/left/top/bottom). Use for detail views, filters, shopping carts, or settings. Less blocking than Modal, more spacious than Popover. Mobile-friendly (especially bottom sheets). Keeps main content visible.
 
 ```html
 <div style="display:flex; gap: 0.75rem; flex-wrap: wrap;">
@@ -846,11 +873,13 @@ Side or bottom sheet overlay for additional content.
   </dev-sheet>
 </div>
 <script type="module">
-  document.getElementById('sheetBtn1')?.addEventListener('click', () => {
-    document.getElementById('sheet1').open = true;
-  });
-  document.getElementById('sheetBtn2')?.addEventListener('click', () => {
-    document.getElementById('sheet2').open = true;
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('sheetBtn1')?.addEventListener('click', () => {
+      document.getElementById('sheet1').open = true;
+    });
+    document.getElementById('sheetBtn2')?.addEventListener('click', () => {
+      document.getElementById('sheet2').open = true;
+    });
   });
 </script>
 ```
@@ -868,7 +897,7 @@ Side or bottom sheet overlay for additional content.
 
 #### Accordion
 
-Collapsible sections for FAQs and dense docs.
+Collapsible content sections to save vertical space. Perfect for FAQs, documentation, settings groups, or anywhere dense information needs progressive disclosure. Supports single or multiple open panels. Improves scanability and reduces overwhelming UI.
 
 ```html
 <dev-accordion theme="light" multiple>
@@ -888,7 +917,7 @@ Collapsible sections for FAQs and dense docs.
 
 #### Avatar
 
-User identity with image or initials.
+Visual user representation showing profile image or initials fallback. Use in headers, comments, team lists, or anywhere user identity matters. Automatically generates colored backgrounds based on name. Supports multiple sizes for different contexts.
 
 ```html
 <div style="display:flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
@@ -909,7 +938,7 @@ User identity with image or initials.
 
 #### Avatar Group
 
-Stacked avatars with overflow counter.
+Compact display of multiple users with overflow handling. Shows team members, collaborators, or participants without taking excessive space. Displays count when exceeding max ("+2 more"). Perfect for project cards, document collaborators, or event attendees.
 
 ```html
 <dev-avatar-group theme="light" max="3">
@@ -929,7 +958,7 @@ Stacked avatars with overflow counter.
 
 #### Badge
 
-Inline status chips for quick context.
+Small status indicator for metadata and states. Use for labels (Beta, New, Pro), statuses (Active, Pending, Failed), or categories. Color-coded variants provide instant visual meaning. Compact enough for inline use within text or table cells.
 
 ```html
 <div style="display:flex; gap: 0.5rem; flex-wrap: wrap;">
@@ -950,7 +979,7 @@ Inline status chips for quick context.
 
 #### Card
 
-Container with header and footer slots.
+Flexible content container with optional header and footer. Universal building block for dashboards, product grids, blog posts, or any grouped content. Supports elevation levels for depth. Provides consistent padding and visual boundaries.
 
 ```html
 <dev-card theme="light">
@@ -972,7 +1001,7 @@ Container with header and footer slots.
 
 #### Code Block
 
-IDE-style code blocks with filename and language.
+Syntax-highlighted code display with optional filename and line numbers. Essential for documentation, tutorials, API references, or blogs. Provides professional code presentation with language detection. Includes copy-to-clipboard functionality.
 
 ```html
 <dev-code-block theme="light" language="typescript" filename="example.ts">
@@ -993,7 +1022,7 @@ const greet = (name: string) => {
 
 #### Empty State
 
-Gentle zero-data state with icon and actions.
+Friendly placeholder for empty lists, searches, or sections. Guides users to first action instead of showing blank space. Reduces confusion and abandonment. Include clear CTAs to help users get started. Better UX than "No results found".
 
 ```html
 <dev-empty-state theme="light" title="No monitors yet" description="Create your first check to keep uptime in sight." icon="⏱">
@@ -1013,7 +1042,7 @@ Gentle zero-data state with icon and actions.
 
 #### Table
 
-Lightweight table with sorting and empty/loading states.
+Simple data table with optional sorting. Use for small-to-medium datasets (under 100 rows) with basic display needs. Handles empty and loading states gracefully. For advanced features (filtering, pagination), use DataTable instead.
 
 ```html
 <dev-table
@@ -1035,7 +1064,7 @@ Lightweight table with sorting and empty/loading states.
 
 #### Tag
 
-Filterable/dismissible chips for metadata.
+Interactive labels for categories, filters, or selections. Use solid variant for static labels (keywords, topics). Enable filter mode for toggleable filters (search refinement). Add dismissible for removable selections (applied filters, email chips).
 
 ```html
 <div style="display:flex; gap: 0.5rem; flex-wrap: wrap;">
@@ -1057,7 +1086,7 @@ Filterable/dismissible chips for metadata.
 
 #### Aspect Ratio
 
-Maintains consistent aspect ratio for content.
+Forces content to maintain specific width:height ratio. Essential for responsive images, video embeds, or placeholder content that must preserve proportions. Prevents layout shift during load. Common ratios: 16:9 (video), 4:3 (photos), 1:1 (avatars).
 
 ```html
 <div style="display:grid; gap: 1rem; max-width: 600px;">
@@ -1083,7 +1112,7 @@ Maintains consistent aspect ratio for content.
 
 #### Carousel
 
-Content slider with navigation and auto-play.
+Horizontal content slider with navigation controls and indicators. Use for image galleries, testimonials, feature showcases, or product views. Supports auto-play, looping, and swipe gestures. Caution: can reduce accessibility and engagement if overused.
 
 ```html
 <div style="max-width: 600px;">
@@ -1097,15 +1126,92 @@ Content slider with navigation and auto-play.
     <div style="width:100%; height:300px; background: linear-gradient(135deg, #084CCF 0%, #0639a1 100%); display:flex; align-items:center; justify-content:center; color:white; font-size:2rem; font-weight:600;">
       Slide 3
     </div>
-  </dev-carousel>
+      </dev-carousel>
 </div>
 ```
+
+#### Calendar
+
+Standalone month grid for date selection without input field. Use when building custom date pickers or scheduling interfaces. Supports same modes as DatePicker (single/multiple/range). More flexible than DatePicker but requires custom UI integration.
+
+```html
+<div style="max-width: 420px;">
+  <dev-calendar theme="light" mode="range" month="2024-08" selected='["2024-08-05","2024-08-08"]'></dev-calendar>
+</div>
+<script type="module">
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelector('dev-calendar')?.addEventListener('date-select', (e) => {
+      console.log('Selected', e.detail);
+    });
+  });
+</script>
+```
+
+**Attributes:**
+- `theme` - `light | dark` (default: `light`) - Token palette applied inside the shadow DOM.
+- `mode` - `single | multiple | range` (default: `single`) - Selection behavior.
+- `selected` - `string | JSON` (default: `""`) - ISO date string (single) or JSON array for multiple/range.
+- `month` - `string` (default: `current month`) - Month anchor as YYYY-MM.
+
+**Slots:**
+- `default` - Not used; driven by attributes.
+
+#### Chart
+
+Simple SVG charts for basic data visualization. Use for dashboards, reports, or analytics views. Supports line (trends), bar (comparisons), and area (volumes) types. Lightweight alternative to heavy charting libraries for simple use cases.
+
+```html
+<dev-chart
+  theme="light"
+  type="area"
+  data='[{"label":"Mon","value":12},{"label":"Tue","value":18},{"label":"Wed","value":9},{"label":"Thu","value":22},{"label":"Fri","value":16}]'>
+</dev-chart>
+```
+
+**Attributes:**
+- `theme` - `light | dark` (default: `light`) - Token palette applied inside the shadow DOM.
+- `type` - `line | bar | area` (default: `line`) - Chart visualization style.
+- `data` - `JSON` (default: `[]`) - Array of { label, value } or number list.
+
+**Slots:**
+- `default` - Not used; data-driven via attributes.
+
+#### Data Table
+
+Full-featured table with built-in filtering, sorting, and pagination. Use for large datasets (100+ rows), admin panels, or data-heavy applications. More powerful than Table component. Handles performance and UX concerns for big data automatically.
+
+```html
+<dev-data-table
+  theme="light"
+  page-size="5"
+  columns='[{"key":"service","label":"Service","sortable":true},{"key":"region","label":"Region"},{"key":"status","label":"Status","sortable":true}]'
+  rows='[
+    {"service":"api.gateway","region":"us-east","status":"healthy"},
+    {"service":"billing","region":"us-east","status":"degraded"},
+    {"service":"auth","region":"eu-west","status":"healthy"},
+    {"service":"jobs","region":"us-west","status":"healthy"},
+    {"service":"metrics","region":"eu-west","status":"maintenance"},
+    {"service":"docs","region":"us-east","status":"healthy"}
+  ]'>
+</dev-data-table>
+```
+
+**Attributes:**
+- `theme` - `light | dark` (default: `light`) - Token palette applied inside the shadow DOM.
+- `columns` - `JSON` (default: `[]`) - Column definitions with label/sortable.
+- `rows` - `JSON` (default: `[]`) - Row objects keyed by column keys.
+- `page-size` - `number` (default: `5`) - Rows per page for pagination.
+- `loading` - `boolean` (default: `false`) - Show loading placeholder row.
+- `empty-text` - `string` (default: `No results found`) - Empty state copy.
+
+**Slots:**
+- `default` - Not used; data-driven via attributes.
 
 ### Layout
 
 #### Card Layout
 
-Responsive grid of cards with consistent gaps.
+Auto-responsive grid for card collections. Automatically adjusts columns based on viewport width. Use for blog previews, product grids, feature showcases, or any card-based content. Optional masonry mode for Pinterest-style layouts with varying heights.
 
 ```html
 <dev-card-layout theme="light">
@@ -1126,7 +1232,7 @@ Responsive grid of cards with consistent gaps.
 
 #### Cluster
 
-Inline cluster with consistent gap and wrap.
+Horizontal layout that wraps inline elements with consistent spacing. Perfect for button groups, tags, filters, or badges that should flow naturally. Automatically wraps to multiple rows when space is constrained. Simpler than Grid for linear content.
 
 ```html
 <dev-cluster theme="light" gap="0.75rem">
@@ -1147,7 +1253,7 @@ Inline cluster with consistent gap and wrap.
 
 #### Grid
 
-Auto-fit grid with min column width and gap.
+Responsive CSS grid that auto-fills columns based on minimum width. More flexible than CardLayout with customizable column behavior. Use for dashboard tiles, feature grids, or any equal-width content. Automatically adapts column count to available space.
 
 ```html
 <dev-grid theme="light" gap="1rem" min="180px">
@@ -1169,7 +1275,7 @@ Auto-fit grid with min column width and gap.
 
 #### Page Section
 
-Outer wrapper with consistent padding and max width.
+Full-width section with centered content container. Provides consistent max-width and padding for marketing pages, documentation, or content sites. Creates visual rhythm and prevents line-length issues. Standard building block for multi-section pages.
 
 ```html
 <dev-page-section theme="light">
@@ -1188,7 +1294,7 @@ Outer wrapper with consistent padding and max width.
 
 #### Sidebar
 
-Two-column shell with collapsible nav.
+Application layout with persistent side navigation and main content area. Essential for dashboards, admin panels, documentation sites, or settings pages. Supports collapse/expand for mobile. Maintains scroll positions independently for nav and content.
 
 ```html
 <dev-sidebar theme="light">
@@ -1210,7 +1316,7 @@ Two-column shell with collapsible nav.
 
 #### Spacer
 
-Responsive spacer to add breathing room.
+Empty vertical space component for precise spacing control. Use when layout components (Stack, Grid) don't provide enough control. Helpful for one-off spacing adjustments or maintaining design system spacing between disparate components.
 
 ```html
 <div>
@@ -1229,7 +1335,7 @@ Responsive spacer to add breathing room.
 
 #### Split
 
-Two-column split layout with adjustable ratio.
+Two-column layout with customizable width ratio. Perfect for content+sidebar, image+text, or form+preview layouts. Ratio is adjustable (1fr 1fr for equal, 2fr 1fr for 2:1, etc). Stacks vertically on mobile for responsive behavior.
 
 ```html
 <dev-split theme="light" ratio="2fr 1fr">
@@ -1248,7 +1354,7 @@ Two-column split layout with adjustable ratio.
 
 #### Stack
 
-Vertical stacking with gap and align controls.
+Vertical layout with consistent spacing between children. Most common layout primitive for forms, card content, or any vertically stacked elements. Controls gap and horizontal alignment. Preferred over manual margins for maintainable spacing.
 
 ```html
 <dev-stack theme="light" gap="1rem" align="start">
@@ -1268,7 +1374,7 @@ Vertical stacking with gap and align controls.
 
 #### Sticky Footer
 
-Persistent footer bar for inline help or actions.
+Fixed bottom bar that remains visible while scrolling. Use for persistent CTAs (chat support, cookie consent), form actions, or mobile navigation. Ensures important actions are always accessible. Consider impact on mobile viewports.
 
 ```html
 <dev-sticky-footer theme="light">
@@ -1289,7 +1395,7 @@ Persistent footer bar for inline help or actions.
 
 #### Scroll Area
 
-Scrollable container with custom-styled scrollbars.
+Container with styled scrollbars and max-height/width constraints. Use for logs, code output, chat histories, or any content that may overflow. Provides consistent cross-browser scrollbar styling. Prevents layout breaking from oversized content.
 
 ```html
 <div style="max-width: 500px;">
@@ -1316,12 +1422,12 @@ Scrollable container with custom-styled scrollbars.
 
 #### Command
 
-Command palette for keyboard-driven navigation (Cmd/Ctrl+K).
+Keyboard-first command palette (Cmd/Ctrl+K) for power users. Inspired by VS Code, Slack, Linear. Enables fast navigation and actions without mouse. Perfect for developer tools, productivity apps, or complex dashboards. Supports fuzzy search and keyboard shortcuts.
 
 ```html
 <div>
   <dev-button id="cmdBtn" theme="light" variant="secondary" size="sm">Open Command Palette</dev-button>
-  <dev-command id="cmdPalette" theme="light" placeholder="Type a command...">
+  <dev-command id="cmdPalette" theme="light" placeholder="Type a command&hellip;">
     <div data-command-item data-id="new" data-label="Create new file" data-icon="📄" data-group="File" data-shortcut="Cmd+N"></div>
     <div data-command-item data-id="save" data-label="Save file" data-icon="💾" data-group="File" data-shortcut="Cmd+S"></div>
     <div data-command-item data-id="search" data-label="Search files" data-icon="🔍" data-group="Edit" data-shortcut="Cmd+P"></div>
@@ -1340,14 +1446,14 @@ Command palette for keyboard-driven navigation (Cmd/Ctrl+K).
 **Attributes:**
 - `theme` - `light | dark` (default: `light`) - Token palette applied inside the shadow DOM.
 - `open` - `boolean` (default: `false`) - Controls visibility of the command palette.
-- `placeholder` - `string` (default: `Type a command...`) - Placeholder text for the search input.
+- `placeholder` - `string` (default: `Type a command&hellip;`) - Placeholder text for the search input.
 
 **Slots:**
 - `<div data-command-item>` - Command items with data attributes (id, label, icon, group, shortcut).
 
 #### Context Menu
 
-Right-click menu with customizable items.
+Right-click contextual actions menu. Provides native-feeling interactions for file managers, kanban boards, or content editors. Shows relevant actions based on selected item. Includes keyboard shortcuts display for discoverability.
 
 ```html
 <div>
@@ -1383,7 +1489,7 @@ Right-click menu with customizable items.
 
 #### Resizable
 
-Resizable panel with drag handle.
+Draggable split pane with user-adjustable sizing. Essential for code editors, file browsers, or any interface where users want control over panel widths. Persists sizes to localStorage. Respects min/max constraints. Horizontal or vertical orientation.
 
 ```html
 <div style="height: 400px; border: 1px solid #ddd; border-radius: 0.5rem; overflow: hidden;">
@@ -1402,7 +1508,7 @@ Resizable panel with drag handle.
 
 #### Item
 
-Generic list/menu item component.
+Flexible list item with icon, label, description, and trailing content. Building block for settings lists, preference panels, or feature toggles. Supports selected and disabled states. Use for structured lists with consistent formatting.
 
 ```html
 <div style="display:grid; gap: 0.5rem; max-width: 400px;">
