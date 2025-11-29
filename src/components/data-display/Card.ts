@@ -6,8 +6,14 @@
 
 import { BaseComponent } from '../../base';
 import { colors, spacing, borderRadius } from '../../tokens';
+import type { BaseComponentProps } from '../props';
 
 export type CardElevation = 'none' | 'sm' | 'md' | 'lg';
+
+export interface CardProps extends BaseComponentProps {
+  elevation?: CardElevation | string;
+  padding?: string | keyof typeof spacing;
+}
 
 export class Card extends BaseComponent {
   // Visual depth and padding scale for the container.

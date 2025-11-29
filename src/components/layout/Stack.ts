@@ -1,5 +1,11 @@
 import { BaseComponent } from '../../base';
 import { spacing } from '../../tokens';
+import type { BaseComponentProps } from '../props';
+
+export interface StackProps extends BaseComponentProps {
+  gap?: string;
+  align?: 'start' | 'center' | 'end' | 'stretch' | string;
+}
 
 export class Stack extends BaseComponent {
   // Gap and alignment controls for the grid-based stack.

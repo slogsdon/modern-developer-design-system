@@ -10,6 +10,15 @@
 
 import { BaseComponent } from '../../base';
 import { colors } from '../../tokens';
+import type { BaseComponentProps, Booleanish, Numberish } from '../props';
+
+export interface ResizableProps extends BaseComponentProps {
+  size?: Numberish;
+  'min-size'?: Numberish;
+  'max-size'?: Numberish;
+  orientation?: 'horizontal' | 'vertical';
+  resizable?: Booleanish;
+}
 
 export class Resizable extends BaseComponent {
   private _orientation: 'horizontal' | 'vertical' = 'horizontal';

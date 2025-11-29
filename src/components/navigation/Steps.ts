@@ -1,12 +1,19 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import { escapeHtml } from '../../utils';
+import type { BaseComponentProps, Numberish } from '../props';
 
 type StepItem = {
   label: string;
   description?: string;
   state?: 'complete' | 'current' | 'upcoming';
 };
+
+export interface StepsProps extends BaseComponentProps {
+  current?: Numberish;
+  steps?: string;
+  orientation?: 'horizontal' | 'vertical';
+}
 
 export class Steps extends BaseComponent {
   // Steps source (JSON or child nodes), current index, and orientation flag.

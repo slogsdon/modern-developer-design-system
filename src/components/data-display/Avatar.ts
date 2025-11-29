@@ -1,8 +1,19 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
 import { escapeHtml } from '../../utils';
+import type { BaseComponentProps, Numberish } from '../props';
 
 type AvatarSize = 'sm' | 'md' | 'lg';
+
+export interface AvatarProps extends BaseComponentProps {
+  name?: string;
+  src?: string;
+  size?: AvatarSize;
+}
+
+export interface AvatarGroupProps extends BaseComponentProps {
+  max?: Numberish;
+}
 
 export class Avatar extends BaseComponent {
   // Source image, fallback name for initials/aria, and size token.

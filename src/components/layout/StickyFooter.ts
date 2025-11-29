@@ -1,5 +1,10 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, shadows } from '../../tokens';
+import type { BaseComponentProps, Booleanish } from '../props';
+
+export interface StickyFooterProps extends BaseComponentProps {
+  shadow?: Booleanish;
+}
 
 export class StickyFooter extends BaseComponent {
   connectedCallback() {

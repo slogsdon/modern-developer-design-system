@@ -8,9 +8,17 @@
 
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
+import type { BaseComponentProps, Booleanish } from '../props';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost';
 export type ButtonSize = 'sm' | 'md' | 'lg';
+
+export interface ButtonProps extends BaseComponentProps {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  type?: 'button' | 'submit' | 'reset';
+  disabled?: Booleanish;
+}
 
 export class Button extends BaseComponent {
   // Visual variant and size defaults; synced to attributes for styling decisions.

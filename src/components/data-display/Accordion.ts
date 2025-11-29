@@ -1,6 +1,7 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import { escapeHtml } from '../../utils';
+import type { BaseComponentProps, Booleanish } from '../props';
 
 type AccordionItem = {
   label: string;
@@ -8,6 +9,11 @@ type AccordionItem = {
   triggerId: string;
   panelId: string;
 };
+
+export interface AccordionProps extends BaseComponentProps {
+  multiple?: Booleanish;
+  'open-indexes'?: string;
+}
 
 export class Accordion extends BaseComponent {
   // Controls whether multiple sections can be open and which indexes are expanded.

@@ -1,8 +1,13 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
+import type { BaseComponentProps } from '../props';
 import { escapeHtml } from '../../utils';
 
 type ToastVariant = 'info' | 'success' | 'warning' | 'danger';
+
+export interface ToastStackProps extends BaseComponentProps {
+  placement?: 'top' | 'bottom' | string;
+}
 
 type ToastItem = {
   id: string;

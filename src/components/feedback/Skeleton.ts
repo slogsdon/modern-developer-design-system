@@ -8,9 +8,18 @@
 
 import { BaseComponent } from '../../base';
 import { colors, spacing, borderRadius } from '../../tokens';
+import type { BaseComponentProps, Numberish } from '../props';
 
 export type SkeletonVariant = 'rectangle' | 'circle' | 'text';
 export type SkeletonAnimation = 'pulse' | 'wave' | 'none';
+
+export interface SkeletonProps extends BaseComponentProps {
+  variant?: SkeletonVariant;
+  animation?: SkeletonAnimation;
+  width?: string;
+  height?: string;
+  count?: Numberish;
+}
 
 export class Skeleton extends BaseComponent {
   private _variant: SkeletonVariant = 'rectangle';

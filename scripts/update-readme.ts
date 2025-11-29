@@ -1,6 +1,10 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { JSDOM } from 'jsdom';
+import { h, Fragment } from '../src/catalog/jsx-factory.ts';
+import prettier from 'prettier';
 import {
   componentCatalog,
   componentDomains,
@@ -24,6 +28,104 @@ const COMPONENTS_START = '<!-- AUTO-COMPONENTS:START -->';
 const COMPONENTS_END = '<!-- AUTO-COMPONENTS:END -->';
 const PATTERNS_START = '<!-- AUTO-PATTERNS:START -->';
 const PATTERNS_END = '<!-- AUTO-PATTERNS:END -->';
+
+let dom: JSDOM | null = null;
+const supportScripts: string[] = [];
+
+const ensureDomEnvironment = () => {
+  if (dom) return dom.window;
+  dom = new JSDOM('<!doctype html><html><body></body></html>');
+  const { window } = dom;
+  // Expose minimal DOM globals so JSX usage functions can instantiate elements.
+  (globalThis as any).window = window;
+  (globalThis as any).document = window.document;
+  (globalThis as any).customElements = window.customElements;
+  (globalThis as any).HTMLElement = window.HTMLElement;
+  (globalThis as any).Node = window.Node;
+  (globalThis as any).Event = window.Event;
+  (globalThis as any).CustomEvent = window.CustomEvent;
+  (globalThis as any).React = {
+    createElement: h,
+    Fragment,
+  };
+  (globalThis as any).__appendSupportScript = (code: string) => {
+    if (typeof code === 'string' && code.trim()) {
+      supportScripts.push(code.trim());
+    }
+  };
+  if (typeof getComputedStyle !== 'function') {
+    (globalThis as any).getComputedStyle = window.getComputedStyle;
+  }
+  if (typeof window.requestAnimationFrame !== 'function') {
+    const raf = (cb: FrameRequestCallback) => setTimeout(() => cb(Date.now()), 16) as unknown as number;
+    const caf = (id: number) => clearTimeout(id);
+    (globalThis as any).requestAnimationFrame = (window as any).requestAnimationFrame = raf;
+    (globalThis as any).cancelAnimationFrame = (window as any).cancelAnimationFrame = caf;
+  }
+
+  if (typeof globalThis.ResizeObserver === 'undefined') {
+    (globalThis as any).ResizeObserver = class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+      takeRecords() { return []; }
+    };
+  }
+
+  if (typeof globalThis.MutationObserver === 'undefined') {
+    (globalThis as any).MutationObserver = class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+      takeRecords() { return []; }
+    };
+  }
+
+  if (typeof window !== 'undefined' && typeof window.matchMedia !== 'function') {
+    (globalThis as any).matchMedia = (window as any).matchMedia = () => ({
+      matches: false,
+      media: '',
+      onchange: null,
+      addListener: () => {},
+      removeListener: () => {},
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      dispatchEvent: () => false,
+    });
+  }
+  return window;
+};
+
+const serializeNode = (value: unknown): string => {
+  const window = ensureDomEnvironment();
+  if (value == null) return '';
+  if (typeof value === 'string') return value;
+  if (Array.isArray(value)) return value.map(serializeNode).join('');
+  if (value instanceof window.Text) return value.textContent ?? '';
+  if (value instanceof window.Element) return (value as Element).outerHTML;
+  if (value instanceof window.DocumentFragment) {
+    return Array.from(value.childNodes).map(serializeNode).join('');
+  }
+  return String(value);
+};
+
+const formatHtml = async (raw: string): Promise<string> => {
+  raw = raw.replaceAll("><", ">\n<");
+  try {
+    const formatted = await prettier.format(raw, {
+      parser: 'html',
+      printWidth: 120,
+      bracketSameLine: true,
+      singleAttributePerLine: false,
+    });
+    // Normalize closing tags onto one line, then place sibling elements on their own lines.
+    return formatted
+      .replaceAll("> <", "><")
+      .trim();
+  } catch {
+    return raw;
+  }
+};
 
 const getUsage = (key: string, docs: ComponentDocs, catalog: ComponentCatalog, domains: {key: string, title: string}[]) => {
   const doc = docs?.[key];
@@ -88,23 +190,29 @@ const buildPreviewSection = () => {
   ].join('\n');
 };
 
-const buildComponentsSection = (catalog: ComponentCatalog, domains: {key: string, title: string}[], docs: ComponentDocs, baseProps: ComponentProp[] = []) => {
+const buildComponentsSection = async (catalog: ComponentCatalog, domains: {key: string, title: string}[], docs: ComponentDocs, baseProps: ComponentProp[] = []) => {
   const lines = [];
   lines.push('Need ready-made layouts? See `patterns.md` for composition examples built from these primitives.');
   lines.push('');
 
-  domains.forEach((domain) => {
+  for (const domain of domains) {
     const domainMeta = catalog[domain.key];
     lines.push(`### ${domainMeta.title}`);
     lines.push('');
 
-    Object.entries(domainMeta.items).forEach(([key, item]) => {
+    for (const [key, item] of Object.entries(domainMeta.items)) {
       lines.push(`#### ${item.title}`);
       lines.push('');
       lines.push(item.description);
       lines.push('');
       lines.push('```html');
-      lines.push(getUsage(key, docs, catalog, domains));
+      const usage = getUsage(key, docs, catalog, domains);
+      const renderedUsage = typeof usage === 'function' ? serializeNode((usage as () => unknown)()) : serializeNode(usage);
+      const scriptsForBlock = supportScripts.splice(0, supportScripts.length);
+      const combined = scriptsForBlock.length
+        ? `${renderedUsage}\n<script>\n${scriptsForBlock.join('\n\n')}\n</script>`
+        : renderedUsage;
+      lines.push(await formatHtml(combined));
       lines.push('```');
       lines.push('');
 
@@ -119,8 +227,8 @@ const buildComponentsSection = (catalog: ComponentCatalog, domains: {key: string
           lines.push('');
         }
       });
-    });
-  });
+    }
+  }
 
   return lines.join('\n').trimEnd();
 };
@@ -150,8 +258,11 @@ const buildPatternsSection = () => {
 };
 
 const run = async () => {
+  // Set up a DOM and register custom elements so usage() renders to real markup.
+  ensureDomEnvironment();
+  await import('../src/index.ts');
   const preview = buildPreviewSection();
-  const components = buildComponentsSection(componentCatalog, componentDomains, componentDocs, baseProps);
+  const components = await buildComponentsSection(componentCatalog, componentDomains, componentDocs, baseProps);
   const patternContent = buildPatternsSection();
 
   const readme = fs.readFileSync(README_PATH, 'utf8');

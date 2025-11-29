@@ -1,7 +1,15 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
+import type { BaseComponentProps, Booleanish } from '../props';
 
 export type TagVariant = 'solid' | 'outline';
+
+export interface TagProps extends BaseComponentProps {
+  variant?: TagVariant | string;
+  filter?: Booleanish;
+  selected?: Booleanish;
+  dismissible?: Booleanish;
+}
 
 export class Tag extends BaseComponent {
   // Visual style, dismiss affordance, selection state, and filter behavior flag.

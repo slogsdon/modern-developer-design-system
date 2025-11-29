@@ -9,6 +9,7 @@
 
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
+import type { BaseComponentProps } from '../props';
 
 export type NavigationMenuItem = {
   label: string;
@@ -17,6 +18,10 @@ export type NavigationMenuItem = {
   disabled?: boolean;
   icon?: string;
 };
+
+export interface NavigationMenuProps extends BaseComponentProps {
+  orientation?: 'horizontal' | 'vertical';
+}
 
 export class NavigationMenu extends BaseComponent {
   private _items: NavigationMenuItem[] = [];

@@ -1,5 +1,8 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing } from '../../tokens';
+import type { BaseComponentProps } from '../props';
+
+export type ToolbarProps = BaseComponentProps;
 
 export class Toolbar extends BaseComponent {
   connectedCallback() {

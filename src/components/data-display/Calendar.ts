@@ -1,6 +1,7 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import { escapeHtml } from '../../utils';
+import type { BaseComponentProps } from '../props';
 
 type CalendarMode = 'single' | 'multiple' | 'range';
 
@@ -17,6 +18,12 @@ type CalendarDay = {
 };
 
 const DAYS_IN_GRID = 42; // 6 weeks to keep layout stable across months.
+
+export interface CalendarProps extends BaseComponentProps {
+  mode?: CalendarMode | string;
+  month?: string;
+  selected?: string;
+}
 
 export class Calendar extends BaseComponent {
   // Mode flag, selected dates, and the month currently in view.

@@ -9,12 +9,19 @@
 
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
+import type { BaseComponentProps, Booleanish } from '../props';
 
 export type ComboboxOption = {
   label: string;
   value: string;
   disabled?: boolean;
 };
+
+export interface ComboboxProps extends BaseComponentProps {
+  placeholder?: string;
+  value?: string;
+  disabled?: Booleanish;
+}
 
 export class Combobox extends BaseComponent {
   private _open: boolean = false;

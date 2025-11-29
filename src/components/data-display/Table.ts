@@ -1,6 +1,7 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import { escapeHtml } from '../../utils';
+import type { BaseComponentProps, Booleanish } from '../props';
 
 type ColumnConfig = {
   key: string;
@@ -9,6 +10,13 @@ type ColumnConfig = {
 };
 
 type SortDirection = 'asc' | 'desc' | null;
+
+export interface TableProps extends BaseComponentProps {
+  columns?: string;
+  rows?: string;
+  loading?: Booleanish;
+  'empty-text'?: string;
+}
 
 export class Table extends BaseComponent {
   // Column definitions, row data, loading/empty states, and current sort state.

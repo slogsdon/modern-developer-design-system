@@ -21,7 +21,7 @@ export type { ComponentId } from './component-catalog';
 export { patterns } from './patterns';
 
 // Re-export component documentation
-export { componentDocs } from './docs';
+export { componentDocs } from './docs.tsx';
 
 // Backward compatibility: export combined catalogs object
 import { componentLookup } from './component-catalog';

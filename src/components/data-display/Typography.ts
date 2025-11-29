@@ -8,11 +8,20 @@
 
 import { BaseComponent } from '../../base';
 import { colors, typography } from '../../tokens';
+import type { BaseComponentProps } from '../props';
 
 export type TypographyElement = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'span' | 'div' | 'blockquote' | 'code';
 export type TypographyVariant = 'display' | 'heading' | 'body' | 'caption' | 'overline';
 export type TypographyWeight = 'normal' | 'medium' | 'semibold' | 'bold';
 export type TypographyAlign = 'left' | 'center' | 'right' | 'justify';
+
+export interface TypographyProps extends BaseComponentProps {
+  as?: TypographyElement;
+  variant?: TypographyVariant;
+  weight?: TypographyWeight;
+  align?: TypographyAlign;
+  color?: string;
+}
 
 export class Typography extends BaseComponent {
   private _as: TypographyElement = 'p';

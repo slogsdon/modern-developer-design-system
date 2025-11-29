@@ -1,5 +1,11 @@
 import { BaseComponent } from '../../base';
 import { spacing } from '../../tokens';
+import type { BaseComponentProps } from '../props';
+
+export interface SplitProps extends BaseComponentProps {
+  ratio?: string;
+  gap?: string;
+}
 
 export class Split extends BaseComponent {
   // Gap between columns and grid template ratio for the split layout.

@@ -9,8 +9,15 @@
 
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
+import type { BaseComponentProps, Booleanish } from '../props';
 
 export type SheetSide = 'left' | 'right' | 'top' | 'bottom';
+
+export interface SheetProps extends BaseComponentProps {
+  side?: SheetSide | string;
+  title?: string;
+  open?: Booleanish;
+}
 
 export class Sheet extends BaseComponent {
   private _open: boolean = false;

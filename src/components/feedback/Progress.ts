@@ -1,6 +1,14 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import { escapeHtml } from '../../utils';
+import type { BaseComponentProps, Booleanish, Numberish } from '../props';
+
+export interface ProgressProps extends BaseComponentProps {
+  label?: string;
+  value?: Numberish;
+  max?: Numberish;
+  'show-value'?: Booleanish | string;
+}
 
 export class Progress extends BaseComponent {
   // Numeric progress state and optional label/value display flag.

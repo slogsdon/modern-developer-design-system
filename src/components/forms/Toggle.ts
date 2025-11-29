@@ -1,5 +1,13 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
+import type { BaseComponentProps, Booleanish } from '../props';
+
+export interface ToggleProps extends BaseComponentProps {
+  checked?: Booleanish;
+  name?: string;
+  value?: string;
+  disabled?: Booleanish;
+}
 
 export class Toggle extends BaseComponent {
   // Mirrors the native toggle checked state.

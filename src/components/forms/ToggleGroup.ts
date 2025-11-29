@@ -8,9 +8,17 @@
 
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
+import type { BaseComponentProps, Booleanish } from '../props';
 
 export type ToggleGroupType = 'single' | 'multiple';
 export type ToggleGroupOrientation = 'horizontal' | 'vertical';
+
+export interface ToggleGroupProps extends BaseComponentProps {
+  type?: ToggleGroupType;
+  orientation?: ToggleGroupOrientation;
+  value?: string;
+  disabled?: Booleanish;
+}
 
 export class ToggleGroup extends BaseComponent {
   private _type: ToggleGroupType = 'single';

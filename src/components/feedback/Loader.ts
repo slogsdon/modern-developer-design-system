@@ -1,5 +1,10 @@
 import { BaseComponent } from '../../base';
 import { colors, spacing } from '../../tokens';
+import type { BaseComponentProps } from '../props';
+
+export interface SpinnerProps extends BaseComponentProps {
+  size?: string;
+}
 
 export class Spinner extends BaseComponent {
   // Diameter of the spinner; accepts any CSS length string.

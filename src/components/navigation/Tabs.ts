@@ -1,6 +1,7 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing } from '../../tokens';
 import { escapeHtml, restoreFocus } from '../../utils';
+import type { BaseComponentProps, Numberish } from '../props';
 
 type TabItem = {
   label: string;
@@ -8,6 +9,10 @@ type TabItem = {
   tabId: string;
   panelId: string;
 };
+
+export interface TabsProps extends BaseComponentProps {
+  'selected-index'?: Numberish;
+}
 
 export class Tabs extends BaseComponent {
   // Currently selected tab index and base id for tab/panel associations.

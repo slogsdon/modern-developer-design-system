@@ -263,6 +263,9 @@
       componentDomains,
       patterns,
     } from './src/catalog/index.ts';
+    import { h, Fragment } from './src/catalog/jsx-factory.ts';
+    import prettier from 'prettier/standalone';
+    import prettierHtml from 'prettier/plugins/html';
 
     const sbList = document.getElementById('sbList');
     const sbTitle = document.getElementById('sbTitle');
@@ -282,6 +285,30 @@
     let currentStory = null;
     let theme = 'light';
     let mode = 'components';
+    const supportScripts = [];
+
+    window.React = { createElement: h, Fragment };
+    window.__appendSupportScript = (code) => {
+      if (typeof code === 'string' && code.trim()) {
+        supportScripts.push(code.trim());
+      }
+    };
+
+    const formatHtml = async (raw) => {
+      const normalized = raw.replaceAll('><', '>\n<');
+      try {
+        const formatted = await prettier.format(normalized, {
+          parser: 'html',
+          plugins: [prettierHtml],
+          printWidth: 120,
+          bracketSameLine: true,
+          singleAttributePerLine: false,
+        });
+        return formatted.replaceAll('> <', '><').trim();
+      } catch {
+        return raw;
+      }
+    };
 
     const getOrderedKeys = () => {
       if (mode === 'components') {
@@ -290,6 +317,29 @@
         );
       }
       return Object.keys(patterns).sort();
+    };
+
+    const serializeNode = (value) => {
+      if (value == null) return '';
+      if (typeof value === 'string') return value;
+      if (Array.isArray(value)) return value.map(serializeNode).join('');
+      if (value instanceof Text) return value.textContent || '';
+      if (value instanceof Element) return value.outerHTML;
+      if (value instanceof DocumentFragment) {
+        return Array.from(value.childNodes).map(serializeNode).join('');
+      }
+      return String(value);
+    };
+
+    const renderUsageHtml = async (usage) => {
+      supportScripts.splice(0, supportScripts.length);
+      const rendered = typeof usage === 'function' ? usage() : usage;
+      const markup = serializeNode(rendered);
+      const scriptsForBlock = supportScripts.splice(0, supportScripts.length);
+      const combined = scriptsForBlock.length
+        ? `${markup}\n<script>\n${scriptsForBlock.join('\n\n')}\n<\/script>`
+        : markup;
+      return formatHtml(combined);
     };
 
     function renderStories(stories, activeId, key) {
@@ -381,7 +431,7 @@
       }
     }
 
-    function selectDemo(key, storyId) {
+    async function selectDemo(key, storyId) {
       current = key;
       const meta = catalogs[mode][key];
       const docMeta = mode === 'components' ? componentDocs[key] : null;
@@ -415,11 +465,13 @@
       }
 
       // Update code block usage
-      usageBlock.textContent = (active.usage || meta.usage).replaceAll('theme="light"', `theme="${theme}"`);
+      const usage = await renderUsageHtml(active.usage || meta.usage || '');
+      const themedUsage = usage.replaceAll('theme="light"', `theme="${theme}"`);
+      usageBlock.textContent = themedUsage;
       usageBlock.setAttribute('theme', 'light'); // keep code block legible
 
       // Render sandboxed preview via iframe srcdoc
-      const doc = buildPreviewDocument(active.usage || meta.usage, theme);
+      const doc = buildPreviewDocument(themedUsage, theme);
       sbFrame.srcdoc = doc;
     }
 

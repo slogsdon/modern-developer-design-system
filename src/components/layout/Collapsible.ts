@@ -8,6 +8,14 @@
 
 import { BaseComponent } from '../../base';
 import { spacing } from '../../tokens';
+import type { BaseComponentProps, Booleanish } from '../props';
+
+export interface CollapsibleProps extends BaseComponentProps {
+  open?: Booleanish;
+  'default-open'?: Booleanish;
+  disabled?: Booleanish;
+  animated?: Booleanish;
+}
 
 export class Collapsible extends BaseComponent {
   private _open: boolean = false;

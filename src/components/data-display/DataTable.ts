@@ -1,6 +1,7 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import { escapeHtml } from '../../utils';
+import type { BaseComponentProps, Numberish } from '../props';
 
 type ColumnConfig = {
   key: string;
@@ -9,6 +10,12 @@ type ColumnConfig = {
 };
 
 type SortDirection = 'asc' | 'desc' | null;
+
+export interface DataTableProps extends BaseComponentProps {
+  columns?: string;
+  rows?: string;
+  'page-size'?: Numberish;
+}
 
 export class DataTable extends BaseComponent {
   // Column definitions, rows, search/sort state, and pagination size.

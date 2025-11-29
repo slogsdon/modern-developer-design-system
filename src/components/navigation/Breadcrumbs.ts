@@ -1,11 +1,16 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing } from '../../tokens';
 import { escapeHtml } from '../../utils';
+import type { BaseComponentProps } from '../props';
 
 type Crumb = {
   label: string;
   href?: string;
 };
+
+export interface BreadcrumbsProps extends BaseComponentProps {
+  items?: string; // JSON string of Crumb[]
+}
 
 export class Breadcrumbs extends BaseComponent {
   connectedCallback() {

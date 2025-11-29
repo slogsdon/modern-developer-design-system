@@ -1,5 +1,10 @@
 import { BaseComponent } from '../../base';
 import { spacing } from '../../tokens';
+import type { BaseComponentProps } from '../props';
+
+export interface SpacerProps extends BaseComponentProps {
+  size?: string;
+}
 
 export class Spacer extends BaseComponent {
   // Height token for the spacer block.

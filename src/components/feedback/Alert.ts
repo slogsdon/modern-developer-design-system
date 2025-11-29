@@ -1,8 +1,15 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import { escapeHtml } from '../../utils';
+import type { BaseComponentProps, Booleanish } from '../props';
 
 export type AlertVariant = 'info' | 'success' | 'warning' | 'danger' | 'neutral';
+
+export interface AlertProps extends BaseComponentProps {
+  variant?: AlertVariant | string;
+  heading?: string;
+  closable?: Booleanish;
+}
 
 export class Alert extends BaseComponent {
   // Variant controls palette selection from status tokens.

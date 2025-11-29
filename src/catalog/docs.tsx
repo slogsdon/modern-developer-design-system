@@ -1,3 +1,5 @@
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+import { h } from './jsx-factory';
 import type { ComponentDoc, ComponentDocs } from './types';
 import type { ComponentId } from './component-catalog';
 import { componentLookup } from './component-catalog';
@@ -15,11 +17,13 @@ const docs = {
         id: 'disabled',
         label: 'Disabled/focus',
         description: 'Disabled state with focus-visible ring.',
-        usage: `<div style="display:flex; gap: 0.75rem; flex-wrap:wrap;">
-  <dev-button theme="light" disabled>Disabled</dev-button>
-  <dev-button theme="light" variant="secondary" disabled>Secondary</dev-button>
-  <dev-button theme="light" variant="ghost">Focus me</dev-button>
-</div>`,
+        usage: () => (
+          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+            <dev-button theme="light" disabled>Disabled</dev-button>
+            <dev-button theme="light" variant="secondary" disabled>Secondary</dev-button>
+            <dev-button theme="light" variant="ghost">Focus me</dev-button>
+          </div>
+        )
       },
     ],
     props: [

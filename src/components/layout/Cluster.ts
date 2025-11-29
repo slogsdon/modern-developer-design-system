@@ -1,5 +1,10 @@
 import { BaseComponent } from '../../base';
 import { spacing } from '../../tokens';
+import type { BaseComponentProps } from '../props';
+
+export interface ClusterProps extends BaseComponentProps {
+  gap?: string;
+}
 
 export class Cluster extends BaseComponent {
   // Flex gap/alignment/justification controls for clustered content.

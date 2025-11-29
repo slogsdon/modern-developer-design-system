@@ -1,5 +1,12 @@
 import { BaseComponent } from '../../base';
 import { spacing } from '../../tokens';
+import type { BaseComponentProps, Booleanish, Numberish } from '../props';
+
+export interface CardLayoutProps extends BaseComponentProps {
+  gap?: string;
+  columns?: Numberish;
+  masonry?: Booleanish;
+}
 
 export class CardLayout extends BaseComponent {
   // Gap between cards, column count hint, and masonry toggle.

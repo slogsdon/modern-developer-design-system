@@ -8,8 +8,14 @@
 
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
+import type { BaseComponentProps } from '../props';
 
 export type KbdSize = 'sm' | 'md' | 'lg';
+
+export interface KbdProps extends BaseComponentProps {
+  size?: KbdSize;
+  keys?: string;
+}
 
 export class Kbd extends BaseComponent {
   private _size: KbdSize = 'md';

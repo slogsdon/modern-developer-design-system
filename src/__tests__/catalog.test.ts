@@ -1,67 +1,66 @@
-import { describe, it, expect } from 'vitest';
-import { JSDOM } from 'jsdom';
-import { catalogs, componentDocs, baseProps } from '../catalog';
+import { describe, it, expect, beforeAll } from 'vitest';
+import type { ComponentCatalog, ComponentDocs, ComponentProp } from '../catalog';
 
-const componentEntries = Object.entries(catalogs.components);
-const themes = ['light', 'dark'];
+let componentCatalog: ComponentCatalog;
+let componentDocs: ComponentDocs;
+let baseProps: ComponentProp[];
+
 const tagOverrides: Record<string, string> = {
   toast: 'dev-toast-stack',
 };
 
-const parseIntoBody = (html: string) =>
-  new JSDOM(`<body>${html}</body>`, {
-    runScripts: 'outside-only',
-  }).window.document.body;
+beforeAll(async () => {
+  const catalogs = await import('../catalog');
+  componentCatalog = catalogs.componentCatalog;
+  componentDocs = catalogs.componentDocs;
+  baseProps = catalogs.baseProps;
+});
 
 describe('component catalog docs', () => {
   it('provides docs and stories for each component', () => {
-    componentEntries.forEach(([key, component]) => {
-      expect(component.title).toBeTruthy();
-      expect(component.description).toBeTruthy();
+    const componentEntries = Object.entries(componentCatalog);
+    componentEntries.forEach(([_key, domain]) => {
+      Object.entries(domain.items).forEach(([componentKey, component]) => {
+        expect(component.title).toBeTruthy();
+        expect(component.description).toBeTruthy();
 
-      const docs = componentDocs[key];
-      expect(docs).toBeDefined();
+        const docs = componentDocs[componentKey];
+        expect(docs).toBeDefined();
 
-      const stories = docs?.stories ?? [];
-      expect(stories.length).toBeGreaterThan(0);
-      stories.forEach((story) => {
-        expect(story.usage?.trim().length ?? 0).toBeGreaterThan(0);
+        const stories = docs?.stories ?? [];
+        expect(stories.length).toBeGreaterThan(0);
+        stories.forEach((story) => {
+          const usageNode = story.usage();
+          expect(usageNode).toBeInstanceOf(window.Node);
+        });
+
+        const props = docs?.props && docs.props.length > 0 ? docs.props : baseProps;
+        expect(Array.isArray(props)).toBe(true);
+        expect(props.length).toBeGreaterThan(0);
+
+        const slots = docs?.slots ?? [];
+        expect(Array.isArray(slots)).toBe(true);
       });
-
-      const props = docs?.props && docs.props.length > 0 ? docs.props : baseProps;
-      expect(Array.isArray(props)).toBe(true);
-      expect(props.length).toBeGreaterThan(0);
-
-      const slots = docs?.slots ?? [];
-      expect(Array.isArray(slots)).toBe(true);
     });
   });
 
-  it('renders valid story fragments with component tags and themes', () => {
+  it('renders valid story fragments with component tags', () => {
     Object.entries(componentDocs).forEach(([key, docs]) => {
+      if (!docs.stories) return;
       docs.stories.forEach((story) => {
-        const usage = story.usage.trim();
+        const usageNode = story.usage();
         const tagName = tagOverrides[key] ?? `dev-${key}`;
 
-        expect(usage.toLowerCase()).toContain(`<${tagName}`);
-        const themeMatches = usage.match(/theme="light"/g) ?? [];
-        expect(themeMatches.length).toBeGreaterThan(0);
+        let componentEl: Element | null = null;
+        if (usageNode instanceof Element) {
+          componentEl = usageNode.matches(tagName)
+            ? usageNode
+            : usageNode.querySelector(tagName);
+        } else if (usageNode instanceof DocumentFragment) {
+          componentEl = usageNode.querySelector(tagName);
+        }
 
-        const baseBody = parseIntoBody(usage);
-        expect(baseBody.childNodes.length).toBeGreaterThan(0);
-        expect(baseBody.querySelector(tagName)).not.toBeNull();
-
-        themes.forEach((theme) => {
-          const themedUsage = usage.replace(
-            /theme="light"/g,
-            `theme="${theme}"`
-          );
-          const fragment = JSDOM.fragment(themedUsage);
-          expect(fragment.childNodes.length).toBeGreaterThan(0);
-
-          const themedBody = parseIntoBody(themedUsage);
-          expect(themedBody.querySelector(tagName)).not.toBeNull();
-        });
+        expect(componentEl).not.toBeNull();
       });
     });
   });

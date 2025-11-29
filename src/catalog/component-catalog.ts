@@ -1,9 +1,9 @@
-import type { ComponentDomain } from './types';
-import { forms } from './components/forms';
-import { navigation } from './components/navigation';
-import { feedback } from './components/feedback';
-import { dataDisplay } from './components/data-display';
-import { layout } from './components/layout';
+import type { ComponentDomain, ComponentCatalogItem } from './types';
+import { forms } from './components/forms.tsx';
+import { navigation } from './components/navigation.tsx';
+import { feedback } from './components/feedback.tsx';
+import { dataDisplay } from './components/data-display.tsx';
+import { layout } from './components/layout.tsx';
 
 // Assemble the complete component catalog with type safety
 export const componentCatalog = {
@@ -31,4 +31,4 @@ export type ComponentId = {
 // Flatten all components into a lookup map
 export const componentLookup = Object.fromEntries(
   componentDomains.flatMap((domain) => Object.entries(componentCatalog[domain.key].items))
-) as Record<ComponentId, { title: string; description: string; usage: string }>;
+) as Record<ComponentId, ComponentCatalogItem>;

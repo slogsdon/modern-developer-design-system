@@ -1,5 +1,13 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
+import type { BaseComponentProps, Booleanish } from '../props';
+
+export interface CheckboxProps extends BaseComponentProps {
+  checked?: Booleanish;
+  name?: string;
+  value?: string;
+  disabled?: Booleanish;
+}
 
 export class Checkbox extends BaseComponent {
   // Mirrors the native checkbox checked state.

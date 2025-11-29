@@ -1,6 +1,7 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import { escapeHtml } from '../../utils';
+import type { BaseComponentProps } from '../props';
 
 type ChartType = 'line' | 'bar' | 'area';
 
@@ -8,6 +9,11 @@ type ChartPoint = {
   label: string;
   value: number;
 };
+
+export interface ChartProps extends BaseComponentProps {
+  type?: ChartType | string;
+  data?: string;
+}
 
 export class Chart extends BaseComponent {
   // Chart type and parsed data set; defaults to a simple line chart.

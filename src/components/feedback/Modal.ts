@@ -1,8 +1,16 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
+import type { BaseComponentProps, Booleanish } from '../props';
 import { escapeHtml, restoreFocus } from '../../utils';
 
 export type ModalSize = 'sm' | 'md' | 'lg';
+
+export interface ModalProps extends BaseComponentProps {
+  title?: string;
+  open?: Booleanish;
+  size?: ModalSize | string;
+  closable?: Booleanish;
+}
 
 export class Modal extends BaseComponent {
   // Visibility, sizing, dismissability, title text, and id for aria labeling.

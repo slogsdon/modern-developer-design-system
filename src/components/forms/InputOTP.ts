@@ -9,6 +9,14 @@
 
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
+import type { BaseComponentProps, Booleanish, Numberish } from '../props';
+
+export interface InputOtpProps extends BaseComponentProps {
+  length?: Numberish;
+  type?: 'text' | 'number';
+  value?: string;
+  disabled?: Booleanish;
+}
 
 export class InputOTP extends BaseComponent {
   private _length: number = 6;

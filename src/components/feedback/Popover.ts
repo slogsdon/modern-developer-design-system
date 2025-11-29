@@ -9,6 +9,7 @@
 
 import { BaseComponent } from '../../base';
 import { colors, spacing, borderRadius, shadows } from '../../tokens';
+import type { BaseComponentProps, Booleanish } from '../props';
 
 export type PopoverPlacement =
   | 'top'
@@ -23,6 +24,11 @@ export type PopoverPlacement =
   | 'right'
   | 'right-start'
   | 'right-end';
+
+export interface PopoverProps extends BaseComponentProps {
+  placement?: PopoverPlacement | string;
+  open?: Booleanish;
+}
 
 export class Popover extends BaseComponent {
   private _open: boolean = false;

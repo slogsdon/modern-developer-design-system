@@ -1,8 +1,14 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import { escapeHtml } from '../../utils';
+import type { BaseComponentProps } from '../props';
 
 export type CalloutTone = 'info' | 'success' | 'warning' | 'danger' | 'neutral';
+
+export interface CalloutProps extends BaseComponentProps {
+  tone?: CalloutTone | string;
+  title?: string;
+}
 
 export class Callout extends BaseComponent {
   // Tone drives status palette selection.

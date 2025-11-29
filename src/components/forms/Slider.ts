@@ -1,6 +1,15 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import { escapeHtml } from '../../utils';
+import type { BaseComponentProps, Numberish } from '../props';
+
+export interface SliderProps extends BaseComponentProps {
+  label?: string;
+  min?: Numberish;
+  max?: Numberish;
+  step?: Numberish;
+  value?: Numberish;
+}
 
 export class Slider extends BaseComponent {
   // Range bounds, step, current value, and optional label.

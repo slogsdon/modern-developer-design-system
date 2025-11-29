@@ -1,6 +1,7 @@
 import { BaseComponent } from '../../base';
 import { colors, spacing, typography, borderRadius, shadows } from '../../tokens';
 import { escapeHtml } from '../../utils';
+import type { BaseComponentProps, Booleanish } from '../props';
 
 type PickerMode = 'single' | 'multiple' | 'range';
 
@@ -8,6 +9,14 @@ type SelectionPayload =
   | { mode: 'single'; value: string | null }
   | { mode: 'multiple'; value: string[] }
   | { mode: 'range'; value: { start: string | null; end: string | null } };
+
+export interface DatePickerProps extends BaseComponentProps {
+  label?: string;
+  mode?: PickerMode | string;
+  value?: string;
+  placeholder?: string;
+  disabled?: Booleanish;
+}
 
 export class DatePicker extends BaseComponent {
   // Mode flag, normalized values, and open state for the calendar overlay.

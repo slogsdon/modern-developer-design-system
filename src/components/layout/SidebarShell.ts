@@ -1,5 +1,11 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
+import type { BaseComponentProps, Booleanish } from '../props';
+
+export interface SidebarShellProps extends BaseComponentProps {
+  collapsed?: Booleanish;
+  width?: string;
+}
 
 export class SidebarShell extends BaseComponent {
   // Collapsed flag and sidebar width token; collapsed overrides width to compact size.

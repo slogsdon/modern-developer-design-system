@@ -9,8 +9,16 @@
 
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
+import type { BaseComponentProps, Booleanish, Numberish } from '../props';
 
 export type HoverCardPlacement = 'top' | 'bottom' | 'left' | 'right';
+
+export interface HoverCardProps extends BaseComponentProps {
+  placement?: HoverCardPlacement | string;
+  open?: Booleanish;
+  'open-delay'?: Numberish;
+  'close-delay'?: Numberish;
+}
 
 export class HoverCard extends BaseComponent {
   private _open: boolean = false;

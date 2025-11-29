@@ -8,6 +8,11 @@
 
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
+import type { BaseComponentProps, Booleanish } from '../props';
+
+export interface InputGroupProps extends BaseComponentProps {
+  disabled?: Booleanish;
+}
 
 export class InputGroup extends BaseComponent {
   private _disabled: boolean = false;

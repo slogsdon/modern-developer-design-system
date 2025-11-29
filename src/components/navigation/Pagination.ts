@@ -1,5 +1,11 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
+import type { BaseComponentProps, Numberish } from '../props';
+
+export interface PaginationProps extends BaseComponentProps {
+  page?: Numberish;
+  'total-pages'?: Numberish;
+}
 
 export class Pagination extends BaseComponent {
   // Total page count and current page position.

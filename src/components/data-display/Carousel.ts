@@ -10,6 +10,16 @@
 
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
+import type { BaseComponentProps, Booleanish, Numberish } from '../props';
+
+export interface CarouselProps extends BaseComponentProps {
+  'current-index'?: Numberish;
+  'auto-play'?: Booleanish;
+  interval?: Numberish;
+  loop?: Booleanish;
+  'show-indicators'?: Booleanish;
+  'show-controls'?: Booleanish;
+}
 
 export class Carousel extends BaseComponent {
   private _currentIndex: number = 0;

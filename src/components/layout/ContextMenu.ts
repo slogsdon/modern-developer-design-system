@@ -9,6 +9,7 @@
 
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
+import type { BaseComponentProps, Booleanish } from '../props';
 
 export type ContextMenuItem = {
   label: string;
@@ -18,6 +19,10 @@ export type ContextMenuItem = {
   shortcut?: string;
   onSelect?: () => void;
 };
+
+export interface ContextMenuProps extends BaseComponentProps {
+  open?: Booleanish;
+}
 
 export class ContextMenu extends BaseComponent {
   private _open: boolean = false;

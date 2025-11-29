@@ -1,8 +1,25 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import { escapeHtml } from '../../utils';
+import type { BaseComponentProps, Booleanish, Numberish } from '../props';
 
 export type InputState = 'default' | 'success' | 'error';
+
+export interface InputProps extends BaseComponentProps {
+  label?: string;
+  placeholder?: string;
+  required?: Booleanish;
+  description?: string;
+  'help-text'?: string;
+  error?: string;
+  multiline?: Booleanish;
+  rows?: Numberish;
+  type?: string;
+  name?: string;
+  value?: string;
+  state?: InputState;
+  disabled?: Booleanish;
+}
 
 export class Input extends BaseComponent {
   // Visual state for border/help tone; defaults to neutral.

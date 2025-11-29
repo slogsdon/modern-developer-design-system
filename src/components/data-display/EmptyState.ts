@@ -1,6 +1,13 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
+import type { BaseComponentProps } from '../props';
 import { escapeHtml } from '../../utils';
+
+export interface EmptyStateProps extends BaseComponentProps {
+  title?: string;
+  description?: string;
+  icon?: string;
+}
 
 export class EmptyState extends BaseComponent {
   // Text/icon content for the empty state surface.

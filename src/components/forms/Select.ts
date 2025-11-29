@@ -9,12 +9,20 @@
 
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
+import type { BaseComponentProps, Booleanish } from '../props';
 
 export type SelectOption = {
   label: string;
   value: string;
   disabled?: boolean;
 };
+
+export interface SelectProps extends BaseComponentProps {
+  placeholder?: string;
+  multiple?: Booleanish;
+  value?: string;
+  disabled?: Booleanish;
+}
 
 export class Select extends BaseComponent {
   private _open: boolean = false;

@@ -1,5 +1,11 @@
 import { BaseComponent } from '../../base';
 import { spacing } from '../../tokens';
+import type { BaseComponentProps } from '../props';
+
+export interface GridProps extends BaseComponentProps {
+  gap?: string;
+  min?: string;
+}
 
 export class Grid extends BaseComponent {
   // Column count hint, gap, and min column width for the responsive grid.

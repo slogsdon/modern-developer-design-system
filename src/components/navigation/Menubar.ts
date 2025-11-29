@@ -9,6 +9,7 @@
 
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
+import type { BaseComponentProps } from '../props';
 
 export type MenubarItem = {
   label: string;
@@ -18,6 +19,9 @@ export type MenubarItem = {
   shortcut?: string;
   onSelect?: () => void;
 };
+
+// Items are set programmatically via setItems() method
+export type MenubarProps = BaseComponentProps;
 
 export class Menubar extends BaseComponent {
   private _items: MenubarItem[] = [];

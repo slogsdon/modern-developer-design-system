@@ -7,6 +7,13 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import { escapeHtml } from '../../utils';
+import type { BaseComponentProps, Booleanish } from '../props';
+
+export interface CodeBlockProps extends BaseComponentProps {
+  language?: string;
+  filename?: string;
+  'show-line-numbers'?: Booleanish;
+}
 
 export class CodeBlock extends BaseComponent {
   // Language hint, line-number toggle, filename label, and observer for content changes.

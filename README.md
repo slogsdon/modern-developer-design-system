@@ -55,7 +55,7 @@ Need ready-made layouts? See `patterns.md` for composition examples built from t
 Interactive buttons with three visual variants and sizes. Use primary for main actions (submit, save), secondary for supporting actions (cancel, back), and ghost for low-emphasis actions (help, dismiss). Ideal for forms, modals, toolbars, and CTAs.
 
 ```html
-<div style="display:flex; gap: 1rem; flex-wrap: wrap;">
+<div style="display: flex; gap: 1rem; flex-wrap: wrap">
   <dev-button theme="light" variant="primary">Primary</dev-button>
   <dev-button theme="light" variant="secondary">Secondary</dev-button>
   <dev-button theme="light" variant="ghost">Ghost</dev-button>
@@ -78,8 +78,8 @@ Interactive buttons with three visual variants and sizes. Use primary for main a
 Accessible checkbox for binary yes/no selections. Perfect for settings, preferences, terms acceptance, and multi-select lists. Supports keyboard navigation and screen readers. Use for independent options where multiple selections are allowed.
 
 ```html
-<div style="display:grid; gap: 0.75rem;">
-  <dev-checkbox theme="light" checked>Remember me</dev-checkbox>
+<div style="display: grid; gap: 0.75rem">
+  <dev-checkbox theme="light" checked="">Remember me</dev-checkbox>
   <dev-checkbox theme="light">Email updates</dev-checkbox>
 </div>
 ```
@@ -97,10 +97,16 @@ Accessible checkbox for binary yes/no selections. Perfect for settings, preferen
 Versatile text input with built-in label, description, and error states. Supports single-line text or multiline textarea mode. Use for forms, search, user profile fields, and data entry. Includes validation states (success/error) and required field indicators.
 
 ```html
-<div style="display:grid; gap: 1rem;">
-  <dev-input theme="light" label="Email" required description="We'll never share your email." placeholder="you@example.com"></dev-input>
-  <dev-input theme="light" label="Notes" multiline rows="4" help-text="Keep it concise."></dev-input>
-  <dev-input theme="light" label="Username" required error="Username is already taken"></dev-input>
+<div style="display: grid; gap: 1rem">
+  <dev-input
+    theme="light"
+    label="Email"
+    required=""
+    description="We'll never share your email."
+    placeholder="you@example.com">
+  </dev-input>
+  <dev-input theme="light" label="Notes" multiline="" rows="4" help-text="Keep it concise."></dev-input>
+  <dev-input theme="light" label="Username" required="" error="Username is already taken"></dev-input>
 </div>
 ```
 
@@ -146,7 +152,7 @@ Numeric input with +/- buttons for precise value control. Ideal for quantities, 
 Mutually exclusive single-choice selector. Use standard radio style for forms/surveys, or segmented variant (pill-shaped buttons) for filter controls and view switchers. Perfect for pricing tiers, time intervals, and any scenario requiring exactly one selection.
 
 ```html
-<div style="display:grid; gap: 1rem;">
+<div style="display: grid; gap: 1rem">
   <dev-radio-group theme="light" value="pro">
     <option value="free">Free</option>
     <option value="pro">Pro</option>
@@ -192,8 +198,8 @@ Visual range input for selecting numeric values by dragging. Best for approximat
 On/off switch for instant state changes. Use instead of checkbox when the action takes immediate effect (like enabling a feature or switching modes). Common in settings panels, feature flags, and environment switchers. Provides clear visual feedback for binary states.
 
 ```html
-<div style="display:grid; gap: 0.75rem;">
-  <dev-toggle theme="light" checked>Live mode</dev-toggle>
+<div style="display: grid; gap: 0.75rem">
+  <dev-toggle theme="light" checked="">Live mode</dev-toggle>
   <dev-toggle theme="light">Preview mode</dev-toggle>
 </div>
 ```
@@ -211,7 +217,7 @@ On/off switch for instant state changes. Use instead of checkbox when the action
 Visually connects related buttons with shared borders. Perfect for alignment controls, view switchers (list/grid/gallery), or formatting toolbars. Groups logically related actions to reduce visual clutter. Supports horizontal or vertical orientation.
 
 ```html
-<div style="display:grid; gap: 1rem;">
+<div style="display: grid; gap: 1rem">
   <dev-button-group theme="light">
     <dev-button theme="light" variant="secondary">Left</dev-button>
     <dev-button theme="light" variant="secondary">Center</dev-button>
@@ -237,13 +243,13 @@ Visually connects related buttons with shared borders. Perfect for alignment con
 Combines text inputs with prefix/suffix labels or icons. Essential for URLs (https://), currency ($ USD), units (%, GB, ms), or decorative icons (search magnifying glass). Creates clear context for input values and reduces user confusion.
 
 ```html
-<div style="display:grid; gap: 1rem;">
+<div style="display: grid; gap: 1rem">
   <dev-input-group theme="light">
     <span slot="prefix">https://</span>
-    <input type="text" placeholder="example.com" style="border:none; outline:none; padding: 0.75rem;" />
+    <input type="text" placeholder="example.com" style="outline: none; padding: 0.75rem" />
   </dev-input-group>
   <dev-input-group theme="light">
-    <input type="number" placeholder="0.00" style="border:none; outline:none; padding: 0.75rem;" />
+    <input type="number" placeholder="0.00" style="outline: none; padding: 0.75rem" />
     <span slot="suffix">USD</span>
   </dev-input-group>
 </div>
@@ -263,7 +269,7 @@ Combines text inputs with prefix/suffix labels or icons. Essential for URLs (htt
 Toggle buttons supporting single or multiple selections. Use single mode for alignment/view controls (mutually exclusive). Use multiple mode for text formatting (bold + italic + underline) or filter tags. More visual than radio groups or checkboxes.
 
 ```html
-<div style="display:grid; gap: 1rem;">
+<div style="display: grid; gap: 1rem">
   <dev-toggle-group theme="light" type="single" value="center">
     <span value="left">Left</span>
     <span value="center">Center</span>
@@ -292,14 +298,14 @@ Toggle buttons supporting single or multiple selections. Use single mode for ali
 Dropdown menu for choosing from predefined options. Use for small-to-medium lists (under 20 items) where users pick one or multiple values. Supports keyboard navigation (arrows, Enter, Esc). For searchable lists, use Combobox instead. Common in filters, settings, and forms.
 
 ```html
-<div style="display:grid; gap: 1rem; max-width: 320px;">
+<div style="display: grid; gap: 1rem; max-width: 320px">
   <dev-select theme="light" placeholder="Choose a framework" value="react">
     <option value="react">React</option>
     <option value="vue">Vue</option>
     <option value="svelte">Svelte</option>
     <option value="solid">Solid</option>
   </dev-select>
-  <dev-select theme="light" placeholder="Choose languages" multiple value="ts,js">
+  <dev-select theme="light" placeholder="Choose languages" multiple="" value="ts,js">
     <option value="ts">TypeScript</option>
     <option value="js">JavaScript</option>
     <option value="py">Python</option>
@@ -324,8 +330,8 @@ Dropdown menu for choosing from predefined options. Use for small-to-medium list
 Searchable dropdown with live filtering. Essential for long lists (countries, timezones, libraries) where typing is faster than scrolling. Combines text input with select functionality. Use when users know what they're looking for or lists exceed 20+ items.
 
 ```html
-<div style="max-width: 320px;">
-  <dev-combobox theme="light" placeholder="Search frameworks&hellip;" value="react">
+<div style="max-width: 320px">
+  <dev-combobox theme="light" placeholder="Search frameworks…" value="react">
     <option value="react">React</option>
     <option value="vue">Vue</option>
     <option value="angular">Angular</option>
@@ -352,13 +358,20 @@ Searchable dropdown with live filtering. Essential for long lists (countries, ti
 Visual calendar for selecting dates. Supports single dates (appointments, deadlines), multiple dates (recurring events), or date ranges (booking systems, reports). Better UX than manual text entry. Prevents invalid dates and formats consistently as ISO strings.
 
 ```html
-<div style="display:grid; gap: 1rem; max-width: 340px;">
-  <dev-date-picker theme="light" label="Availability" mode="range" value='["2024-08-05","2024-08-09"]'></dev-date-picker>
-  <dev-date-picker theme="light" placeholder="Pick a launch date"></dev-date-picker>
+<div style="display: grid; gap: 1rem; max-width: 340px">
+  <dev-date-picker
+    id="datePickerRange"
+    theme="light"
+    label="Availability"
+    mode="range"
+    value='["2024-08-05","2024-08-09"]'>
+  </dev-date-picker>
+  <dev-date-picker id="datePickerSingle" theme="light" placeholder="Pick a launch date"></dev-date-picker>
 </div>
-<script type="module">
-  document.querySelector('dev-date-picker')?.addEventListener('date-change', (e) => {
-    console.log('Date changed', e.detail);
+<script>
+  const rangePicker = document.getElementById("datePickerRange");
+  rangePicker?.addEventListener("date-change", (e) => {
+    console.log("Date changed", e.detail);
   });
 </script>
 ```
@@ -379,7 +392,7 @@ Visual calendar for selecting dates. Supports single dates (appointments, deadli
 Specialized input for one-time passwords and verification codes. Auto-advances between character slots for seamless entry. Perfect for 2FA flows, SMS verification, or security codes. Handles paste events intelligently and provides clear visual feedback per digit.
 
 ```html
-<div style="display:grid; gap: 1rem;">
+<div style="display: grid; gap: 1rem">
   <dev-input-otp theme="light" length="6" type="number"></dev-input-otp>
   <dev-input-otp theme="light" length="4" type="number"></dev-input-otp>
 </div>
@@ -401,20 +414,21 @@ Container for managing form state, validation, and submissions. Automatically co
 
 ```html
 <dev-form id="demoForm" theme="light">
-  <div style="display:grid; gap: 1rem; max-width: 400px;">
-    <dev-input theme="light" label="Email" required name="email" placeholder="you@example.com"></dev-input>
-    <dev-input theme="light" label="Password" required name="password" type="password" placeholder="••••••••"></dev-input>
-    <div style="display:flex; gap:0.75rem;">
+  <div style="display: grid; gap: 1rem; max-width: 400px">
+    <dev-input theme="light" label="Email" required="" name="email" placeholder="you@example.com"></dev-input>
+    <dev-input theme="light" label="Password" required="" name="password" type="password" placeholder="••••••••">
+    </dev-input>
+    <div style="display: flex; gap: 0.75rem">
       <dev-button theme="light" type="submit">Submit</dev-button>
       <dev-button theme="light" variant="secondary" type="reset">Reset</dev-button>
     </div>
   </div>
 </dev-form>
-<script type="module">
-  const form = document.getElementById('demoForm');
-  form?.addEventListener('form-submit', (e) => {
-    console.log('Form submitted:', e.detail.data);
-    alert('Form submitted! Check console for data.');
+<script>
+  const demoForm = document.getElementById("demoForm");
+  demoForm?.addEventListener("form-submit", (e) => {
+    console.log("Form submitted:", e.detail.data);
+    alert("Form submitted! Check console for data.");
   });
 </script>
 ```
@@ -487,12 +501,10 @@ Switch between related content panels without page reload. Use for dashboards (O
     <p>Keep pricing, roadmap, and API docs close together.</p>
   </div>
   <div data-label="API">
-    <dev-code-block theme="light" language="typescript" filename="client.ts">
-import { Client } from '@modern-dev/sdk';
-
-const client = new Client({ apiKey: process.env.API_KEY });
-await client.deploy();
-    </dev-code-block>
+    <dev-code-block theme="light" language="typescript" filename="client.ts"
+      >import { Client } from '@modern-dev/sdk'; const client = new Client({ apiKey: process.env.API_KEY }); await
+      client.deploy();</dev-code-block
+    >
   </div>
   <div data-label="Changelog">
     <p>Ship weekly updates with clear notes for your team.</p>
@@ -537,43 +549,39 @@ Desktop-style horizontal menu bar with nested dropdowns and keyboard shortcuts. 
 <div>
   <dev-menubar id="appMenubar" theme="light"></dev-menubar>
 </div>
-<script type="module">
-  document.addEventListener('DOMContentLoaded', () => {
-    const menubar = document.getElementById('appMenubar');
-    if (menubar) {
-      menubar.setItems([
-        {
-          label: 'File',
-          items: [
-            { label: 'New File', shortcut: 'Cmd+N' },
-            { label: 'Open File', shortcut: 'Cmd+O' },
-            { separator: true },
-            { label: 'Save', shortcut: 'Cmd+S' },
-            { label: 'Save As&hellip;', shortcut: 'Cmd+Shift+S' },
-          ],
-        },
-        {
-          label: 'Edit',
-          items: [
-            { label: 'Undo', shortcut: 'Cmd+Z' },
-            { label: 'Redo', shortcut: 'Cmd+Shift+Z' },
-            { separator: true },
-            { label: 'Cut', shortcut: 'Cmd+X' },
-            { label: 'Copy', shortcut: 'Cmd+C' },
-            { label: 'Paste', shortcut: 'Cmd+V' },
-          ],
-        },
-        {
-          label: 'View',
-          items: [
-            { label: 'Zoom In', shortcut: 'Cmd++' },
-            { label: 'Zoom Out', shortcut: 'Cmd+-' },
-            { label: 'Reset Zoom', shortcut: 'Cmd+0' },
-          ],
-        },
-      ]);
-    }
-  });
+<script>
+  const menubar = document.getElementById("appMenubar");
+  menubar?.setItems?.([
+    {
+      label: "File",
+      items: [
+        { label: "New File", shortcut: "Cmd+N" },
+        { label: "Open File", shortcut: "Cmd+O" },
+        { separator: true },
+        { label: "Save", shortcut: "Cmd+S" },
+        { label: "Save As…", shortcut: "Cmd+Shift+S" },
+      ],
+    },
+    {
+      label: "Edit",
+      items: [
+        { label: "Undo", shortcut: "Cmd+Z" },
+        { label: "Redo", shortcut: "Cmd+Shift+Z" },
+        { separator: true },
+        { label: "Cut", shortcut: "Cmd+X" },
+        { label: "Copy", shortcut: "Cmd+C" },
+        { label: "Paste", shortcut: "Cmd+V" },
+      ],
+    },
+    {
+      label: "View",
+      items: [
+        { label: "Zoom In", shortcut: "Cmd++" },
+        { label: "Zoom Out", shortcut: "Cmd+-" },
+        { label: "Reset Zoom", shortcut: "Cmd+0" },
+      ],
+    },
+  ]);
 </script>
 ```
 
@@ -585,32 +593,28 @@ Multi-level navigation with nested dropdown menus. Perfect for marketing sites, 
 <div>
   <dev-navigation-menu id="navMenu" theme="light"></dev-navigation-menu>
 </div>
-<script type="module">
-  document.addEventListener('DOMContentLoaded', () => {
-    const navMenu = document.getElementById('navMenu');
-    if (navMenu) {
-      navMenu.setItems([
-        { label: 'Home', href: '#home' },
+<script>
+  const navMenu = document.getElementById("navMenu");
+  navMenu?.setItems?.([
+    { label: "Home", href: "#home" },
+    {
+      label: "Products",
+      children: [
+        { label: "All Products", href: "#products" },
+        { label: "New Arrivals", href: "#new" },
         {
-          label: 'Products',
+          label: "Categories",
           children: [
-            { label: 'All Products', href: '#products' },
-            { label: 'New Arrivals', href: '#new' },
-            {
-              label: 'Categories',
-              children: [
-                { label: 'Electronics', href: '#electronics' },
-                { label: 'Clothing', href: '#clothing' },
-                { label: 'Books', href: '#books' },
-              ],
-            },
+            { label: "Electronics", href: "#electronics" },
+            { label: "Clothing", href: "#clothing" },
+            { label: "Books", href: "#books" },
           ],
         },
-        { label: 'About', href: '#about' },
-        { label: 'Contact', href: '#contact' },
-      ]);
-    }
-  });
+      ],
+    },
+    { label: "About", href: "#about" },
+    { label: "Contact", href: "#contact" },
+  ]);
 </script>
 ```
 
@@ -621,10 +625,10 @@ Multi-level navigation with nested dropdown menus. Perfect for marketing sites, 
 Inline status messages for contextual feedback. Use info for tips, success for confirmations, warning for cautions, danger for errors. Place near related content (forms, sections). Supports dismissal for non-critical messages. More subtle than modals.
 
 ```html
-<div style="display:grid; gap: 1rem;">
+<div style="display: grid; gap: 1rem">
   <dev-alert theme="light" variant="info" heading="Heads up">We rotate keys every 24 hours.</dev-alert>
-  <dev-alert theme="light" variant="success" heading="Shipped" closable>New billing API is live.</dev-alert>
-  <dev-alert theme="light" variant="danger" heading="Action required" closable>Update your webhook URL.</dev-alert>
+  <dev-alert theme="light" variant="success" heading="Shipped" closable="">New billing API is live.</dev-alert>
+  <dev-alert theme="light" variant="danger" heading="Action required" closable="">Update your webhook URL.</dev-alert>
 </div>
 ```
 
@@ -642,9 +646,9 @@ Inline status messages for contextual feedback. Use info for tips, success for c
 Prominent announcement banner for page-level messaging. Use for feature announcements, breaking changes, or important notices that apply to the entire page/section. More prominent than Alert but less intrusive than Modal. Great for changelogs.
 
 ```html
-<dev-callout theme="light" tone="info" title="Preview tier launched">
-  Use the new preview tier for test tenants without touching production billing.
-</dev-callout>
+<dev-callout theme="light" tone="info" title="Preview tier launched"
+  >Use the new preview tier for test tenants without touching production billing.</dev-callout
+>
 ```
 
 **Attributes:**
@@ -660,12 +664,12 @@ Prominent announcement banner for page-level messaging. Use for feature announce
 Centered overlay dialog requiring user action before dismissal. Use for confirmations (delete account), forms (create resource), or critical decisions. Blocks page interaction until closed. Includes focus trap for accessibility. Choose Sheet for less critical content.
 
 ```html
-<dev-modal theme="light" title="Create API key" open size="md">
+<dev-modal theme="light" title="Create API key" open="" size="md">
   <p>Generate a scoped key for CI usage and rotation.</p>
   <dev-stack theme="light" gap="0.75rem">
     <dev-input theme="light" label="Name" placeholder="CI deploy key"></dev-input>
     <dev-input theme="light" label="Scope" placeholder="billing.write"></dev-input>
-    <div style="display:flex; gap: 0.75rem; justify-content: flex-end;">
+    <div style="display: flex; gap: 0.75rem; justify-content: flex-end">
       <dev-button theme="light" variant="secondary" size="sm">Cancel</dev-button>
       <dev-button theme="light" size="sm">Create key</dev-button>
     </div>
@@ -688,7 +692,7 @@ Centered overlay dialog requiring user action before dismissal. Use for confirma
 Linear progress indicator for determinate tasks. Shows completion percentage for uploads, downloads, builds, or multi-step processes. Use when you know total duration/steps. For indeterminate loading, use Spinner instead.
 
 ```html
-<div style="display:grid; gap: 1rem;">
+<div style="display: grid; gap: 1rem">
   <dev-progress theme="light" label="Provisioning" value="64"></dev-progress>
   <dev-progress theme="light" label="Integration tests" value="18" max="24" show-value="true"></dev-progress>
 </div>
@@ -709,7 +713,7 @@ Linear progress indicator for determinate tasks. Shows completion percentage for
 Placeholder blocks mimicking content structure during load. Better UX than blank space or spinners for content-heavy pages. Shows approximate layout before data arrives. Use for cards, lists, profiles, or text blocks.
 
 ```html
-<div style="display:grid; gap: 0.75rem; max-width: 420px;">
+<div style="display: grid; gap: 0.75rem; max-width: 420px">
   <dev-skeleton theme="light" width="100%" height="16px"></dev-skeleton>
   <dev-skeleton theme="light" width="70%" height="16px"></dev-skeleton>
   <dev-skeleton theme="light" width="90%" height="48px"></dev-skeleton>
@@ -730,9 +734,9 @@ Placeholder blocks mimicking content structure during load. Better UX than blank
 Indeterminate loading indicator for unknown durations. Use inline with text (saving changes&hellip;) or centered in loading states. Smaller footprint than Progress for quick operations. Signals activity without specific progress.
 
 ```html
-<div style="display:flex; align-items:center; gap: 0.75rem;">
+<div style="display: flex; align-items: center; gap: 0.75rem">
   <dev-spinner theme="light"></dev-spinner>
-  <span style="color:#6f6658;">Fetching data&hellip;</span>
+  <span style="color: rgb(111, 102, 88)">Fetching data…</span>
 </div>
 ```
 
@@ -749,17 +753,19 @@ Non-blocking notifications that auto-dismiss. Perfect for confirmations (saved, 
 
 ```html
 <dev-toast-stack id="toastStack" theme="light"></dev-toast-stack>
-<div style="display:flex; gap: 0.75rem; flex-wrap: wrap;">
-  <dev-button theme="light" size="sm" id="toastSuccess">Success</dev-button>
-  <dev-button theme="light" size="sm" variant="secondary" id="toastInfo">Info</dev-button>
+<div style="display: flex; gap: 0.75rem; flex-wrap: wrap">
+  <dev-button id="toastSuccess" theme="light" size="sm">Success</dev-button>
+  <dev-button id="toastInfo" theme="light" size="sm" variant="secondary">Info</dev-button>
 </div>
-<script type="module">
-  document.addEventListener('DOMContentLoaded', () => {
-    const stack = document.getElementById('toastStack');
-    const success = document.getElementById('toastSuccess');
-    const info = document.getElementById('toastInfo');
-    success?.addEventListener('click', () => stack?.dispatchEvent(new CustomEvent('queue-toast', { detail: { title: 'Saved', message: 'Settings updated', variant: 'success' }, bubbles: true })));
-    info?.addEventListener('click', () => stack?.dispatchEvent(new CustomEvent('queue-toast', { detail: { title: 'Heads up', message: 'Deploy queued', variant: 'info' }, bubbles: true })));
+<script>
+  const toastStack = document.getElementById("toastStack");
+  const successBtn = document.getElementById("toastSuccess");
+  const infoBtn = document.getElementById("toastInfo");
+  successBtn?.addEventListener("click", () => {
+    toastStack?.pushToast?.({ title: "Saved", message: "Settings updated", variant: "success" });
+  });
+  infoBtn?.addEventListener("click", () => {
+    toastStack?.pushToast?.({ title: "Heads up", message: "Deploy queued", variant: "info" });
   });
 </script>
 ```
@@ -795,21 +801,17 @@ Contextual hints shown on hover or focus. Use for icon buttons (what does this d
 Rich content overlay anchored to trigger element. Use for menus, option pickers, or content that needs more space than tooltips. Click-triggered (vs tooltip's hover). Great for filter panels, color pickers, or inline forms.
 
 ```html
-<div style="display:flex; gap: 1rem; flex-wrap: wrap;">
-  <dev-button id="popoverBtn" theme="light" variant="secondary" size="sm">Open Popover</dev-button>
+<div style="display: flex; gap: 1rem; flex-wrap: wrap">
+  <dev-button id="popoverTrigger" theme="light" variant="secondary" size="sm">Open Popover</dev-button>
   <dev-popover id="myPopover" theme="light" placement="bottom">
-    <p style="margin:0;">This is a popover with additional content and actions.</p>
+    <p style="margin: 0px">This is a popover with additional content and actions.</p>
   </dev-popover>
 </div>
-<script type="module">
-  document.addEventListener('DOMContentLoaded', () => {
-    const btn = document.getElementById('popoverBtn');
-    const popover = document.getElementById('myPopover');
-    if (btn && popover) {
-      popover.setTrigger(btn);
-      btn.addEventListener('click', () => popover.toggle());
-    }
-  });
+<script>
+  const popover = document.getElementById("myPopover");
+  const trigger = document.getElementById("popoverTrigger");
+  popover?.setTrigger?.(trigger);
+  trigger?.addEventListener("click", () => popover?.toggle?.());
 </script>
 ```
 
@@ -827,19 +829,19 @@ Rich content overlay anchored to trigger element. Use for menus, option pickers,
 Preview card triggered by hover (with delay). Perfect for user profiles (@mentions), link previews, or item details in lists. Provides rich context without navigation. More patient than tooltips (waits before showing).
 
 ```html
-<div style="display:flex; gap: 0.5rem; align-items: center;">
-  <span id="hoverTrigger" style="text-decoration:underline; cursor:pointer;">@username</span>
+<div style="display: flex; gap: 0.5rem; align-items: center">
+  <span id="hoverCardTrigger" style="text-decoration: underline; cursor: pointer">@username</span>
   <dev-hover-card id="userCard" theme="light" placement="right">
-    <div slot="title" style="font-weight:600; margin-bottom:0.5rem;">User Profile</div>
-    <p style="margin:0; font-size:0.9rem; color:#6f6658;">Full-stack developer with 5 years of experience building web applications.</p>
+    <div slot="title" style="font-weight: 600; margin-bottom: 0.5rem">User Profile</div>
+    <p style="margin: 0px; font-size: 0.9rem; color: rgb(111, 102, 88)">
+      Full-stack developer with 5 years of experience building web applications.
+    </p>
   </dev-hover-card>
 </div>
-<script type="module">
-  document.addEventListener('DOMContentLoaded', () => {
-    const trigger = document.getElementById('hoverTrigger');
-    const card = document.getElementById('userCard');
-    if (trigger && card) card.setTrigger(trigger);
-  });
+<script>
+  const hoverCard = document.getElementById("userCard");
+  const trigger = document.getElementById("hoverCardTrigger");
+  hoverCard?.setTrigger?.(trigger);
 </script>
 ```
 
@@ -861,27 +863,17 @@ Preview card triggered by hover (with delay). Perfect for user profiles (@mentio
 Slide-in panel from screen edges (right/left/top/bottom). Use for detail views, filters, shopping carts, or settings. Less blocking than Modal, more spacious than Popover. Mobile-friendly (especially bottom sheets). Keeps main content visible.
 
 ```html
-<div style="display:flex; gap: 0.75rem; flex-wrap: wrap;">
-  <dev-button id="sheetBtn1" theme="light" variant="secondary" size="sm">Open Right Sheet</dev-button>
-  <dev-button id="sheetBtn2" theme="light" variant="secondary" size="sm">Open Bottom Sheet</dev-button>
+<div style="display: flex; gap: 0.75rem; flex-wrap: wrap">
+  <dev-button theme="light" variant="secondary" size="sm">Open Right Sheet</dev-button>
+  <dev-button theme="light" variant="secondary" size="sm">Open Bottom Sheet</dev-button>
   <dev-sheet id="sheet1" theme="light" side="right" title="Sheet Title">
-    <p style="margin:0 0 1rem 0;">This is a sheet that slides in from the right side.</p>
-    <p style="margin:0;">Use sheets for secondary content, forms, or detail views.</p>
+    <p style="margin: 0px 0px 1rem 0px">This is a sheet that slides in from the right side.</p>
+    <p style="margin: 0px">Use sheets for secondary content, forms, or detail views.</p>
   </dev-sheet>
   <dev-sheet id="sheet2" theme="light" side="bottom" title="Bottom Sheet">
-    <p style="margin:0;">This sheet slides in from the bottom.</p>
+    <p style="margin: 0px">This sheet slides in from the bottom.</p>
   </dev-sheet>
 </div>
-<script type="module">
-  document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('sheetBtn1')?.addEventListener('click', () => {
-      document.getElementById('sheet1').open = true;
-    });
-    document.getElementById('sheetBtn2')?.addEventListener('click', () => {
-      document.getElementById('sheet2').open = true;
-    });
-  });
-</script>
 ```
 
 **Attributes:**
@@ -900,10 +892,16 @@ Slide-in panel from screen edges (right/left/top/bottom). Use for detail views, 
 Collapsible content sections to save vertical space. Perfect for FAQs, documentation, settings groups, or anywhere dense information needs progressive disclosure. Supports single or multiple open panels. Improves scanability and reduces overwhelming UI.
 
 ```html
-<dev-accordion theme="light" multiple>
-  <div data-label="Setup"><p>Install the CLI and log in with your API key.</p></div>
-  <div data-label="Billing"><p>Track invoices, payouts, and tax settings in one place.</p></div>
-  <div data-label="Security"><p>Rotate signing keys every 24 hours with one click.</p></div>
+<dev-accordion theme="light" multiple="">
+  <div data-label="Setup">
+    <p>Install the CLI and log in with your API key.</p>
+  </div>
+  <div data-label="Billing">
+    <p>Track invoices, payouts, and tax settings in one place.</p>
+  </div>
+  <div data-label="Security">
+    <p>Rotate signing keys every 24 hours with one click.</p>
+  </div>
 </dev-accordion>
 ```
 
@@ -920,7 +918,7 @@ Collapsible content sections to save vertical space. Perfect for FAQs, documenta
 Visual user representation showing profile image or initials fallback. Use in headers, comments, team lists, or anywhere user identity matters. Automatically generates colored backgrounds based on name. Supports multiple sizes for different contexts.
 
 ```html
-<div style="display:flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+<div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap">
   <dev-avatar theme="light" name="Ada Lovelace"></dev-avatar>
   <dev-avatar theme="light" name="Grace Hopper" src="https://i.pravatar.cc/64?img=1"></dev-avatar>
   <dev-avatar theme="light" name="Linus Torvalds" size="lg"></dev-avatar>
@@ -961,7 +959,7 @@ Compact display of multiple users with overflow handling. Shows team members, co
 Small status indicator for metadata and states. Use for labels (Beta, New, Pro), statuses (Active, Pending, Failed), or categories. Color-coded variants provide instant visual meaning. Compact enough for inline use within text or table cells.
 
 ```html
-<div style="display:flex; gap: 0.5rem; flex-wrap: wrap;">
+<div style="display: flex; gap: 0.5rem; flex-wrap: wrap">
   <dev-badge theme="light" variant="neutral">Beta</dev-badge>
   <dev-badge theme="light" variant="info">Preview</dev-badge>
   <dev-badge theme="light" variant="success">Deployed</dev-badge>
@@ -983,8 +981,12 @@ Flexible content container with optional header and footer. Universal building b
 
 ```html
 <dev-card theme="light">
-  <div slot="header"><strong>Card Header</strong></div>
-  <div><p>Card content lives here. Keep it simple and readable.</p></div>
+  <div slot="header">
+    <strong>Card Header</strong>
+  </div>
+  <div>
+    <p>Card content lives here. Keep it simple and readable.</p>
+  </div>
   <div slot="footer">Footer actions</div>
 </dev-card>
 ```
@@ -1004,11 +1006,9 @@ Flexible content container with optional header and footer. Universal building b
 Syntax-highlighted code display with optional filename and line numbers. Essential for documentation, tutorials, API references, or blogs. Provides professional code presentation with language detection. Includes copy-to-clipboard functionality.
 
 ```html
-<dev-code-block theme="light" language="typescript" filename="example.ts">
-const greet = (name: string) => {
-  return 'Hello, ' + name + '!';
-};
-</dev-code-block>
+<dev-code-block theme="light" language="typescript" filename="example.ts"
+  >const greet = (name: string) =&gt; { return 'Hello, ' + name + '!'; };</dev-code-block
+>
 ```
 
 **Attributes:**
@@ -1025,7 +1025,11 @@ const greet = (name: string) => {
 Friendly placeholder for empty lists, searches, or sections. Guides users to first action instead of showing blank space. Reduces confusion and abandonment. Include clear CTAs to help users get started. Better UX than "No results found".
 
 ```html
-<dev-empty-state theme="light" title="No monitors yet" description="Create your first check to keep uptime in sight." icon="⏱">
+<dev-empty-state
+  theme="light"
+  title="No monitors yet"
+  description="Create your first check to keep uptime in sight."
+  icon="⏱">
   <dev-button slot="actions" theme="light">Create monitor</dev-button>
   <dev-button slot="actions" theme="light" variant="secondary">View docs</dev-button>
 </dev-empty-state>
@@ -1067,10 +1071,10 @@ Simple data table with optional sorting. Use for small-to-medium datasets (under
 Interactive labels for categories, filters, or selections. Use solid variant for static labels (keywords, topics). Enable filter mode for toggleable filters (search refinement). Add dismissible for removable selections (applied filters, email chips).
 
 ```html
-<div style="display:flex; gap: 0.5rem; flex-wrap: wrap;">
+<div style="display: flex; gap: 0.5rem; flex-wrap: wrap">
   <dev-tag theme="light">Runtime</dev-tag>
-  <dev-tag theme="light" variant="outline" filter selected>Serverless</dev-tag>
-  <dev-tag theme="light" dismissible>Clear</dev-tag>
+  <dev-tag theme="light" variant="outline" filter="" selected="">Serverless</dev-tag>
+  <dev-tag theme="light" dismissible="">Clear</dev-tag>
 </div>
 ```
 
@@ -1089,14 +1093,32 @@ Interactive labels for categories, filters, or selections. Use solid variant for
 Forces content to maintain specific width:height ratio. Essential for responsive images, video embeds, or placeholder content that must preserve proportions. Prevents layout shift during load. Common ratios: 16:9 (video), 4:3 (photos), 1:1 (avatars).
 
 ```html
-<div style="display:grid; gap: 1rem; max-width: 600px;">
+<div style="display: grid; gap: 1rem; max-width: 600px">
   <dev-aspect-ratio theme="light" ratio="16/9">
-    <div style="width:100%; height:100%; background: linear-gradient(135deg, #2e7d6e 0%, #276a5e 100%); display:flex; align-items:center; justify-content:center; color:white;">
+    <div
+      style="
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #2e7d6e 0%, #276a5e 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+      ">
       16:9 Aspect Ratio
     </div>
   </dev-aspect-ratio>
   <dev-aspect-ratio theme="light" ratio="4/3">
-    <div style="width:100%; height:100%; background: linear-gradient(135deg, #6f6658 0%, #4a433a 100%); display:flex; align-items:center; justify-content:center; color:white;">
+    <div
+      style="
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #6f6658 0%, #4a433a 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+      ">
       4:3 Aspect Ratio
     </div>
   </dev-aspect-ratio>
@@ -1115,18 +1137,51 @@ Forces content to maintain specific width:height ratio. Essential for responsive
 Horizontal content slider with navigation controls and indicators. Use for image galleries, testimonials, feature showcases, or product views. Supports auto-play, looping, and swipe gestures. Caution: can reduce accessibility and engagement if overused.
 
 ```html
-<div style="max-width: 600px;">
-  <dev-carousel theme="light" show-indicators show-controls loop>
-    <div style="width:100%; height:300px; background: linear-gradient(135deg, #2e7d6e 0%, #276a5e 100%); display:flex; align-items:center; justify-content:center; color:white; font-size:2rem; font-weight:600;">
+<div style="max-width: 600px">
+  <dev-carousel theme="light" show-indicators="" show-controls="" loop="">
+    <div
+      style="
+        width: 100%;
+        height: 300px;
+        background: linear-gradient(135deg, #2e7d6e 0%, #276a5e 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 2rem;
+        font-weight: 600;
+      ">
       Slide 1
     </div>
-    <div style="width:100%; height:300px; background: linear-gradient(135deg, #6f6658 0%, #4a433a 100%); display:flex; align-items:center; justify-content:center; color:white; font-size:2rem; font-weight:600;">
+    <div
+      style="
+        width: 100%;
+        height: 300px;
+        background: linear-gradient(135deg, #6f6658 0%, #4a433a 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 2rem;
+        font-weight: 600;
+      ">
       Slide 2
     </div>
-    <div style="width:100%; height:300px; background: linear-gradient(135deg, #084CCF 0%, #0639a1 100%); display:flex; align-items:center; justify-content:center; color:white; font-size:2rem; font-weight:600;">
+    <div
+      style="
+        width: 100%;
+        height: 300px;
+        background: linear-gradient(135deg, #084ccf 0%, #0639a1 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 2rem;
+        font-weight: 600;
+      ">
       Slide 3
     </div>
-      </dev-carousel>
+  </dev-carousel>
 </div>
 ```
 
@@ -1135,14 +1190,14 @@ Horizontal content slider with navigation controls and indicators. Use for image
 Standalone month grid for date selection without input field. Use when building custom date pickers or scheduling interfaces. Supports same modes as DatePicker (single/multiple/range). More flexible than DatePicker but requires custom UI integration.
 
 ```html
-<div style="max-width: 420px;">
-  <dev-calendar theme="light" mode="range" month="2024-08" selected='["2024-08-05","2024-08-08"]'></dev-calendar>
+<div style="max-width: 420px">
+  <dev-calendar id="demoCalendar" theme="light" mode="range" month="2024-08" selected='["2024-08-05","2024-08-08"]'>
+  </dev-calendar>
 </div>
-<script type="module">
-  document.addEventListener('DOMContentLoaded', () => {
-    document.querySelector('dev-calendar')?.addEventListener('date-select', (e) => {
-      console.log('Selected', e.detail);
-    });
+<script>
+  const demoCalendar = document.getElementById("demoCalendar");
+  demoCalendar?.addEventListener("date-select", (e) => {
+    console.log("Selected", e.detail);
   });
 </script>
 ```
@@ -1186,13 +1241,13 @@ Full-featured table with built-in filtering, sorting, and pagination. Use for la
   page-size="5"
   columns='[{"key":"service","label":"Service","sortable":true},{"key":"region","label":"Region"},{"key":"status","label":"Status","sortable":true}]'
   rows='[
-    {"service":"api.gateway","region":"us-east","status":"healthy"},
-    {"service":"billing","region":"us-east","status":"degraded"},
-    {"service":"auth","region":"eu-west","status":"healthy"},
-    {"service":"jobs","region":"us-west","status":"healthy"},
-    {"service":"metrics","region":"eu-west","status":"maintenance"},
-    {"service":"docs","region":"us-east","status":"healthy"}
-  ]'>
+            {"service":"api.gateway","region":"us-east","status":"healthy"},
+            {"service":"billing","region":"us-east","status":"degraded"},
+            {"service":"auth","region":"eu-west","status":"healthy"},
+            {"service":"jobs","region":"us-west","status":"healthy"},
+            {"service":"metrics","region":"eu-west","status":"maintenance"},
+            {"service":"docs","region":"us-east","status":"healthy"}
+          ]'>
 </dev-data-table>
 ```
 
@@ -1215,9 +1270,15 @@ Auto-responsive grid for card collections. Automatically adjusts columns based o
 
 ```html
 <dev-card-layout theme="light">
-  <dev-card theme="light"><p>Card A</p></dev-card>
-  <dev-card theme="light"><p>Card B</p></dev-card>
-  <dev-card theme="light"><p>Card C</p></dev-card>
+  <dev-card theme="light">
+    <p>Card A</p>
+  </dev-card>
+  <dev-card theme="light">
+    <p>Card B</p>
+  </dev-card>
+  <dev-card theme="light">
+    <p>Card C</p>
+  </dev-card>
 </dev-card-layout>
 ```
 
@@ -1257,10 +1318,18 @@ Responsive CSS grid that auto-fills columns based on minimum width. More flexibl
 
 ```html
 <dev-grid theme="light" gap="1rem" min="180px">
-  <dev-card theme="light"><p>Tile A</p></dev-card>
-  <dev-card theme="light"><p>Tile B</p></dev-card>
-  <dev-card theme="light"><p>Tile C</p></dev-card>
-  <dev-card theme="light"><p>Tile D</p></dev-card>
+  <dev-card theme="light">
+    <p>Tile A</p>
+  </dev-card>
+  <dev-card theme="light">
+    <p>Tile B</p>
+  </dev-card>
+  <dev-card theme="light">
+    <p>Tile C</p>
+  </dev-card>
+  <dev-card theme="light">
+    <p>Tile D</p>
+  </dev-card>
 </dev-grid>
 ```
 
@@ -1279,8 +1348,8 @@ Full-width section with centered content container. Provides consistent max-widt
 
 ```html
 <dev-page-section theme="light">
-  <h2 style="margin:0;">Deployments</h2>
-  <p style="margin:0;">Ship production ready releases with review gates.</p>
+  <h2 style="margin: 0px">Deployments</h2>
+  <p style="margin: 0px">Ship production ready releases with review gates.</p>
 </dev-page-section>
 ```
 
@@ -1301,7 +1370,9 @@ Application layout with persistent side navigation and main content area. Essent
   <a slot="nav" data-active="true" href="#overview">Overview</a>
   <a slot="nav" href="#usage">Usage</a>
   <a slot="nav" href="#settings">Settings</a>
-  <dev-card theme="light"><p>Page content lives here.</p></dev-card>
+  <dev-card theme="light">
+    <p>Page content lives here.</p>
+  </dev-card>
 </dev-sidebar>
 ```
 
@@ -1320,9 +1391,13 @@ Empty vertical space component for precise spacing control. Use when layout comp
 
 ```html
 <div>
-  <dev-card theme="light"><p>Block above spacer</p></dev-card>
+  <dev-card theme="light">
+    <p>Block above spacer</p>
+  </dev-card>
   <dev-spacer theme="light" size="24px"></dev-spacer>
-  <dev-card theme="light"><p>Block below spacer</p></dev-card>
+  <dev-card theme="light">
+    <p>Block below spacer</p>
+  </dev-card>
 </div>
 ```
 
@@ -1339,8 +1414,12 @@ Two-column layout with customizable width ratio. Perfect for content+sidebar, im
 
 ```html
 <dev-split theme="light" ratio="2fr 1fr">
-  <dev-card theme="light"><p>Primary content area.</p></dev-card>
-  <dev-card theme="light"><p>Side content.</p></dev-card>
+  <dev-card theme="light">
+    <p>Primary content area.</p>
+  </dev-card>
+  <dev-card theme="light">
+    <p>Side content.</p>
+  </dev-card>
 </dev-split>
 ```
 
@@ -1398,14 +1477,23 @@ Fixed bottom bar that remains visible while scrolling. Use for persistent CTAs (
 Container with styled scrollbars and max-height/width constraints. Use for logs, code output, chat histories, or any content that may overflow. Provides consistent cross-browser scrollbar styling. Prevents layout breaking from oversized content.
 
 ```html
-<div style="max-width: 500px;">
+<div style="max-width: 500px">
   <dev-scroll-area theme="light" max-height="200px" orientation="vertical">
-    <div style="padding: 1rem;">
-      <h3 style="margin:0 0 0.75rem 0;">Scrollable Content</h3>
-      <p style="margin:0 0 0.5rem 0;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-      <p style="margin:0 0 0.5rem 0;">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-      <p style="margin:0 0 0.5rem 0;">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-      <p style="margin:0;">Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+    <div style="padding: 1rem">
+      <h3 style="margin: 0px 0px 0.75rem 0px">Scrollable Content</h3>
+      <p style="margin: 0px 0px 0.5rem 0px">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore
+        magna aliqua.
+      </p>
+      <p style="margin: 0px 0px 0.5rem 0px">
+        Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+      </p>
+      <p style="margin: 0px 0px 0.5rem 0px">
+        Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+      </p>
+      <p style="margin: 0px">
+        Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+      </p>
     </div>
   </dev-scroll-area>
 </div>
@@ -1426,20 +1514,40 @@ Keyboard-first command palette (Cmd/Ctrl+K) for power users. Inspired by VS Code
 
 ```html
 <div>
-  <dev-button id="cmdBtn" theme="light" variant="secondary" size="sm">Open Command Palette</dev-button>
-  <dev-command id="cmdPalette" theme="light" placeholder="Type a command&hellip;">
-    <div data-command-item data-id="new" data-label="Create new file" data-icon="📄" data-group="File" data-shortcut="Cmd+N"></div>
-    <div data-command-item data-id="save" data-label="Save file" data-icon="💾" data-group="File" data-shortcut="Cmd+S"></div>
-    <div data-command-item data-id="search" data-label="Search files" data-icon="🔍" data-group="Edit" data-shortcut="Cmd+P"></div>
-    <div data-command-item data-id="settings" data-label="Open settings" data-icon="⚙️" data-group="View"></div>
+  <dev-button theme="light" variant="secondary" size="sm">Open Command Palette</dev-button>
+  <dev-command id="cmdPalette" theme="light" placeholder="Type a command…">
+    <div
+      data-command-item=""
+      data-id="new"
+      data-label="Create new file"
+      data-icon="📄"
+      data-group="File"
+      data-shortcut="Cmd+N"></div>
+    <div
+      data-command-item=""
+      data-id="save"
+      data-label="Save file"
+      data-icon="💾"
+      data-group="File"
+      data-shortcut="Cmd+S"></div>
+    <div
+      data-command-item=""
+      data-id="search"
+      data-label="Search files"
+      data-icon="🔍"
+      data-group="Edit"
+      data-shortcut="Cmd+P"></div>
+    <div data-command-item="" data-id="settings" data-label="Open settings" data-icon="⚙️" data-group="View"></div>
   </dev-command>
 </div>
-<script type="module">
-  document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('cmdBtn')?.addEventListener('click', () => {
-      document.getElementById('cmdPalette').open = true;
-    });
-  });
+<script>
+  const palette = document.getElementById("cmdPalette");
+  palette?.setItems?.([
+    { label: "Create new file", shortcut: "Cmd+N" },
+    { label: "Save file", shortcut: "Cmd+S" },
+    { label: "Search files", shortcut: "Cmd+P" },
+    { label: "Open settings" },
+  ]);
 </script>
 ```
 
@@ -1457,26 +1565,30 @@ Right-click contextual actions menu. Provides native-feeling interactions for fi
 
 ```html
 <div>
-  <div id="contextTarget" style="padding: 2rem; border: 2px dashed #2e7d6e; border-radius: 0.5rem; text-align: center; cursor: default;">
+  <div
+    id="ctxTarget"
+    style="
+      padding: 2rem;
+      border: 2px dashed rgb(46, 125, 110);
+      border-radius: 0.5rem;
+      text-align: center;
+      cursor: default;
+    ">
     Right-click me to open context menu
   </div>
   <dev-context-menu id="ctxMenu" theme="light"></dev-context-menu>
 </div>
-<script type="module">
-  document.addEventListener('DOMContentLoaded', () => {
-    const menu = document.getElementById('ctxMenu');
-    const target = document.getElementById('contextTarget');
-    if (menu && target) {
-      menu.setTrigger(target);
-      menu.setItems([
-        { label: 'Copy', icon: '📋', shortcut: 'Cmd+C' },
-        { label: 'Cut', icon: '✂️', shortcut: 'Cmd+X' },
-        { label: 'Paste', icon: '📄', shortcut: 'Cmd+V' },
-        { separator: true },
-        { label: 'Delete', icon: '🗑️', shortcut: 'Del' },
-      ]);
-    }
-  });
+<script>
+  const ctxMenu = document.getElementById("ctxMenu");
+  const ctxTarget = document.getElementById("ctxTarget");
+  ctxMenu?.setItems?.([
+    { label: "Copy", icon: "📋", shortcut: "Cmd+C" },
+    { label: "Cut", icon: "✂️", shortcut: "Cmd+X" },
+    { label: "Paste", icon: "📄", shortcut: "Cmd+V" },
+    { separator: true },
+    { label: "Delete", icon: "🗑️", shortcut: "Del" },
+  ]);
+  ctxMenu?.setTrigger?.(ctxTarget);
 </script>
 ```
 
@@ -1492,15 +1604,17 @@ Right-click contextual actions menu. Provides native-feeling interactions for fi
 Draggable split pane with user-adjustable sizing. Essential for code editors, file browsers, or any interface where users want control over panel widths. Persists sizes to localStorage. Respects min/max constraints. Horizontal or vertical orientation.
 
 ```html
-<div style="height: 400px; border: 1px solid #ddd; border-radius: 0.5rem; overflow: hidden;">
+<div style="height: 400px; border: 1px solid rgb(221, 221, 221); border-radius: 0.5rem; overflow: hidden">
   <dev-resizable theme="light" size="300" min-size="150" max-size="500" orientation="horizontal">
-    <div slot="panel" style="padding: 1rem; background: #f5f1ea; height: 100%;">
-      <h3 style="margin: 0 0 0.5rem 0;">Resizable Panel</h3>
-      <p style="margin: 0; font-size: 0.875rem; color: #6f6658;">Drag the handle to resize this panel. Min: 150px, Max: 500px.</p>
+    <div slot="panel" style="padding: 1rem; background: rgb(245, 241, 234); height: 100%">
+      <h3 style="margin: 0px 0px 0.5rem 0px">Resizable Panel</h3>
+      <p style="margin: 0px; font-size: 0.875rem; color: rgb(111, 102, 88)">
+        Drag the handle to resize this panel. Min: 150px, Max: 500px.
+      </p>
     </div>
-    <div style="padding: 1rem; height: 100%;">
-      <h3 style="margin: 0 0 0.5rem 0;">Main Content</h3>
-      <p style="margin: 0; font-size: 0.875rem;">This area expands as you resize the left panel.</p>
+    <div style="padding: 1rem; height: 100%">
+      <h3 style="margin: 0px 0px 0.5rem 0px">Main Content</h3>
+      <p style="margin: 0px; font-size: 0.875rem">This area expands as you resize the left panel.</p>
     </div>
   </dev-resizable>
 </div>
@@ -1511,12 +1625,13 @@ Draggable split pane with user-adjustable sizing. Essential for code editors, fi
 Flexible list item with icon, label, description, and trailing content. Building block for settings lists, preference panels, or feature toggles. Supports selected and disabled states. Use for structured lists with consistent formatting.
 
 ```html
-<div style="display:grid; gap: 0.5rem; max-width: 400px;">
+<div style="display: grid; gap: 0.5rem; max-width: 400px">
   <dev-item theme="light" label="Email Notifications" description="Receive updates via email" icon="📧"></dev-item>
-  <dev-item theme="light" label="Push Notifications" description="Get alerts on your device" icon="🔔" selected></dev-item>
-  <dev-item theme="light" label="SMS Notifications" description="Text message alerts" icon="💬" disabled></dev-item>
+  <dev-item theme="light" label="Push Notifications" description="Get alerts on your device" icon="🔔" selected="">
+  </dev-item>
+  <dev-item theme="light" label="SMS Notifications" description="Text message alerts" icon="💬" disabled=""></dev-item>
   <dev-item theme="light" label="Digest Mode" description="Weekly summary of activity" icon="📊">
-    <span slot="trailing" style="font-size: 0.75rem; color: #2e7d6e; font-weight: 600;">NEW</span>
+    <span slot="trailing" style="font-size: 0.75rem; color: rgb(46, 125, 110); font-weight: 600">NEW</span>
   </dev-item>
 </div>
 ```

@@ -9,6 +9,13 @@
 
 import { BaseComponent } from '../../base';
 import { typography } from '../../tokens';
+import type { BaseComponentProps, Booleanish } from '../props';
+
+export interface FormProps extends BaseComponentProps {
+  disabled?: Booleanish;
+  loading?: Booleanish;
+  novalidate?: Booleanish;
+}
 
 export class Form extends BaseComponent {
   private _disabled: boolean = false;

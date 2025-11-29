@@ -9,9 +9,23 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import { escapeHtml } from '../../utils';
+import type { BaseComponentProps, Booleanish, Numberish } from '../props';
 
 export type TextareaState = 'default' | 'success' | 'error';
 export type TextareaResize = 'none' | 'vertical' | 'horizontal' | 'both' | 'auto';
+
+export interface TextareaProps extends BaseComponentProps {
+  state?: TextareaState;
+  disabled?: Booleanish;
+  readonly?: Booleanish;
+  required?: Booleanish;
+  rows?: Numberish;
+  'max-rows'?: Numberish;
+  placeholder?: string;
+  value?: string;
+  resize?: TextareaResize;
+  name?: string;
+}
 
 export class Textarea extends BaseComponent {
   private _state: TextareaState = 'default';

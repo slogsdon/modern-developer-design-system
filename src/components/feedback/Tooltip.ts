@@ -1,8 +1,15 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
 import { escapeHtml } from '../../utils';
+import type { BaseComponentProps, Booleanish } from '../props';
 
 export type TooltipPlacement = 'top' | 'bottom' | 'left' | 'right';
+
+export interface TooltipProps extends BaseComponentProps {
+  text?: string;
+  placement?: TooltipPlacement | string;
+  open?: Booleanish;
+}
 
 export class Tooltip extends BaseComponent {
   // Tooltip content, placement, open flag, and id for aria-describedby wiring.

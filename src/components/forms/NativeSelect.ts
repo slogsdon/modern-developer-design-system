@@ -9,9 +9,20 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import { escapeHtml } from '../../utils';
+import type { BaseComponentProps, Booleanish } from '../props';
 
 export type NativeSelectState = 'default' | 'success' | 'error';
 export type NativeSelectSize = 'sm' | 'md' | 'lg';
+
+export interface NativeSelectProps extends BaseComponentProps {
+  state?: NativeSelectState;
+  size?: NativeSelectSize;
+  disabled?: Booleanish;
+  required?: Booleanish;
+  value?: string;
+  name?: string;
+  placeholder?: string;
+}
 
 export class NativeSelect extends BaseComponent {
   private _state: NativeSelectState = 'default';

@@ -8,8 +8,13 @@
 
 import { BaseComponent } from '../../base';
 import { borderRadius } from '../../tokens';
+import type { BaseComponentProps } from '../props';
 
 export type ButtonGroupOrientation = 'horizontal' | 'vertical';
+
+export interface ButtonGroupProps extends BaseComponentProps {
+  orientation?: ButtonGroupOrientation;
+}
 
 export class ButtonGroup extends BaseComponent {
   private _orientation: ButtonGroupOrientation = 'horizontal';

@@ -9,8 +9,15 @@
 
 import { BaseComponent } from '../../base';
 import { colors, spacing, borderRadius } from '../../tokens';
+import type { BaseComponentProps } from '../props';
 
 export type ScrollAreaOrientation = 'vertical' | 'horizontal' | 'both';
+
+export interface ScrollAreaProps extends BaseComponentProps {
+  'max-height'?: string;
+  'max-width'?: string;
+  orientation?: ScrollAreaOrientation | string;
+}
 
 export class ScrollArea extends BaseComponent {
   private _orientation: ScrollAreaOrientation = 'vertical';

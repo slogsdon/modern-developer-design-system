@@ -1,5 +1,11 @@
 import { BaseComponent } from '../../base';
 import { spacing } from '../../tokens';
+import type { BaseComponentProps } from '../props';
+
+export interface PageSectionProps extends BaseComponentProps {
+  maxwidth?: string;
+  padding?: string;
+}
 
 export class PageSection extends BaseComponent {
   // Max container width and padding around the section.

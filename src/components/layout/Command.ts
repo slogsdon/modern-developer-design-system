@@ -9,6 +9,7 @@
 
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
+import type { BaseComponentProps, Booleanish } from '../props';
 
 export type CommandItem = {
   id: string;
@@ -19,6 +20,11 @@ export type CommandItem = {
   disabled?: boolean;
   onSelect?: () => void;
 };
+
+export interface CommandProps extends BaseComponentProps {
+  placeholder?: string;
+  open?: Booleanish;
+}
 
 export class Command extends BaseComponent {
   private _open: boolean = false;

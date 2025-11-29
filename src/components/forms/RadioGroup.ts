@@ -1,6 +1,7 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import { escapeHtml } from '../../utils';
+import type { BaseComponentProps } from '../props';
 
 export type RadioVariant = 'radio' | 'segmented';
 export type RadioOrientation = 'horizontal' | 'vertical';
@@ -11,6 +12,13 @@ type RadioOption = {
   disabled: boolean;
   hint?: string;
 };
+
+export interface RadioGroupProps extends BaseComponentProps {
+  value?: string;
+  variant?: RadioVariant;
+  orientation?: RadioOrientation;
+  name?: string;
+}
 
 export class RadioGroup extends BaseComponent {
   // Currently selected value and visual presentation flags.

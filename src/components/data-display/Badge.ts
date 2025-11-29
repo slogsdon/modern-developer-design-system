@@ -1,5 +1,6 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
+import type { BaseComponentProps } from '../props';
 
 export type BadgeVariant =
   | 'neutral'
@@ -8,6 +9,10 @@ export type BadgeVariant =
   | 'success'
   | 'warning'
   | 'danger';
+
+export interface BadgeProps extends BaseComponentProps {
+  variant?: BadgeVariant | string;
+}
 
 export class Badge extends BaseComponent {
   // Visual tone of the badge surface/text.

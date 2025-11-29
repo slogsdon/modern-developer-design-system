@@ -9,8 +9,13 @@
 
 import { BaseComponent } from '../../base';
 import { colors } from '../../tokens';
+import type { BaseComponentProps } from '../props';
 
 export type AspectRatioPreset = '1/1' | '4/3' | '16/9' | '21/9' | '3/4' | '9/16';
+
+export interface AspectRatioProps extends BaseComponentProps {
+  ratio?: string;
+}
 
 export class AspectRatio extends BaseComponent {
   private _ratio: number = 16 / 9;

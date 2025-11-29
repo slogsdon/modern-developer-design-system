@@ -2,7 +2,7 @@
 export interface ComponentCatalogItem {
   title: string;
   description: string;
-  usage: string;
+  usage: () => Node;
 }
 
 export interface DomainComponentCatalog {
@@ -26,7 +26,7 @@ export type ComponentStory = {
   id: string;
   label: string;
   description?: string;
-  usage: string;
+  usage: () => Node;
 };
 
 export type ComponentProp = {

@@ -8,8 +8,15 @@
 
 import { BaseComponent } from '../../base';
 import { colors, spacing } from '../../tokens';
+import type { BaseComponentProps, Booleanish } from '../props';
 
 export type SeparatorOrientation = 'horizontal' | 'vertical';
+
+export interface SeparatorProps extends BaseComponentProps {
+  orientation?: SeparatorOrientation | string;
+  decorative?: Booleanish;
+  spacing?: string;
+}
 
 export class Separator extends BaseComponent {
   private _orientation: SeparatorOrientation = 'horizontal';

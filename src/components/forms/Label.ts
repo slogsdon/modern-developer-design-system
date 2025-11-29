@@ -8,6 +8,11 @@
 
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing } from '../../tokens';
+import type { BaseComponentProps } from '../props';
+
+export interface LabelProps extends BaseComponentProps {
+  for?: string;
+}
 
 export class Label extends BaseComponent {
   private _required: boolean = false;
