@@ -94,7 +94,7 @@ Accessible checkbox for binary selections.
 
 #### Input
 
-Text inputs with labels, required indicators, descriptions, and error messaging.
+Text inputs with labels and help text.
 
 ```html
 <div style="display:grid; gap: 1rem;">
@@ -107,12 +107,12 @@ Text inputs with labels, required indicators, descriptions, and error messaging.
 **Attributes:**
 - `theme` - `light | dark` (default: `light`) - Token palette applied inside the shadow DOM.
 - `label` - `string` (default: `""`) - Top label text.
-- `description` - `string` (default: `""`) - Helper copy shown beneath the control.
-- `help-text` - `string` (default: `""`) - Legacy helper copy (used when description is absent).
-- `error` - `string` (default: `""`) - Error message that overrides helper text and tints the control.
-- `required` - `boolean` (default: `false`) - Shows required indicator and sets `required` on the control.
-- `name` - `string` (default: `""`) - Name passed to the underlying input/textarea.
-- `type` - `string` (default: `text`) - Input type (ignored when `multiline` is set).
+- `description` - `string` (default: `""`) - Helper text shown below the control.
+- `help-text` - `string` (default: `""`) - Legacy helper text (falls back when description is absent).
+- `error` - `string` (default: `""`) - Error message shown below the control.
+- `required` - `boolean` (default: `false`) - Shows required indicator and sets required on the control.
+- `name` - `string` (default: `""`) - Name attribute passed to the underlying control.
+- `type` - `string` (default: `text`) - Input type (text, email, password, etc.). Ignored when multiline.
 - `state` - `default | success | error` (default: `default`) - Tints borders and help text.
 - `multiline` - `boolean` (default: `false`) - Render a textarea instead of input.
 - `rows` - `number` (default: `3`) - Textarea rows when multiline.
@@ -375,7 +375,7 @@ Form wrapper with validation and state management.
 ```html
 <dev-form id="demoForm" theme="light">
   <div style="display:grid; gap: 1rem; max-width: 400px;">
-    <dev-input theme="light" label="Email" required name="email" type="email" placeholder="you@example.com"></dev-input>
+    <dev-input theme="light" label="Email" required name="email" placeholder="you@example.com"></dev-input>
     <dev-input theme="light" label="Password" required name="password" type="password" placeholder="••••••••"></dev-input>
     <div style="display:flex; gap:0.75rem;">
       <dev-button theme="light" type="submit">Submit</dev-button>
@@ -391,9 +391,6 @@ Form wrapper with validation and state management.
   });
 </script>
 ```
-
-**Attributes:**
-- `theme` - `light | dark` (default: `light`) - Token palette applied inside the shadow DOM.
 
 ### Navigation
 
@@ -514,45 +511,44 @@ Horizontal application menu with dropdown submenus.
   <dev-menubar id="appMenubar" theme="light"></dev-menubar>
 </div>
 <script type="module">
-  const menubar = document.getElementById('appMenubar');
-  if (menubar) {
-    menubar.setItems([
-      {
-        label: 'File',
-        items: [
-          { label: 'New File', shortcut: 'Cmd+N' },
-          { label: 'Open File', shortcut: 'Cmd+O' },
-          { separator: true },
-          { label: 'Save', shortcut: 'Cmd+S' },
-          { label: 'Save As...', shortcut: 'Cmd+Shift+S' },
-        ],
-      },
-      {
-        label: 'Edit',
-        items: [
-          { label: 'Undo', shortcut: 'Cmd+Z' },
-          { label: 'Redo', shortcut: 'Cmd+Shift+Z' },
-          { separator: true },
-          { label: 'Cut', shortcut: 'Cmd+X' },
-          { label: 'Copy', shortcut: 'Cmd+C' },
-          { label: 'Paste', shortcut: 'Cmd+V' },
-        ],
-      },
-      {
-        label: 'View',
-        items: [
-          { label: 'Zoom In', shortcut: 'Cmd++' },
-          { label: 'Zoom Out', shortcut: 'Cmd+-' },
-          { label: 'Reset Zoom', shortcut: 'Cmd+0' },
-        ],
-      },
-    ]);
-  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const menubar = document.getElementById('appMenubar');
+    if (menubar) {
+      menubar.setItems([
+        {
+          label: 'File',
+          items: [
+            { label: 'New File', shortcut: 'Cmd+N' },
+            { label: 'Open File', shortcut: 'Cmd+O' },
+            { separator: true },
+            { label: 'Save', shortcut: 'Cmd+S' },
+            { label: 'Save As...', shortcut: 'Cmd+Shift+S' },
+          ],
+        },
+        {
+          label: 'Edit',
+          items: [
+            { label: 'Undo', shortcut: 'Cmd+Z' },
+            { label: 'Redo', shortcut: 'Cmd+Shift+Z' },
+            { separator: true },
+            { label: 'Cut', shortcut: 'Cmd+X' },
+            { label: 'Copy', shortcut: 'Cmd+C' },
+            { label: 'Paste', shortcut: 'Cmd+V' },
+          ],
+        },
+        {
+          label: 'View',
+          items: [
+            { label: 'Zoom In', shortcut: 'Cmd++' },
+            { label: 'Zoom Out', shortcut: 'Cmd+-' },
+            { label: 'Reset Zoom', shortcut: 'Cmd+0' },
+          ],
+        },
+      ]);
+    }
+  });
 </script>
 ```
-
-**Attributes:**
-- `theme` - `light | dark` (default: `light`) - Token palette applied inside the shadow DOM.
 
 #### Navigation Menu
 
@@ -563,34 +559,33 @@ Complex navigation menu with multi-level dropdowns.
   <dev-navigation-menu id="navMenu" theme="light"></dev-navigation-menu>
 </div>
 <script type="module">
-  const navMenu = document.getElementById('navMenu');
-  if (navMenu) {
-    navMenu.setItems([
-      { label: 'Home', href: '#home' },
-      {
-        label: 'Products',
-        children: [
-          { label: 'All Products', href: '#products' },
-          { label: 'New Arrivals', href: '#new' },
-          {
-            label: 'Categories',
-            children: [
-              { label: 'Electronics', href: '#electronics' },
-              { label: 'Clothing', href: '#clothing' },
-              { label: 'Books', href: '#books' },
-            ],
-          },
-        ],
-      },
-      { label: 'About', href: '#about' },
-      { label: 'Contact', href: '#contact' },
-    ]);
-  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const navMenu = document.getElementById('navMenu');
+    if (navMenu) {
+      navMenu.setItems([
+        { label: 'Home', href: '#home' },
+        {
+          label: 'Products',
+          children: [
+            { label: 'All Products', href: '#products' },
+            { label: 'New Arrivals', href: '#new' },
+            {
+              label: 'Categories',
+              children: [
+                { label: 'Electronics', href: '#electronics' },
+                { label: 'Clothing', href: '#clothing' },
+                { label: 'Books', href: '#books' },
+              ],
+            },
+          ],
+        },
+        { label: 'About', href: '#about' },
+        { label: 'Contact', href: '#contact' },
+      ]);
+    }
+  });
 </script>
 ```
-
-**Attributes:**
-- `theme` - `light | dark` (default: `light`) - Token palette applied inside the shadow DOM.
 
 ### Feedback
 
@@ -732,11 +727,13 @@ Queued notifications with auto-dismiss.
   <dev-button theme="light" size="sm" variant="secondary" id="toastInfo">Info</dev-button>
 </div>
 <script type="module">
-  const stack = document.getElementById('toastStack');
-  const success = document.getElementById('toastSuccess');
-  const info = document.getElementById('toastInfo');
-  success?.addEventListener('click', () => stack?.dispatchEvent(new CustomEvent('queue-toast', { detail: { title: 'Saved', message: 'Settings updated', variant: 'success' }, bubbles: true })));
-  info?.addEventListener('click', () => stack?.dispatchEvent(new CustomEvent('queue-toast', { detail: { title: 'Heads up', message: 'Deploy queued', variant: 'info' }, bubbles: true })));
+  document.addEventListener('DOMContentLoaded', () => {
+    const stack = document.getElementById('toastStack');
+    const success = document.getElementById('toastSuccess');
+    const info = document.getElementById('toastInfo');
+    success?.addEventListener('click', () => stack?.dispatchEvent(new CustomEvent('queue-toast', { detail: { title: 'Saved', message: 'Settings updated', variant: 'success' }, bubbles: true })));
+    info?.addEventListener('click', () => stack?.dispatchEvent(new CustomEvent('queue-toast', { detail: { title: 'Heads up', message: 'Deploy queued', variant: 'info' }, bubbles: true })));
+  });
 </script>
 ```
 
@@ -778,12 +775,14 @@ Floating content anchored to a trigger element.
   </dev-popover>
 </div>
 <script type="module">
-  const btn = document.getElementById('popoverBtn');
-  const popover = document.getElementById('myPopover');
-  if (btn && popover) {
-    popover.setTrigger(btn);
-    btn.addEventListener('click', () => popover.toggle());
-  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('popoverBtn');
+    const popover = document.getElementById('myPopover');
+    if (btn && popover) {
+      popover.setTrigger(btn);
+      btn.addEventListener('click', () => popover.toggle());
+    }
+  });
 </script>
 ```
 
@@ -809,9 +808,11 @@ Rich content card that appears on hover.
   </dev-hover-card>
 </div>
 <script type="module">
-  const trigger = document.getElementById('hoverTrigger');
-  const card = document.getElementById('userCard');
-  if (trigger && card) card.setTrigger(trigger);
+  document.addEventListener('DOMContentLoaded', () => {
+    const trigger = document.getElementById('hoverTrigger');
+    const card = document.getElementById('userCard');
+    if (trigger && card) card.setTrigger(trigger);
+  });
 </script>
 ```
 
@@ -1086,7 +1087,7 @@ Content slider with navigation and auto-play.
 
 ```html
 <div style="max-width: 600px;">
-  <dev-carousel theme="light" show-indicators show-controls loop>
+  <dev-carousel theme="light" show-indicators show-controls>
     <div style="width:100%; height:300px; background: linear-gradient(135deg, #2e7d6e 0%, #276a5e 100%); display:flex; align-items:center; justify-content:center; color:white; font-size:2rem; font-weight:600;">
       Slide 1
     </div>
@@ -1099,9 +1100,6 @@ Content slider with navigation and auto-play.
   </dev-carousel>
 </div>
 ```
-
-**Attributes:**
-- `theme` - `light | dark` (default: `light`) - Token palette applied inside the shadow DOM.
 
 ### Layout
 
@@ -1331,8 +1329,10 @@ Command palette for keyboard-driven navigation (Cmd/Ctrl+K).
   </dev-command>
 </div>
 <script type="module">
-  document.getElementById('cmdBtn')?.addEventListener('click', () => {
-    document.getElementById('cmdPalette').open = true;
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('cmdBtn')?.addEventListener('click', () => {
+      document.getElementById('cmdPalette').open = true;
+    });
   });
 </script>
 ```
@@ -1357,18 +1357,20 @@ Right-click menu with customizable items.
   <dev-context-menu id="ctxMenu" theme="light"></dev-context-menu>
 </div>
 <script type="module">
-  const menu = document.getElementById('ctxMenu');
-  const target = document.getElementById('contextTarget');
-  if (menu && target) {
-    menu.setTrigger(target);
-    menu.setItems([
-      { label: 'Copy', icon: '📋', shortcut: 'Cmd+C' },
-      { label: 'Cut', icon: '✂️', shortcut: 'Cmd+X' },
-      { label: 'Paste', icon: '📄', shortcut: 'Cmd+V' },
-      { separator: true },
-      { label: 'Delete', icon: '🗑️', shortcut: 'Del' },
-    ]);
-  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const menu = document.getElementById('ctxMenu');
+    const target = document.getElementById('contextTarget');
+    if (menu && target) {
+      menu.setTrigger(target);
+      menu.setItems([
+        { label: 'Copy', icon: '📋', shortcut: 'Cmd+C' },
+        { label: 'Cut', icon: '✂️', shortcut: 'Cmd+X' },
+        { label: 'Paste', icon: '📄', shortcut: 'Cmd+V' },
+        { separator: true },
+        { label: 'Delete', icon: '🗑️', shortcut: 'Del' },
+      ]);
+    }
+  });
 </script>
 ```
 
@@ -1398,9 +1400,6 @@ Resizable panel with drag handle.
 </div>
 ```
 
-**Attributes:**
-- `theme` - `light | dark` (default: `light`) - Token palette applied inside the shadow DOM.
-
 #### Item
 
 Generic list/menu item component.
@@ -1415,9 +1414,6 @@ Generic list/menu item component.
   </dev-item>
 </div>
 ```
-
-**Attributes:**
-- `theme` - `light | dark` (default: `light`) - Token palette applied inside the shadow DOM.
 <!-- AUTO-COMPONENTS:END -->
 
 ## Design Tokens

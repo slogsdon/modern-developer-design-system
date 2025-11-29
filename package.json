@@ -17,7 +17,7 @@
     "test:browser-setup": "npx playwright install",
     "lint": "eslint src --ext .ts",
     "format": "prettier --write \"src/**/*.ts\"",
-    "update:readme": "node scripts/update-readme.cjs"
+    "update:readme": "TS_NODE_PROJECT=tsconfig.scripts.json TS_NODE_TRANSPILE_ONLY=1 node --loader ts-node/esm scripts/update-readme.ts"
   },
   "keywords": [
     "design-system",
@@ -39,6 +39,7 @@
     "eslint": "^9.39.1",
     "jsdom": "^24.1.3",
     "prettier": "^3.7.1",
+    "ts-node": "^10.9.2",
     "typescript": "^5.3.3",
     "vite": "^7.2.4",
     "vitest": "^4.0.14"
