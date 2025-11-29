@@ -465,4 +465,272 @@ deploy:
   </dev-stack>
 </dev-page-section>`.trim(),
   },
+  galleryMedia: {
+    title: 'Gallery / media',
+    description:
+      'Responsive gallery for product UI shots or feature highlights. Uses consistent aspect ratios to avoid layout shift. Works on landing pages, docs, and release notes to showcase multiple visuals without clutter.',
+    usage: `<dev-page-section>
+  <dev-stack gap="1rem">
+    <div>
+      <p style="margin:0; color:var(--text-secondary);">Product visuals</p>
+      <h2 style="margin:0;">Show the interface, not just words</h2>
+    </div>
+    <dev-grid gap="1rem" min="240px">
+      <dev-card theme="light" padding="0">
+        <dev-aspect-ratio theme="light" ratio="16/9">
+          <div style="width:100%; height:100%; background:linear-gradient(135deg,#1f7ea5,#143d64); display:flex; align-items:center; justify-content:center; color:white; font-weight:600;">
+            Dashboard overview
+          </div>
+        </dev-aspect-ratio>
+      </dev-card>
+      <dev-card theme="light" padding="0">
+        <dev-aspect-ratio theme="light" ratio="4/3">
+          <div style="width:100%; height:100%; background:linear-gradient(135deg,#2d936c,#1e5c45); display:flex; align-items:center; justify-content:center; color:white; font-weight:600;">
+            Query builder
+          </div>
+        </dev-aspect-ratio>
+      </dev-card>
+      <dev-card theme="light" padding="0">
+        <dev-aspect-ratio theme="light" ratio="1/1">
+          <div style="width:100%; height:100%; background:linear-gradient(135deg,#7e5cc6,#4a2f8a); display:flex; align-items:center; justify-content:center; color:white; font-weight:600;">
+            Mobile view
+          </div>
+        </dev-aspect-ratio>
+      </dev-card>
+    </dev-grid>
+  </dev-stack>
+</dev-page-section>`.trim(),
+  },
+  activityTimeline: {
+    title: 'Activity / timeline',
+    description:
+      'Chronological list of recent events with timestamps and statuses. Ideal for audit logs, deployment history, or notifications. Keeps users informed about what changed and when, with inline badges for quick scanning.',
+    usage: `<dev-page-section>
+  <dev-card theme="light" padding="6">
+    <h3 slot="header" style="margin:0;">Recent activity</h3>
+    <div style="display:grid; gap:1rem; position:relative;">
+      <div style="border-left:1px solid var(--border-subtle); padding-left:1rem; display:grid; gap:0.25rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong>Deploy succeeded</strong>
+          <span style="color:var(--text-secondary);">12:04</span>
+        </div>
+        <p style="margin:0; color:var(--text-secondary);">main → production • build #142</p>
+        <dev-badge theme="light" variant="success">Healthy</dev-badge>
+      </div>
+      <div style="border-left:1px solid var(--border-subtle); padding-left:1rem; display:grid; gap:0.25rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong>Alert acknowledged</strong>
+          <span style="color:var(--text-secondary);">11:32</span>
+        </div>
+        <p style="margin:0; color:var(--text-secondary);">Webhook failures muted for 15 minutes</p>
+        <dev-badge theme="light" variant="warning">Investigating</dev-badge>
+      </div>
+      <div style="border-left:1px solid var(--border-subtle); padding-left:1rem; display:grid; gap:0.25rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong>Access granted</strong>
+          <span style="color:var(--text-secondary);">10:58</span>
+        </div>
+        <p style="margin:0; color:var(--text-secondary);">Added Riley Chen to workspace</p>
+        <dev-badge theme="light" variant="neutral">Audit</dev-badge>
+      </div>
+    </div>
+  </dev-card>
+</dev-page-section>`.trim(),
+  },
+  kanbanList: {
+    title: 'Kanban / list board',
+    description:
+      'Three-column kanban layout for backlog, in-progress, and done items. Great for tasks, tickets, or pipeline stages. Uses cards and stacks for clean lanes that stay readable on small screens.',
+    usage: `<dev-page-section>
+  <dev-stack gap="1.25rem">
+    <div>
+      <p style="margin:0; color:var(--text-secondary);">Work in flight</p>
+      <h2 style="margin:0;">Shipping queue</h2>
+    </div>
+    <dev-grid gap="1rem" min="260px">
+      <dev-card theme="light" padding="5">
+        <h3 slot="header" style="margin:0;">Backlog</h3>
+        <dev-stack gap="0.75rem">
+          <dev-card theme="light" padding="4"><strong>Auth refresh tokens</strong><p style="margin:0; color:var(--text-secondary);">Add rotation + revoke</p></dev-card>
+          <dev-card theme="light" padding="4"><strong>Docs IA</strong><p style="margin:0; color:var(--text-secondary);">Reorganize guides</p></dev-card>
+        </dev-stack>
+      </dev-card>
+      <dev-card theme="light" padding="5">
+        <h3 slot="header" style="margin:0;">In progress</h3>
+        <dev-stack gap="0.75rem">
+          <dev-card theme="light" padding="4"><strong>Billing exports</strong><p style="margin:0; color:var(--text-secondary);">CSV + JSON</p></dev-card>
+          <dev-card theme="light" padding="4"><strong>Alert routing</strong><p style="margin:0; color:var(--text-secondary);">Pager + Slack</p></dev-card>
+        </dev-stack>
+      </dev-card>
+      <dev-card theme="light" padding="5">
+        <h3 slot="header" style="margin:0;">Done</h3>
+        <dev-stack gap="0.75rem">
+          <dev-card theme="light" padding="4"><strong>CLI init</strong><p style="margin:0; color:var(--text-secondary);">Wizard shipped</p></dev-card>
+          <dev-card theme="light" padding="4"><strong>Uptime SLOs</strong><p style="margin:0; color:var(--text-secondary);">Set defaults</p></dev-card>
+        </dev-stack>
+      </dev-card>
+    </dev-grid>
+  </dev-stack>
+</dev-page-section>`.trim(),
+  },
+  productGrid: {
+    title: 'Product grid',
+    description:
+      'Card-based product grid with title, price, and quick actions. Ideal for storefronts or catalog pages. Responsive columns adjust via grid min width, keeping consistent media aspect ratios.',
+    usage: `<dev-page-section>
+  <dev-stack gap="1rem">
+    <div>
+      <p style="margin:0; color:var(--text-secondary);">Catalog</p>
+      <h2 style="margin:0;">Popular items</h2>
+    </div>
+    <dev-grid gap="1rem" min="220px">
+      <dev-card theme="light" padding="0">
+        <dev-aspect-ratio theme="light" ratio="4/3">
+          <div style="background:#111; color:white; display:flex; align-items:center; justify-content:center;">Photo</div>
+        </dev-aspect-ratio>
+        <div style="padding:1rem; display:grid; gap:0.35rem;">
+          <strong>Modern Hoodie</strong>
+          <p style="margin:0; color:var(--text-secondary);">$68</p>
+          <dev-button theme="light" size="sm">Add to cart</dev-button>
+        </div>
+      </dev-card>
+      <dev-card theme="light" padding="0">
+        <dev-aspect-ratio theme="light" ratio="4/3">
+          <div style="background:#0f172a; color:white; display:flex; align-items:center; justify-content:center;">Photo</div>
+        </dev-aspect-ratio>
+        <div style="padding:1rem; display:grid; gap:0.35rem;">
+          <strong>Developer Tee</strong>
+          <p style="margin:0; color:var(--text-secondary);">$32</p>
+          <dev-button theme="light" size="sm" variant="secondary">Add to cart</dev-button>
+        </div>
+      </dev-card>
+      <dev-card theme="light" padding="0">
+        <dev-aspect-ratio theme="light" ratio="4/3">
+          <div style="background:#1b4332; color:white; display:flex; align-items:center; justify-content:center;">Photo</div>
+        </dev-aspect-ratio>
+        <div style="padding:1rem; display:grid; gap:0.35rem;">
+          <strong>Sticker Pack</strong>
+          <p style="margin:0; color:var(--text-secondary);">$12</p>
+          <dev-button theme="light" size="sm" variant="secondary">Add to cart</dev-button>
+        </div>
+      </dev-card>
+    </dev-grid>
+  </dev-stack>
+</dev-page-section>`.trim(),
+  },
+  productDetail: {
+    title: 'Product detail',
+    description:
+      'Product detail layout with gallery, price, feature bullets, and primary CTA. Works for software plans or physical goods. Split layout keeps media and purchase info side-by-side on desktop and stacked on mobile.',
+    usage: `<dev-page-section>
+  <dev-split gap="2rem" ratio="1.1fr 0.9fr">
+    <dev-card theme="light" padding="0">
+      <dev-aspect-ratio theme="light" ratio="4/3">
+        <div style="background:#0b192f; color:white; display:flex; align-items:center; justify-content:center;">Product media</div>
+      </dev-aspect-ratio>
+    </dev-card>
+    <dev-stack gap="1rem">
+      <div>
+        <p style="margin:0; color:var(--text-secondary);">New</p>
+        <h2 style="margin:0;">Edge Deploy</h2>
+      </div>
+      <p style="margin:0;">$49/mo • Scale-to-zero infrastructure with instant rollbacks.</p>
+      <ul style="margin:0; padding-left:1.25rem; color:var(--text-secondary); display:grid; gap:0.35rem;">
+        <li>Unlimited projects</li>
+        <li>Global CDN with smart caching</li>
+        <li>Audit logging and SSO</li>
+      </ul>
+      <dev-cluster gap="0.75rem">
+        <dev-button theme="light">Start trial</dev-button>
+        <dev-button theme="light" variant="secondary">Talk to sales</dev-button>
+      </dev-cluster>
+    </dev-stack>
+  </dev-split>
+</dev-page-section>`.trim(),
+  },
+  cartPanel: {
+    title: 'Cart panel',
+    description:
+      'Cart summary with line items, quantities, and totals. Useful as a side panel or summary card before checkout. Shows clear pricing and a primary action to proceed.',
+    usage: `<dev-page-section>
+  <dev-card theme="light" padding="6" style="max-width:520px;">
+    <h3 slot="header" style="margin:0;">Your cart</h3>
+    <dev-stack gap="0.75rem">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <strong>Modern Hoodie</strong>
+          <p style="margin:0; color:var(--text-secondary);">Qty 1</p>
+        </div>
+        <span>$68</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <strong>Sticker Pack</strong>
+          <p style="margin:0; color:var(--text-secondary);">Qty 2</p>
+        </div>
+        <span>$24</span>
+      </div>
+      <dev-separator></dev-separator>
+      <div style="display:flex; justify-content:space-between; font-weight:600;">
+        <span>Total</span>
+        <span>$92</span>
+      </div>
+      <dev-button theme="light">Checkout</dev-button>
+    </dev-stack>
+  </dev-card>
+</dev-page-section>`.trim(),
+  },
+  checkoutLayout: {
+    title: 'Checkout layout',
+    description:
+      'Two-column checkout with payment details on the left and order summary on the right. Designed for SaaS upgrades or e-commerce purchases. Keeps form concise while reinforcing what the user pays for.',
+    usage: `<dev-page-section>
+  <dev-grid gap="1.5rem" min="320px">
+    <dev-card theme="light" padding="6">
+      <h3 slot="header" style="margin:0;">Payment</h3>
+      <dev-stack gap="0.75rem">
+        <dev-input theme="light" label="Email" type="email" placeholder="you@example.com"></dev-input>
+        <dev-input theme="light" label="Card number" placeholder="4242 4242 4242 4242"></dev-input>
+        <dev-grid gap="0.75rem" min="140px">
+          <dev-input theme="light" label="Exp" placeholder="MM/YY"></dev-input>
+          <dev-input theme="light" label="CVC" placeholder="123"></dev-input>
+        </dev-grid>
+        <dev-input theme="light" label="Country" placeholder="United States"></dev-input>
+        <dev-button theme="light">Pay now</dev-button>
+      </dev-stack>
+    </dev-card>
+    <dev-card theme="light" padding="6">
+      <h3 slot="header" style="margin:0;">Order summary</h3>
+      <dev-stack gap="0.5rem">
+        <div style="display:flex; justify-content:space-between;">
+          <span>Edge Deploy — Monthly</span>
+          <span>$49</span>
+        </div>
+        <div style="display:flex; justify-content:space-between;">
+          <span>Add-on: Audit logs</span>
+          <span>$9</span>
+        </div>
+        <dev-separator></dev-separator>
+        <div style="display:flex; justify-content:space-between; font-weight:600;">
+          <span>Total</span>
+          <span>$58</span>
+        </div>
+      </dev-stack>
+    </dev-card>
+  </dev-grid>
+</dev-page-section>`.trim(),
+  },
+  errorPage: {
+    title: 'Error / 404',
+    description:
+      'Friendly error state with clear message and recovery actions. Works for 404, 500, or maintenance screens. Keeps users oriented with a primary CTA and optional secondary link.',
+    usage: `<dev-page-section>
+  <dev-stack gap="1rem" align="center">
+    <dev-empty-state theme="light" title="Page not found" description="The page you are looking for has moved or no longer exists." icon="🔎">
+      <dev-button slot="actions" theme="light">Go home</dev-button>
+      <dev-button slot="actions" theme="light" variant="secondary">Contact support</dev-button>
+    </dev-empty-state>
+  </dev-stack>
+</dev-page-section>`.trim(),
+  },
 };
