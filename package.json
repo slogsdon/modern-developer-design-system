@@ -16,7 +16,7 @@
     "test:browser-setup": "npx playwright install",
     "lint": "eslint src --ext .ts",
     "format": "prettier --write \"src/**/*.ts\"",
-    "update:readme": "TS_NODE_PROJECT=tsconfig.scripts.json TS_NODE_TRANSPILE_ONLY=1 node --loader ts-node/esm scripts/update-readme.ts"
+    "update:readme": "npx tsx scripts/update-readme.ts"
   },
   "keywords": [
     "design-system",
