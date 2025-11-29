@@ -22,6 +22,9 @@ export interface InputProps extends BaseComponentProps {
 }
 
 export class Input extends BaseComponent {
+  static formAssociated = true;
+
+  private _internals: ElementInternals;
   // Visual state for border/help tone; defaults to neutral.
   private _state: InputState = 'default';
   // Optional label/help copy rendered above/below the control.
@@ -61,6 +64,11 @@ export class Input extends BaseComponent {
       })
     );
   }, 120);
+
+  constructor() {
+    super();
+    this._internals = this.attachInternals();
+  }
 
   static get observedAttributes(): string[] {
     return [
@@ -138,6 +146,7 @@ export class Input extends BaseComponent {
         break;
       case 'value':
         this._value = newValue || '';
+        this._internals.setFormValue(this._value);
         this.render();
         break;
     }
@@ -150,6 +159,7 @@ export class Input extends BaseComponent {
   set value(val: string) {
     this._value = val;
     this.setAttribute('value', val);
+    this._internals.setFormValue(val);
   }
 
   get state(): InputState {
@@ -225,6 +235,59 @@ export class Input extends BaseComponent {
       this.setAttribute('disabled', '');
     } else {
       this.removeAttribute('disabled');
+    }
+  }
+
+  // Form participation API - native validation support
+  get form(): HTMLFormElement | null {
+    return this._internals.form;
+  }
+
+  get validity(): ValidityState {
+    return this._internals.validity;
+  }
+
+  get validationMessage(): string {
+    return this._internals.validationMessage;
+  }
+
+  get willValidate(): boolean {
+    return this._internals.willValidate;
+  }
+
+  checkValidity(): boolean {
+    return this._internals.checkValidity();
+  }
+
+  reportValidity(): boolean {
+    return this._internals.reportValidity();
+  }
+
+  setCustomValidity(message: string): void {
+    this._internals.setValidity({ customError: message !== '' }, message);
+  }
+
+  // Form lifecycle callbacks
+  formAssociatedCallback(_form: HTMLFormElement | null): void {
+    // Called when element is associated with a form
+  }
+
+  formDisabledCallback(disabled: boolean): void {
+    this.disabled = disabled;
+  }
+
+  formResetCallback(): void {
+    this._value = '';
+    this._internals.setFormValue('');
+    this.removeAttribute('value');
+    this.render();
+  }
+
+  formStateRestoreCallback(state: string | FormData | File, _mode: 'restore' | 'autocomplete'): void {
+    if (typeof state === 'string') {
+      this._value = state;
+      this._internals.setFormValue(state);
+      this.setAttribute('value', state);
     }
   }
 
@@ -320,12 +383,14 @@ export class Input extends BaseComponent {
       control.addEventListener('input', event => {
         const target = event.target as HTMLInputElement | HTMLTextAreaElement;
         this._value = target.value;
+        this._internals.setFormValue(this._value);
         this.emitInput(this._value);
       });
 
       control.addEventListener('change', event => {
         const target = event.target as HTMLInputElement | HTMLTextAreaElement;
         this._value = target.value;
+        this._internals.setFormValue(this._value);
         this.emitChange(this._value);
       });
     }

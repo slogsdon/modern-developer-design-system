@@ -33,11 +33,7 @@ export class Slider extends BaseComponent {
 
   constructor() {
     super();
-    try {
-      this._internals = this.attachInternals();
-    } catch {
-      this._internals = null as unknown as ElementInternals;
-    }
+    this._internals = this.attachInternals();
   }
 
   static get observedAttributes(): string[] {
@@ -67,7 +63,7 @@ export class Slider extends BaseComponent {
             break;
           case 'value':
             this._value = parsed;
-            this._internals?.setFormValue(String(parsed));
+            this._internals.setFormValue(String(parsed));
             // Only update if already rendered, otherwise wait for initial render
             if (this._shadowRoot.querySelector('input')) {
               this.updateValue(parsed);
@@ -200,7 +196,7 @@ export class Slider extends BaseComponent {
       input.setAttribute('aria-valuenow', String(value));
     }
 
-    this._internals?.setFormValue(String(value));
+    this._internals.setFormValue(String(value));
   }
 
   /**
@@ -215,31 +211,31 @@ export class Slider extends BaseComponent {
 
   // Form participation API - native validation support
   get form(): HTMLFormElement | null {
-    return this._internals?.form ?? null;
+    return this._internals.form;
   }
 
   get validity(): ValidityState {
-    return this._internals?.validity ?? ({} as ValidityState);
+    return this._internals.validity;
   }
 
   get validationMessage(): string {
-    return this._internals?.validationMessage ?? '';
+    return this._internals.validationMessage;
   }
 
   get willValidate(): boolean {
-    return this._internals?.willValidate ?? false;
+    return this._internals.willValidate;
   }
 
   checkValidity(): boolean {
-    return this._internals?.checkValidity() ?? true;
+    return this._internals.checkValidity();
   }
 
   reportValidity(): boolean {
-    return this._internals?.reportValidity() ?? true;
+    return this._internals.reportValidity();
   }
 
   setCustomValidity(message: string): void {
-    this._internals?.setValidity({ customError: message !== '' }, message);
+    this._internals.setValidity({ customError: message !== '' }, message);
   }
 
   // Form lifecycle callbacks
@@ -258,7 +254,7 @@ export class Slider extends BaseComponent {
 
   formResetCallback(): void {
     this._value = 50; // Reset to default
-    this._internals?.setFormValue('50');
+    this._internals.setFormValue('50');
     this.setAttribute('value', '50');
     this.updateValue(50);
   }
@@ -268,7 +264,7 @@ export class Slider extends BaseComponent {
       const parsed = parseFloat(state);
       if (!Number.isNaN(parsed)) {
         this._value = parsed;
-        this._internals?.setFormValue(state);
+        this._internals.setFormValue(state);
         this.setAttribute('value', state);
         if (this._shadowRoot.querySelector('input')) {
           this.updateValue(parsed);

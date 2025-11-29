@@ -255,6 +255,8 @@
 
   <script type="module" src="/src/index.ts"></script>
   <script type="module">
+    import { applyDesignSystemMocks } from './src/utils/dom-mocks.ts';
+    import { ensureElementInternalsPolyfill } from './src/utils/element-internals-polyfill.ts';
     import {
       baseProps,
       catalogs,
@@ -286,6 +288,15 @@
     let theme = 'light';
     let mode = 'components';
     const supportScripts = [];
+
+    applyDesignSystemMocks(window, {
+      reactShim: { createElement: h, Fragment },
+    });
+    const inlineMockScript = `
+${ensureElementInternalsPolyfill.toString()}
+${applyDesignSystemMocks.toString()}
+applyDesignSystemMocks(window);
+    `;
 
     window.React = { createElement: h, Fragment };
     window.__appendSupportScript = (code) => {
@@ -495,6 +506,7 @@
   </head>
   <body>
     <div class="grid">${usage}</div>
+    <script>${inlineMockScript.replace(/<\/script/gi, '<\\/script')}<\/script>
     <script type="module" src="${previewScriptUrl}"><\/script>
   </body>
 </html>`;

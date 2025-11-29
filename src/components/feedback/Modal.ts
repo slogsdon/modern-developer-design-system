@@ -264,14 +264,20 @@ export class Modal extends BaseComponent {
 
   private toggleBodyScroll(lock: boolean): void {
     if (lock) {
-      document.documentElement.style.overflow = 'hidden';
+      // Calculate scrollbar width before hiding overflow to prevent layout shift
+      const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+      document.body.style.overflow = 'hidden';
+      if (scrollbarWidth > 0) {
+        document.body.style.paddingRight = `${scrollbarWidth}px`;
+      }
     } else {
       this.unlockBodyScroll();
     }
   }
 
   private unlockBodyScroll(): void {
-    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
+    document.body.style.paddingRight = '';
   }
 
 }

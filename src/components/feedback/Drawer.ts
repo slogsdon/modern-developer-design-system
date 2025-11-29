@@ -85,9 +85,15 @@ export class Drawer extends BaseComponent {
   private handleBodyScroll(force?: boolean): void {
     const shouldLock = typeof force === 'boolean' ? force : this._open;
     if (shouldLock) {
+      // Calculate scrollbar width before hiding overflow to prevent layout shift
+      const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
       document.body.style.overflow = 'hidden';
+      if (scrollbarWidth > 0) {
+        document.body.style.paddingRight = `${scrollbarWidth}px`;
+      }
     } else {
       document.body.style.overflow = '';
+      document.body.style.paddingRight = '';
     }
   }
 

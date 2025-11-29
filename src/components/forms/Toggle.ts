@@ -20,11 +20,7 @@ export class Toggle extends BaseComponent {
 
   constructor() {
     super();
-    try {
-      this._internals = this.attachInternals();
-    } catch {
-      this._internals = null as unknown as ElementInternals;
-    }
+    this._internals = this.attachInternals();
   }
 
   static get observedAttributes(): string[] {
@@ -36,7 +32,7 @@ export class Toggle extends BaseComponent {
     switch (name) {
       case 'checked':
         this._checked = newValue !== null;
-        this._internals?.setFormValue(this._checked ? 'on' : null);
+        this._internals.setFormValue(this._checked ? 'on' : null);
         this.render();
         break;
       case 'disabled':
@@ -56,7 +52,7 @@ export class Toggle extends BaseComponent {
     } else {
       this.removeAttribute('checked');
     }
-    this._internals?.setFormValue(val ? 'on' : null);
+    this._internals.setFormValue(val ? 'on' : null);
   }
 
   get disabled(): boolean {
@@ -168,7 +164,7 @@ export class Toggle extends BaseComponent {
         } else {
           this.removeAttribute('checked');
         }
-        this._internals?.setFormValue(this._checked ? 'on' : null);
+        this._internals.setFormValue(this._checked ? 'on' : null);
         this.dispatchEvent(
           new CustomEvent('change', {
             detail: { checked: this._checked },
@@ -182,31 +178,31 @@ export class Toggle extends BaseComponent {
 
   // Form participation API - native validation support
   get form(): HTMLFormElement | null {
-    return this._internals?.form ?? null;
+    return this._internals.form;
   }
 
   get validity(): ValidityState {
-    return this._internals?.validity ?? ({} as ValidityState);
+    return this._internals.validity;
   }
 
   get validationMessage(): string {
-    return this._internals?.validationMessage ?? '';
+    return this._internals.validationMessage;
   }
 
   get willValidate(): boolean {
-    return this._internals?.willValidate ?? false;
+    return this._internals.willValidate;
   }
 
   checkValidity(): boolean {
-    return this._internals?.checkValidity() ?? true;
+    return this._internals.checkValidity();
   }
 
   reportValidity(): boolean {
-    return this._internals?.reportValidity() ?? true;
+    return this._internals.reportValidity();
   }
 
   setCustomValidity(message: string): void {
-    this._internals?.setValidity({ customError: message !== '' }, message);
+    this._internals.setValidity({ customError: message !== '' }, message);
   }
 
   // Form lifecycle callbacks
@@ -220,7 +216,7 @@ export class Toggle extends BaseComponent {
 
   formResetCallback(): void {
     this._checked = false;
-    this._internals?.setFormValue(null);
+    this._internals.setFormValue(null);
     this.removeAttribute('checked');
     this.render();
   }
@@ -228,7 +224,7 @@ export class Toggle extends BaseComponent {
   formStateRestoreCallback(state: string | FormData | File, _mode: 'restore' | 'autocomplete'): void {
     if (typeof state === 'string') {
       this._checked = state === 'on';
-      this._internals?.setFormValue(this._checked ? 'on' : null);
+      this._internals.setFormValue(this._checked ? 'on' : null);
       if (this._checked) {
         this.setAttribute('checked', '');
       } else {

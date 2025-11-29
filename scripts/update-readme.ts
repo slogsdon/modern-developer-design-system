@@ -16,6 +16,7 @@ import {
   ComponentSlot,
   patterns,
 } from '../src/catalog';
+import { applyDesignSystemMocks } from '../src/utils/dom-mocks.ts';
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(SCRIPT_DIR, '..');
@@ -56,43 +57,12 @@ const ensureDomEnvironment = () => {
   if (typeof getComputedStyle !== 'function') {
     (globalThis as any).getComputedStyle = window.getComputedStyle;
   }
-  if (typeof window.requestAnimationFrame !== 'function') {
-    const raf = (cb: FrameRequestCallback) => setTimeout(() => cb(Date.now()), 16) as unknown as number;
-    const caf = (id: number) => clearTimeout(id);
-    (globalThis as any).requestAnimationFrame = (window as any).requestAnimationFrame = raf;
-    (globalThis as any).cancelAnimationFrame = (window as any).cancelAnimationFrame = caf;
-  }
-
-  if (typeof globalThis.ResizeObserver === 'undefined') {
-    (globalThis as any).ResizeObserver = class {
-      observe() {}
-      unobserve() {}
-      disconnect() {}
-      takeRecords() { return []; }
-    };
-  }
-
-  if (typeof globalThis.MutationObserver === 'undefined') {
-    (globalThis as any).MutationObserver = class {
-      observe() {}
-      unobserve() {}
-      disconnect() {}
-      takeRecords() { return []; }
-    };
-  }
-
-  if (typeof window !== 'undefined' && typeof window.matchMedia !== 'function') {
-    (globalThis as any).matchMedia = (window as any).matchMedia = () => ({
-      matches: false,
-      media: '',
-      onchange: null,
-      addListener: () => {},
-      removeListener: () => {},
-      addEventListener: () => {},
-      removeEventListener: () => {},
-      dispatchEvent: () => false,
-    });
-  }
+  applyDesignSystemMocks(window as any, {
+    reactShim: {
+      createElement: h,
+      Fragment,
+    },
+  });
   return window;
 };
 
