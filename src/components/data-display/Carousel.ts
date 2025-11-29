@@ -22,6 +22,7 @@ export class Carousel extends BaseComponent {
   private slideCount: number = 0;
   private touchStartX: number = 0;
   private touchEndX: number = 0;
+  private _ignoreSlotChange: boolean = false;
 
   static get observedAttributes(): string[] {
     return [
@@ -210,7 +211,25 @@ export class Carousel extends BaseComponent {
     this.touchEndX = 0;
   };
 
+  private handleSlotChange = () => {
+    if (this._ignoreSlotChange) return;
+
+    const previousCount = this.slideCount;
+    this.countSlides();
+
+    const maxIndex = Math.max(0, this.slideCount - 1);
+    if (this._currentIndex > maxIndex) {
+      this.currentIndex = maxIndex;
+      return;
+    }
+
+    if (previousCount !== this.slideCount) {
+      this.render();
+    }
+  };
+
   protected render(): void {
+    this._ignoreSlotChange = true;
     const theme = colors[this._theme];
     this.countSlides();
 
@@ -380,13 +399,14 @@ export class Carousel extends BaseComponent {
     }
 
     // // Handle slot changes
-    // const slot = this._shadowRoot.querySelector('slot');
-    // if (slot) {
-    //   slot.addEventListener('slotchange', () => {
-    //     this.countSlides();
-    //     this.render();
-    //   });
-    // }
+    const slot = this._shadowRoot.querySelector('slot');
+    if (slot) {
+      slot.addEventListener('slotchange', this.handleSlotChange);
+    }
+
+    queueMicrotask(() => {
+      this._ignoreSlotChange = false;
+    });
 
     // Dispatch change event
     this.dispatchEvent(new CustomEvent('slide-change', {
