@@ -258,40 +258,42 @@ await client.deploy();
   <dev-menubar id="appMenubar" theme="light"></dev-menubar>
 </div>
 <script type="module">
-  const menubar = document.getElementById('appMenubar');
-  if (menubar) {
-    menubar.setItems([
-      {
-        label: 'File',
-        items: [
-          { label: 'New File', shortcut: 'Cmd+N' },
-          { label: 'Open File', shortcut: 'Cmd+O' },
-          { separator: true },
-          { label: 'Save', shortcut: 'Cmd+S' },
-          { label: 'Save As...', shortcut: 'Cmd+Shift+S' },
-        ],
-      },
-      {
-        label: 'Edit',
-        items: [
-          { label: 'Undo', shortcut: 'Cmd+Z' },
-          { label: 'Redo', shortcut: 'Cmd+Shift+Z' },
-          { separator: true },
-          { label: 'Cut', shortcut: 'Cmd+X' },
-          { label: 'Copy', shortcut: 'Cmd+C' },
-          { label: 'Paste', shortcut: 'Cmd+V' },
-        ],
-      },
-      {
-        label: 'View',
-        items: [
-          { label: 'Zoom In', shortcut: 'Cmd++' },
-          { label: 'Zoom Out', shortcut: 'Cmd+-' },
-          { label: 'Reset Zoom', shortcut: 'Cmd+0' },
-        ],
-      },
-    ]);
-  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const menubar = document.getElementById('appMenubar');
+    if (menubar) {
+      menubar.setItems([
+        {
+          label: 'File',
+          items: [
+            { label: 'New File', shortcut: 'Cmd+N' },
+            { label: 'Open File', shortcut: 'Cmd+O' },
+            { separator: true },
+            { label: 'Save', shortcut: 'Cmd+S' },
+            { label: 'Save As...', shortcut: 'Cmd+Shift+S' },
+          ],
+        },
+        {
+          label: 'Edit',
+          items: [
+            { label: 'Undo', shortcut: 'Cmd+Z' },
+            { label: 'Redo', shortcut: 'Cmd+Shift+Z' },
+            { separator: true },
+            { label: 'Cut', shortcut: 'Cmd+X' },
+            { label: 'Copy', shortcut: 'Cmd+C' },
+            { label: 'Paste', shortcut: 'Cmd+V' },
+          ],
+        },
+        {
+          label: 'View',
+          items: [
+            { label: 'Zoom In', shortcut: 'Cmd++' },
+            { label: 'Zoom Out', shortcut: 'Cmd+-' },
+            { label: 'Reset Zoom', shortcut: 'Cmd+0' },
+          ],
+        },
+      ]);
+    }
+  });
 <\/script>`.trim(),
       },
       'navigation-menu': {
@@ -301,29 +303,31 @@ await client.deploy();
   <dev-navigation-menu id="navMenu" theme="light"></dev-navigation-menu>
 </div>
 <script type="module">
-  const navMenu = document.getElementById('navMenu');
-  if (navMenu) {
-    navMenu.setItems([
-      { label: 'Home', href: '#home' },
-      {
-        label: 'Products',
-        children: [
-          { label: 'All Products', href: '#products' },
-          { label: 'New Arrivals', href: '#new' },
-          {
-            label: 'Categories',
-            children: [
-              { label: 'Electronics', href: '#electronics' },
-              { label: 'Clothing', href: '#clothing' },
-              { label: 'Books', href: '#books' },
-            ],
-          },
-        ],
-      },
-      { label: 'About', href: '#about' },
-      { label: 'Contact', href: '#contact' },
-    ]);
-  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const navMenu = document.getElementById('navMenu');
+    if (navMenu) {
+      navMenu.setItems([
+        { label: 'Home', href: '#home' },
+        {
+          label: 'Products',
+          children: [
+            { label: 'All Products', href: '#products' },
+            { label: 'New Arrivals', href: '#new' },
+            {
+              label: 'Categories',
+              children: [
+                { label: 'Electronics', href: '#electronics' },
+                { label: 'Clothing', href: '#clothing' },
+                { label: 'Books', href: '#books' },
+              ],
+            },
+          ],
+        },
+        { label: 'About', href: '#about' },
+        { label: 'Contact', href: '#contact' },
+      ]);
+    }
+  });
 <\/script>`.trim(),
       },
     },
@@ -396,11 +400,13 @@ await client.deploy();
   <dev-button theme="light" size="sm" variant="secondary" id="toastInfo">Info</dev-button>
 </div>
 <script type="module">
-  const stack = document.getElementById('toastStack');
-  const success = document.getElementById('toastSuccess');
-  const info = document.getElementById('toastInfo');
-  success?.addEventListener('click', () => stack?.dispatchEvent(new CustomEvent('queue-toast', { detail: { title: 'Saved', message: 'Settings updated', variant: 'success' }, bubbles: true })));
-  info?.addEventListener('click', () => stack?.dispatchEvent(new CustomEvent('queue-toast', { detail: { title: 'Heads up', message: 'Deploy queued', variant: 'info' }, bubbles: true })));
+  document.addEventListener('DOMContentLoaded', () => {
+    const stack = document.getElementById('toastStack');
+    const success = document.getElementById('toastSuccess');
+    const info = document.getElementById('toastInfo');
+    success?.addEventListener('click', () => stack?.dispatchEvent(new CustomEvent('queue-toast', { detail: { title: 'Saved', message: 'Settings updated', variant: 'success' }, bubbles: true })));
+    info?.addEventListener('click', () => stack?.dispatchEvent(new CustomEvent('queue-toast', { detail: { title: 'Heads up', message: 'Deploy queued', variant: 'info' }, bubbles: true })));
+  });
 <\/script>`.trim(),
       },
       tooltip: {
@@ -420,12 +426,14 @@ await client.deploy();
   </dev-popover>
 </div>
 <script type="module">
-  const btn = document.getElementById('popoverBtn');
-  const popover = document.getElementById('myPopover');
-  if (btn && popover) {
-    popover.setTrigger(btn);
-    btn.addEventListener('click', () => popover.toggle());
-  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('popoverBtn');
+    const popover = document.getElementById('myPopover');
+    if (btn && popover) {
+      popover.setTrigger(btn);
+      btn.addEventListener('click', () => popover.toggle());
+    }
+  });
 <\/script>`.trim(),
       },
       'hover-card': {
@@ -439,9 +447,11 @@ await client.deploy();
   </dev-hover-card>
 </div>
 <script type="module">
-  const trigger = document.getElementById('hoverTrigger');
-  const card = document.getElementById('userCard');
-  if (trigger && card) card.setTrigger(trigger);
+  document.addEventListener('DOMContentLoaded', () => {
+    const trigger = document.getElementById('hoverTrigger');
+    const card = document.getElementById('userCard');
+    if (trigger && card) card.setTrigger(trigger);
+  });
 <\/script>`.trim(),
       },
       sheet: {
@@ -704,8 +714,10 @@ const greet = (name: string) => {
   </dev-command>
 </div>
 <script type="module">
-  document.getElementById('cmdBtn')?.addEventListener('click', () => {
-    document.getElementById('cmdPalette').open = true;
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('cmdBtn')?.addEventListener('click', () => {
+      document.getElementById('cmdPalette').open = true;
+    });
   });
 <\/script>`.trim(),
       },
@@ -719,18 +731,20 @@ const greet = (name: string) => {
   <dev-context-menu id="ctxMenu" theme="light"></dev-context-menu>
 </div>
 <script type="module">
-  const menu = document.getElementById('ctxMenu');
-  const target = document.getElementById('contextTarget');
-  if (menu && target) {
-    menu.setTrigger(target);
-    menu.setItems([
-      { label: 'Copy', icon: '📋', shortcut: 'Cmd+C' },
-      { label: 'Cut', icon: '✂️', shortcut: 'Cmd+X' },
-      { label: 'Paste', icon: '📄', shortcut: 'Cmd+V' },
-      { separator: true },
-      { label: 'Delete', icon: '🗑️', shortcut: 'Del' },
-    ]);
-  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const menu = document.getElementById('ctxMenu');
+    const target = document.getElementById('contextTarget');
+    if (menu && target) {
+      menu.setTrigger(target);
+      menu.setItems([
+        { label: 'Copy', icon: '📋', shortcut: 'Cmd+C' },
+        { label: 'Cut', icon: '✂️', shortcut: 'Cmd+X' },
+        { label: 'Paste', icon: '📄', shortcut: 'Cmd+V' },
+        { separator: true },
+        { label: 'Delete', icon: '🗑️', shortcut: 'Del' },
+      ]);
+    }
+  });
 <\/script>`.trim(),
       },
       resizable: {
