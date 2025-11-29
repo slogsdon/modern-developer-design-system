@@ -1,6 +1,6 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
-import { escapeHtml } from '../../utils';
+import { escapeHtml, debounce } from '../../utils';
 import type { BaseComponentProps, Booleanish, Numberish } from '../props';
 
 export type InputState = 'default' | 'success' | 'error';
@@ -43,6 +43,24 @@ export class Input extends BaseComponent {
   private _value: string = '';
   // Placeholder text for the control.
   private _placeholder: string = '';
+  private emitInput = debounce((value: string) => {
+    this.dispatchEvent(
+      new CustomEvent('input', {
+        detail: { value },
+        bubbles: true,
+        composed: true,
+      })
+    );
+  }, 120);
+  private emitChange = debounce((value: string) => {
+    this.dispatchEvent(
+      new CustomEvent('change', {
+        detail: { value },
+        bubbles: true,
+        composed: true,
+      })
+    );
+  }, 120);
 
   static get observedAttributes(): string[] {
     return [
@@ -302,25 +320,13 @@ export class Input extends BaseComponent {
       control.addEventListener('input', event => {
         const target = event.target as HTMLInputElement | HTMLTextAreaElement;
         this._value = target.value;
-        this.dispatchEvent(
-          new CustomEvent('input', {
-            detail: { value: this._value },
-            bubbles: true,
-            composed: true,
-          })
-        );
+        this.emitInput(this._value);
       });
 
       control.addEventListener('change', event => {
         const target = event.target as HTMLInputElement | HTMLTextAreaElement;
         this._value = target.value;
-        this.dispatchEvent(
-          new CustomEvent('change', {
-            detail: { value: this._value },
-            bubbles: true,
-            composed: true,
-          })
-        );
+        this.emitChange(this._value);
       });
     }
   }

@@ -1,6 +1,6 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
-import { escapeHtml } from '../../utils';
+import { escapeHtml, announce } from '../../utils';
 import type { BaseComponentProps, Booleanish } from '../props';
 
 export type AlertVariant = 'info' | 'success' | 'warning' | 'danger' | 'neutral';
@@ -71,6 +71,12 @@ export class Alert extends BaseComponent {
 
   protected render(): void {
     const palette = this.getVariantColors();
+    const liveTone =
+      this._variant === 'danger' || this._variant === 'warning'
+        ? 'assertive'
+        : 'polite';
+    const message =
+      this._heading || this.textContent?.trim() || `Alert ${this._variant}`;
 
     // Re-render shadow DOM to apply palette, heading, and close affordance changes.
     this._shadowRoot.innerHTML = `
@@ -138,6 +144,10 @@ export class Alert extends BaseComponent {
         ${this._closable ? `<button class="dismiss" aria-label="Dismiss alert" type="button">&times;</button>` : ''}
       </div>
     `;
+
+    if (message) {
+      announce(message, liveTone);
+    }
 
     const dismiss = this._shadowRoot.querySelector(
       '.dismiss'

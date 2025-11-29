@@ -1,6 +1,6 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
-import { escapeHtml } from '../../utils';
+import { escapeHtml, announceProgress } from '../../utils';
 import type { BaseComponentProps, Booleanish, Numberish } from '../props';
 
 export interface ProgressProps extends BaseComponentProps {
@@ -165,6 +165,8 @@ export class Progress extends BaseComponent {
         </div>
       </div>
     `;
+
+    announceProgress(clampedValue, max, this._label || 'Progress');
   }
 
 }

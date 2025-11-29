@@ -8,6 +8,7 @@
 
 import { BaseComponent } from '../../base';
 import { colors, spacing } from '../../tokens';
+import { createFocusTrap, onClickOutside, reducedMotionStyles } from '../../utils';
 
 export type DrawerSide = 'left' | 'right' | 'top' | 'bottom';
 
@@ -16,6 +17,8 @@ export class Drawer extends BaseComponent {
   private _side: DrawerSide = 'right';
   private _closeOnBackdrop: boolean = true;
   private _showBackdrop: boolean = true;
+  private _focusTrap: ReturnType<typeof createFocusTrap> | null = null;
+  private _cleanupClickOutside: (() => void) | null = null;
 
   static get observedAttributes(): string[] {
     return [
@@ -29,14 +32,12 @@ export class Drawer extends BaseComponent {
 
   connectedCallback() {
     super.connectedCallback();
-
-    // Handle escape key
-    this.handleEscape = this.handleEscape.bind(this);
-    document.addEventListener('keydown', this.handleEscape);
   }
 
   disconnectedCallback() {
-    document.removeEventListener('keydown', this.handleEscape);
+    this.teardownFocusTrap();
+    this.removeClickOutside();
+    this.handleBodyScroll(false);
   }
 
   attributeChangedCallback(name: string, oldValue: string, newValue: string) {
@@ -45,8 +46,7 @@ export class Drawer extends BaseComponent {
     switch (name) {
       case 'open':
         this._open = newValue !== null;
-        this.render();
-        this.handleBodyScroll();
+        this.handleOpenChange();
         break;
       case 'side':
         this._side = (newValue as DrawerSide) || 'right';
@@ -82,17 +82,26 @@ export class Drawer extends BaseComponent {
     this.setAttribute('side', value);
   }
 
-  private handleEscape(e: KeyboardEvent): void {
-    if (e.key === 'Escape' && this._open) {
-      this.close();
-    }
-  }
-
-  private handleBodyScroll(): void {
-    if (this._open) {
+  private handleBodyScroll(force?: boolean): void {
+    const shouldLock = typeof force === 'boolean' ? force : this._open;
+    if (shouldLock) {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
+    }
+  }
+
+  private handleOpenChange(): void {
+    this.render();
+    this.handleBodyScroll();
+    if (this._open) {
+      this.teardownFocusTrap();
+      this.ensureFocusTrap();
+      this._focusTrap?.activate();
+      this.bindClickOutside();
+    } else {
+      this.teardownFocusTrap();
+      this.removeClickOutside();
     }
   }
 
@@ -183,6 +192,7 @@ export class Drawer extends BaseComponent {
           ${this._side === 'right' ? `left: ${spacing[4]};` : `right: ${spacing[4]};`}
           z-index: 1;
         }
+        ${reducedMotionStyles()}
       </style>
       ${this._showBackdrop ? '<div class="backdrop"></div>' : ''}
       <div class="drawer" role="dialog" aria-modal="true">
@@ -246,6 +256,40 @@ export class Drawer extends BaseComponent {
     };
 
     return slideFrom[this._side];
+  }
+
+  private ensureFocusTrap(): void {
+    if (this._focusTrap) return;
+    const drawer = this._shadowRoot.querySelector('.drawer') as HTMLElement;
+    if (!drawer) return;
+    this._focusTrap = createFocusTrap(drawer, {
+      allowEscape: true,
+      onEscape: () => this.close(),
+      restoreFocus: true,
+      initialFocus: drawer as HTMLElement,
+    });
+  }
+
+  private teardownFocusTrap(): void {
+    this._focusTrap?.deactivate();
+    this._focusTrap?.destroy();
+    this._focusTrap = null;
+  }
+
+  private bindClickOutside(): void {
+    if (!this._closeOnBackdrop || this._cleanupClickOutside) return;
+    const drawer = this._shadowRoot.querySelector('.drawer') as HTMLElement | null;
+    if (!drawer) return;
+    this._cleanupClickOutside = onClickOutside(
+      drawer,
+      () => this.close(),
+      { ignoreElements: [] }
+    );
+  }
+
+  private removeClickOutside(): void {
+    this._cleanupClickOutside?.();
+    this._cleanupClickOutside = null;
   }
 
   /**

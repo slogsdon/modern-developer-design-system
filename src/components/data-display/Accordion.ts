@@ -1,6 +1,6 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
-import { escapeHtml } from '../../utils';
+import { escapeHtml, createArrowHandler, observeSlot } from '../../utils';
 import type { BaseComponentProps, Booleanish } from '../props';
 
 type AccordionItem = {
@@ -21,6 +21,8 @@ export class Accordion extends BaseComponent {
   private _openItems: Set<number> = new Set([0]);
   // Base id used to tie triggers and panels together for accessibility.
   private _id: string = `accordion-${Math.random().toString(36).slice(2)}`;
+  private _cleanupSlotObserver: (() => void) | null = null;
+  private _lastItemCount: number = 0;
 
   static get observedAttributes(): string[] {
     return [...super.observedAttributes, 'multiple', 'open-indexes'];
@@ -72,6 +74,7 @@ export class Accordion extends BaseComponent {
     if (items.length && this._openItems.size === 0) {
       this._openItems.add(0);
     }
+    this._lastItemCount = items.length;
 
     // Re-render to keep aria-expanded/panel visibility in sync with open indexes.
     this._shadowRoot.innerHTML = `
@@ -138,7 +141,12 @@ export class Accordion extends BaseComponent {
         .panel.open {
           display: block;
         }
+
+        slot[data-observer="items"] {
+          display: none;
+        }
       </style>
+      <slot data-observer="items"></slot>
       <div class="accordion">
         ${items
           .map((item, index) => {
@@ -175,6 +183,7 @@ export class Accordion extends BaseComponent {
     `;
 
     this.attachEvents(items);
+    this.ensureSlotObservation();
   }
 
   // Build accordion item metadata from light-DOM children, attaching per-section slots.
@@ -236,6 +245,18 @@ export class Accordion extends BaseComponent {
         const index = Number(trigger.dataset.index);
         toggleIndex(index);
       });
+
+      const index = Number(trigger.dataset.index);
+      const handleKeys = createArrowHandler({
+        up: () => this.focusTrigger(index - 1, triggers),
+        left: () => this.focusTrigger(index - 1, triggers),
+        down: () => this.focusTrigger(index + 1, triggers),
+        right: () => this.focusTrigger(index + 1, triggers),
+        home: () => this.focusTrigger(0, triggers),
+        end: () => this.focusTrigger(triggers.length - 1, triggers),
+      });
+
+      trigger.addEventListener('keydown', handleKeys);
     });
   }
 
@@ -247,6 +268,40 @@ export class Accordion extends BaseComponent {
       .map(part => parseInt(part.trim(), 10))
       .filter(num => !Number.isNaN(num) && num >= 0);
     return new Set(parsed);
+  }
+
+  private focusTrigger(
+    index: number,
+    triggers: HTMLButtonElement[]
+  ): void {
+    if (!triggers.length) return;
+    const total = triggers.length;
+    const nextIndex = (index + total) % total;
+    triggers[nextIndex]?.focus();
+  }
+
+  private ensureSlotObservation(): void {
+    this._cleanupSlotObserver?.();
+    const slot = this._shadowRoot.querySelector<HTMLSlotElement>(
+      'slot[data-observer="items"]'
+    );
+    if (!slot) return;
+
+    let firstRun = true;
+    this._cleanupSlotObserver = observeSlot(slot, () => {
+      if (firstRun) {
+        firstRun = false;
+        return;
+      }
+      const childCount = this.children.length;
+      if (childCount !== this._lastItemCount) {
+        this.render();
+      }
+    });
+  }
+
+  disconnectedCallback() {
+    this._cleanupSlotObserver?.();
   }
 
 }

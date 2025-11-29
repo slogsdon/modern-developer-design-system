@@ -8,6 +8,7 @@
 
 import { BaseComponent } from '../../base';
 import { colors, spacing, borderRadius, typography } from '../../tokens';
+import { createFocusTrap, onClickOutside, reducedMotionStyles } from '../../utils';
 
 export type AlertDialogVariant = 'default' | 'destructive' | 'warning';
 
@@ -16,6 +17,8 @@ export class AlertDialog extends BaseComponent {
   private _variant: AlertDialogVariant = 'default';
   private _closeOnBackdrop: boolean = false; // Alert dialogs should not close on backdrop click by default
   private _closeOnEscape: boolean = true;
+  private _focusTrap: ReturnType<typeof createFocusTrap> | null = null;
+  private _cleanupClickOutside: (() => void) | null = null;
 
   static get observedAttributes(): string[] {
     return [
@@ -29,14 +32,11 @@ export class AlertDialog extends BaseComponent {
 
   connectedCallback() {
     super.connectedCallback();
-
-    // Handle escape key
-    this.handleEscape = this.handleEscape.bind(this);
-    document.addEventListener('keydown', this.handleEscape);
   }
 
   disconnectedCallback() {
-    document.removeEventListener('keydown', this.handleEscape);
+    this.teardownFocusTrap();
+    this.removeClickOutside();
     this.handleBodyScroll(false);
   }
 
@@ -46,11 +46,7 @@ export class AlertDialog extends BaseComponent {
     switch (name) {
       case 'open':
         this._open = newValue !== null;
-        this.render();
-        this.handleBodyScroll(this._open);
-        if (this._open) {
-          this.focusFirstElement();
-        }
+        this.handleOpenChange();
         break;
       case 'variant':
         this._variant = (newValue as AlertDialogVariant) || 'default';
@@ -85,12 +81,6 @@ export class AlertDialog extends BaseComponent {
     this.setAttribute('variant', value);
   }
 
-  private handleEscape(e: KeyboardEvent): void {
-    if (e.key === 'Escape' && this._open && this._closeOnEscape) {
-      this.close();
-    }
-  }
-
   private handleBodyScroll(shouldLock: boolean): void {
     if (shouldLock) {
       document.body.style.overflow = 'hidden';
@@ -117,19 +107,18 @@ export class AlertDialog extends BaseComponent {
     }
   }
 
-  private focusFirstElement(): void {
-    setTimeout(() => {
-      const content = this._shadowRoot.querySelector('.dialog-content');
-      if (content) {
-        const firstFocusable = content.querySelector(
-          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-        ) as HTMLElement;
-
-        if (firstFocusable) {
-          firstFocusable.focus();
-        }
-      }
-    }, 100);
+  private handleOpenChange(): void {
+    this.render();
+    this.handleBodyScroll(this._open);
+    if (this._open) {
+      this.teardownFocusTrap();
+      this.ensureFocusTrap();
+      this._focusTrap?.activate();
+      this.bindClickOutside();
+    } else {
+      this.teardownFocusTrap();
+      this.removeClickOutside();
+    }
   }
 
   protected render(): void {
@@ -229,6 +218,7 @@ export class AlertDialog extends BaseComponent {
           display: flex;
           gap: ${spacing[3]};
         }
+        ${reducedMotionStyles()}
       </style>
       <div class="backdrop">
         <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dialog-title">
@@ -280,6 +270,36 @@ export class AlertDialog extends BaseComponent {
    */
   public closeDialog(): void {
     this.close();
+  }
+
+  private ensureFocusTrap(): void {
+    if (this._focusTrap) return;
+    const dialog = this._shadowRoot.querySelector('.dialog') as HTMLElement;
+    if (!dialog) return;
+    this._focusTrap = createFocusTrap(dialog, {
+      allowEscape: this._closeOnEscape,
+      onEscape: () => this.close(),
+      restoreFocus: true,
+      initialFocus: dialog as HTMLElement,
+    });
+  }
+
+  private teardownFocusTrap(): void {
+    this._focusTrap?.deactivate();
+    this._focusTrap?.destroy();
+    this._focusTrap = null;
+  }
+
+  private bindClickOutside(): void {
+    if (!this._closeOnBackdrop || this._cleanupClickOutside) return;
+    const dialog = this._shadowRoot.querySelector('.dialog') as HTMLElement | null;
+    if (!dialog) return;
+    this._cleanupClickOutside = onClickOutside(dialog, () => this.close());
+  }
+
+  private removeClickOutside(): void {
+    this._cleanupClickOutside?.();
+    this._cleanupClickOutside = null;
   }
 }
 

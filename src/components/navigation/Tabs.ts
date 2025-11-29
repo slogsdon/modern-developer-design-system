@@ -1,6 +1,11 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing } from '../../tokens';
-import { escapeHtml, restoreFocus } from '../../utils';
+import {
+  escapeHtml,
+  restoreFocus,
+  createRovingTabindex,
+  observeSlot,
+} from '../../utils';
 import type { BaseComponentProps, Numberish } from '../props';
 
 type TabItem = {
@@ -18,6 +23,10 @@ export class Tabs extends BaseComponent {
   // Currently selected tab index and base id for tab/panel associations.
   private _selectedIndex: number = 0;
   private _id: string = `tabs-${Math.random().toString(36).slice(2)}`;
+  private _roving: ReturnType<typeof createRovingTabindex> | null = null;
+  private _items: TabItem[] = [];
+  private _cleanupSlotObserver: (() => void) | null = null;
+  private _lastChildCount: number = 0;
 
   static get observedAttributes(): string[] {
     return [...super.observedAttributes, 'selected-index'];
@@ -56,6 +65,8 @@ export class Tabs extends BaseComponent {
       items.length - 1
     );
     this._selectedIndex = clampedIndex;
+    this._items = items;
+    this._lastChildCount = items.length;
 
     // Re-render to sync selected tab/panel states and aria bindings.
     this._shadowRoot.innerHTML = `
@@ -130,7 +141,11 @@ export class Tabs extends BaseComponent {
         .panel-inner {
           padding: ${spacing[4]} ${spacing[1]} 0;
         }
+        slot[data-observer="items"] {
+          display: none;
+        }
       </style>
+      <slot data-observer="items"></slot>
       <div class="tablist" role="tablist">
         ${items
           .map((item, index) => {
@@ -173,7 +188,9 @@ export class Tabs extends BaseComponent {
       </div>
     `;
 
+    this.ensureRovingTabindex(clampedIndex);
     this.attachEvents(items);
+    this.ensureSlotObservation();
   }
 
   // Derive tab metadata from light-DOM children, assigning per-panel slots and IDs.
@@ -200,61 +217,81 @@ export class Tabs extends BaseComponent {
   }
 
   // Wire click/keyboard handlers; emits composed change events and supports arrow/home/end navigation.
-  private attachEvents(items: TabItem[]): void {
+  private attachEvents(_items: TabItem[]): void {
     const tabs = Array.from(
       this._shadowRoot.querySelectorAll<HTMLButtonElement>('.tab')
     );
 
-    const selectIndex = (index: number, focusAfterRender: boolean = false) => {
-      if (index < 0 || index >= items.length || index === this._selectedIndex) {
-        return;
-      }
-      this._selectedIndex = index;
-      this.dispatchEvent(
-        new CustomEvent('change', {
-          detail: { index, label: items[index]?.label },
-          bubbles: true,
-          composed: true,
-        })
-      );
-      this.render();
-      if (focusAfterRender) {
-        restoreFocus(() => {
-          const nextTabs = Array.from(
-            this._shadowRoot.querySelectorAll<HTMLButtonElement>('.tab')
-          );
-          return nextTabs[index] || null;
-        });
-      }
-    };
-
     tabs.forEach(tab => {
       tab.addEventListener('click', () => {
         const index = Number(tab.dataset.index);
-        selectIndex(index);
-      });
-
-      tab.addEventListener('keydown', event => {
-        const currentIndex = Number(tab.dataset.index);
-        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
-          event.preventDefault();
-          const next = (currentIndex + 1) % items.length;
-          selectIndex(next, true);
-        } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
-          event.preventDefault();
-          const next =
-            currentIndex - 1 < 0 ? items.length - 1 : currentIndex - 1;
-          selectIndex(next, true);
-        } else if (event.key === 'Home') {
-          event.preventDefault();
-          selectIndex(0, true);
-        } else if (event.key === 'End') {
-          event.preventDefault();
-          const last = items.length - 1;
-          selectIndex(last, true);
-        }
+        this.selectIndex(index);
       });
     });
+  }
+
+  private ensureRovingTabindex(currentIndex: number): void {
+    if (!this._roving) {
+      this._roving = createRovingTabindex(this._shadowRoot, {
+        orientation: 'horizontal',
+        itemSelector: '.tab',
+        onNavigate: index => this.selectIndex(index, true),
+      });
+      this._roving.activate();
+    }
+
+    this._roving.setCurrentIndex(currentIndex, false);
+    this._roving.updateTabindexes();
+  }
+
+  private selectIndex(index: number, focusAfterRender: boolean = false): void {
+    const items = this._items;
+    if (index < 0 || index >= items.length || index === this._selectedIndex) {
+      return;
+    }
+
+    this._selectedIndex = index;
+    this.dispatchEvent(
+      new CustomEvent('change', {
+        detail: { index, label: items[index]?.label },
+        bubbles: true,
+        composed: true,
+      })
+    );
+    this.render();
+    if (focusAfterRender) {
+      restoreFocus(() => {
+        const nextTabs = Array.from(
+          this._shadowRoot.querySelectorAll<HTMLButtonElement>('.tab')
+        );
+        return nextTabs[index] || null;
+      });
+    }
+  }
+
+  private ensureSlotObservation(): void {
+    this._cleanupSlotObserver?.();
+    const slot = this._shadowRoot.querySelector<HTMLSlotElement>(
+      'slot[data-observer="items"]'
+    );
+    if (!slot) return;
+
+    let firstRun = true;
+    this._cleanupSlotObserver = observeSlot(slot, () => {
+      if (firstRun) {
+        firstRun = false;
+        return;
+      }
+      const childCount = this.children.length;
+      if (childCount !== this._lastChildCount) {
+        this.render();
+      }
+    });
+  }
+
+  disconnectedCallback() {
+    this._roving?.destroy();
+    this._cleanupSlotObserver?.();
   }
 
 }

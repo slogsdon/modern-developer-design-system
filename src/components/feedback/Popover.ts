@@ -9,6 +9,7 @@
 
 import { BaseComponent } from '../../base';
 import { colors, spacing, borderRadius, shadows } from '../../tokens';
+import { onClickOutside, reducedMotionStyles } from '../../utils';
 import type { BaseComponentProps, Booleanish } from '../props';
 
 export type PopoverPlacement =
@@ -35,6 +36,7 @@ export class Popover extends BaseComponent {
   private _placement: PopoverPlacement = 'bottom';
   private _offset: number = 8;
   private triggerElement: HTMLElement | null = null;
+  private _cleanupClickOutside: (() => void) | null = null;
 
   static get observedAttributes(): string[] {
     return [...super.observedAttributes, 'open', 'placement', 'offset'];
@@ -68,17 +70,16 @@ export class Popover extends BaseComponent {
 
   connectedCallback() {
     super.connectedCallback();
-    document.addEventListener('click', this.handleClickOutside);
     document.addEventListener('keydown', this.handleEscape);
     window.addEventListener('resize', this.updatePosition);
     window.addEventListener('scroll', this.updatePosition, true);
   }
 
   disconnectedCallback() {
-    document.removeEventListener('click', this.handleClickOutside);
     document.removeEventListener('keydown', this.handleEscape);
     window.removeEventListener('resize', this.updatePosition);
     window.removeEventListener('scroll', this.updatePosition, true);
+    this.removeClickOutside();
   }
 
   get open(): boolean {
@@ -127,15 +128,6 @@ export class Popover extends BaseComponent {
       this.updatePosition();
     }
   }
-
-  private handleClickOutside = (e: Event) => {
-    if (!this._open) return;
-
-    const path = e.composedPath();
-    if (!path.includes(this) && !path.includes(this.triggerElement as EventTarget)) {
-      this.hide();
-    }
-  };
 
   private handleEscape = (e: KeyboardEvent) => {
     if (this._open && e.key === 'Escape') {
@@ -258,6 +250,7 @@ export class Popover extends BaseComponent {
           outline: 2px solid ${theme.accent.primary};
           outline-offset: 2px;
         }
+        ${reducedMotionStyles()}
       </style>
       <div
         class="popover-content"
@@ -272,7 +265,28 @@ export class Popover extends BaseComponent {
     if (this._open) {
       // Use requestAnimationFrame to ensure layout is complete
       requestAnimationFrame(() => this.updatePosition());
+      this.bindClickOutside();
+    } else {
+      this.removeClickOutside();
     }
+  }
+
+  private bindClickOutside(): void {
+    if (this._cleanupClickOutside) return;
+    const content = this._shadowRoot.querySelector('.popover-content') as HTMLElement | null;
+    if (!content) return;
+    const ignore: HTMLElement[] = [];
+    if (this.triggerElement) {
+      ignore.push(this.triggerElement);
+    }
+    this._cleanupClickOutside = onClickOutside(content, () => this.hide(), {
+      ignoreElements: ignore,
+    });
+  }
+
+  private removeClickOutside(): void {
+    this._cleanupClickOutside?.();
+    this._cleanupClickOutside = null;
   }
 }
 

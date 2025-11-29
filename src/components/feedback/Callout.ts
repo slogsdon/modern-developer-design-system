@@ -1,6 +1,6 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
-import { escapeHtml } from '../../utils';
+import { escapeHtml, announce } from '../../utils';
 import type { BaseComponentProps } from '../props';
 
 export type CalloutTone = 'info' | 'success' | 'warning' | 'danger' | 'neutral';
@@ -39,6 +39,8 @@ export class Callout extends BaseComponent {
 
   protected render(): void {
     const palette = this.getToneColors();
+    const message =
+      this._title || this.textContent?.trim() || `Callout ${this._tone}`;
     // Re-render to apply tone/title changes and keep styles token-driven.
     this._shadowRoot.innerHTML = `
       <style>
@@ -74,6 +76,10 @@ export class Callout extends BaseComponent {
         <div class="body"><slot></slot></div>
       </section>
     `;
+
+    if (message) {
+      announce(message, 'polite');
+    }
   }
 
   private getToneColors() {

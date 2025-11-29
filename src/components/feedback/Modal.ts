@@ -1,7 +1,12 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
 import type { BaseComponentProps, Booleanish } from '../props';
-import { escapeHtml, restoreFocus } from '../../utils';
+import {
+  escapeHtml,
+  createFocusTrap,
+  onClickOutside,
+  reducedMotionStyles,
+} from '../../utils';
 
 export type ModalSize = 'sm' | 'md' | 'lg';
 
@@ -19,6 +24,8 @@ export class Modal extends BaseComponent {
   private _closable: boolean = true;
   private _title: string = '';
   private _id: string = `modal-${Math.random().toString(36).slice(2)}`;
+  private _focusTrap: ReturnType<typeof createFocusTrap> | null = null;
+  private _cleanupClickOutside: (() => void) | null = null;
 
   static get observedAttributes(): string[] {
     return [...super.observedAttributes, 'open', 'size', 'closable', 'title'];
@@ -29,7 +36,7 @@ export class Modal extends BaseComponent {
     switch (name) {
       case 'open':
         this._open = newValue !== null;
-        this.render();
+        this.handleOpenChange();
         break;
       case 'size':
         this._size = (newValue as ModalSize) || 'md';
@@ -48,11 +55,12 @@ export class Modal extends BaseComponent {
 
   connectedCallback() {
     super.connectedCallback();
-    document.addEventListener('keydown', this.handleKeyDown);
   }
 
   disconnectedCallback() {
-    document.removeEventListener('keydown', this.handleKeyDown);
+    this.teardownFocusTrap();
+    this.unlockBodyScroll();
+    this.removeClickOutside();
   }
 
   get open(): boolean {
@@ -95,6 +103,20 @@ export class Modal extends BaseComponent {
     this.setAttribute('title', value);
   }
 
+  private handleOpenChange(): void {
+    this.toggleBodyScroll(this._open);
+    this.render();
+    if (this._open) {
+      this.teardownFocusTrap();
+      this.ensureFocusTrap();
+      this._focusTrap?.activate();
+      this.bindClickOutside();
+    } else {
+      this.teardownFocusTrap();
+      this.removeClickOutside();
+    }
+  }
+
   protected render(): void {
     const theme = colors[this._theme];
     const sizeStyles = {
@@ -104,7 +126,7 @@ export class Modal extends BaseComponent {
     }[this._size];
 
     // Re-render to apply open state, size, title, and theme tokens to the dialog/overlay.
-    this._shadowRoot.innerHTML = `
+      this._shadowRoot.innerHTML = `
       <style>
         :host {
           position: fixed;
@@ -178,6 +200,7 @@ export class Modal extends BaseComponent {
           line-height: ${typography.lineHeights.normal};
           font-size: ${typography.sizes.base};
         }
+        ${reducedMotionStyles()}
       </style>
       <div class="overlay" part="overlay"></div>
       <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="${this._title ? `${this._id}-title` : ''}">
@@ -189,9 +212,6 @@ export class Modal extends BaseComponent {
     `;
 
     this.bindEvents();
-    if (this._open) {
-      this.focusInitial();
-    }
   }
 
   private renderClose(): string {
@@ -201,12 +221,8 @@ export class Modal extends BaseComponent {
 
   // Bind overlay/close interactions and tab-trap handling inside the dialog.
   private bindEvents(): void {
-    const overlay = this._shadowRoot.querySelector('.overlay');
     const close = this._shadowRoot.querySelector('.close');
-    overlay?.addEventListener('click', () => this.requestClose());
     close?.addEventListener('click', () => this.requestClose());
-    const dialog = this._shadowRoot.querySelector('.dialog');
-    dialog?.addEventListener('keydown', this.handleTabTrap as EventListener);
   }
 
   private requestClose(): void {
@@ -215,74 +231,47 @@ export class Modal extends BaseComponent {
     this.open = false;
   }
 
-  private handleKeyDown = (event: KeyboardEvent) => {
-    if (!this._open) return;
-    if (event.key === 'Escape' && this._closable) {
-      this.requestClose();
-    }
-  };
-
-  private handleTabTrap = (event: KeyboardEvent) => {
-    if (event.key !== 'Tab') return;
-    const focusables = this.getFocusableElements();
-    if (!focusables.length) {
-      event.preventDefault();
-      (this._shadowRoot.querySelector('.dialog') as HTMLElement | null)?.focus();
-      return;
-    }
-    const first = focusables[0];
-    const last = focusables[focusables.length - 1];
-    const active = this._shadowRoot.activeElement as HTMLElement | null;
-    if (event.shiftKey) {
-      if (active === first || !focusables.includes(active as HTMLElement)) {
-        event.preventDefault();
-        last.focus();
-      }
-    } else {
-      if (active === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    }
-  };
-
-  // Try to focus the first focusable slotted/inner element after open; fallback to dialog.
-  private focusInitial(): void {
-    restoreFocus(() => {
-      const focusables = this.getFocusableElements();
-      if (focusables.length) {
-        return focusables[0];
-      }
-      return this._shadowRoot.querySelector('.dialog') as HTMLElement | null;
+  private ensureFocusTrap(): void {
+    if (this._focusTrap) return;
+    const dialog = this._shadowRoot.querySelector('.dialog') as HTMLElement;
+    if (!dialog) return;
+    this._focusTrap = createFocusTrap(dialog, {
+      allowEscape: this._closable,
+      onEscape: () => this.requestClose(),
+      restoreFocus: true,
+      initialFocus: dialog as HTMLElement,
     });
   }
 
-  private getFocusableElements(): HTMLElement[] {
-    const selector =
-      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
-    const assigned = (
-      this._shadowRoot.querySelector('slot') as HTMLSlotElement | null
-    )?.assignedElements({ flatten: true }) || [];
+  private teardownFocusTrap(): void {
+    this._focusTrap?.deactivate();
+    this._focusTrap?.destroy();
+    this._focusTrap = null;
+  }
 
-    const slotted = assigned.flatMap(el => {
-      const nodes = Array.from(
-        el.querySelectorAll<HTMLElement>(selector)
-      ).filter(node => !node.hasAttribute('disabled'));
-      if (
-        el instanceof HTMLElement &&
-        el.matches(selector) &&
-        !el.hasAttribute('disabled')
-      ) {
-        nodes.unshift(el);
-      }
-      return nodes;
+  private bindClickOutside(): void {
+    const dialog = this._shadowRoot.querySelector('.dialog') as HTMLElement | null;
+    if (!dialog || this._cleanupClickOutside || !this._closable) return;
+    this._cleanupClickOutside = onClickOutside(dialog, () => this.requestClose(), {
+      ignoreElements: [],
     });
+  }
 
-    const internal = Array.from(
-      this._shadowRoot.querySelectorAll<HTMLElement>(selector)
-    ).filter(node => !node.hasAttribute('disabled'));
+  private removeClickOutside(): void {
+    this._cleanupClickOutside?.();
+    this._cleanupClickOutside = null;
+  }
 
-    return [...internal, ...slotted];
+  private toggleBodyScroll(lock: boolean): void {
+    if (lock) {
+      document.documentElement.style.overflow = 'hidden';
+    } else {
+      this.unlockBodyScroll();
+    }
+  }
+
+  private unlockBodyScroll(): void {
+    document.documentElement.style.overflow = '';
   }
 
 }

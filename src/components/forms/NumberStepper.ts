@@ -1,6 +1,6 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
-import { escapeHtml } from '../../utils';
+import { escapeHtml, debounce } from '../../utils';
 import type { BaseComponentProps, Numberish } from '../props';
 
 export interface NumberStepperProps extends BaseComponentProps {
@@ -18,6 +18,15 @@ export class NumberStepper extends BaseComponent {
   private _step: number = 1;
   private _value: number = 0;
   private _label: string = '';
+  private emitChange = debounce((value: number) => {
+    this.dispatchEvent(
+      new CustomEvent('change', {
+        detail: { value },
+        bubbles: true,
+        composed: true,
+      })
+    );
+  }, 80);
 
   static get observedAttributes(): string[] {
     return [...super.observedAttributes, 'min', 'max', 'step', 'value', 'label'];
@@ -148,13 +157,7 @@ export class NumberStepper extends BaseComponent {
     const next = Math.min(Math.max(value, this._min), this._max);
     if (next === this._value) return;
     this._value = next;
-    this.dispatchEvent(
-      new CustomEvent('change', {
-        detail: { value: next },
-        bubbles: true,
-        composed: true,
-      })
-    );
+    this.emitChange(next);
     this.render();
   }
 }

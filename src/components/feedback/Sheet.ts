@@ -9,6 +9,7 @@
 
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
+import { createFocusTrap, onClickOutside, reducedMotionStyles } from '../../utils';
 import type { BaseComponentProps, Booleanish } from '../props';
 
 export type SheetSide = 'left' | 'right' | 'top' | 'bottom';
@@ -23,6 +24,8 @@ export class Sheet extends BaseComponent {
   private _open: boolean = false;
   private _side: SheetSide = 'right';
   private _title: string = '';
+  private _focusTrap: ReturnType<typeof createFocusTrap> | null = null;
+  private _cleanupClickOutside: (() => void) | null = null;
 
   static get observedAttributes(): string[] {
     return [...super.observedAttributes, 'open', 'side', 'title'];
@@ -34,10 +37,7 @@ export class Sheet extends BaseComponent {
     switch (name) {
       case 'open':
         this._open = newValue !== null;
-        this.render();
-        if (this._open) {
-          this.trapFocus();
-        }
+        this.handleOpenChange();
         break;
       case 'side':
         this._side = (newValue as SheetSide) || 'right';
@@ -52,11 +52,12 @@ export class Sheet extends BaseComponent {
 
   connectedCallback() {
     super.connectedCallback();
-    document.addEventListener('keydown', this.handleEscape);
   }
 
   disconnectedCallback() {
-    document.removeEventListener('keydown', this.handleEscape);
+    this.teardownFocusTrap();
+    this.removeClickOutside();
+    this.unlockBodyScroll();
   }
 
   get open(): boolean {
@@ -87,13 +88,6 @@ export class Sheet extends BaseComponent {
     this.setAttribute('title', value);
   }
 
-  private handleEscape = (e: KeyboardEvent) => {
-    if (this._open && e.key === 'Escape') {
-      e.preventDefault();
-      this.close();
-    }
-  };
-
   private handleBackdropClick = (e: Event) => {
     if (e.target === e.currentTarget) {
       this.close();
@@ -105,15 +99,18 @@ export class Sheet extends BaseComponent {
     this.dispatchEvent(new CustomEvent('close', { bubbles: true, composed: true }));
   }
 
-  private trapFocus() {
-    if (!this._open) return;
-
-    requestAnimationFrame(() => {
-      const sheet = this._shadowRoot.querySelector('.sheet-content') as HTMLElement;
-      if (sheet) {
-        sheet.focus();
-      }
-    });
+  private handleOpenChange(): void {
+    this.render();
+    this.toggleBodyScroll(this._open);
+    if (this._open) {
+      this.teardownFocusTrap();
+      this.ensureFocusTrap();
+      this._focusTrap?.activate();
+      this.bindClickOutside();
+    } else {
+      this.teardownFocusTrap();
+      this.removeClickOutside();
+    }
   }
 
   protected render(): void {
@@ -239,6 +236,7 @@ export class Sheet extends BaseComponent {
         .sheet-body::-webkit-scrollbar-thumb:hover {
           background: ${theme.text.secondary};
         }
+        ${reducedMotionStyles()}
       </style>
       <div class="sheet-backdrop"></div>
       <div class="sheet-content" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">
@@ -264,6 +262,48 @@ export class Sheet extends BaseComponent {
     if (closeButton) {
       closeButton.addEventListener('click', () => this.close());
     }
+  }
+
+  private ensureFocusTrap(): void {
+    if (this._focusTrap) return;
+    const sheet = this._shadowRoot.querySelector('.sheet-content') as HTMLElement;
+    if (!sheet) return;
+    this._focusTrap = createFocusTrap(sheet, {
+      allowEscape: true,
+      onEscape: () => this.close(),
+      restoreFocus: true,
+      initialFocus: sheet as HTMLElement,
+    });
+  }
+
+  private teardownFocusTrap(): void {
+    this._focusTrap?.deactivate();
+    this._focusTrap?.destroy();
+    this._focusTrap = null;
+  }
+
+  private bindClickOutside(): void {
+    if (this._cleanupClickOutside) return;
+    const sheet = this._shadowRoot.querySelector('.sheet-content') as HTMLElement | null;
+    if (!sheet) return;
+    this._cleanupClickOutside = onClickOutside(sheet, () => this.close());
+  }
+
+  private removeClickOutside(): void {
+    this._cleanupClickOutside?.();
+    this._cleanupClickOutside = null;
+  }
+
+  private toggleBodyScroll(lock: boolean): void {
+    if (lock) {
+      document.documentElement.style.overflow = 'hidden';
+    } else {
+      this.unlockBodyScroll();
+    }
+  }
+
+  private unlockBodyScroll(): void {
+    document.documentElement.style.overflow = '';
   }
 }
 

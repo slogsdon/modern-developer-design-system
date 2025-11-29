@@ -1,6 +1,6 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing } from '../../tokens';
-import { escapeHtml } from '../../utils';
+import { escapeHtml, observeSlot } from '../../utils';
 import type { BaseComponentProps } from '../props';
 
 type Crumb = {
@@ -13,14 +13,22 @@ export interface BreadcrumbsProps extends BaseComponentProps {
 }
 
 export class Breadcrumbs extends BaseComponent {
+  private _cleanupSlotObserver: (() => void) | null = null;
+  private _lastItemCount: number = 0;
+
   connectedCallback() {
     super.connectedCallback();
     this.render();
   }
 
+  disconnectedCallback() {
+    this._cleanupSlotObserver?.();
+  }
+
   protected render(): void {
     const theme = colors[this._theme];
     const items = this.collectItems();
+    this._lastItemCount = items.length;
     // Re-render to reflect current items from light DOM anchors or JSON attr.
     this._shadowRoot.innerHTML = `
       <style>
@@ -54,7 +62,12 @@ export class Breadcrumbs extends BaseComponent {
         .separator {
           color: ${theme.text.secondary};
         }
+
+        slot[data-observer="items"] {
+          display: none;
+        }
       </style>
+      <slot data-observer="items"></slot>
       <nav aria-label="Breadcrumb">
         ${items
           .map((item, index) => {
@@ -68,6 +81,8 @@ export class Breadcrumbs extends BaseComponent {
           .join('')}
       </nav>
     `;
+
+    this.ensureSlotObservation();
   }
 
   // Collect crumbs from slotted <a> children or from JSON in the `items` attribute.
@@ -97,6 +112,26 @@ export class Breadcrumbs extends BaseComponent {
       }
     }
     return [];
+  }
+
+  private ensureSlotObservation(): void {
+    this._cleanupSlotObserver?.();
+    const slot = this._shadowRoot.querySelector<HTMLSlotElement>(
+      'slot[data-observer="items"]'
+    );
+    if (!slot) return;
+
+    let firstRun = true;
+    this._cleanupSlotObserver = observeSlot(slot, () => {
+      if (firstRun) {
+        firstRun = false;
+        return;
+      }
+      const childCount = this.children.length;
+      if (childCount !== this._lastItemCount) {
+        this.render();
+      }
+    });
   }
 
 }

@@ -1,6 +1,6 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
-import { escapeHtml } from '../../utils';
+import { escapeHtml, onClickOutside, reducedMotionStyles } from '../../utils';
 import type { BaseComponentProps, Booleanish } from '../props';
 
 export type TooltipPlacement = 'top' | 'bottom' | 'left' | 'right';
@@ -18,6 +18,7 @@ export class Tooltip extends BaseComponent {
   private _open: boolean = false;
   private _id: string = `tooltip-${Math.random().toString(36).slice(2)}`;
   private _triggerElements: HTMLElement[] = [];
+  private _cleanupClickOutside: (() => void) | null = null;
   private showTooltip = () => this.setOpenState(true);
   private hideTooltip = () => this.setOpenState(false);
   private handleResize = () => this.positionTooltip();
@@ -51,6 +52,7 @@ export class Tooltip extends BaseComponent {
 
   disconnectedCallback() {
     this.detachTriggerEvents();
+    this.removeClickOutside();
     window.removeEventListener('resize', this.handleResize);
   }
 
@@ -94,6 +96,7 @@ export class Tooltip extends BaseComponent {
         .tooltip.open {
           opacity: 1;
         }
+        ${reducedMotionStyles()}
       </style>
       <span class="trigger" part="trigger">
         <slot name="trigger"></slot>
@@ -156,6 +159,11 @@ export class Tooltip extends BaseComponent {
       tooltip.setAttribute('aria-hidden', this._open ? 'false' : 'true');
       this.positionTooltip();
     }
+    if (this._open) {
+      this.bindClickOutside();
+    } else {
+      this.removeClickOutside();
+    }
   }
 
   private positionTooltip(): void {
@@ -206,6 +214,19 @@ export class Tooltip extends BaseComponent {
     // Small translate for the fade/slide interaction.
     const translateY = this._open ? 0 : 4;
     tooltip.style.transform = `translate(0, ${translateY}px)`;
+  }
+
+  private bindClickOutside(): void {
+    const tooltip = this._shadowRoot.querySelector('.tooltip') as HTMLElement | null;
+    if (!tooltip || this._cleanupClickOutside) return;
+    this._cleanupClickOutside = onClickOutside(tooltip, () => this.setOpenState(false), {
+      ignoreElements: this._triggerElements,
+    });
+  }
+
+  private removeClickOutside(): void {
+    this._cleanupClickOutside?.();
+    this._cleanupClickOutside = null;
   }
 
 }

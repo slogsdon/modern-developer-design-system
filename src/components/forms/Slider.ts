@@ -1,6 +1,6 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
-import { escapeHtml } from '../../utils';
+import { escapeHtml, debounce } from '../../utils';
 import type { BaseComponentProps, Numberish } from '../props';
 
 export interface SliderProps extends BaseComponentProps {
@@ -18,6 +18,15 @@ export class Slider extends BaseComponent {
   private _step: number = 1;
   private _value: number = 50;
   private _label: string = '';
+  private emitChange = debounce((value: number) => {
+    this.dispatchEvent(
+      new CustomEvent('change', {
+        detail: { value },
+        bubbles: true,
+        composed: true,
+      })
+    );
+  }, 80);
 
   static get observedAttributes(): string[] {
     return [...super.observedAttributes, 'min', 'max', 'step', 'value', 'label'];
@@ -141,13 +150,7 @@ export class Slider extends BaseComponent {
     input?.addEventListener('input', () => {
       const value = Number(input.value);
       this._value = value;
-      this.dispatchEvent(
-        new CustomEvent('change', {
-          detail: { value },
-          bubbles: true,
-          composed: true,
-        })
-      );
+      this.emitChange(value);
       this.render();
     });
   }

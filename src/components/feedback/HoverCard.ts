@@ -9,6 +9,7 @@
 
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
+import { onClickOutside, reducedMotionStyles } from '../../utils';
 import type { BaseComponentProps, Booleanish, Numberish } from '../props';
 
 export type HoverCardPlacement = 'top' | 'bottom' | 'left' | 'right';
@@ -28,6 +29,7 @@ export class HoverCard extends BaseComponent {
   private openTimeout: number | null = null;
   private closeTimeout: number | null = null;
   private triggerElement: HTMLElement | null = null;
+  private _cleanupClickOutside: (() => void) | null = null;
 
   static get observedAttributes(): string[] {
     return [
@@ -75,6 +77,7 @@ export class HoverCard extends BaseComponent {
     this.clearTimeouts();
     window.removeEventListener('resize', this.updatePosition);
     window.removeEventListener('scroll', this.updatePosition, true);
+    this.removeClickOutside();
   }
 
   get open(): boolean {
@@ -263,6 +266,7 @@ export class HoverCard extends BaseComponent {
           margin: 0;
           line-height: ${typography.lineHeights.relaxed};
         }
+        ${reducedMotionStyles()}
       </style>
       <div class="hover-card-trigger">
         <slot name="trigger"></slot>
@@ -288,7 +292,28 @@ export class HoverCard extends BaseComponent {
 
     if (this._open) {
       requestAnimationFrame(() => this.updatePosition());
+      this.bindClickOutside();
+    } else {
+      this.removeClickOutside();
     }
+  }
+
+  private bindClickOutside(): void {
+    const content = this._shadowRoot.querySelector('.hover-card-content') as HTMLElement | null;
+    if (!content || this._cleanupClickOutside) return;
+    const ignore: HTMLElement[] = [];
+    if (this.triggerElement) {
+      ignore.push(this.triggerElement);
+    }
+    this._cleanupClickOutside = onClickOutside(content, () => {
+      this.clearTimeouts();
+      this.open = false;
+    }, { ignoreElements: ignore });
+  }
+
+  private removeClickOutside(): void {
+    this._cleanupClickOutside?.();
+    this._cleanupClickOutside = null;
   }
 }
 

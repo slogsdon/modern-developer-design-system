@@ -1,6 +1,6 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
-import { escapeHtml } from '../../utils';
+import { escapeHtml, createRovingTabindex } from '../../utils';
 import type { BaseComponentProps } from '../props';
 
 export type RadioVariant = 'radio' | 'segmented';
@@ -29,6 +29,8 @@ export class RadioGroup extends BaseComponent {
   private _name: string = `radio-${Math.random().toString(36).slice(2)}`;
   // Options are derived from slotted <option> children on each render.
   private _options: RadioOption[] = [];
+  private _roving: ReturnType<typeof createRovingTabindex> | null = null;
+  private _rovingOrientation: RadioOrientation = 'horizontal';
 
   static get observedAttributes(): string[] {
     return [
@@ -205,6 +207,7 @@ export class RadioGroup extends BaseComponent {
       </div>
     `;
 
+    this.ensureRovingTabindex();
     this.attachEvents();
   }
 
@@ -232,28 +235,41 @@ export class RadioGroup extends BaseComponent {
         if (disabled) return;
         this.updateValue(value);
       });
-
-      button.addEventListener('keydown', event => {
-        const index = Number(button.dataset.index);
-        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
-          event.preventDefault();
-          this.focusByIndex((index + 1) % buttons.length);
-        } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
-          event.preventDefault();
-          this.focusByIndex(index - 1 < 0 ? buttons.length - 1 : index - 1);
-        } else if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          button.click();
-        }
-      });
     });
   }
 
-  private focusByIndex(index: number): void {
-    const buttons = Array.from(
-      this._shadowRoot.querySelectorAll<HTMLButtonElement>('button')
+  private ensureRovingTabindex(): void {
+    const selectedIndex = this._options.findIndex(
+      option => option.value === this._value
     );
-    buttons[index]?.focus();
+    const fallbackIndex = selectedIndex >= 0 ? selectedIndex : 0;
+    const orientation = this._orientation === 'vertical' ? 'vertical' : 'horizontal';
+    if (this._roving && this._rovingOrientation !== this._orientation) {
+      this._roving.destroy();
+      this._roving = null;
+    }
+
+    if (!this._roving) {
+      this._roving = createRovingTabindex(this._shadowRoot, {
+        orientation,
+        itemSelector: 'button[role="radio"]',
+        onNavigate: index => {
+          const buttons = Array.from(
+            this._shadowRoot.querySelectorAll<HTMLButtonElement>('button')
+          );
+          const button = buttons[index];
+          if (button) {
+            const value = button.dataset.value || '';
+            this.updateValue(value);
+          }
+        },
+      });
+      this._roving.activate();
+      this._rovingOrientation = this._orientation;
+    }
+
+    this._roving.setCurrentIndex(fallbackIndex, false);
+    this._roving.updateTabindexes();
   }
 
   // Update selected value, mirror to child <option> selection, emit change, and re-render.
