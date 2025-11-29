@@ -10,10 +10,16 @@ export class Input extends BaseComponent {
   // Optional label/help copy rendered above/below the control.
   private _label: string = '';
   private _helpText: string = '';
+  private _description: string = '';
+  private _error: string = '';
+  private _required: boolean = false;
   // Whether to render a textarea instead of a single-line input.
   private _multiline: boolean = false;
   // Disabled state mirrored to the underlying control.
   private _disabled: boolean = false;
+  // Optional input type/name passthroughs.
+  private _type: string = 'text';
+  private _name: string = '';
   // Textarea rows when multiline.
   private _rows: number = 3;
   // Current value reflected to attribute for external syncing.
@@ -27,8 +33,13 @@ export class Input extends BaseComponent {
       'state',
       'label',
       'help-text',
+      'description',
+      'error',
+      'required',
       'multiline',
       'disabled',
+      'type',
+      'name',
       'rows',
       'placeholder',
       'value',
@@ -50,12 +61,32 @@ export class Input extends BaseComponent {
         this._helpText = newValue || '';
         this.render();
         break;
+      case 'description':
+        this._description = newValue || '';
+        this.render();
+        break;
+      case 'error':
+        this._error = newValue || '';
+        this.render();
+        break;
+      case 'required':
+        this._required = newValue !== null;
+        this.render();
+        break;
       case 'multiline':
         this._multiline = newValue !== null;
         this.render();
         break;
       case 'disabled':
         this._disabled = newValue !== null;
+        this.render();
+        break;
+      case 'type':
+        this._type = newValue || 'text';
+        this.render();
+        break;
+      case 'name':
+        this._name = newValue || '';
         this.render();
         break;
       case 'rows': {
@@ -94,6 +125,50 @@ export class Input extends BaseComponent {
     this.setAttribute('state', val);
   }
 
+  get description(): string {
+    return this._description;
+  }
+
+  set description(val: string) {
+    this.setAttribute('description', val);
+  }
+
+  get error(): string {
+    return this._error;
+  }
+
+  set error(val: string) {
+    this.setAttribute('error', val);
+  }
+
+  get required(): boolean {
+    return this._required;
+  }
+
+  set required(val: boolean) {
+    if (val) {
+      this.setAttribute('required', '');
+    } else {
+      this.removeAttribute('required');
+    }
+  }
+
+  get type(): string {
+    return this._type;
+  }
+
+  set type(val: string) {
+    this.setAttribute('type', val);
+  }
+
+  get name(): string {
+    return this._name;
+  }
+
+  set name(val: string) {
+    this.setAttribute('name', val);
+  }
+
   get multiline(): boolean {
     return this._multiline;
   }
@@ -121,6 +196,7 @@ export class Input extends BaseComponent {
   protected render(): void {
     const theme = colors[this._theme];
     const stateTokens = this.getStateTokens();
+    const helperText = this._error || this._description || this._helpText;
 
     // Re-render Shadow DOM on every relevant attribute change to keep markup/styles aligned.
     this._shadowRoot.innerHTML = `
@@ -139,7 +215,10 @@ export class Input extends BaseComponent {
         label {
           font-size: ${typography.sizes.sm};
           font-weight: ${typography.weights.semibold};
-          color: ${theme.text.primary};
+          color: ${this._disabled ? theme.text.secondary : theme.text.primary};
+          display: inline-flex;
+          align-items: center;
+          gap: ${spacing[1]};
         }
 
         .control {
@@ -176,14 +255,24 @@ export class Input extends BaseComponent {
           font-size: ${typography.sizes.sm};
           color: ${stateTokens.help};
           line-height: ${typography.lineHeights.normal};
+          margin: 0;
+        }
+
+        .help.error {
+          color: ${theme.status.danger.text};
+        }
+
+        .required {
+          color: ${theme.accent.primary};
+          font-weight: ${typography.weights.semibold};
         }
       </style>
       <div class="field">
-        ${this._label ? `<label>${escapeHtml(this._label)}</label>` : ''}
+        ${this._label ? `<label>${escapeHtml(this._label)}${this._required ? `<span class="required" aria-label="required">*</span>` : ''}</label>` : ''}
         ${this._multiline
-          ? `<textarea class="control" rows="${this._rows}" ${this._disabled ? 'disabled' : ''} placeholder="${escapeHtml(this._placeholder)}">${escapeHtml(this._value)}</textarea>`
-          : `<input class="control" type="text" ${this._disabled ? 'disabled' : ''} placeholder="${escapeHtml(this._placeholder)}" value="${escapeHtml(this._value)}" />`}
-        ${this._helpText ? `<div class="help">${escapeHtml(this._helpText)}</div>` : ''}
+          ? `<textarea class="control" name="${escapeHtml(this._name)}" rows="${this._rows}" ${this._disabled ? 'disabled' : ''} ${this._required ? 'required' : ''} placeholder="${escapeHtml(this._placeholder)}">${escapeHtml(this._value)}</textarea>`
+          : `<input class="control" type="${escapeHtml(this._type)}" name="${escapeHtml(this._name)}" ${this._disabled ? 'disabled' : ''} ${this._required ? 'required' : ''} placeholder="${escapeHtml(this._placeholder)}" value="${escapeHtml(this._value)}" />`}
+        ${helperText ? `<div class="help${this._error ? ' error' : ''}"${this._error ? ' role="alert"' : ''}>${escapeHtml(helperText)}</div>` : ''}
       </div>
     `;
 
@@ -226,6 +315,7 @@ export class Input extends BaseComponent {
     focus: string;
     help: string;
   } {
+    const effectiveState: InputState = this._error ? 'error' : this._state;
     const theme = colors[this._theme];
     const defaults = {
       border: theme.border.default,
@@ -234,7 +324,7 @@ export class Input extends BaseComponent {
       help: theme.text.secondary,
     };
 
-    if (this._state === 'success') {
+    if (effectiveState === 'success') {
       return {
         ...defaults,
         border: theme.status.success.border,
@@ -243,7 +333,7 @@ export class Input extends BaseComponent {
       };
     }
 
-    if (this._state === 'error') {
+    if (effectiveState === 'error') {
       return {
         ...defaults,
         border: theme.status.danger.border,

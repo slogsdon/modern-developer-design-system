@@ -41,30 +41,13 @@ export const componentCatalog: ComponentCatalog = {
   <dev-checkbox theme="light">Email updates</dev-checkbox>
 </div>`.trim(),
       },
-      dropdown: {
-        title: 'Dropdown',
-        description: 'Keyboard-friendly select with single and multi modes.',
-        usage: `<div style="display:grid; gap: 1rem; max-width: 320px;">
-  <dev-dropdown theme="light" placeholder="Choose region">
-    <option value="us">US</option>
-    <option value="eu">EU West</option>
-    <option value="apac">APAC</option>
-  </dev-dropdown>
-  <dev-dropdown theme="light" placeholder="Choose stacks" multiple>
-    <option value="react">React</option>
-    <option value="svelte">Svelte</option>
-    <option value="vue">Vue</option>
-    <option value="solid">Solid</option>
-  </dev-dropdown>
-</div>`.trim(),
-      },
       input: {
         title: 'Input',
         description: 'Text inputs with labels and help text.',
         usage: `<div style="display:grid; gap: 1rem;">
-  <dev-input theme="light" label="Email" placeholder="you@example.com"></dev-input>
+  <dev-input theme="light" label="Email" required description="We'll never share your email." placeholder="you@example.com"></dev-input>
   <dev-input theme="light" label="Notes" multiline rows="4" help-text="Keep it concise."></dev-input>
-  <dev-input theme="light" label="API Key" state="error" help-text="Key is required."></dev-input>
+  <dev-input theme="light" label="Username" required error="Username is already taken"></dev-input>
 </div>`.trim(),
       },
       'number-stepper': {
@@ -115,18 +98,6 @@ export const componentCatalog: ComponentCatalog = {
     <dev-button theme="light" variant="secondary">Middle</dev-button>
     <dev-button theme="light" variant="secondary">Bottom</dev-button>
   </dev-button-group>
-</div>`.trim(),
-      },
-      field: {
-        title: 'Field',
-        description: 'Form field wrapper combining label, control, description, and error.',
-        usage: `<div style="display:grid; gap: 1rem;">
-  <dev-field theme="light" label="Email address" description="We'll never share your email.">
-    <dev-input theme="light" placeholder="you@example.com"></dev-input>
-  </dev-field>
-  <dev-field theme="light" label="Username" required error="Username is already taken">
-    <dev-input theme="light" placeholder="johndoe"></dev-input>
-  </dev-field>
 </div>`.trim(),
       },
       'input-group': {
@@ -205,12 +176,8 @@ export const componentCatalog: ComponentCatalog = {
         description: 'Form wrapper with validation and state management.',
         usage: `<dev-form id="demoForm" theme="light">
   <div style="display:grid; gap: 1rem; max-width: 400px;">
-    <dev-field theme="light" label="Email" required>
-      <input type="email" name="email" placeholder="you@example.com" required style="width:100%; padding:0.75rem; border:1px solid #ddd; border-radius:0.375rem;" />
-    </dev-field>
-    <dev-field theme="light" label="Password" required>
-      <input type="password" name="password" placeholder="••••••••" required style="width:100%; padding:0.75rem; border:1px solid #ddd; border-radius:0.375rem;" />
-    </dev-field>
+    <dev-input theme="light" label="Email" required name="email" placeholder="you@example.com"></dev-input>
+    <dev-input theme="light" label="Password" required name="password" type="password" placeholder="••••••••"></dev-input>
     <div style="display:flex; gap:0.75rem;">
       <dev-button theme="light" type="submit">Submit</dev-button>
       <dev-button theme="light" variant="secondary" type="reset">Reset</dev-button>
@@ -1063,39 +1030,16 @@ export const componentDocs: ComponentDocs = {
     ],
     slots: [{ name: 'default', description: 'Label text.' }],
   },
-  dropdown: {
-    stories: [{ id: 'default', label: 'Single/Multi', usage: componentLookup.dropdown.usage }],
-    props: [
-      {
-        name: 'multiple',
-        type: 'boolean',
-        default: 'false',
-        description: 'Enables multi-select with pill count display.',
-      },
-      {
-        name: 'placeholder',
-        type: 'string',
-        default: 'Select',
-        description: 'Text shown when no value is selected.',
-      },
-      {
-        name: 'open',
-        type: 'boolean',
-        default: 'false',
-        description: 'Manually control menu visibility.',
-      },
-    ],
-    slots: [
-      {
-        name: '<option>',
-        description: 'Option elements provide label/value and optional data-hint.',
-      },
-    ],
-  },
   input: {
     stories: [{ id: 'default', label: 'Text + textarea', usage: componentLookup.input.usage }],
     props: [
       { name: 'label', type: 'string', default: '""', description: 'Top label text.' },
+      { name: 'description', type: 'string', default: '""', description: 'Helper text shown below the control.' },
+      { name: 'help-text', type: 'string', default: '""', description: 'Legacy helper text (falls back when description is absent).' },
+      { name: 'error', type: 'string', default: '""', description: 'Error message shown below the control.' },
+      { name: 'required', type: 'boolean', default: 'false', description: 'Shows required indicator and sets required on the control.' },
+      { name: 'name', type: 'string', default: '""', description: 'Name attribute passed to the underlying control.' },
+      { name: 'type', type: 'string', default: 'text', description: 'Input type (text, email, password, etc.). Ignored when multiline.' },
       {
         name: 'state',
         type: 'default | success | error',
@@ -1108,6 +1052,10 @@ export const componentDocs: ComponentDocs = {
         default: 'false',
         description: 'Render a textarea instead of input.',
       },
+      { name: 'rows', type: 'number', default: '3', description: 'Textarea rows when multiline.' },
+      { name: 'placeholder', type: 'string', default: '""', description: 'Placeholder text for the control.' },
+      { name: 'value', type: 'string', default: '""', description: 'Current value reflected on the control.' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: 'Prevents interaction and dims the control/label.' },
     ],
     slots: [{ name: 'default', description: 'Not used; component manages internal input.' }],
   },
@@ -1171,27 +1119,6 @@ export const componentDocs: ComponentDocs = {
       },
     ],
     slots: [{ name: 'default', description: 'Button children to group together.' }],
-  },
-  field: {
-    stories: [{ id: 'default', label: 'Field', usage: componentLookup.field.usage }],
-    props: [
-      { name: 'label', type: 'string', default: '""', description: 'Label text for the field.' },
-      {
-        name: 'description',
-        type: 'string',
-        default: '""',
-        description: 'Help text displayed below the control.',
-      },
-      {
-        name: 'error',
-        type: 'string',
-        default: '""',
-        description: 'Error message (overrides description when set).',
-      },
-      { name: 'required', type: 'boolean', default: 'false', description: 'Shows required indicator on label.' },
-      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the field visually.' },
-    ],
-    slots: [{ name: 'default', description: 'Form control (input, select, etc).' }],
   },
   'input-group': {
     stories: [{ id: 'default', label: 'Input group', usage: componentLookup['input-group'].usage }],

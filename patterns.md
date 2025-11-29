@@ -159,11 +159,11 @@ Purpose: data-heavy views with quick filters and pagination.
     <dev-toolbar>
       <span slot="title">Logs</span>
       <dev-cluster slot="actions">
-        <dev-dropdown label="Level">
-          <button type="button" data-value="all">All</button>
-          <button type="button" data-value="error">Errors</button>
-          <button type="button" data-value="warn">Warnings</button>
-        </dev-dropdown>
+        <dev-select placeholder="Level">
+          <option value="all">All</option>
+          <option value="error">Errors</option>
+          <option value="warn">Warnings</option>
+        </dev-select>
         <dev-tag size="sm">24h</dev-tag>
         <dev-button size="sm">Export</dev-button>
       </dev-cluster>

@@ -92,52 +92,33 @@ Accessible checkbox for binary selections.
 **Slots:**
 - `default` - Label text.
 
-#### Dropdown
-
-Keyboard-friendly select with single and multi modes.
-
-```html
-<div style="display:grid; gap: 1rem; max-width: 320px;">
-  <dev-dropdown theme="light" placeholder="Choose region">
-    <option value="us">US</option>
-    <option value="eu">EU West</option>
-    <option value="apac">APAC</option>
-  </dev-dropdown>
-  <dev-dropdown theme="light" placeholder="Choose stacks" multiple>
-    <option value="react">React</option>
-    <option value="svelte">Svelte</option>
-    <option value="vue">Vue</option>
-    <option value="solid">Solid</option>
-  </dev-dropdown>
-</div>
-```
-
-**Attributes:**
-- `theme` - `light | dark` (default: `light`) - Token palette applied inside the shadow DOM.
-- `multiple` - `boolean` (default: `false`) - Enables multi-select with pill count display.
-- `placeholder` - `string` (default: `Select`) - Text shown when no value is selected.
-- `open` - `boolean` (default: `false`) - Manually control menu visibility.
-
-**Slots:**
-- `<option>` - Option elements provide label/value and optional data-hint.
-
 #### Input
 
-Text inputs with labels and help text.
+Text inputs with labels, required indicators, descriptions, and error messaging.
 
 ```html
 <div style="display:grid; gap: 1rem;">
-  <dev-input theme="light" label="Email" placeholder="you@example.com"></dev-input>
+  <dev-input theme="light" label="Email" required description="We'll never share your email." placeholder="you@example.com"></dev-input>
   <dev-input theme="light" label="Notes" multiline rows="4" help-text="Keep it concise."></dev-input>
-  <dev-input theme="light" label="API Key" state="error" help-text="Key is required."></dev-input>
+  <dev-input theme="light" label="Username" required error="Username is already taken"></dev-input>
 </div>
 ```
 
 **Attributes:**
 - `theme` - `light | dark` (default: `light`) - Token palette applied inside the shadow DOM.
 - `label` - `string` (default: `""`) - Top label text.
+- `description` - `string` (default: `""`) - Helper copy shown beneath the control.
+- `help-text` - `string` (default: `""`) - Legacy helper copy (used when description is absent).
+- `error` - `string` (default: `""`) - Error message that overrides helper text and tints the control.
+- `required` - `boolean` (default: `false`) - Shows required indicator and sets `required` on the control.
+- `name` - `string` (default: `""`) - Name passed to the underlying input/textarea.
+- `type` - `string` (default: `text`) - Input type (ignored when `multiline` is set).
 - `state` - `default | success | error` (default: `default`) - Tints borders and help text.
 - `multiline` - `boolean` (default: `false`) - Render a textarea instead of input.
+- `rows` - `number` (default: `3`) - Textarea rows when multiline.
+- `placeholder` - `string` (default: `""`) - Placeholder text for the control.
+- `value` - `string` (default: `""`) - Current value reflected on the control.
+- `disabled` - `boolean` (default: `false`) - Prevents interaction and dims the control/label.
 
 **Slots:**
 - `default` - Not used; component manages internal input.
@@ -250,32 +231,6 @@ Groups buttons with connected styling.
 
 **Slots:**
 - `default` - Button children to group together.
-
-#### Field
-
-Form field wrapper combining label, control, description, and error.
-
-```html
-<div style="display:grid; gap: 1rem;">
-  <dev-field theme="light" label="Email address" description="We'll never share your email.">
-    <dev-input theme="light" placeholder="you@example.com"></dev-input>
-  </dev-field>
-  <dev-field theme="light" label="Username" required error="Username is already taken">
-    <dev-input theme="light" placeholder="johndoe"></dev-input>
-  </dev-field>
-</div>
-```
-
-**Attributes:**
-- `theme` - `light | dark` (default: `light`) - Token palette applied inside the shadow DOM.
-- `label` - `string` (default: `""`) - Label text for the field.
-- `description` - `string` (default: `""`) - Help text displayed below the control.
-- `error` - `string` (default: `""`) - Error message (overrides description when set).
-- `required` - `boolean` (default: `false`) - Shows required indicator on label.
-- `disabled` - `boolean` (default: `false`) - Disables the field visually.
-
-**Slots:**
-- `default` - Form control (input, select, etc).
 
 #### Input Group
 
@@ -420,12 +375,8 @@ Form wrapper with validation and state management.
 ```html
 <dev-form id="demoForm" theme="light">
   <div style="display:grid; gap: 1rem; max-width: 400px;">
-    <dev-field theme="light" label="Email" required>
-      <input type="email" name="email" placeholder="you@example.com" required style="width:100%; padding:0.75rem; border:1px solid #ddd; border-radius:0.375rem;" />
-    </dev-field>
-    <dev-field theme="light" label="Password" required>
-      <input type="password" name="password" placeholder="••••••••" required style="width:100%; padding:0.75rem; border:1px solid #ddd; border-radius:0.375rem;" />
-    </dev-field>
+    <dev-input theme="light" label="Email" required name="email" type="email" placeholder="you@example.com"></dev-input>
+    <dev-input theme="light" label="Password" required name="password" type="password" placeholder="••••••••"></dev-input>
     <div style="display:flex; gap:0.75rem;">
       <dev-button theme="light" type="submit">Submit</dev-button>
       <dev-button theme="light" variant="secondary" type="reset">Reset</dev-button>
