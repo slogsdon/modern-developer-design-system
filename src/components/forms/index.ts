@@ -2,6 +2,7 @@ export * from './Button';
 export * from './ButtonGroup';
 export * from './Checkbox';
 export * from './Combobox';
+export * from './DatePicker';
 export * from './Form';
 export * from './Input';
 export * from './InputGroup';

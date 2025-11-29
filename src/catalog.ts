@@ -25,7 +25,7 @@ export const componentCatalog: ComponentCatalog = {
     items: {
       button: {
         title: 'Button',
-        description: 'Primary, secondary, and ghost buttons with sizes.',
+        description: 'Interactive buttons with three visual variants and sizes. Use primary for main actions (submit, save), secondary for supporting actions (cancel, back), and ghost for low-emphasis actions (help, dismiss). Ideal for forms, modals, toolbars, and CTAs.',
         usage: `<div style="display:flex; gap: 1rem; flex-wrap: wrap;">
   <dev-button theme="light" variant="primary">Primary</dev-button>
   <dev-button theme="light" variant="secondary">Secondary</dev-button>
@@ -36,7 +36,7 @@ export const componentCatalog: ComponentCatalog = {
       },
       checkbox: {
         title: 'Checkbox',
-        description: 'Accessible checkbox for binary selections.',
+        description: 'Accessible checkbox for binary yes/no selections. Perfect for settings, preferences, terms acceptance, and multi-select lists. Supports keyboard navigation and screen readers. Use for independent options where multiple selections are allowed.',
         usage: `<div style="display:grid; gap: 0.75rem;">
   <dev-checkbox theme="light" checked>Remember me</dev-checkbox>
   <dev-checkbox theme="light">Email updates</dev-checkbox>
@@ -44,7 +44,7 @@ export const componentCatalog: ComponentCatalog = {
       },
       input: {
         title: 'Input',
-        description: 'Text inputs with labels and help text.',
+        description: 'Versatile text input with built-in label, description, and error states. Supports single-line text or multiline textarea mode. Use for forms, search, user profile fields, and data entry. Includes validation states (success/error) and required field indicators.',
         usage: `<div style="display:grid; gap: 1rem;">
   <dev-input theme="light" label="Email" required description="We'll never share your email." placeholder="you@example.com"></dev-input>
   <dev-input theme="light" label="Notes" multiline rows="4" help-text="Keep it concise."></dev-input>
@@ -53,12 +53,12 @@ export const componentCatalog: ComponentCatalog = {
       },
       'number-stepper': {
         title: 'Number Stepper',
-        description: 'Input with increment and decrement controls.',
+        description: 'Numeric input with +/- buttons for precise value control. Ideal for quantities, settings with bounded ranges (threads, retry counts), or any numeric value where users need fine-grained control. Prevents invalid input and respects min/max boundaries.',
         usage: `<dev-number-stepper theme="light" label="Concurrency" min="1" max="32" step="1" value="6"></dev-number-stepper>`.trim(),
       },
       'radio-group': {
         title: 'Radio Group',
-        description: 'Mutually exclusive choices with inline and segmented variants.',
+        description: 'Mutually exclusive single-choice selector. Use standard radio style for forms/surveys, or segmented variant (pill-shaped buttons) for filter controls and view switchers. Perfect for pricing tiers, time intervals, and any scenario requiring exactly one selection.',
         usage: `<div style="display:grid; gap: 1rem;">
   <dev-radio-group theme="light" value="pro">
     <option value="free">Free</option>
@@ -74,12 +74,12 @@ export const componentCatalog: ComponentCatalog = {
       },
       slider: {
         title: 'Slider',
-        description: 'Numeric adjustment with range and step controls.',
+        description: 'Visual range input for selecting numeric values by dragging. Best for approximate values, settings with visual feedback (volume, brightness, retention periods), or when the relative position matters more than exact numbers. More intuitive than steppers for large ranges.',
         usage: `<dev-slider theme="light" label="Retention days" min="7" max="90" value="30"></dev-slider>`.trim(),
       },
       toggle: {
         title: 'Toggle',
-        description: 'Switch control for on/off states.',
+        description: 'On/off switch for instant state changes. Use instead of checkbox when the action takes immediate effect (like enabling a feature or switching modes). Common in settings panels, feature flags, and environment switchers. Provides clear visual feedback for binary states.',
         usage: `<div style="display:grid; gap: 0.75rem;">
   <dev-toggle theme="light" checked>Live mode</dev-toggle>
   <dev-toggle theme="light">Preview mode</dev-toggle>
@@ -87,7 +87,7 @@ export const componentCatalog: ComponentCatalog = {
       },
       'button-group': {
         title: 'Button Group',
-        description: 'Groups buttons with connected styling.',
+        description: 'Visually connects related buttons with shared borders. Perfect for alignment controls, view switchers (list/grid/gallery), or formatting toolbars. Groups logically related actions to reduce visual clutter. Supports horizontal or vertical orientation.',
         usage: `<div style="display:grid; gap: 1rem;">
   <dev-button-group theme="light">
     <dev-button theme="light" variant="secondary">Left</dev-button>
@@ -103,7 +103,7 @@ export const componentCatalog: ComponentCatalog = {
       },
       'input-group': {
         title: 'Input Group',
-        description: 'Groups inputs with prefix/suffix elements like icons or text.',
+        description: 'Combines text inputs with prefix/suffix labels or icons. Essential for URLs (https://), currency ($ USD), units (%, GB, ms), or decorative icons (search magnifying glass). Creates clear context for input values and reduces user confusion.',
         usage: `<div style="display:grid; gap: 1rem;">
   <dev-input-group theme="light">
     <span slot="prefix">https://</span>
@@ -117,7 +117,7 @@ export const componentCatalog: ComponentCatalog = {
       },
       'toggle-group': {
         title: 'Toggle Group',
-        description: 'Group of toggle buttons with single or multiple selection.',
+        description: 'Toggle buttons supporting single or multiple selections. Use single mode for alignment/view controls (mutually exclusive). Use multiple mode for text formatting (bold + italic + underline) or filter tags. More visual than radio groups or checkboxes.',
         usage: `<div style="display:grid; gap: 1rem;">
   <dev-toggle-group theme="light" type="single" value="center">
     <span value="left">Left</span>
@@ -133,7 +133,7 @@ export const componentCatalog: ComponentCatalog = {
       },
       select: {
         title: 'Select',
-        description: 'Custom select component with keyboard navigation.',
+        description: 'Dropdown menu for choosing from predefined options. Use for small-to-medium lists (under 20 items) where users pick one or multiple values. Supports keyboard navigation (arrows, Enter, Esc). For searchable lists, use Combobox instead. Common in filters, settings, and forms.',
         usage: `<div style="display:grid; gap: 1rem; max-width: 320px;">
   <dev-select theme="light" placeholder="Choose a framework" value="react">
     <option value="react">React</option>
@@ -151,9 +151,9 @@ export const componentCatalog: ComponentCatalog = {
       },
       combobox: {
         title: 'Combobox',
-        description: 'Searchable select with filtering.',
+        description: 'Searchable dropdown with live filtering. Essential for long lists (countries, timezones, libraries) where typing is faster than scrolling. Combines text input with select functionality. Use when users know what they\'re looking for or lists exceed 20+ items.',
         usage: `<div style="max-width: 320px;">
-  <dev-combobox theme="light" placeholder="Search frameworks..." value="react">
+  <dev-combobox theme="light" placeholder="Search frameworks&hellip;" value="react">
     <option value="react">React</option>
     <option value="vue">Vue</option>
     <option value="angular">Angular</option>
@@ -164,9 +164,22 @@ export const componentCatalog: ComponentCatalog = {
   </dev-combobox>
 </div>`.trim(),
       },
+      'date-picker': {
+        title: 'Date Picker',
+        description: 'Visual calendar for selecting dates. Supports single dates (appointments, deadlines), multiple dates (recurring events), or date ranges (booking systems, reports). Better UX than manual text entry. Prevents invalid dates and formats consistently as ISO strings.',
+        usage: `<div style="display:grid; gap: 1rem; max-width: 340px;">
+  <dev-date-picker theme="light" label="Availability" mode="range" value='["2024-08-05","2024-08-09"]'></dev-date-picker>
+  <dev-date-picker theme="light" placeholder="Pick a launch date"></dev-date-picker>
+</div>
+<script type="module">
+  document.querySelector('dev-date-picker')?.addEventListener('date-change', (e) => {
+    console.log('Date changed', e.detail);
+  });
+<\/script>`.trim(),
+      },
       'input-otp': {
         title: 'Input OTP',
-        description: 'Multi-slot input for one-time passwords.',
+        description: 'Specialized input for one-time passwords and verification codes. Auto-advances between character slots for seamless entry. Perfect for 2FA flows, SMS verification, or security codes. Handles paste events intelligently and provides clear visual feedback per digit.',
         usage: `<div style="display:grid; gap: 1rem;">
   <dev-input-otp theme="light" length="6" type="number"></dev-input-otp>
   <dev-input-otp theme="light" length="4" type="number"></dev-input-otp>
@@ -174,7 +187,7 @@ export const componentCatalog: ComponentCatalog = {
       },
       form: {
         title: 'Form',
-        description: 'Form wrapper with validation and state management.',
+        description: 'Container for managing form state, validation, and submissions. Automatically collects values from named inputs and dispatches form-submit events with structured data. Handles reset/submit buttons. Use for login, signup, settings, or any multi-field data entry.',
         usage: `<dev-form id="demoForm" theme="light">
   <div style="display:grid; gap: 1rem; max-width: 400px;">
     <dev-input theme="light" label="Email" required name="email" placeholder="you@example.com"></dev-input>
@@ -200,7 +213,7 @@ export const componentCatalog: ComponentCatalog = {
     items: {
       breadcrumbs: {
         title: 'Breadcrumbs',
-        description: 'Hierarchical navigation for deep pages.',
+        description: 'Shows hierarchical page location for easy navigation. Essential for deep page structures (docs, admin panels, e-commerce categories). Helps users understand where they are and provides quick back-navigation. Uses aria-current for accessibility.',
         usage: `<dev-breadcrumbs theme="light">
   <a href="/">Home</a>
   <a href="/billing">Billing</a>
@@ -209,12 +222,12 @@ export const componentCatalog: ComponentCatalog = {
       },
       pagination: {
         title: 'Pagination',
-        description: 'Simple pager for tabular or list results.',
+        description: 'Navigate through multi-page datasets. Use for tables, search results, or any list exceeding 10-50 items. Shows current page, total pages, and prev/next controls. Dispatches page-change events for easy integration with data fetching.',
         usage: `<dev-pagination theme="light" page="3" total-pages="9"></dev-pagination>`.trim(),
       },
       steps: {
         title: 'Steps',
-        description: 'Process indicator for onboarding or wizards.',
+        description: 'Visual progress tracker for multi-step processes. Perfect for onboarding flows, checkout funnels, setup wizards, or form wizards. Shows completed/current/upcoming steps clearly. Helps users understand progress and reduces abandonment.',
         usage: `<dev-steps
   theme="light"
   current="1"
@@ -223,7 +236,7 @@ export const componentCatalog: ComponentCatalog = {
       },
       tabs: {
         title: 'Tabs',
-        description: 'Organize content without leaving the page.',
+        description: 'Switch between related content panels without page reload. Use for dashboards (Overview/Analytics/Settings), product pages (Details/Reviews/Specs), or documentation (Guide/API/Examples). Keeps context while reducing scroll and clutter.',
         usage: `<dev-tabs theme="light">
   <div data-label="Overview">
     <p>Keep pricing, roadmap, and API docs close together.</p>
@@ -243,7 +256,7 @@ await client.deploy();
       },
       toolbar: {
         title: 'Toolbar',
-        description: 'Top bar with title and action slots.',
+        description: 'Page or section header with title and action buttons. Common in admin interfaces, detail pages, and modals. Provides consistent header pattern with clear hierarchy: title on left, actions on right. Supports optional eyebrow text for context.',
         usage: `<dev-toolbar theme="light">
   <span slot="title">Billing</span>
   <dev-cluster slot="actions" gap="0.5rem">
@@ -254,7 +267,7 @@ await client.deploy();
       },
       menubar: {
         title: 'Menubar',
-        description: 'Horizontal application menu with dropdown submenus.',
+        description: 'Desktop-style horizontal menu bar with nested dropdowns and keyboard shortcuts. Use for app navigation (File/Edit/View), developer tools, or content editors. Provides familiar desktop UX with full keyboard support (arrows, Enter, Esc).',
         usage: `<div>
   <dev-menubar id="appMenubar" theme="light"></dev-menubar>
 </div>
@@ -270,7 +283,7 @@ await client.deploy();
             { label: 'Open File', shortcut: 'Cmd+O' },
             { separator: true },
             { label: 'Save', shortcut: 'Cmd+S' },
-            { label: 'Save As...', shortcut: 'Cmd+Shift+S' },
+            { label: 'Save As&hellip;', shortcut: 'Cmd+Shift+S' },
           ],
         },
         {
@@ -299,7 +312,7 @@ await client.deploy();
       },
       'navigation-menu': {
         title: 'Navigation Menu',
-        description: 'Complex navigation menu with multi-level dropdowns.',
+        description: 'Multi-level navigation with nested dropdown menus. Perfect for marketing sites, e-commerce (category hierarchies), or knowledge bases. Supports unlimited nesting depth. More web-native than Menubar, less desktop-focused.',
         usage: `<div>
   <dev-navigation-menu id="navMenu" theme="light"></dev-navigation-menu>
 </div>
@@ -338,7 +351,7 @@ await client.deploy();
     items: {
       alert: {
         title: 'Alert',
-        description: 'Status messaging with optional heading and dismiss.',
+        description: 'Inline status messages for contextual feedback. Use info for tips, success for confirmations, warning for cautions, danger for errors. Place near related content (forms, sections). Supports dismissal for non-critical messages. More subtle than modals.',
         usage: `<div style="display:grid; gap: 1rem;">
   <dev-alert theme="light" variant="info" heading="Heads up">We rotate keys every 24 hours.</dev-alert>
   <dev-alert theme="light" variant="success" heading="Shipped" closable>New billing API is live.</dev-alert>
@@ -347,14 +360,14 @@ await client.deploy();
       },
       callout: {
         title: 'Callout',
-        description: 'Wide announcement surface distinct from alerts.',
+        description: 'Prominent announcement banner for page-level messaging. Use for feature announcements, breaking changes, or important notices that apply to the entire page/section. More prominent than Alert but less intrusive than Modal. Great for changelogs.',
         usage: `<dev-callout theme="light" tone="info" title="Preview tier launched">
   Use the new preview tier for test tenants without touching production billing.
 </dev-callout>`.trim(),
       },
       modal: {
         title: 'Modal',
-        description: 'Dialog with ESC/overlay close, sizes, and focus trap.',
+        description: 'Centered overlay dialog requiring user action before dismissal. Use for confirmations (delete account), forms (create resource), or critical decisions. Blocks page interaction until closed. Includes focus trap for accessibility. Choose Sheet for less critical content.',
         usage: `<dev-modal theme="light" title="Create API key" open size="md">
   <p>Generate a scoped key for CI usage and rotation.</p>
   <dev-stack theme="light" gap="0.75rem">
@@ -369,7 +382,7 @@ await client.deploy();
       },
       progress: {
         title: 'Progress',
-        description: 'Linear progress bars for background tasks.',
+        description: 'Linear progress indicator for determinate tasks. Shows completion percentage for uploads, downloads, builds, or multi-step processes. Use when you know total duration/steps. For indeterminate loading, use Spinner instead.',
         usage: `<div style="display:grid; gap: 1rem;">
   <dev-progress theme="light" label="Provisioning" value="64"></dev-progress>
   <dev-progress theme="light" label="Integration tests" value="18" max="24" show-value="true"></dev-progress>
@@ -377,7 +390,7 @@ await client.deploy();
       },
       skeleton: {
         title: 'Skeleton',
-        description: 'Placeholder loading blocks for content.',
+        description: 'Placeholder blocks mimicking content structure during load. Better UX than blank space or spinners for content-heavy pages. Shows approximate layout before data arrives. Use for cards, lists, profiles, or text blocks.',
         usage: `<div style="display:grid; gap: 0.75rem; max-width: 420px;">
   <dev-skeleton theme="light" width="100%" height="16px"></dev-skeleton>
   <dev-skeleton theme="light" width="70%" height="16px"></dev-skeleton>
@@ -386,15 +399,15 @@ await client.deploy();
       },
       spinner: {
         title: 'Spinner',
-        description: 'Animated spinner for inline async tasks.',
+        description: 'Indeterminate loading indicator for unknown durations. Use inline with text (saving changes&hellip;) or centered in loading states. Smaller footprint than Progress for quick operations. Signals activity without specific progress.',
         usage: `<div style="display:flex; align-items:center; gap: 0.75rem;">
   <dev-spinner theme="light"></dev-spinner>
-  <span style="color:#6f6658;">Fetching data...</span>
+  <span style="color:#6f6658;">Fetching data&hellip;</span>
 </div>`.trim(),
       },
       toast: {
         title: 'Toast Stack',
-        description: 'Queued notifications with auto-dismiss.',
+        description: 'Non-blocking notifications that auto-dismiss. Perfect for confirmations (saved, copied, sent), errors (network timeout), or background task updates. Stacks multiple toasts and queues them intelligently. Doesn\'t interrupt workflow like modals.',
         usage: `<dev-toast-stack id="toastStack" theme="light"></dev-toast-stack>
 <div style="display:flex; gap: 0.75rem; flex-wrap: wrap;">
   <dev-button theme="light" size="sm" id="toastSuccess">Success</dev-button>
@@ -412,14 +425,14 @@ await client.deploy();
       },
       tooltip: {
         title: 'Tooltip',
-        description: 'Hover/focus hints with placements.',
+        description: 'Contextual hints shown on hover or focus. Use for icon buttons (what does this do?), truncated text, or supplementary info. Keep text brief (under 10 words). Accessible via keyboard. Don\'t hide critical info in tooltips.',
         usage: `<dev-tooltip theme="light" text="Copy to clipboard" placement="right">
   <dev-button slot="trigger" theme="light" variant="secondary" size="sm">Hover me</dev-button>
 </dev-tooltip>`.trim(),
       },
       popover: {
         title: 'Popover',
-        description: 'Floating content anchored to a trigger element.',
+        description: 'Rich content overlay anchored to trigger element. Use for menus, option pickers, or content that needs more space than tooltips. Click-triggered (vs tooltip\'s hover). Great for filter panels, color pickers, or inline forms.',
         usage: `<div style="display:flex; gap: 1rem; flex-wrap: wrap;">
   <dev-button id="popoverBtn" theme="light" variant="secondary" size="sm">Open Popover</dev-button>
   <dev-popover id="myPopover" theme="light" placement="bottom">
@@ -439,7 +452,7 @@ await client.deploy();
       },
       'hover-card': {
         title: 'Hover Card',
-        description: 'Rich content card that appears on hover.',
+        description: 'Preview card triggered by hover (with delay). Perfect for user profiles (@mentions), link previews, or item details in lists. Provides rich context without navigation. More patient than tooltips (waits before showing).',
         usage: `<div style="display:flex; gap: 0.5rem; align-items: center;">
   <span id="hoverTrigger" style="text-decoration:underline; cursor:pointer;">@username</span>
   <dev-hover-card id="userCard" theme="light" placement="right">
@@ -457,7 +470,7 @@ await client.deploy();
       },
       sheet: {
         title: 'Sheet',
-        description: 'Side or bottom sheet overlay for additional content.',
+        description: 'Slide-in panel from screen edges (right/left/top/bottom). Use for detail views, filters, shopping carts, or settings. Less blocking than Modal, more spacious than Popover. Mobile-friendly (especially bottom sheets). Keeps main content visible.',
         usage: `<div style="display:flex; gap: 0.75rem; flex-wrap: wrap;">
   <dev-button id="sheetBtn1" theme="light" variant="secondary" size="sm">Open Right Sheet</dev-button>
   <dev-button id="sheetBtn2" theme="light" variant="secondary" size="sm">Open Bottom Sheet</dev-button>
@@ -470,11 +483,13 @@ await client.deploy();
   </dev-sheet>
 </div>
 <script type="module">
-  document.getElementById('sheetBtn1')?.addEventListener('click', () => {
-    document.getElementById('sheet1').open = true;
-  });
-  document.getElementById('sheetBtn2')?.addEventListener('click', () => {
-    document.getElementById('sheet2').open = true;
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('sheetBtn1')?.addEventListener('click', () => {
+      document.getElementById('sheet1').open = true;
+    });
+    document.getElementById('sheetBtn2')?.addEventListener('click', () => {
+      document.getElementById('sheet2').open = true;
+    });
   });
 <\/script>`.trim(),
       },
@@ -485,7 +500,7 @@ await client.deploy();
     items: {
       accordion: {
         title: 'Accordion',
-        description: 'Collapsible sections for FAQs and dense docs.',
+        description: 'Collapsible content sections to save vertical space. Perfect for FAQs, documentation, settings groups, or anywhere dense information needs progressive disclosure. Supports single or multiple open panels. Improves scanability and reduces overwhelming UI.',
         usage: `<dev-accordion theme="light" multiple>
   <div data-label="Setup"><p>Install the CLI and log in with your API key.</p></div>
   <div data-label="Billing"><p>Track invoices, payouts, and tax settings in one place.</p></div>
@@ -494,7 +509,7 @@ await client.deploy();
       },
       avatar: {
         title: 'Avatar',
-        description: 'User identity with image or initials.',
+        description: 'Visual user representation showing profile image or initials fallback. Use in headers, comments, team lists, or anywhere user identity matters. Automatically generates colored backgrounds based on name. Supports multiple sizes for different contexts.',
         usage: `<div style="display:flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
   <dev-avatar theme="light" name="Ada Lovelace"></dev-avatar>
   <dev-avatar theme="light" name="Grace Hopper" src="https://i.pravatar.cc/64?img=1"></dev-avatar>
@@ -503,7 +518,7 @@ await client.deploy();
       },
       'avatar-group': {
         title: 'Avatar Group',
-        description: 'Stacked avatars with overflow counter.',
+        description: 'Compact display of multiple users with overflow handling. Shows team members, collaborators, or participants without taking excessive space. Displays count when exceeding max ("+2 more"). Perfect for project cards, document collaborators, or event attendees.',
         usage: `<dev-avatar-group theme="light" max="3">
   <dev-avatar theme="light" name="Alex Kim"></dev-avatar>
   <dev-avatar theme="light" name="Morgan Lee"></dev-avatar>
@@ -513,7 +528,7 @@ await client.deploy();
       },
       badge: {
         title: 'Badge',
-        description: 'Inline status chips for quick context.',
+        description: 'Small status indicator for metadata and states. Use for labels (Beta, New, Pro), statuses (Active, Pending, Failed), or categories. Color-coded variants provide instant visual meaning. Compact enough for inline use within text or table cells.',
         usage: `<div style="display:flex; gap: 0.5rem; flex-wrap: wrap;">
   <dev-badge theme="light" variant="neutral">Beta</dev-badge>
   <dev-badge theme="light" variant="info">Preview</dev-badge>
@@ -524,7 +539,7 @@ await client.deploy();
       },
       card: {
         title: 'Card',
-        description: 'Container with header and footer slots.',
+        description: 'Flexible content container with optional header and footer. Universal building block for dashboards, product grids, blog posts, or any grouped content. Supports elevation levels for depth. Provides consistent padding and visual boundaries.',
         usage: `<dev-card theme="light">
   <div slot="header"><strong>Card Header</strong></div>
   <div><p>Card content lives here. Keep it simple and readable.</p></div>
@@ -533,7 +548,7 @@ await client.deploy();
       },
       'code-block': {
         title: 'Code Block',
-        description: 'IDE-style code blocks with filename and language.',
+        description: 'Syntax-highlighted code display with optional filename and line numbers. Essential for documentation, tutorials, API references, or blogs. Provides professional code presentation with language detection. Includes copy-to-clipboard functionality.',
         usage: `<dev-code-block theme="light" language="typescript" filename="example.ts">
 const greet = (name: string) => {
   return 'Hello, ' + name + '!';
@@ -542,7 +557,7 @@ const greet = (name: string) => {
       },
       'empty-state': {
         title: 'Empty State',
-        description: 'Gentle zero-data state with icon and actions.',
+        description: 'Friendly placeholder for empty lists, searches, or sections. Guides users to first action instead of showing blank space. Reduces confusion and abandonment. Include clear CTAs to help users get started. Better UX than "No results found".',
         usage: `<dev-empty-state theme="light" title="No monitors yet" description="Create your first check to keep uptime in sight." icon="⏱">
   <dev-button slot="actions" theme="light">Create monitor</dev-button>
   <dev-button slot="actions" theme="light" variant="secondary">View docs</dev-button>
@@ -550,7 +565,7 @@ const greet = (name: string) => {
       },
       table: {
         title: 'Table',
-        description: 'Lightweight table with sorting and empty/loading states.',
+        description: 'Simple data table with optional sorting. Use for small-to-medium datasets (under 100 rows) with basic display needs. Handles empty and loading states gracefully. For advanced features (filtering, pagination), use DataTable instead.',
         usage: `<dev-table
   theme="light"
   columns='[{"key":"name","label":"Name","sortable":true},{"key":"role","label":"Role"},{"key":"status","label":"Status","sortable":true}]'
@@ -559,7 +574,7 @@ const greet = (name: string) => {
       },
       tag: {
         title: 'Tag',
-        description: 'Filterable/dismissible chips for metadata.',
+        description: 'Interactive labels for categories, filters, or selections. Use solid variant for static labels (keywords, topics). Enable filter mode for toggleable filters (search refinement). Add dismissible for removable selections (applied filters, email chips).',
         usage: `<div style="display:flex; gap: 0.5rem; flex-wrap: wrap;">
   <dev-tag theme="light">Runtime</dev-tag>
   <dev-tag theme="light" variant="outline" filter selected>Serverless</dev-tag>
@@ -568,7 +583,7 @@ const greet = (name: string) => {
       },
       'aspect-ratio': {
         title: 'Aspect Ratio',
-        description: 'Maintains consistent aspect ratio for content.',
+        description: 'Forces content to maintain specific width:height ratio. Essential for responsive images, video embeds, or placeholder content that must preserve proportions. Prevents layout shift during load. Common ratios: 16:9 (video), 4:3 (photos), 1:1 (avatars).',
         usage: `<div style="display:grid; gap: 1rem; max-width: 600px;">
   <dev-aspect-ratio theme="light" ratio="16/9">
     <div style="width:100%; height:100%; background: linear-gradient(135deg, #2e7d6e 0%, #276a5e 100%); display:flex; align-items:center; justify-content:center; color:white;">
@@ -584,7 +599,7 @@ const greet = (name: string) => {
       },
       carousel: {
         title: 'Carousel',
-        description: 'Content slider with navigation and auto-play.',
+        description: 'Horizontal content slider with navigation controls and indicators. Use for image galleries, testimonials, feature showcases, or product views. Supports auto-play, looping, and swipe gestures. Caution: can reduce accessibility and engagement if overused.',
         usage: `<div style="max-width: 600px;">
   <dev-carousel theme="light" show-indicators show-controls loop>
     <div style="width:100%; height:300px; background: linear-gradient(135deg, #2e7d6e 0%, #276a5e 100%); display:flex; align-items:center; justify-content:center; color:white; font-size:2rem; font-weight:600;">
@@ -596,8 +611,48 @@ const greet = (name: string) => {
     <div style="width:100%; height:300px; background: linear-gradient(135deg, #084CCF 0%, #0639a1 100%); display:flex; align-items:center; justify-content:center; color:white; font-size:2rem; font-weight:600;">
       Slide 3
     </div>
-  </dev-carousel>
+      </dev-carousel>
 </div>`.trim(),
+      },
+      calendar: {
+        title: 'Calendar',
+        description: 'Standalone month grid for date selection without input field. Use when building custom date pickers or scheduling interfaces. Supports same modes as DatePicker (single/multiple/range). More flexible than DatePicker but requires custom UI integration.',
+        usage: `<div style="max-width: 420px;">
+  <dev-calendar theme="light" mode="range" month="2024-08" selected='["2024-08-05","2024-08-08"]'></dev-calendar>
+</div>
+<script type="module">
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelector('dev-calendar')?.addEventListener('date-select', (e) => {
+      console.log('Selected', e.detail);
+    });
+  });
+<\/script>`.trim(),
+      },
+      chart: {
+        title: 'Chart',
+        description: 'Simple SVG charts for basic data visualization. Use for dashboards, reports, or analytics views. Supports line (trends), bar (comparisons), and area (volumes) types. Lightweight alternative to heavy charting libraries for simple use cases.',
+        usage: `<dev-chart
+  theme="light"
+  type="area"
+  data='[{"label":"Mon","value":12},{"label":"Tue","value":18},{"label":"Wed","value":9},{"label":"Thu","value":22},{"label":"Fri","value":16}]'>
+</dev-chart>`.trim(),
+      },
+      'data-table': {
+        title: 'Data Table',
+        description: 'Full-featured table with built-in filtering, sorting, and pagination. Use for large datasets (100+ rows), admin panels, or data-heavy applications. More powerful than Table component. Handles performance and UX concerns for big data automatically.',
+        usage: `<dev-data-table
+  theme="light"
+  page-size="5"
+  columns='[{"key":"service","label":"Service","sortable":true},{"key":"region","label":"Region"},{"key":"status","label":"Status","sortable":true}]'
+  rows='[
+    {"service":"api.gateway","region":"us-east","status":"healthy"},
+    {"service":"billing","region":"us-east","status":"degraded"},
+    {"service":"auth","region":"eu-west","status":"healthy"},
+    {"service":"jobs","region":"us-west","status":"healthy"},
+    {"service":"metrics","region":"eu-west","status":"maintenance"},
+    {"service":"docs","region":"us-east","status":"healthy"}
+  ]'>
+</dev-data-table>`.trim(),
       },
     },
   },
@@ -606,7 +661,7 @@ const greet = (name: string) => {
     items: {
       'card-layout': {
         title: 'Card Layout',
-        description: 'Responsive grid of cards with consistent gaps.',
+        description: 'Auto-responsive grid for card collections. Automatically adjusts columns based on viewport width. Use for blog previews, product grids, feature showcases, or any card-based content. Optional masonry mode for Pinterest-style layouts with varying heights.',
         usage: `<dev-card-layout theme="light">
   <dev-card theme="light"><p>Card A</p></dev-card>
   <dev-card theme="light"><p>Card B</p></dev-card>
@@ -615,7 +670,7 @@ const greet = (name: string) => {
       },
       cluster: {
         title: 'Cluster',
-        description: 'Inline cluster with consistent gap and wrap.',
+        description: 'Horizontal layout that wraps inline elements with consistent spacing. Perfect for button groups, tags, filters, or badges that should flow naturally. Automatically wraps to multiple rows when space is constrained. Simpler than Grid for linear content.',
         usage: `<dev-cluster theme="light" gap="0.75rem">
   <dev-button theme="light" size="sm">Save</dev-button>
   <dev-button theme="light" variant="secondary" size="sm">Cancel</dev-button>
@@ -624,7 +679,7 @@ const greet = (name: string) => {
       },
       grid: {
         title: 'Grid',
-        description: 'Auto-fit grid with min column width and gap.',
+        description: 'Responsive CSS grid that auto-fills columns based on minimum width. More flexible than CardLayout with customizable column behavior. Use for dashboard tiles, feature grids, or any equal-width content. Automatically adapts column count to available space.',
         usage: `<dev-grid theme="light" gap="1rem" min="180px">
   <dev-card theme="light"><p>Tile A</p></dev-card>
   <dev-card theme="light"><p>Tile B</p></dev-card>
@@ -634,7 +689,7 @@ const greet = (name: string) => {
       },
       'page-section': {
         title: 'Page Section',
-        description: 'Outer wrapper with consistent padding and max width.',
+        description: 'Full-width section with centered content container. Provides consistent max-width and padding for marketing pages, documentation, or content sites. Creates visual rhythm and prevents line-length issues. Standard building block for multi-section pages.',
         usage: `<dev-page-section theme="light">
   <h2 style="margin:0;">Deployments</h2>
   <p style="margin:0;">Ship production ready releases with review gates.</p>
@@ -642,7 +697,7 @@ const greet = (name: string) => {
       },
       sidebar: {
         title: 'Sidebar',
-        description: 'Two-column shell with collapsible nav.',
+        description: 'Application layout with persistent side navigation and main content area. Essential for dashboards, admin panels, documentation sites, or settings pages. Supports collapse/expand for mobile. Maintains scroll positions independently for nav and content.',
         usage: `<dev-sidebar theme="light">
   <a slot="nav" data-active="true" href="#overview">Overview</a>
   <a slot="nav" href="#usage">Usage</a>
@@ -652,7 +707,7 @@ const greet = (name: string) => {
       },
       spacer: {
         title: 'Spacer',
-        description: 'Responsive spacer to add breathing room.',
+        description: 'Empty vertical space component for precise spacing control. Use when layout components (Stack, Grid) don\'t provide enough control. Helpful for one-off spacing adjustments or maintaining design system spacing between disparate components.',
         usage: `<div>
   <dev-card theme="light"><p>Block above spacer</p></dev-card>
   <dev-spacer theme="light" size="24px"></dev-spacer>
@@ -661,7 +716,7 @@ const greet = (name: string) => {
       },
       split: {
         title: 'Split',
-        description: 'Two-column split layout with adjustable ratio.',
+        description: 'Two-column layout with customizable width ratio. Perfect for content+sidebar, image+text, or form+preview layouts. Ratio is adjustable (1fr 1fr for equal, 2fr 1fr for 2:1, etc). Stacks vertically on mobile for responsive behavior.',
         usage: `<dev-split theme="light" ratio="2fr 1fr">
   <dev-card theme="light"><p>Primary content area.</p></dev-card>
   <dev-card theme="light"><p>Side content.</p></dev-card>
@@ -669,7 +724,7 @@ const greet = (name: string) => {
       },
       stack: {
         title: 'Stack',
-        description: 'Vertical stacking with gap and align controls.',
+        description: 'Vertical layout with consistent spacing between children. Most common layout primitive for forms, card content, or any vertically stacked elements. Controls gap and horizontal alignment. Preferred over manual margins for maintainable spacing.',
         usage: `<dev-stack theme="light" gap="1rem" align="start">
   <dev-button theme="light" variant="primary">Primary</dev-button>
   <dev-button theme="light" variant="secondary">Secondary</dev-button>
@@ -678,7 +733,7 @@ const greet = (name: string) => {
       },
       'sticky-footer': {
         title: 'Sticky Footer',
-        description: 'Persistent footer bar for inline help or actions.',
+        description: 'Fixed bottom bar that remains visible while scrolling. Use for persistent CTAs (chat support, cookie consent), form actions, or mobile navigation. Ensures important actions are always accessible. Consider impact on mobile viewports.',
         usage: `<dev-sticky-footer theme="light">
   <span>Need a hand? Chat with support.</span>
   <div slot="actions">
@@ -689,7 +744,7 @@ const greet = (name: string) => {
       },
       'scroll-area': {
         title: 'Scroll Area',
-        description: 'Scrollable container with custom-styled scrollbars.',
+        description: 'Container with styled scrollbars and max-height/width constraints. Use for logs, code output, chat histories, or any content that may overflow. Provides consistent cross-browser scrollbar styling. Prevents layout breaking from oversized content.',
         usage: `<div style="max-width: 500px;">
   <dev-scroll-area theme="light" max-height="200px" orientation="vertical">
     <div style="padding: 1rem;">
@@ -704,10 +759,10 @@ const greet = (name: string) => {
       },
       command: {
         title: 'Command',
-        description: 'Command palette for keyboard-driven navigation (Cmd/Ctrl+K).',
+        description: 'Keyboard-first command palette (Cmd/Ctrl+K) for power users. Inspired by VS Code, Slack, Linear. Enables fast navigation and actions without mouse. Perfect for developer tools, productivity apps, or complex dashboards. Supports fuzzy search and keyboard shortcuts.',
         usage: `<div>
   <dev-button id="cmdBtn" theme="light" variant="secondary" size="sm">Open Command Palette</dev-button>
-  <dev-command id="cmdPalette" theme="light" placeholder="Type a command...">
+  <dev-command id="cmdPalette" theme="light" placeholder="Type a command&hellip;">
     <div data-command-item data-id="new" data-label="Create new file" data-icon="📄" data-group="File" data-shortcut="Cmd+N"></div>
     <div data-command-item data-id="save" data-label="Save file" data-icon="💾" data-group="File" data-shortcut="Cmd+S"></div>
     <div data-command-item data-id="search" data-label="Search files" data-icon="🔍" data-group="Edit" data-shortcut="Cmd+P"></div>
@@ -724,7 +779,7 @@ const greet = (name: string) => {
       },
       'context-menu': {
         title: 'Context Menu',
-        description: 'Right-click menu with customizable items.',
+        description: 'Right-click contextual actions menu. Provides native-feeling interactions for file managers, kanban boards, or content editors. Shows relevant actions based on selected item. Includes keyboard shortcuts display for discoverability.',
         usage: `<div>
   <div id="contextTarget" style="padding: 2rem; border: 2px dashed #2e7d6e; border-radius: 0.5rem; text-align: center; cursor: default;">
     Right-click me to open context menu
@@ -750,7 +805,7 @@ const greet = (name: string) => {
       },
       resizable: {
         title: 'Resizable',
-        description: 'Resizable panel with drag handle.',
+        description: 'Draggable split pane with user-adjustable sizing. Essential for code editors, file browsers, or any interface where users want control over panel widths. Persists sizes to localStorage. Respects min/max constraints. Horizontal or vertical orientation.',
         usage: `<div style="height: 400px; border: 1px solid #ddd; border-radius: 0.5rem; overflow: hidden;">
   <dev-resizable theme="light" size="300" min-size="150" max-size="500" orientation="horizontal">
     <div slot="panel" style="padding: 1rem; background: #f5f1ea; height: 100%;">
@@ -766,7 +821,7 @@ const greet = (name: string) => {
       },
       item: {
         title: 'Item',
-        description: 'Generic list/menu item component.',
+        description: 'Flexible list item with icon, label, description, and trailing content. Building block for settings lists, preference panels, or feature toggles. Supports selected and disabled states. Use for structured lists with consistent formatting.',
         usage: `<div style="display:grid; gap: 0.5rem; max-width: 400px;">
   <dev-item theme="light" label="Email Notifications" description="Receive updates via email" icon="📧"></dev-item>
   <dev-item theme="light" label="Push Notifications" description="Get alerts on your device" icon="🔔" selected></dev-item>
@@ -818,7 +873,7 @@ export const patterns = {
         <div data-label="API">
           <dev-code-block theme="light" language="typescript" filename="client.ts">
 import { Client } from '@modern-dev/sdk'
-const client = new Client({ apiKey: 'sk_live_...' })
+const client = new Client({ apiKey: 'sk_live_&hellip;' })
 await client.deploy({ project: 'docs-site' })
           </dev-code-block>
         </div>
@@ -1469,6 +1524,44 @@ export const componentDocs: ComponentDocs = {
   carousel: {
     stories: [{ id: 'default', label: 'Carousel', usage: componentLookup.carousel.usage }],
   },
+  calendar: {
+    stories: [{ id: 'default', label: 'Range selection', usage: componentLookup.calendar.usage }],
+    props: [
+      { name: 'mode', type: 'single | multiple | range', default: 'single', description: 'Selection behavior.' },
+      {
+        name: 'selected',
+        type: 'string | JSON',
+        default: '""',
+        description: 'ISO date string (single) or JSON array for multiple/range.',
+      },
+      {
+        name: 'month',
+        type: 'string',
+        default: 'current month',
+        description: 'Month anchor as YYYY-MM.',
+      },
+    ],
+    slots: [{ name: 'default', description: 'Not used; driven by attributes.' }],
+  },
+  chart: {
+    stories: [{ id: 'default', label: 'Area', usage: componentLookup.chart.usage }],
+    props: [
+      { name: 'type', type: 'line | bar | area', default: 'line', description: 'Chart visualization style.' },
+      { name: 'data', type: 'JSON', default: '[]', description: 'Array of { label, value } or number list.' },
+    ],
+    slots: [{ name: 'default', description: 'Not used; data-driven via attributes.' }],
+  },
+  'data-table': {
+    stories: [{ id: 'default', label: 'Filterable', usage: componentLookup['data-table'].usage }],
+    props: [
+      { name: 'columns', type: 'JSON', default: '[]', description: 'Column definitions with label/sortable.' },
+      { name: 'rows', type: 'JSON', default: '[]', description: 'Row objects keyed by column keys.' },
+      { name: 'page-size', type: 'number', default: '5', description: 'Rows per page for pagination.' },
+      { name: 'loading', type: 'boolean', default: 'false', description: 'Show loading placeholder row.' },
+      { name: 'empty-text', type: 'string', default: 'No results found', description: 'Empty state copy.' },
+    ],
+    slots: [{ name: 'default', description: 'Not used; data-driven via attributes.' }],
+  },
   'card-layout': {
     stories: [{ id: 'default', label: 'Card layout', usage: componentLookup['card-layout'].usage }],
     props: [
@@ -1621,12 +1714,23 @@ export const componentDocs: ComponentDocs = {
   combobox: {
     stories: [{ id: 'default', label: 'Combobox', usage: componentLookup.combobox.usage }],
     props: [
-      { name: 'placeholder', type: 'string', default: 'Search...', description: 'Placeholder text for the search input.' },
+      { name: 'placeholder', type: 'string', default: 'Search&hellip;', description: 'Placeholder text for the search input.' },
       { name: 'value', type: 'string', default: '""', description: 'Currently selected value.' },
       { name: 'disabled', type: 'boolean', default: 'false', description: 'Prevents interaction with the combobox.' },
       { name: 'open', type: 'boolean', default: 'false', description: 'Controls dropdown visibility.' },
     ],
     slots: [{ name: '<option>', description: 'Option elements provide searchable items with label and value.' }],
+  },
+  'date-picker': {
+    stories: [{ id: 'default', label: 'Date picker', usage: componentLookup['date-picker'].usage }],
+    props: [
+      { name: 'mode', type: 'single | multiple | range', default: 'single', description: 'Selection behavior.' },
+      { name: 'value', type: 'string | JSON', default: '""', description: 'ISO string for single, JSON array for multiple/range.' },
+      { name: 'placeholder', type: 'string', default: 'Select date', description: 'Text when no value is selected.' },
+      { name: 'label', type: 'string', default: '""', description: 'Optional top label.' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: 'Prevents toggling the calendar and input focus.' },
+    ],
+    slots: [{ name: 'default', description: 'Not used; controlled via attributes.' }],
   },
   'input-otp': {
     stories: [{ id: 'default', label: 'Input OTP', usage: componentLookup['input-otp'].usage }],
@@ -1654,7 +1758,7 @@ export const componentDocs: ComponentDocs = {
       {
         name: 'placeholder',
         type: 'string',
-        default: 'Type a command...',
+        default: 'Type a command&hellip;',
         description: 'Placeholder text for the search input.',
       },
     ],

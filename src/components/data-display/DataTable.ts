@@ -1,0 +1,373 @@
+import { BaseComponent } from '../../base';
+import { colors, typography, spacing, borderRadius } from '../../tokens';
+import { escapeHtml } from '../../utils';
+
+type ColumnConfig = {
+  key: string;
+  label: string;
+  sortable?: boolean;
+};
+
+type SortDirection = 'asc' | 'desc' | null;
+
+export class DataTable extends BaseComponent {
+  // Column definitions, rows, search/sort state, and pagination size.
+  private _columns: ColumnConfig[] = [];
+  private _rows: Record<string, unknown>[] = [];
+  private _loading: boolean = false;
+  private _emptyText: string = 'No results found';
+  private _pageSize: number = 5;
+  private _page: number = 1;
+  private _searchTerm: string = '';
+  private _sortKey: string | null = null;
+  private _sortDirection: SortDirection = null;
+
+  static get observedAttributes(): string[] {
+    return [
+      ...super.observedAttributes,
+      'columns',
+      'rows',
+      'loading',
+      'empty-text',
+      'page-size',
+    ];
+  }
+
+  attributeChangedCallback(name: string, oldValue: string, newValue: string) {
+    super.attributeChangedCallback(name, oldValue, newValue);
+    switch (name) {
+      case 'columns':
+        this._columns = this.parseJson<ColumnConfig[]>(newValue) || [];
+        this.render();
+        break;
+      case 'rows':
+        this._rows = this.parseJson<Record<string, unknown>[]>(newValue) || [];
+        this.render();
+        break;
+      case 'loading':
+        this._loading = newValue !== null;
+        this.render();
+        break;
+      case 'empty-text':
+        this._emptyText = newValue || 'No results found';
+        this.render();
+        break;
+      case 'page-size': {
+        const parsed = parseInt(newValue, 10);
+        if (!Number.isNaN(parsed) && parsed > 0) {
+          this._pageSize = parsed;
+          this._page = 1;
+          this.render();
+        }
+        break;
+      }
+    }
+  }
+
+  connectedCallback() {
+    super.connectedCallback();
+    this.render();
+  }
+
+  protected render(): void {
+    const theme = colors[this._theme];
+    const filtered = this.getFilteredRows();
+    const sorted = this.getSortedRows(filtered);
+    const totalPages = Math.max(1, Math.ceil(sorted.length / this._pageSize));
+    this._page = Math.min(this._page, totalPages);
+    const pageRows = this.paginateRows(sorted);
+
+    this._shadowRoot.innerHTML = `
+      <style>
+        :host {
+          display: block;
+          font-family: ${typography.fonts.sans};
+        }
+
+        .wrapper {
+          border: 1px solid ${theme.border.subtle};
+          border-radius: ${borderRadius.lg};
+          background: ${theme.background.primary};
+          overflow: hidden;
+        }
+
+        .toolbar {
+          padding: ${spacing[3]} ${spacing[4]};
+          border-bottom: 1px solid ${theme.border.subtle};
+          display: flex;
+          gap: ${spacing[2]};
+          align-items: center;
+          justify-content: space-between;
+          flex-wrap: wrap;
+        }
+
+        .search {
+          width: min(360px, 100%);
+          position: relative;
+        }
+
+        .search input {
+          width: 100%;
+          padding: ${spacing[2]} ${spacing[3]};
+          border: 1px solid ${theme.border.subtle};
+          border-radius: ${borderRadius.md};
+          background: ${theme.background.secondary};
+          color: ${theme.text.primary};
+          font: inherit;
+        }
+
+        .table {
+          width: 100%;
+          border-collapse: collapse;
+          color: ${theme.text.primary};
+        }
+
+        th, td {
+          padding: ${spacing[3]} ${spacing[4]};
+          border-bottom: 1px solid ${theme.border.subtle};
+          font-size: ${typography.sizes.sm};
+          text-align: left;
+        }
+
+        thead {
+          background: ${theme.background.secondary};
+          color: ${theme.text.secondary};
+        }
+
+        th button {
+          background: transparent;
+          border: none;
+          color: inherit;
+          font: inherit;
+          display: inline-flex;
+          align-items: center;
+          gap: ${spacing[1]};
+          cursor: pointer;
+          padding: 0;
+        }
+
+        th button:hover {
+          color: ${theme.text.primary};
+        }
+
+        .status-row {
+          text-align: center;
+          padding: ${spacing[6]} ${spacing[4]};
+          color: ${theme.text.secondary};
+        }
+
+        .pagination {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: ${spacing[3]} ${spacing[4]};
+          gap: ${spacing[3]};
+        }
+
+        .pager {
+          display: inline-flex;
+          gap: ${spacing[2]};
+        }
+
+        .pager button {
+          border: 1px solid ${theme.border.subtle};
+          background: ${theme.background.secondary};
+          color: ${theme.text.primary};
+          padding: ${spacing[2]} ${spacing[3]};
+          border-radius: ${borderRadius.md};
+          cursor: pointer;
+          transition: opacity 0.15s ease;
+        }
+
+        .pager button:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+        }
+
+        .pager button:hover:not(:disabled) {
+          opacity: 0.9;
+        }
+
+        .count {
+          margin: 0;
+          color: ${theme.text.secondary};
+          font-size: ${typography.sizes.sm};
+        }
+      </style>
+      <div class="wrapper">
+        <div class="toolbar">
+          <div class="search">
+            <input
+              type="search"
+              placeholder="Search..."
+              value="${escapeHtml(this._searchTerm)}"
+              aria-label="Filter rows"
+            />
+          </div>
+          <p class="count">${sorted.length} items</p>
+        </div>
+        <table class="table" role="table">
+          <thead>
+            <tr>
+              ${this._columns
+                .map(column => {
+                  const direction =
+                    this._sortKey === column.key ? this._sortDirection : null;
+                  const icon =
+                    direction === 'asc'
+                      ? '^'
+                      : direction === 'desc'
+                      ? 'v'
+                      : '<>';
+                  const content = column.sortable
+                    ? `<button type="button" data-key="${escapeHtml(column.key)}">
+                        ${escapeHtml(column.label)}
+                        <span aria-hidden="true">${icon}</span>
+                      </button>`
+                    : escapeHtml(column.label);
+                  return `<th scope="col">${content}</th>`;
+                })
+                .join('')}
+            </tr>
+          </thead>
+          <tbody>
+            ${this.renderBody(pageRows)}
+          </tbody>
+        </table>
+        <div class="pagination">
+          <div class="pager">
+            <button type="button" class="prev" ${this._page === 1 ? 'disabled' : ''}>Previous</button>
+            <button type="button" class="next" ${this._page >= totalPages ? 'disabled' : ''}>Next</button>
+          </div>
+          <p class="count">Page ${this._page} of ${totalPages}</p>
+        </div>
+      </div>
+    `;
+
+    this.attachEvents();
+  }
+
+  private renderBody(rows: Record<string, unknown>[]): string {
+    if (this._loading) {
+      return `<tr><td class="status-row" colspan="${this._columns.length}">Loading...</td></tr>`;
+    }
+
+    if (!rows.length) {
+      return `<tr><td class="status-row" colspan="${this._columns.length}">${escapeHtml(
+        this._emptyText
+      )}</td></tr>`;
+    }
+
+    return rows
+      .map(
+        row => `
+          <tr>
+            ${this._columns
+              .map(column => {
+                const value = row[column.key];
+                return `<td>${value === undefined || value === null ? '-' : escapeHtml(String(value))}</td>`;
+              })
+              .join('')}
+          </tr>
+        `
+      )
+      .join('');
+  }
+
+  private attachEvents(): void {
+    const search = this._shadowRoot.querySelector<HTMLInputElement>('input[type="search"]');
+    const headers = Array.from(
+      this._shadowRoot.querySelectorAll<HTMLButtonElement>('th button')
+    );
+    const prev = this._shadowRoot.querySelector<HTMLButtonElement>('.prev');
+    const next = this._shadowRoot.querySelector<HTMLButtonElement>('.next');
+
+    search?.addEventListener('input', event => {
+      const value = (event.target as HTMLInputElement).value;
+      this._searchTerm = value;
+      this._page = 1;
+      this.render();
+    });
+
+    headers.forEach(button =>
+      button.addEventListener('click', () => {
+        const key = button.dataset.key || '';
+        this.toggleSort(key);
+      })
+    );
+
+    prev?.addEventListener('click', () => {
+      if (this._page > 1) {
+        this._page -= 1;
+        this.render();
+      }
+    });
+
+    next?.addEventListener('click', () => {
+      const totalPages = Math.max(
+        1,
+        Math.ceil(this.getFilteredRows().length / this._pageSize)
+      );
+      if (this._page < totalPages) {
+        this._page += 1;
+        this.render();
+      }
+    });
+  }
+
+  private toggleSort(key: string): void {
+    if (this._sortKey === key) {
+      this._sortDirection =
+        this._sortDirection === 'asc'
+          ? 'desc'
+          : this._sortDirection === 'desc'
+          ? null
+          : 'asc';
+    } else {
+      this._sortKey = key;
+      this._sortDirection = 'asc';
+    }
+    this.render();
+  }
+
+  private getFilteredRows(): Record<string, unknown>[] {
+    if (!this._searchTerm.trim()) return this._rows;
+    const term = this._searchTerm.toLowerCase();
+    return this._rows.filter(row =>
+      Object.values(row).some(value =>
+        value !== undefined && value !== null
+          ? String(value).toLowerCase().includes(term)
+          : false
+      )
+    );
+  }
+
+  private getSortedRows(rows: Record<string, unknown>[]): Record<string, unknown>[] {
+    if (!this._sortKey || !this._sortDirection) return rows;
+    const sorted = [...rows].sort((a, b) => {
+      const aVal = a[this._sortKey!];
+      const bVal = b[this._sortKey!];
+      if (aVal === bVal) return 0;
+      if (aVal === undefined || aVal === null) return -1;
+      if (bVal === undefined || bVal === null) return 1;
+      return String(aVal).localeCompare(String(bVal));
+    });
+    return this._sortDirection === 'asc' ? sorted : sorted.reverse();
+  }
+
+  private paginateRows(rows: Record<string, unknown>[]): Record<string, unknown>[] {
+    const start = (this._page - 1) * this._pageSize;
+    return rows.slice(start, start + this._pageSize);
+  }
+
+  private parseJson<T>(value: string | null): T | null {
+    if (!value) return null;
+    try {
+      return JSON.parse(value) as T;
+    } catch {
+      return null;
+    }
+  }
+}
+
+customElements.define('dev-data-table', DataTable);
