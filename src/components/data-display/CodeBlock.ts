@@ -91,8 +91,8 @@ export class CodeBlock extends BaseComponent {
 
   protected render(): void {
     const theme = colors[this._theme];
-    const codeContent = this.textContent || '';
-    const lines = codeContent.trim().split('\n');
+    const codeContent = this.dedentCode(this.textContent || '');
+    const lines = codeContent.split('\n');
     const highlightedLines = lines.map(line => this.highlightSyntax(line));
 
     const filenameBar = this._filename
@@ -314,6 +314,52 @@ export class CodeBlock extends BaseComponent {
     );
 
     return highlighted;
+  }
+
+  /**
+   * Smart dedenting: preserves intentional whitespace while removing common indentation
+   * Removes leading/trailing blank lines and dedents based on minimum indentation
+   */
+  private dedentCode(source: string): string {
+    if (!source) return '';
+
+    const lines = source.split('\n');
+
+    // Remove leading blank lines
+    while (lines.length && !lines[0].trim()) {
+      lines.shift();
+    }
+
+    // Remove trailing blank lines
+    while (lines.length && !lines[lines.length - 1].trim()) {
+      lines.pop();
+    }
+
+    if (!lines.length) return '';
+
+    // Find minimum indentation from non-empty lines
+    const minIndent = lines
+      .filter(line => line.trim().length > 0)
+      .reduce((min, line) => {
+        const match = line.match(/^(\s*)/);
+        const indent = match ? match[1].length : 0;
+        return Math.min(min, indent);
+      }, Infinity);
+
+    // If all lines are empty or no common indentation, return as-is
+    if (minIndent === Infinity || minIndent === 0) {
+      return lines.join('\n');
+    }
+
+    // Dedent all lines by removing the minimum indentation
+    const dedented = lines.map(line => {
+      // Preserve empty lines
+      if (!line.trim()) return '';
+      // Remove common indentation
+      return line.slice(minIndent);
+    });
+
+    return dedented.join('\n');
   }
 
 }
