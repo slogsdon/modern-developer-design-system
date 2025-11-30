@@ -151,7 +151,7 @@ declare global {
    * Extend HTMLElementEventMap to make component events bubble up to document/window
    * This enables event delegation and global event listeners
    */
-  interface HTMLElementEventMap extends ComponentEventMap {}
+  type HTMLElementEventMap = ComponentEventMap;
 
   namespace JSX {
     interface IntrinsicElements {

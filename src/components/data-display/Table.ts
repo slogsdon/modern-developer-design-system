@@ -172,11 +172,11 @@ export class Table extends BaseComponent {
   // Render loading/empty placeholders or row cells with simple pill for missing values.
   private renderBody(rows: Record<string, unknown>[]): string {
     if (this._loading) {
-      return `<tr><td class="status-row" colspan="${this._columns.length}">Loading...</td></tr>`;
+      return `<tr><td class="status-row" colspan="${this._columns.length}" role="status" aria-live="polite" aria-busy="true">Loading...</td></tr>`;
     }
 
     if (!rows.length) {
-      return `<tr><td class="status-row" colspan="${this._columns.length}">${escapeHtml(
+      return `<tr><td class="status-row" colspan="${this._columns.length}" role="status" aria-live="polite">${escapeHtml(
         this._emptyText
       )}</td></tr>`;
     }

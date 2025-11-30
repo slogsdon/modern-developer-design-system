@@ -153,7 +153,14 @@ export class ToastStack extends BaseComponent {
       ${this._toasts
         .map(
           toast => `
-            <div class="toast" data-id="${toast.id}" data-variant="${toast.variant}">
+            <div
+              class="toast"
+              data-id="${toast.id}"
+              data-variant="${toast.variant}"
+              role="${toast.variant === 'danger' ? 'alert' : 'status'}"
+              aria-live="${toast.variant === 'danger' ? 'assertive' : 'polite'}"
+              aria-atomic="true"
+            >
               <div class="header">
                 <p class="title">${escapeHtml(
                   toast.title || toast.variant.toUpperCase()

@@ -160,8 +160,14 @@ export class Alert extends BaseComponent<AlertEventMap> {
     if (dismiss) {
       // Emit a composed close event and remove the element when dismissed.
       dismiss.addEventListener('click', () => {
+        // Announce dismissal before removal for screen readers
+        const dismissMessage = `${this._heading || 'Alert'} dismissed`;
+        announce(dismissMessage, 'polite');
+
         this.emit('dev-alert:close', { reason: 'button' });
-        this.remove();
+
+        // Delay removal to allow announcement to be heard
+        setTimeout(() => this.remove(), 100);
       });
     }
   }

@@ -78,7 +78,7 @@ export class EmptyState extends BaseComponent {
           gap: ${spacing[2]};
         }
       </style>
-      <div class="empty" role="status">
+      <div class="empty" role="status" aria-live="polite" aria-atomic="true">
         <div class="icon" aria-hidden="true">${escapeHtml(this._icon)}</div>
         ${this._title ? `<h3 class="title">${escapeHtml(this._title)}</h3>` : ''}
         ${this._description ? `<p class="description">${escapeHtml(this._description)}</p>` : ''}
