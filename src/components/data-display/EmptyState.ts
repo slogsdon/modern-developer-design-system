@@ -39,7 +39,7 @@ export class EmptyState extends BaseComponent {
       <style>
         :host {
           display: block;
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
         }
 
         .empty {

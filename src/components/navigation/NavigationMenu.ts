@@ -167,7 +167,7 @@ export class NavigationMenu extends BaseComponent<NavigationMenuEventMap> {
           list-style: none;
           margin: 0;
           padding: 0;
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
           font-size: ${typography.sizes.base};
         }
 

@@ -5,9 +5,13 @@
  */
 export const typography = {
   fonts: {
-    // Default UI font: serif stack for a more natural, editorial feel
-    // Keep key name `sans` for backward compatibility with components
-    sans: "ui-serif, Georgia, Cambria, 'Times New Roman', Times, 'Noto Serif', serif",
+    // Default serif stack for UI - classic, readable aesthetic
+    // Georgia preferred, with system serif fallbacks
+    serif: 'ui-serif, Georgia, Cambria, "Times New Roman", Times, "Noto Serif", serif',
+    // Modern sans-serif stack available as alternative
+    // Inter preferred, with system font fallbacks for performance and native feel
+    sans: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+    // Monospace stack for code blocks and technical content
     mono: '"JetBrains Mono", "Fira Code", "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
   },
 

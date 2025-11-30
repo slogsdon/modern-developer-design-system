@@ -166,7 +166,7 @@ export class Menubar extends BaseComponent<MenubarEventMap> {
           padding: ${spacing[1]} ${spacing[2]};
           background: ${theme.background.elevated};
           border-bottom: 1px solid ${theme.border.default};
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
           font-size: ${typography.sizes.sm};
         }
 

@@ -299,7 +299,7 @@ export class Input extends BaseComponent<InputEventMap> {
       <style>
         :host {
           display: block;
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
         }
 
         .field {
@@ -328,7 +328,7 @@ export class Input extends BaseComponent<InputEventMap> {
           padding: ${spacing[3]} ${spacing[4]};
           transition: border-color 0.15s ease, background-color 0.15s ease;
           box-sizing: border-box;
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
         }
 
         .control::placeholder {

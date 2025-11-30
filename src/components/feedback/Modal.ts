@@ -141,7 +141,7 @@ export class Modal extends BaseComponent<ModalEventMap> {
           align-items: center;
           justify-content: center;
           z-index: 1000;
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
         }
 
         .overlay {

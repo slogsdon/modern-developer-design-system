@@ -73,7 +73,7 @@ export class ToastStack extends BaseComponent {
           gap: ${spacing[3]};
           z-index: 1100;
           max-width: 360px;
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
         }
 
         .toast {

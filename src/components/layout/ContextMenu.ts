@@ -215,7 +215,7 @@ export class ContextMenu extends BaseComponent<ContextMenuEventMap> {
           align-items: center;
           gap: ${spacing[3]};
           padding: ${spacing[2]} ${spacing[4]};
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
           font-size: ${typography.sizes.sm};
           color: ${theme.text.primary};
           cursor: pointer;

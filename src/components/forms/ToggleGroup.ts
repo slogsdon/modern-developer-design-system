@@ -222,7 +222,7 @@ export class ToggleGroup extends BaseComponent<ToggleGroupEventMap> {
         }
 
         button {
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
           font-size: ${typography.sizes.sm};
           font-weight: ${typography.weights.medium};
           padding: ${spacing[2]} ${spacing[4]};

@@ -90,7 +90,7 @@ export class Slider extends BaseComponent<SliderEventMap> {
       <style>
         :host {
           display: block;
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
         }
 
         label {

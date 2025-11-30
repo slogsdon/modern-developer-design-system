@@ -247,7 +247,7 @@ export class Combobox extends BaseComponent<ComboboxEventMap> {
           background: ${theme.background.primary};
           border: 1px solid ${theme.border.default};
           border-radius: ${borderRadius.sm};
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
           font-size: ${typography.sizes.base};
           color: ${theme.text.primary};
           transition: all 0.2s ease;
@@ -293,7 +293,7 @@ export class Combobox extends BaseComponent<ComboboxEventMap> {
 
         .combobox-option {
           padding: ${spacing[2]} ${spacing[4]};
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
           font-size: ${typography.sizes.sm};
           color: ${theme.text.primary};
           cursor: pointer;
@@ -323,7 +323,7 @@ export class Combobox extends BaseComponent<ComboboxEventMap> {
           padding: ${spacing[4]};
           text-align: center;
           color: ${theme.text.secondary};
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
           font-size: ${typography.sizes.sm};
         }
 

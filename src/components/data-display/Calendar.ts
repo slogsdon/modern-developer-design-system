@@ -148,7 +148,7 @@ export class Calendar extends BaseComponent<CalendarEventMap> {
       <style>
         :host {
           display: block;
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
           color: ${theme.text.primary};
         }
 

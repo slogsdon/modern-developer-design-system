@@ -203,7 +203,7 @@ export class AlertDialog extends BaseComponent<AlertDialogEventMap> {
         }
 
         ::slotted([slot="title"]) {
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
           font-size: ${typography.sizes.lg};
           font-weight: ${typography.weights.semibold};
           color: ${theme.text.primary};
@@ -211,7 +211,7 @@ export class AlertDialog extends BaseComponent<AlertDialogEventMap> {
         }
 
         ::slotted([slot="description"]) {
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
           font-size: ${typography.sizes.sm};
           color: ${theme.text.secondary};
           margin: ${spacing[2]} 0 0;

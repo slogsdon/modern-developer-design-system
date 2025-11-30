@@ -79,7 +79,7 @@ export class Toggle extends BaseComponent<ToggleEventMap> {
       <style>
         :host {
           display: inline-block;
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
         }
 
         label {

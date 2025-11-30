@@ -74,7 +74,7 @@ export class Avatar extends BaseComponent {
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
           font-size: ${typography.sizes.base};
           font-weight: ${typography.weights.semibold};
           box-shadow: ${shadows.sm};
@@ -186,7 +186,7 @@ export class AvatarGroup extends BaseComponent {
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
           font-size: ${typography.sizes.sm};
           color: ${theme.text.secondary};
         }

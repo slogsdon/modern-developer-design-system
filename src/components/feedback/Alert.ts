@@ -87,7 +87,7 @@ export class Alert extends BaseComponent<AlertEventMap> {
       <style>
         :host {
           display: block;
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
         }
 
         .alert {

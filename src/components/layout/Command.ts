@@ -297,7 +297,7 @@ export class Command extends BaseComponent<CommandEventMap> {
           border: none;
           border-bottom: 1px solid ${theme.border.default};
           background: transparent;
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
           font-size: ${typography.sizes.lg};
           color: ${theme.text.primary};
           outline: none;
@@ -322,7 +322,7 @@ export class Command extends BaseComponent<CommandEventMap> {
 
         .command-group-title {
           padding: 0 ${spacing[5]} ${spacing[2]};
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
           font-size: ${typography.sizes.xs};
           font-weight: ${typography.weights.semibold};
           color: ${theme.text.secondary};
@@ -335,7 +335,7 @@ export class Command extends BaseComponent<CommandEventMap> {
           align-items: center;
           gap: ${spacing[3]};
           padding: ${spacing[2]} ${spacing[5]};
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
           font-size: ${typography.sizes.base};
           color: ${theme.text.primary};
           cursor: pointer;
@@ -383,7 +383,7 @@ export class Command extends BaseComponent<CommandEventMap> {
           padding: ${spacing[8]} ${spacing[5]};
           text-align: center;
           color: ${theme.text.secondary};
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
           font-size: ${typography.sizes.sm};
         }
 

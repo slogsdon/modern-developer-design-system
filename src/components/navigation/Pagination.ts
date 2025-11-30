@@ -69,7 +69,7 @@ export class Pagination extends BaseComponent<PaginationEventMap> {
           display: inline-flex;
           align-items: center;
           gap: ${spacing[2]};
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
         }
 
         .pager {

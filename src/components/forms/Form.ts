@@ -168,7 +168,7 @@ export class Form extends BaseComponent<FormEventMap> {
         }
 
         form {
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
           font-size: ${typography.sizes.base};
         }
 

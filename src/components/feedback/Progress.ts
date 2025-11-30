@@ -102,7 +102,7 @@ export class Progress extends BaseComponent {
       <style>
         :host {
           display: block;
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
         }
 
         .label-row {

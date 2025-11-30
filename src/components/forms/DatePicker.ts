@@ -132,7 +132,7 @@ export class DatePicker extends BaseComponent<DatePickerEventMap> {
       <style>
         :host {
           display: block;
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
           color: ${theme.text.primary};
           position: relative;
         }

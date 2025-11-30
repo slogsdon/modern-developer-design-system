@@ -110,7 +110,7 @@ export class Button extends BaseComponent {
         }
 
         button {
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
           font-weight: ${typography.weights.medium};
           border: none;
           border-radius: ${borderRadius.sm};

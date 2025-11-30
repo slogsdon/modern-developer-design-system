@@ -81,7 +81,7 @@ export class InputGroup extends BaseComponent {
           align-items: center;
           padding: 0 ${spacing[3]};
           color: ${theme.text.secondary};
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
           font-size: ${typography.sizes.sm};
           background: ${theme.background.elevated};
           user-select: none;

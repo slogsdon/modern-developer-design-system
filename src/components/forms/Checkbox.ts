@@ -79,7 +79,7 @@ export class Checkbox extends BaseComponent<CheckboxEventMap> {
       <style>
         :host {
           display: inline-block;
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
         }
 
         label {

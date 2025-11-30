@@ -190,7 +190,7 @@ export class Textarea extends BaseComponent<TextareaEventMap> {
       <style>
         :host {
           display: block;
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
         }
 
         .textarea-wrapper {
@@ -211,7 +211,7 @@ export class Textarea extends BaseComponent<TextareaEventMap> {
           padding: ${spacing[3]} ${spacing[4]};
           transition: border-color 0.15s ease, background-color 0.15s ease;
           box-sizing: border-box;
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
           resize: ${resizeStyle};
           outline: none;
         }

@@ -80,7 +80,7 @@ export class Tabs extends BaseComponent<TabsEventMap> {
       <style>
         :host {
           display: block;
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
         }
 
         .tablist {

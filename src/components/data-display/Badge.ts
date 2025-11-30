@@ -46,7 +46,7 @@ export class Badge extends BaseComponent {
       <style>
         :host {
           display: inline-block;
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
         }
 
         .badge {

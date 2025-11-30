@@ -79,7 +79,7 @@ export class Tooltip extends BaseComponent {
           background: ${theme.background.code};
           color: ${theme.text.inverse};
           border-radius: ${borderRadius.sm};
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
           font-size: ${typography.sizes.sm};
           line-height: ${typography.lineHeights.normal};
           white-space: nowrap;

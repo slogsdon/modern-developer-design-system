@@ -112,7 +112,7 @@ export class Label extends BaseComponent {
         }
 
         label {
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
           font-size: ${typography.sizes.sm};
           font-weight: ${typography.weights.medium};
           color: ${this._disabled ? theme.text.secondary : theme.text.primary};

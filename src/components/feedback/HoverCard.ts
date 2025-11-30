@@ -252,7 +252,7 @@ export class HoverCard extends BaseComponent {
         }
 
         .hover-card-title {
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
           font-size: ${typography.sizes.base};
           font-weight: ${typography.weights.semibold};
           color: ${theme.text.primary};
@@ -260,7 +260,7 @@ export class HoverCard extends BaseComponent {
         }
 
         .hover-card-description {
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
           font-size: ${typography.sizes.sm};
           color: ${theme.text.secondary};
           margin: 0;

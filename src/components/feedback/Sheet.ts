@@ -191,7 +191,7 @@ export class Sheet extends BaseComponent<SheetEventMap> {
         }
 
         .sheet-title {
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
           font-size: ${typography.sizes.xl};
           font-weight: ${typography.weights.semibold};
           color: ${theme.text.primary};

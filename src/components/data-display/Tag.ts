@@ -92,7 +92,7 @@ export class Tag extends BaseComponent<TagEventMap> {
           gap: ${spacing[2]};
           padding: ${spacing[2]} ${spacing[3]};
           border-radius: ${borderRadius.full};
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
           font-size: ${typography.sizes.sm};
           line-height: 1;
           cursor: ${this._filter ? 'pointer' : 'default'};

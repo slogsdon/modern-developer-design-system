@@ -261,7 +261,7 @@ export class Select extends BaseComponent<SelectEventMap> {
           background: ${theme.background.primary};
           border: 1px solid ${theme.border.default};
           border-radius: ${borderRadius.sm};
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
           font-size: ${typography.sizes.base};
           color: ${theme.text.primary};
           cursor: pointer;
@@ -323,7 +323,7 @@ export class Select extends BaseComponent<SelectEventMap> {
 
         .select-option {
           padding: ${spacing[2]} ${spacing[4]};
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
           font-size: ${typography.sizes.sm};
           color: ${theme.text.primary};
           cursor: pointer;

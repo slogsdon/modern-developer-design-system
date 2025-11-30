@@ -166,7 +166,7 @@ export class Item extends BaseComponent<ItemEventMap> {
           border-radius: ${borderRadius.sm};
           color: ${this._selected ? theme.accent.primary : theme.text.primary};
           cursor: ${this._disabled ? 'not-allowed' : 'pointer'};
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
           font-size: ${typography.sizes.base};
           transition: background 0.15s ease, color 0.15s ease;
           opacity: ${this._disabled ? '0.5' : '1'};

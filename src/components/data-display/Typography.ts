@@ -103,7 +103,7 @@ export class Typography extends BaseComponent {
         }
 
         .typography {
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
           color: ${colorValue};
           text-align: ${this._align};
           font-weight: ${weightValue};

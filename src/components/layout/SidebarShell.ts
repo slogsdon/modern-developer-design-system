@@ -48,7 +48,7 @@ export class SidebarShell extends BaseComponent<SidebarEventMap> {
           min-height: 100vh;
           background: ${theme.background.primary};
           color: ${theme.text.primary};
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
         }
 
         nav {

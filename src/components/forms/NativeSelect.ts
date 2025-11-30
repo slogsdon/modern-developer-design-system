@@ -137,7 +137,7 @@ export class NativeSelect extends BaseComponent<NativeSelectEventMap> {
       <style>
         :host {
           display: block;
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
         }
 
         .select-wrapper {
@@ -153,7 +153,7 @@ export class NativeSelect extends BaseComponent<NativeSelectEventMap> {
           background: ${stateTokens.background};
           color: ${theme.text.primary};
           font-size: ${typography.sizes.base};
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
           line-height: ${typography.lineHeights.normal};
           ${sizeStyles}
           transition: border-color 0.15s ease, background-color 0.15s ease;

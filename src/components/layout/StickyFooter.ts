@@ -37,7 +37,7 @@ export class StickyFooter extends BaseComponent {
 
         .content {
           color: ${theme.text.secondary};
-          font-family: ${typography.fonts.sans};
+          font-family: ${typography.fonts.serif};
         }
 
         .actions {
