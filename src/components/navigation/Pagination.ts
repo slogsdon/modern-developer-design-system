@@ -1,6 +1,7 @@
 import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import type { BaseComponentProps, Numberish } from '../props';
+import { announce } from '../../utils';
 
 export interface PaginationProps extends BaseComponentProps {
   page?: Numberish;
@@ -167,6 +168,11 @@ export class Pagination extends BaseComponent<PaginationEventMap> {
     if (clamped === this._page) return;
     const previousPage = this._page;
     this._page = clamped;
+
+    // Announce page change to screen readers
+    const announcement = `Page ${clamped} of ${this._totalPages}`;
+    announce(announcement, 'polite');
+
     this.emit('dev-pagination:change', { page: clamped, previousPage });
     this.render();
   }
