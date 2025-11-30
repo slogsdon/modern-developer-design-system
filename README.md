@@ -69,6 +69,7 @@ Interactive buttons with three visual variants and sizes. Use primary for main a
 - `variant` - `primary | secondary | ghost` (default: `primary`) - Visual treatment for fills/borders.
 - `size` - `sm | md | lg` (default: `md`) - Padding and font scale.
 - `disabled` - `boolean` (default: `false`) - Prevents interaction and dims the surface.
+- `loading` - `boolean` (default: `false`) - Shows spinner and disables button during async operations.
 
 **Slots:**
 - `default` - Button label or inline content.

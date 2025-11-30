@@ -25,6 +25,18 @@ const docs = {
           </div>
         )
       },
+      {
+        id: 'loading',
+        label: 'Loading state',
+        description: 'Shows spinner and disables interaction during async operations.',
+        usage: () => (
+          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+            <dev-button theme="light" loading>Loading...</dev-button>
+            <dev-button theme="light" variant="secondary" loading>Saving</dev-button>
+            <dev-button theme="light" variant="ghost" loading>Processing</dev-button>
+          </div>
+        )
+      },
     ],
     props: [
       {
@@ -44,6 +56,12 @@ const docs = {
         type: 'boolean',
         default: 'false',
         description: 'Prevents interaction and dims the surface.',
+      },
+      {
+        name: 'loading',
+        type: 'boolean',
+        default: 'false',
+        description: 'Shows spinner and disables button during async operations.',
       },
     ],
     slots: [{ name: 'default', description: 'Button label or inline content.' }],

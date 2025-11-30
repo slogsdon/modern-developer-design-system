@@ -18,6 +18,7 @@ export interface ButtonProps extends BaseComponentProps {
   size?: ButtonSize;
   type?: 'button' | 'submit' | 'reset';
   disabled?: Booleanish;
+  loading?: Booleanish;
 }
 
 export class Button extends BaseComponent {
@@ -26,9 +27,11 @@ export class Button extends BaseComponent {
   private _size: ButtonSize = 'md';
   // Mirrors the disabled state to the internal <button>.
   private _disabled: boolean = false;
+  // Loading state shows spinner and disables interaction.
+  private _loading: boolean = false;
 
   static get observedAttributes(): string[] {
-    return [...super.observedAttributes, 'variant', 'size', 'disabled'];
+    return [...super.observedAttributes, 'variant', 'size', 'disabled', 'loading'];
   }
 
   attributeChangedCallback(name: string, oldValue: string, newValue: string) {
@@ -45,6 +48,10 @@ export class Button extends BaseComponent {
         break;
       case 'disabled':
         this._disabled = newValue !== null;
+        this.render();
+        break;
+      case 'loading':
+        this._loading = newValue !== null;
         this.render();
         break;
     }
@@ -75,6 +82,18 @@ export class Button extends BaseComponent {
       this.setAttribute('disabled', '');
     } else {
       this.removeAttribute('disabled');
+    }
+  }
+
+  get loading(): boolean {
+    return this._loading;
+  }
+
+  set loading(value: boolean) {
+    if (value) {
+      this.setAttribute('loading', '');
+    } else {
+      this.removeAttribute('loading');
     }
   }
 
@@ -115,12 +134,35 @@ export class Button extends BaseComponent {
           outline-offset: 2px;
         }
 
+        .spinner {
+          display: inline-block;
+          width: 1em;
+          height: 1em;
+          border: 2px solid currentColor;
+          border-right-color: transparent;
+          border-radius: 50%;
+          animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+          to { transform: rotate(360deg); }
+        }
+
+        .content {
+          display: inline-flex;
+          align-items: center;
+          gap: ${spacing[2]};
+        }
+
         ::slotted(*) {
           pointer-events: none;
         }
       </style>
-      <button ${this._disabled ? 'disabled' : ''} aria-disabled="${this._disabled}">
-        <slot></slot>
+      <button ${this._disabled || this._loading ? 'disabled' : ''} aria-disabled="${this._disabled}" aria-busy="${this._loading}">
+        ${this._loading ? '<span class="spinner" aria-hidden="true"></span>' : ''}
+        <span class="content" style="${this._loading ? 'opacity: 0.7;' : ''}">
+          <slot></slot>
+        </span>
       </button>
     `;
   }
