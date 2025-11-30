@@ -7,7 +7,7 @@
  * - Accessible ARIA patterns
  */
 
-import { BaseComponent } from '../../base';
+import { BaseComponent, ComponentEventMap } from '../../base/BaseComponent';
 import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
 import type { BaseComponentProps, Booleanish } from '../props';
 
@@ -24,7 +24,11 @@ export interface SelectProps extends BaseComponentProps {
   disabled?: Booleanish;
 }
 
-export class Select extends BaseComponent {
+export interface SelectEventMap extends ComponentEventMap {
+  'dev-select:change': CustomEvent<{ value: string | string[] }>;
+}
+
+export class Select extends BaseComponent<SelectEventMap> {
   private _open: boolean = false;
   private _value: string | string[] = '';
   private _placeholder: string = 'Select option';
@@ -173,11 +177,7 @@ export class Select extends BaseComponent {
       this.open = false;
     }
 
-    this.dispatchEvent(new CustomEvent('change', {
-      detail: { value: this._value },
-      bubbles: true,
-      composed: true,
-    }));
+    this.emit('dev-select:change', { value: this._value });
   };
 
   private handleKeyDown = (e: KeyboardEvent) => {

@@ -7,7 +7,7 @@
  * - Accessible ARIA patterns
  */
 
-import { BaseComponent } from '../../base';
+import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
 import type { BaseComponentProps } from '../props';
 
@@ -23,7 +23,11 @@ export interface NavigationMenuProps extends BaseComponentProps {
   orientation?: 'horizontal' | 'vertical';
 }
 
-export class NavigationMenu extends BaseComponent {
+export interface NavigationMenuEventMap extends ComponentEventMap {
+  'dev-navigation-menu:navigate': CustomEvent<{ item: NavigationMenuItem }>;
+}
+
+export class NavigationMenu extends BaseComponent<NavigationMenuEventMap> {
   private _items: NavigationMenuItem[] = [];
   private _openMenus: Set<string> = new Set();
   private _orientation: 'horizontal' | 'vertical' = 'horizontal';
@@ -97,11 +101,7 @@ export class NavigationMenu extends BaseComponent {
   private handleItemClick = (item: NavigationMenuItem) => {
     if (item.disabled) return;
 
-    this.dispatchEvent(new CustomEvent('navigate', {
-      detail: { item },
-      bubbles: true,
-      composed: true,
-    }));
+    this.emit('dev-navigation-menu:navigate', { item });
 
     if (!item.children) {
       this._openMenus.clear();

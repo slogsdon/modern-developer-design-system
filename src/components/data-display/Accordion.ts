@@ -1,4 +1,4 @@
-import { BaseComponent } from '../../base';
+import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import { escapeHtml, createArrowHandler, observeSlot } from '../../utils';
 import type { BaseComponentProps, Booleanish } from '../props';
@@ -15,7 +15,11 @@ export interface AccordionProps extends BaseComponentProps {
   'open-indexes'?: string;
 }
 
-export class Accordion extends BaseComponent {
+export interface AccordionEventMap extends ComponentEventMap {
+  'dev-accordion:toggle': CustomEvent<{ index: number; open: boolean }>;
+}
+
+export class Accordion extends BaseComponent<AccordionEventMap> {
   // Controls whether multiple sections can be open and which indexes are expanded.
   private _allowMultiple: boolean = false;
   private _openItems: Set<number> = new Set([0]);
@@ -229,13 +233,10 @@ export class Accordion extends BaseComponent {
         this._openItems = isOpen ? new Set() : new Set([index]);
       }
 
-      this.dispatchEvent(
-        new CustomEvent('toggle', {
-          detail: { index, open: this._openItems.has(index) },
-          bubbles: true,
-          composed: true,
-        })
-      );
+      this.emit('dev-accordion:toggle', {
+        index,
+        open: this._openItems.has(index),
+      });
 
       this.render();
     };

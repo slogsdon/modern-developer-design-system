@@ -29,7 +29,7 @@ This design system demonstrates solid foundational architecture with native Web 
 
 ## Priority 1: Critical Architecture & Performance Issues
 
-### 1.1 Re-render on Every Attribute Change (P0 - Critical)
+### 1.1 Re-render on Every Attribute Change (P0 - Critical) - DONE
 
 **Problem:** All components use `innerHTML` assignment on every attribute change, destroying and recreating the entire DOM tree. This causes:
 - **Focus loss** during interactions (Slider.ts:line 73-75, Input.ts:line 196-309)
@@ -73,7 +73,7 @@ private updateValue(newValue: number): void {
 
 ---
 
-### 1.2 Missing Form Participation API (P0 - Critical)
+### 1.2 Missing Form Participation API (P0 - Critical) - DONE
 
 **Problem:** Form controls (Input, Checkbox, Radio, Select, etc.) don't participate in native `<form>` submission or validation. They render `name` attributes but don't use the **ElementInternals API**.
 
@@ -127,7 +127,7 @@ export class Input extends BaseComponent {
 
 ---
 
-### 1.3 Inconsistent Event Patterns (P1 - High)
+### 1.3 Inconsistent Event Patterns (P1 - High) - DONE
 
 **Problem:** Components emit custom events with inconsistent naming, payload structures, and composition settings.
 
@@ -172,7 +172,7 @@ protected emit<K extends keyof ComponentEventMap>(
 
 ---
 
-### 1.4 No Shared Utilities for Common Patterns (P1 - High)
+### 1.4 No Shared Utilities for Common Patterns (P1 - High) - DONE
 
 **Problem:** Each component re-implements:
 - Focus trapping (Modal, Drawer, Sheet, AlertDialog)
@@ -226,7 +226,7 @@ export function getDuration(ms: number): number // Returns 0 if reduced motion
 
 ## Priority 2: Accessibility Enhancements
 
-### 2.1 Missing Reduced Motion Support (P0 - Accessibility)
+### 2.1 Missing Reduced Motion Support (P0 - Accessibility) - DONE
 
 **Problem:** No components check `prefers-reduced-motion`. Users with vestibular disorders experience:
 - Spinner rotations (Loader.ts)
@@ -880,7 +880,7 @@ protected render(): void {
 
 ## Priority 6: Component-Specific Enhancements
 
-### 6.1 Slider: Value Update Performance (P0 - UX)
+### 6.1 Slider: Value Update Performance (P0 - UX) - DONE
 
 **Problem:** Slider re-renders on every `input` event (60+ times per second during drag), causing:
 - Focus loss

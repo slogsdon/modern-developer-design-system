@@ -6,7 +6,7 @@
  * - State variants for validation feedback
  */
 
-import { BaseComponent } from '../../base';
+import { BaseComponent, ComponentEventMap } from '../../base/BaseComponent';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import { escapeHtml } from '../../utils';
 import type { BaseComponentProps, Booleanish, Numberish } from '../props';
@@ -27,7 +27,14 @@ export interface TextareaProps extends BaseComponentProps {
   name?: string;
 }
 
-export class Textarea extends BaseComponent {
+export interface TextareaEventMap extends ComponentEventMap {
+  'dev-textarea:input': CustomEvent<{ value: string; name: string }>;
+  'dev-textarea:change': CustomEvent<{ value: string; name: string }>;
+  'dev-textarea:focus': CustomEvent<{ value: string; name: string }>;
+  'dev-textarea:blur': CustomEvent<{ value: string; name: string }>;
+}
+
+export class Textarea extends BaseComponent<TextareaEventMap> {
   static formAssociated = true;
 
   private _internals: ElementInternals;
@@ -283,13 +290,7 @@ export class Textarea extends BaseComponent {
         const target = event.target as HTMLTextAreaElement;
         this._value = target.value;
         this._internals.setFormValue(this._value);
-        this.dispatchEvent(
-          new CustomEvent('input', {
-            detail: { value: this._value },
-            bubbles: true,
-            composed: true,
-          })
-        );
+        this.emit('dev-textarea:input', { value: this._value, name: this._name });
       });
 
       // Emit change events
@@ -297,33 +298,17 @@ export class Textarea extends BaseComponent {
         const target = event.target as HTMLTextAreaElement;
         this._value = target.value;
         this._internals.setFormValue(this._value);
-        this.dispatchEvent(
-          new CustomEvent('change', {
-            detail: { value: this._value },
-            bubbles: true,
-            composed: true,
-          })
-        );
+        this.emit('dev-textarea:change', { value: this._value, name: this._name });
       });
 
       // Emit focus events
       textarea.addEventListener('focus', () => {
-        this.dispatchEvent(
-          new CustomEvent('focus', {
-            bubbles: true,
-            composed: true,
-          })
-        );
+        this.emit('dev-textarea:focus', { value: this._value, name: this._name });
       });
 
       // Emit blur events
       textarea.addEventListener('blur', () => {
-        this.dispatchEvent(
-          new CustomEvent('blur', {
-            bubbles: true,
-            composed: true,
-          })
-        );
+        this.emit('dev-textarea:blur', { value: this._value, name: this._name });
       });
     }
   }

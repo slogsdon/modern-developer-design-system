@@ -8,7 +8,7 @@
  * - Persist size state
  */
 
-import { BaseComponent } from '../../base';
+import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors } from '../../tokens';
 import type { BaseComponentProps, Booleanish, Numberish } from '../props';
 
@@ -20,7 +20,12 @@ export interface ResizableProps extends BaseComponentProps {
   resizable?: Booleanish;
 }
 
-export class Resizable extends BaseComponent {
+export interface ResizableEventMap extends ComponentEventMap {
+  'dev-resizable:resize': CustomEvent<{ size: number; orientation: 'horizontal' | 'vertical' }>;
+  'dev-resizable:resize-end': CustomEvent<{ size: number; orientation: 'horizontal' | 'vertical' }>;
+}
+
+export class Resizable extends BaseComponent<ResizableEventMap> {
   private _orientation: 'horizontal' | 'vertical' = 'horizontal';
   private _size: number = 300; // pixels
   private _minSize: number = 100;
@@ -146,11 +151,10 @@ export class Resizable extends BaseComponent {
 
     this.size = newSize;
 
-    this.dispatchEvent(new CustomEvent('resize', {
-      detail: { size: this._size, orientation: this._orientation },
-      bubbles: true,
-      composed: true,
-    }));
+    this.emit('dev-resizable:resize', {
+      size: this._size,
+      orientation: this._orientation,
+    });
   };
 
   private handleMouseUp = () => {
@@ -160,11 +164,10 @@ export class Resizable extends BaseComponent {
     document.body.style.cursor = '';
     document.body.style.userSelect = '';
 
-    this.dispatchEvent(new CustomEvent('resize-end', {
-      detail: { size: this._size, orientation: this._orientation },
-      bubbles: true,
-      composed: true,
-    }));
+    this.emit('dev-resizable:resize-end', {
+      size: this._size,
+      orientation: this._orientation,
+    });
   };
 
   private handleKeyDown = (e: KeyboardEvent) => {
@@ -201,11 +204,10 @@ export class Resizable extends BaseComponent {
 
     this.size = newSize;
 
-    this.dispatchEvent(new CustomEvent('resize', {
-      detail: { size: this._size, orientation: this._orientation },
-      bubbles: true,
-      composed: true,
-    }));
+    this.emit('dev-resizable:resize', {
+      size: this._size,
+      orientation: this._orientation,
+    });
   };
 
   protected render(): void {

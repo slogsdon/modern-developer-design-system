@@ -6,13 +6,19 @@
  * - Accessible with keyboard navigation and focus trapping
  */
 
-import { BaseComponent } from '../../base';
+import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors, spacing, borderRadius, typography } from '../../tokens';
 import { createFocusTrap, onClickOutside, reducedMotionStyles } from '../../utils';
 
 export type AlertDialogVariant = 'default' | 'destructive' | 'warning';
 
-export class AlertDialog extends BaseComponent {
+export interface AlertDialogEventMap extends ComponentEventMap {
+  'dev-alert-dialog:close': CustomEvent<{
+    reason: 'escape' | 'backdrop' | 'programmatic';
+  }>;
+}
+
+export class AlertDialog extends BaseComponent<AlertDialogEventMap> {
   private _open: boolean = false;
   private _variant: AlertDialogVariant = 'default';
   private _closeOnBackdrop: boolean = false; // Alert dialogs should not close on backdrop click by default
@@ -89,16 +95,13 @@ export class AlertDialog extends BaseComponent {
     }
   }
 
-  private close(): void {
+  private close(
+    reason: AlertDialogEventMap['dev-alert-dialog:close']['detail']['reason'] = 'programmatic'
+  ): void {
     this._open = false;
     this.removeAttribute('open');
 
-    this.dispatchEvent(
-      new CustomEvent('alert-dialog-close', {
-        bubbles: true,
-        composed: true,
-      })
-    );
+    this.emit('dev-alert-dialog:close', { reason });
   }
 
   private handleBackdropClick(e: MouseEvent): void {
@@ -269,7 +272,7 @@ export class AlertDialog extends BaseComponent {
    * Public method to close the alert dialog
    */
   public closeDialog(): void {
-    this.close();
+    this.close('programmatic');
   }
 
   private ensureFocusTrap(): void {
@@ -278,7 +281,7 @@ export class AlertDialog extends BaseComponent {
     if (!dialog) return;
     this._focusTrap = createFocusTrap(dialog, {
       allowEscape: this._closeOnEscape,
-      onEscape: () => this.close(),
+      onEscape: () => this.close('escape'),
       restoreFocus: true,
       initialFocus: dialog as HTMLElement,
     });
@@ -294,7 +297,7 @@ export class AlertDialog extends BaseComponent {
     if (!this._closeOnBackdrop || this._cleanupClickOutside) return;
     const dialog = this._shadowRoot.querySelector('.dialog') as HTMLElement | null;
     if (!dialog) return;
-    this._cleanupClickOutside = onClickOutside(dialog, () => this.close());
+    this._cleanupClickOutside = onClickOutside(dialog, () => this.close('backdrop'));
   }
 
   private removeClickOutside(): void {

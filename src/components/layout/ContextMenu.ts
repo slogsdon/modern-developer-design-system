@@ -7,7 +7,7 @@
  * - Nested submenus support
  */
 
-import { BaseComponent } from '../../base';
+import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
 import type { BaseComponentProps, Booleanish } from '../props';
 
@@ -24,7 +24,11 @@ export interface ContextMenuProps extends BaseComponentProps {
   open?: Booleanish;
 }
 
-export class ContextMenu extends BaseComponent {
+export interface ContextMenuEventMap extends ComponentEventMap {
+  'dev-context-menu:item-select': CustomEvent<{ item: ContextMenuItem }>;
+}
+
+export class ContextMenu extends BaseComponent<ContextMenuEventMap> {
   private _open: boolean = false;
   private _items: ContextMenuItem[] = [];
   private _activeIndex: number = -1;
@@ -118,11 +122,7 @@ export class ContextMenu extends BaseComponent {
 
     this.open = false;
 
-    this.dispatchEvent(new CustomEvent('item-select', {
-      detail: { item },
-      bubbles: true,
-      composed: true,
-    }));
+    this.emit('dev-context-menu:item-select', { item });
 
     if (item.onSelect) {
       item.onSelect();

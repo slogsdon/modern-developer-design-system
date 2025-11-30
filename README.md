@@ -92,6 +92,9 @@ Accessible checkbox for binary yes/no selections. Perfect for settings, preferen
 **Slots:**
 - `default` - Label text.
 
+**Events:**
+- `dev-checkbox:change` - `CustomEvent<{ checked: boolean }>` - Emitted when the checked state changes.
+
 #### Input
 
 Versatile text input with built-in label, description, and error states. Supports single-line text or multiline textarea mode. Use for forms, search, user profile fields, and data entry. Includes validation states (success/error) and required field indicators.
@@ -129,6 +132,10 @@ Versatile text input with built-in label, description, and error states. Support
 **Slots:**
 - `default` - Not used; component manages internal input.
 
+**Events:**
+- `dev-input:input` - `CustomEvent<{ value: string }>` - Emitted on every keystroke as the user types.
+- `dev-input:change` - `CustomEvent<{ value: string; name: string }>` - Emitted when the input loses focus after the value has changed.
+
 #### Number Stepper
 
 Numeric input with +/- buttons for precise value control. Ideal for quantities, settings with bounded ranges (threads, retry counts), or any numeric value where users need fine-grained control. Prevents invalid input and respects min/max boundaries.
@@ -146,6 +153,9 @@ Numeric input with +/- buttons for precise value control. Ideal for quantities, 
 
 **Slots:**
 - `default` - Label text above the control.
+
+**Events:**
+- `dev-number-stepper:change` - `CustomEvent<{ value: number }>` - Emitted when the value changes via increment/decrement buttons.
 
 #### Radio Group
 
@@ -175,6 +185,9 @@ Mutually exclusive single-choice selector. Use standard radio style for forms/su
 **Slots:**
 - `<option>` - Option elements supply label/value and optional data-hint.
 
+**Events:**
+- `dev-radio-group:change` - `CustomEvent<{ value: string }>` - Emitted when the selected option changes.
+
 #### Slider
 
 Visual range input for selecting numeric values by dragging. Best for approximate values, settings with visual feedback (volume, brightness, retention periods), or when the relative position matters more than exact numbers. More intuitive than steppers for large ranges.
@@ -192,6 +205,9 @@ Visual range input for selecting numeric values by dragging. Best for approximat
 
 **Slots:**
 - `default` - Label displayed above the track.
+
+**Events:**
+- `dev-slider:change` - `CustomEvent<{ value: number }>` - Emitted when the slider value changes.
 
 #### Toggle
 
@@ -211,6 +227,9 @@ On/off switch for instant state changes. Use instead of checkbox when the action
 
 **Slots:**
 - `default` - Label text.
+
+**Events:**
+- `dev-toggle:change` - `CustomEvent<{ checked: boolean }>` - Emitted when the toggle state changes.
 
 #### Button Group
 
@@ -293,6 +312,9 @@ Toggle buttons supporting single or multiple selections. Use single mode for ali
 **Slots:**
 - `default` - Elements with value attributes to toggle.
 
+**Events:**
+- `dev-toggle-group:change` - `CustomEvent<{ value: string | string[] }>` - Emitted when the selection changes.
+
 #### Select
 
 Dropdown menu for choosing from predefined options. Use for small-to-medium lists (under 20 items) where users pick one or multiple values. Supports keyboard navigation (arrows, Enter, Esc). For searchable lists, use Combobox instead. Common in filters, settings, and forms.
@@ -325,6 +347,9 @@ Dropdown menu for choosing from predefined options. Use for small-to-medium list
 **Slots:**
 - `<option>` - Option elements provide label and value for selection.
 
+**Events:**
+- `dev-select:change` - `CustomEvent<{ value: string | string[] }>` - Emitted when the selection changes.
+
 #### Combobox
 
 Searchable dropdown with live filtering. Essential for long lists (countries, timezones, libraries) where typing is faster than scrolling. Combines text input with select functionality. Use when users know what they're looking for or lists exceed 20+ items.
@@ -352,6 +377,9 @@ Searchable dropdown with live filtering. Essential for long lists (countries, ti
 
 **Slots:**
 - `<option>` - Option elements provide searchable items with label and value.
+
+**Events:**
+- `dev-combobox:change` - `CustomEvent<{ value: string; label: string }>` - Emitted when an option is selected.
 
 #### Date Picker
 
@@ -387,6 +415,9 @@ Visual calendar for selecting dates. Supports single dates (appointments, deadli
 **Slots:**
 - `default` - Not used; controlled via attributes.
 
+**Events:**
+- `dev-date-picker:change` - `CustomEvent<{ mode: string; selected: string | string[] }>` - Emitted when date selection changes.
+
 #### Input OTP
 
 Specialized input for one-time passwords and verification codes. Auto-advances between character slots for seamless entry. Perfect for 2FA flows, SMS verification, or security codes. Handles paste events intelligently and provides clear visual feedback per digit.
@@ -407,6 +438,10 @@ Specialized input for one-time passwords and verification codes. Auto-advances b
 
 **Slots:**
 - `default` - No slots; controlled by attributes.
+
+**Events:**
+- `dev-input-otp:change` - `CustomEvent<{ value: string }>` - Emitted when the OTP value changes.
+- `dev-input-otp:complete` - `CustomEvent<{ value: string }>` - Emitted when all OTP slots are filled.
 
 #### Form
 
@@ -432,6 +467,10 @@ Container for managing form state, validation, and submissions. Automatically co
   });
 </script>
 ```
+
+**Events:**
+- `dev-form:submit` - `CustomEvent<{ data: Record<string, unknown>; formData: FormData }>` - Emitted when the form is submitted.
+- `dev-form:reset` - `CustomEvent<{}>` - Emitted when the form is reset.
 
 ### Navigation
 
@@ -469,6 +508,9 @@ Navigate through multi-page datasets. Use for tables, search results, or any lis
 
 **Slots:**
 - `default` - No slots; buttons are generated.
+
+**Events:**
+- `dev-pagination:change` - `CustomEvent<{ page: number; previousPage: number }>` - Emitted when the page changes.
 
 #### Steps
 
@@ -518,6 +560,9 @@ Switch between related content panels without page reload. Use for dashboards (O
 
 **Slots:**
 - `<div data-label>` - Panels with data-label attribute become tabs.
+
+**Events:**
+- `dev-tabs:change` - `CustomEvent<{ selectedIndex: number; previousIndex: number }>` - Emitted when the active tab changes.
 
 #### Toolbar
 
@@ -585,6 +630,9 @@ Desktop-style horizontal menu bar with nested dropdowns and keyboard shortcuts. 
 </script>
 ```
 
+**Events:**
+- `dev-menubar:item-select` - `CustomEvent<{ item: HTMLElement }>` - Emitted when a menu item is selected.
+
 #### Navigation Menu
 
 Multi-level navigation with nested dropdown menus. Perfect for marketing sites, e-commerce (category hierarchies), or knowledge bases. Supports unlimited nesting depth. More web-native than Menubar, less desktop-focused.
@@ -618,6 +666,9 @@ Multi-level navigation with nested dropdown menus. Perfect for marketing sites, 
 </script>
 ```
 
+**Events:**
+- `dev-navigation-menu:navigate` - `CustomEvent<{ item: HTMLElement }>` - Emitted when a navigation item is clicked.
+
 ### Feedback
 
 #### Alert
@@ -640,6 +691,9 @@ Inline status messages for contextual feedback. Use info for tips, success for c
 
 **Slots:**
 - `default` - Body copy of the alert.
+
+**Events:**
+- `dev-alert:close` - `CustomEvent<{ reason: string }>` - Emitted when the alert is dismissed.
 
 #### Callout
 
@@ -686,6 +740,9 @@ Centered overlay dialog requiring user action before dismissal. Use for confirma
 
 **Slots:**
 - `default` - Dialog body content and actions.
+
+**Events:**
+- `dev-modal:close` - `CustomEvent<{ reason: "escape" | "overlay" | "button" }>` - Emitted when the modal is closed.
 
 #### Progress
 
@@ -885,6 +942,9 @@ Slide-in panel from screen edges (right/left/top/bottom). Use for detail views, 
 **Slots:**
 - `default` - Sheet content area.
 
+**Events:**
+- `dev-sheet:close` - `CustomEvent<{ reason: "escape" | "overlay" | "button" }>` - Emitted when the sheet is closed.
+
 ### Data Display
 
 #### Accordion
@@ -912,6 +972,9 @@ Collapsible content sections to save vertical space. Perfect for FAQs, documenta
 
 **Slots:**
 - `<div data-label>` - Section content; data-label becomes trigger text.
+
+**Events:**
+- `dev-accordion:toggle` - `CustomEvent<{ index: number; open: boolean }>` - Emitted when an accordion section is toggled.
 
 #### Avatar
 
@@ -1088,6 +1151,10 @@ Interactive labels for categories, filters, or selections. Use solid variant for
 **Slots:**
 - `default` - Tag label.
 
+**Events:**
+- `dev-tag:dismiss` - `CustomEvent<{}>` - Emitted when the tag is dismissed (dismissible=true).
+- `dev-tag:toggle` - `CustomEvent<{ selected: boolean }>` - Emitted when the tag filter state is toggled (filter=true).
+
 #### Aspect Ratio
 
 Forces content to maintain specific width:height ratio. Essential for responsive images, video embeds, or placeholder content that must preserve proportions. Prevents layout shift during load. Common ratios: 16:9 (video), 4:3 (photos), 1:1 (avatars).
@@ -1185,6 +1252,9 @@ Horizontal content slider with navigation controls and indicators. Use for image
 </div>
 ```
 
+**Events:**
+- `dev-carousel:change` - `CustomEvent<{ currentIndex: number; previousIndex: number }>` - Emitted when the active slide changes.
+
 #### Calendar
 
 Standalone month grid for date selection without input field. Use when building custom date pickers or scheduling interfaces. Supports same modes as DatePicker (single/multiple/range). More flexible than DatePicker but requires custom UI integration.
@@ -1210,6 +1280,9 @@ Standalone month grid for date selection without input field. Use when building 
 
 **Slots:**
 - `default` - Not used; driven by attributes.
+
+**Events:**
+- `dev-calendar:select` - `CustomEvent<{ mode: string; selected: string | string[] }>` - Emitted when date selection changes.
 
 #### Chart
 
@@ -1385,6 +1458,9 @@ Application layout with persistent side navigation and main content area. Essent
 - `nav` - Navigation links for the sidebar column.
 - `default` - Main content area.
 
+**Events:**
+- `dev-sidebar:toggle` - `CustomEvent<{ collapsed: boolean }>` - Emitted when the sidebar collapse state changes.
+
 #### Spacer
 
 Empty vertical space component for precise spacing control. Use when layout components (Stack, Grid) don't provide enough control. Helpful for one-off spacing adjustments or maintaining design system spacing between disparate components.
@@ -1559,6 +1635,9 @@ Keyboard-first command palette (Cmd/Ctrl+K) for power users. Inspired by VS Code
 **Slots:**
 - `<div data-command-item>` - Command items with data attributes (id, label, icon, group, shortcut).
 
+**Events:**
+- `dev-command:select` - `CustomEvent<{ item: HTMLElement }>` - Emitted when a command item is selected.
+
 #### Context Menu
 
 Right-click contextual actions menu. Provides native-feeling interactions for file managers, kanban boards, or content editors. Shows relevant actions based on selected item. Includes keyboard shortcuts display for discoverability.
@@ -1599,6 +1678,9 @@ Right-click contextual actions menu. Provides native-feeling interactions for fi
 **Slots:**
 - `default` - No slots; items controlled via setItems() and setTrigger() methods.
 
+**Events:**
+- `dev-context-menu:item-select` - `CustomEvent<{ item: HTMLElement }>` - Emitted when a context menu item is selected.
+
 #### Resizable
 
 Draggable split pane with user-adjustable sizing. Essential for code editors, file browsers, or any interface where users want control over panel widths. Persists sizes to localStorage. Respects min/max constraints. Horizontal or vertical orientation.
@@ -1620,6 +1702,10 @@ Draggable split pane with user-adjustable sizing. Essential for code editors, fi
 </div>
 ```
 
+**Events:**
+- `dev-resizable:resize` - `CustomEvent<{ width: number; height: number }>` - Emitted during resize operations.
+- `dev-resizable:resize-end` - `CustomEvent<{ width: number; height: number }>` - Emitted when resize operation completes.
+
 #### Item
 
 Flexible list item with icon, label, description, and trailing content. Building block for settings lists, preference panels, or feature toggles. Supports selected and disabled states. Use for structured lists with consistent formatting.
@@ -1635,6 +1721,9 @@ Flexible list item with icon, label, description, and trailing content. Building
   </dev-item>
 </div>
 ```
+
+**Events:**
+- `dev-item:click` - `CustomEvent<{ value: string; disabled: boolean }>` - Emitted when the item is clicked.
 <!-- AUTO-COMPONENTS:END -->
 
 ## Design Tokens

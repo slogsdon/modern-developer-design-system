@@ -9,6 +9,7 @@ export type {
   ComponentSlot,
   ComponentDoc,
   ComponentDocs,
+  ComponentEvent,
 } from './types';
 
 export { baseProps, createDomain } from './types';

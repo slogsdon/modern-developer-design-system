@@ -7,7 +7,7 @@
  * - Click and hover interactions
  */
 
-import { BaseComponent } from '../../base';
+import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
 import type { BaseComponentProps } from '../props';
 
@@ -23,7 +23,11 @@ export type MenubarItem = {
 // Items are set programmatically via setItems() method
 export type MenubarProps = BaseComponentProps;
 
-export class Menubar extends BaseComponent {
+export interface MenubarEventMap extends ComponentEventMap {
+  'dev-menubar:item-select': CustomEvent<{ item: MenubarItem }>;
+}
+
+export class Menubar extends BaseComponent<MenubarEventMap> {
   private _items: MenubarItem[] = [];
   private _activeIndex: number = -1;
   private _openMenuIndex: number = -1;
@@ -137,11 +141,7 @@ export class Menubar extends BaseComponent {
     this._openMenuIndex = -1;
     this._activeSubmenuIndex = -1;
 
-    this.dispatchEvent(new CustomEvent('item-select', {
-      detail: { item },
-      bubbles: true,
-      composed: true,
-    }));
+    this.emit('dev-menubar:item-select', { item });
 
     if (item.onSelect) {
       item.onSelect();

@@ -1,4 +1,4 @@
-import { BaseComponent } from '../../base';
+import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import { escapeHtml } from '../../utils';
 import type { BaseComponentProps } from '../props';
@@ -25,7 +25,11 @@ export interface CalendarProps extends BaseComponentProps {
   selected?: string;
 }
 
-export class Calendar extends BaseComponent {
+export interface CalendarEventMap extends ComponentEventMap {
+  'dev-calendar:select': CustomEvent<SelectionPayload>;
+}
+
+export class Calendar extends BaseComponent<CalendarEventMap> {
   // Mode flag, selected dates, and the month currently in view.
   private _mode: CalendarMode = 'single';
   private _selected: Date[] = [];
@@ -390,13 +394,7 @@ export class Calendar extends BaseComponent {
             },
           };
 
-    this.dispatchEvent(
-      new CustomEvent<SelectionPayload>('date-select', {
-        detail,
-        bubbles: true,
-        composed: true,
-      })
-    );
+    this.emit('dev-calendar:select', detail);
   }
 
   private getDayState(date: Date): { selected: boolean; inRange: boolean } {

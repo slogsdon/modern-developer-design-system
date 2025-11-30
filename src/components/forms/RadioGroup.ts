@@ -1,4 +1,4 @@
-import { BaseComponent } from '../../base';
+import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import { escapeHtml, createRovingTabindex } from '../../utils';
 import type { BaseComponentProps } from '../props';
@@ -20,7 +20,11 @@ export interface RadioGroupProps extends BaseComponentProps {
   name?: string;
 }
 
-export class RadioGroup extends BaseComponent {
+export interface RadioGroupEventMap extends ComponentEventMap {
+  'dev-radio-group:change': CustomEvent<{ value: string }>;
+}
+
+export class RadioGroup extends BaseComponent<RadioGroupEventMap> {
   // Currently selected value and visual presentation flags.
   private _value: string = '';
   private _variant: RadioVariant = 'radio';
@@ -278,13 +282,7 @@ export class RadioGroup extends BaseComponent {
     Array.from(this.querySelectorAll('option')).forEach(option => {
       option.selected = option.value === value;
     });
-    this.dispatchEvent(
-      new CustomEvent('change', {
-        detail: { value },
-        bubbles: true,
-        composed: true,
-      })
-    );
+    this.emit('dev-radio-group:change', { value });
     this.render();
   }
 

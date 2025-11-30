@@ -1,4 +1,4 @@
-import { BaseComponent } from '../../base';
+import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import { escapeHtml, debounce } from '../../utils';
 import type { BaseComponentProps, Numberish } from '../props';
@@ -11,7 +11,11 @@ export interface NumberStepperProps extends BaseComponentProps {
   value?: Numberish;
 }
 
-export class NumberStepper extends BaseComponent {
+export interface NumberStepperEventMap extends ComponentEventMap {
+  'dev-number-stepper:change': CustomEvent<{ value: number }>;
+}
+
+export class NumberStepper extends BaseComponent<NumberStepperEventMap> {
   // Numeric bounds, step, current value, and optional label.
   private _min: number = 0;
   private _max: number = 100;
@@ -19,13 +23,7 @@ export class NumberStepper extends BaseComponent {
   private _value: number = 0;
   private _label: string = '';
   private emitChange = debounce((value: number) => {
-    this.dispatchEvent(
-      new CustomEvent('change', {
-        detail: { value },
-        bubbles: true,
-        composed: true,
-      })
-    );
+    this.emit('dev-number-stepper:change', { value });
   }, 80);
 
   static get observedAttributes(): string[] {

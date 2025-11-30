@@ -7,7 +7,7 @@
  * - Keyboard navigation
  */
 
-import { BaseComponent } from '../../base';
+import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import type { BaseComponentProps, Booleanish, Numberish } from '../props';
 
@@ -18,7 +18,12 @@ export interface InputOtpProps extends BaseComponentProps {
   disabled?: Booleanish;
 }
 
-export class InputOTP extends BaseComponent {
+export interface InputOtpEventMap extends ComponentEventMap {
+  'dev-input-otp:change': CustomEvent<{ value: string }>;
+  'dev-input-otp:complete': CustomEvent<{ value: string }>;
+}
+
+export class InputOTP extends BaseComponent<InputOtpEventMap> {
   private _length: number = 6;
   private _value: string = '';
   private _disabled: boolean = false;
@@ -116,11 +121,7 @@ export class InputOTP extends BaseComponent {
     valueArray[index] = value || ' ';
     this._value = valueArray.join('').trimEnd();
 
-    this.dispatchEvent(new CustomEvent('change', {
-      detail: { value: this._value },
-      bubbles: true,
-      composed: true,
-    }));
+    this.emit('dev-input-otp:change', { value: this._value });
 
     // Auto-focus next input if value was entered
     if (value && index < this._length - 1) {
@@ -129,11 +130,7 @@ export class InputOTP extends BaseComponent {
 
     // Dispatch complete event if all slots are filled
     if (this._value.length === this._length) {
-      this.dispatchEvent(new CustomEvent('complete', {
-        detail: { value: this._value },
-        bubbles: true,
-        composed: true,
-      }));
+      this.emit('dev-input-otp:complete', { value: this._value });
     }
   };
 
@@ -198,18 +195,10 @@ export class InputOTP extends BaseComponent {
     const nextIndex = Math.min(chars.length, this._length - 1);
     this.focusInput(nextIndex);
 
-    this.dispatchEvent(new CustomEvent('change', {
-      detail: { value: this._value },
-      bubbles: true,
-      composed: true,
-    }));
+    this.emit('dev-input-otp:change', { value: this._value });
 
     if (chars.length === this._length) {
-      this.dispatchEvent(new CustomEvent('complete', {
-        detail: { value: this._value },
-        bubbles: true,
-        composed: true,
-      }));
+      this.emit('dev-input-otp:complete', { value: this._value });
     }
   };
 

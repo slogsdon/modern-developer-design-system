@@ -41,10 +41,17 @@ export type ComponentSlot = {
   description: string;
 };
 
+export type ComponentEvent = {
+  name: string;
+  type: string;
+  description: string;
+};
+
 export type ComponentDoc = {
   stories: ComponentStory[];
   props?: ComponentProp[];
   slots?: ComponentSlot[];
+  events?: ComponentEvent[];
 };
 
 export type ComponentDocs = {

@@ -1,4 +1,4 @@
-import { BaseComponent } from '../../base';
+import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import type { BaseComponentProps, Booleanish } from '../props';
 
@@ -7,7 +7,11 @@ export interface SidebarShellProps extends BaseComponentProps {
   width?: string;
 }
 
-export class SidebarShell extends BaseComponent {
+export interface SidebarEventMap extends ComponentEventMap {
+  'dev-sidebar:toggle': CustomEvent<{ collapsed: boolean }>;
+}
+
+export class SidebarShell extends BaseComponent<SidebarEventMap> {
   // Collapsed flag and sidebar width token; collapsed overrides width to compact size.
   private _collapsed: boolean = false;
   private _width: string = '260px';
@@ -111,13 +115,7 @@ export class SidebarShell extends BaseComponent {
       } else {
         this.removeAttribute('collapsed');
       }
-      this.dispatchEvent(
-        new CustomEvent('toggle', {
-          detail: { collapsed: this._collapsed },
-          bubbles: true,
-          composed: true,
-        })
-      );
+      this.emit('dev-sidebar:toggle', { collapsed: this._collapsed });
       this.render();
     });
   }

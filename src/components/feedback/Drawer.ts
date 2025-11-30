@@ -6,13 +6,17 @@
  * - Smooth slide animations
  */
 
-import { BaseComponent } from '../../base';
+import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors, spacing } from '../../tokens';
 import { createFocusTrap, onClickOutside, reducedMotionStyles } from '../../utils';
 
 export type DrawerSide = 'left' | 'right' | 'top' | 'bottom';
 
-export class Drawer extends BaseComponent {
+export interface DrawerEventMap extends ComponentEventMap {
+  'dev-drawer:close': CustomEvent<{ reason: 'backdrop' | 'escape' | 'programmatic' }>;
+}
+
+export class Drawer extends BaseComponent<DrawerEventMap> {
   private _open: boolean = false;
   private _side: DrawerSide = 'right';
   private _closeOnBackdrop: boolean = true;
@@ -111,17 +115,12 @@ export class Drawer extends BaseComponent {
     }
   }
 
-  private close(): void {
+  private close(reason: DrawerEventMap['dev-drawer:close']['detail']['reason'] = 'programmatic'): void {
     this._open = false;
     this.removeAttribute('open');
     this.handleBodyScroll();
 
-    this.dispatchEvent(
-      new CustomEvent('drawer-close', {
-        bubbles: true,
-        composed: true,
-      })
-    );
+    this.emit('dev-drawer:close', { reason });
   }
 
   private handleBackdropClick(e: MouseEvent): void {
@@ -270,7 +269,7 @@ export class Drawer extends BaseComponent {
     if (!drawer) return;
     this._focusTrap = createFocusTrap(drawer, {
       allowEscape: true,
-      onEscape: () => this.close(),
+      onEscape: () => this.close('escape'),
       restoreFocus: true,
       initialFocus: drawer as HTMLElement,
     });
@@ -288,7 +287,7 @@ export class Drawer extends BaseComponent {
     if (!drawer) return;
     this._cleanupClickOutside = onClickOutside(
       drawer,
-      () => this.close(),
+      () => this.close('backdrop'),
       { ignoreElements: [] }
     );
   }

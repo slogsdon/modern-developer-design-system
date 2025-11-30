@@ -1,4 +1,4 @@
-import { BaseComponent } from '../../base';
+import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import { escapeHtml, announce } from '../../utils';
 import type { BaseComponentProps, Booleanish } from '../props';
@@ -11,7 +11,11 @@ export interface AlertProps extends BaseComponentProps {
   closable?: Booleanish;
 }
 
-export class Alert extends BaseComponent {
+export interface AlertEventMap extends ComponentEventMap {
+  'dev-alert:close': CustomEvent<{ reason: 'button' }>;
+}
+
+export class Alert extends BaseComponent<AlertEventMap> {
   // Variant controls palette selection from status tokens.
   private _variant: AlertVariant = 'info';
   // Renders a dismiss button when true.
@@ -156,9 +160,7 @@ export class Alert extends BaseComponent {
     if (dismiss) {
       // Emit a composed close event and remove the element when dismissed.
       dismiss.addEventListener('click', () => {
-        this.dispatchEvent(
-          new CustomEvent('close', { bubbles: true, composed: true })
-        );
+        this.emit('dev-alert:close', { reason: 'button' });
         this.remove();
       });
     }

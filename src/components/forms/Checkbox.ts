@@ -1,4 +1,4 @@
-import { BaseComponent } from '../../base';
+import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import type { BaseComponentProps, Booleanish } from '../props';
 
@@ -9,7 +9,11 @@ export interface CheckboxProps extends BaseComponentProps {
   disabled?: Booleanish;
 }
 
-export class Checkbox extends BaseComponent {
+export interface CheckboxEventMap extends ComponentEventMap {
+  'dev-checkbox:change': CustomEvent<{ checked: boolean }>;
+}
+
+export class Checkbox extends BaseComponent<CheckboxEventMap> {
   static formAssociated = true;
 
   private _internals: ElementInternals;
@@ -162,13 +166,7 @@ export class Checkbox extends BaseComponent {
           this.removeAttribute('checked');
         }
         this._internals.setFormValue(this._checked ? 'on' : null);
-        this.dispatchEvent(
-          new CustomEvent('change', {
-            detail: { checked: this._checked },
-            bubbles: true,
-            composed: true,
-          })
-        );
+        this.emit('dev-checkbox:change', { checked: this._checked });
       });
     }
   }

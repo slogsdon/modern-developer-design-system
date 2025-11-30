@@ -6,7 +6,9 @@
  * - Keyboard navigation support
  */
 
-import { BaseComponent } from '../../base';
+import { BaseComponent, ComponentEventMap } from '../../base/BaseComponent';
+
+
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import type { BaseComponentProps, Booleanish } from '../props';
 
@@ -20,7 +22,11 @@ export interface ToggleGroupProps extends BaseComponentProps {
   disabled?: Booleanish;
 }
 
-export class ToggleGroup extends BaseComponent {
+export interface ToggleGroupEventMap extends ComponentEventMap {
+  'dev-toggle-group:change': CustomEvent<{ value: string | string[] }>;
+}
+
+export class ToggleGroup extends BaseComponent<ToggleGroupEventMap> {
   private _type: ToggleGroupType = 'single';
   private _orientation: ToggleGroupOrientation = 'horizontal';
   private _value: string | string[] = '';
@@ -67,7 +73,7 @@ export class ToggleGroup extends BaseComponent {
 
   connectedCallback() {
     super.connectedCallback();
-    this._childObserver.observe(this, { childList: true });
+    this._childObserver.observe(this as Node, { childList: true });
     this._shadowRoot.addEventListener('click', this.handleClick);
     this._shadowRoot.addEventListener('keydown', (e) => this.handleKeyDown(e as KeyboardEvent));
   }
@@ -142,11 +148,7 @@ export class ToggleGroup extends BaseComponent {
     }
 
     this.value = this._value;
-    this.dispatchEvent(new CustomEvent('valuechange', {
-      detail: { value: this._value },
-      bubbles: true,
-      composed: true,
-    }));
+    this.emit('dev-toggle-group:change', { value: this._value });
   };
 
   private handleKeyDown = (e: KeyboardEvent) => {

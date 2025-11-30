@@ -6,7 +6,7 @@
  * - Trigger slot for custom toggle buttons
  */
 
-import { BaseComponent } from '../../base';
+import { BaseComponent, ComponentEventMap } from '../../base';
 import { spacing } from '../../tokens';
 import type { BaseComponentProps, Booleanish } from '../props';
 
@@ -17,7 +17,11 @@ export interface CollapsibleProps extends BaseComponentProps {
   animated?: Booleanish;
 }
 
-export class Collapsible extends BaseComponent {
+export interface CollapsibleEventMap extends ComponentEventMap {
+  'dev-collapsible:change': CustomEvent<{ open: boolean }>;
+}
+
+export class Collapsible extends BaseComponent<CollapsibleEventMap> {
   private _open: boolean = false;
   private _defaultOpen: boolean = false;
   private _disabled: boolean = false;
@@ -106,13 +110,7 @@ export class Collapsible extends BaseComponent {
     }
 
     // Emit event
-    this.dispatchEvent(
-      new CustomEvent('collapsible-change', {
-        detail: { open: this._open },
-        bubbles: true,
-        composed: true,
-      })
-    );
+    this.emit('dev-collapsible:change', { open: this._open });
   }
 
   protected render(): void {

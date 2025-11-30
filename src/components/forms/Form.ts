@@ -7,7 +7,7 @@
  * - Event dispatching for form lifecycle
  */
 
-import { BaseComponent } from '../../base';
+import { BaseComponent, ComponentEventMap } from '../../base';
 import { typography } from '../../tokens';
 import type { BaseComponentProps, Booleanish } from '../props';
 
@@ -17,7 +17,12 @@ export interface FormProps extends BaseComponentProps {
   novalidate?: Booleanish;
 }
 
-export class Form extends BaseComponent {
+export interface FormEventMap extends ComponentEventMap {
+  'dev-form:submit': CustomEvent<{ data: Record<string, FormDataEntryValue>; formData: FormData }>;
+  'dev-form:reset': CustomEvent<Record<string, never>>;
+}
+
+export class Form extends BaseComponent<FormEventMap> {
   private _disabled: boolean = false;
   private _loading: boolean = false;
   private _novalidate: boolean = false;
@@ -124,11 +129,7 @@ export class Form extends BaseComponent {
     const data = Object.fromEntries(formData.entries());
 
     // Dispatch submit event with form data
-    this.dispatchEvent(new CustomEvent('form-submit', {
-      detail: { data, formData },
-      bubbles: true,
-      composed: true,
-    }));
+    this.emit('dev-form:submit', { data, formData });
   };
 
   private handleReset = (e: Event) => {
@@ -142,10 +143,7 @@ export class Form extends BaseComponent {
     form.reset();
 
     // Dispatch reset event
-    this.dispatchEvent(new CustomEvent('form-reset', {
-      bubbles: true,
-      composed: true,
-    }));
+    this.emit('dev-form:reset', {});
   };
 
   public reset() {

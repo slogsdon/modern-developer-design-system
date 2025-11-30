@@ -1,4 +1,4 @@
-import { BaseComponent } from '../../base';
+import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
 import type { BaseComponentProps, Booleanish } from '../props';
 import {
@@ -17,7 +17,13 @@ export interface ModalProps extends BaseComponentProps {
   closable?: Booleanish;
 }
 
-export class Modal extends BaseComponent {
+export interface ModalEventMap extends ComponentEventMap {
+  'dev-modal:close': CustomEvent<{
+    reason: 'escape' | 'overlay' | 'button' | 'programmatic';
+  }>;
+}
+
+export class Modal extends BaseComponent<ModalEventMap> {
   // Visibility, sizing, dismissability, title text, and id for aria labeling.
   private _open: boolean = false;
   private _size: ModalSize = 'md';
@@ -222,12 +228,14 @@ export class Modal extends BaseComponent {
   // Bind overlay/close interactions and tab-trap handling inside the dialog.
   private bindEvents(): void {
     const close = this._shadowRoot.querySelector('.close');
-    close?.addEventListener('click', () => this.requestClose());
+    close?.addEventListener('click', () => this.requestClose('button'));
   }
 
-  private requestClose(): void {
+  private requestClose(
+    reason: ModalEventMap['dev-modal:close']['detail']['reason'] = 'programmatic'
+  ): void {
     if (!this._closable) return;
-    this.dispatchEvent(new CustomEvent('close', { bubbles: true, composed: true }));
+    this.emit('dev-modal:close', { reason });
     this.open = false;
   }
 
@@ -237,7 +245,7 @@ export class Modal extends BaseComponent {
     if (!dialog) return;
     this._focusTrap = createFocusTrap(dialog, {
       allowEscape: this._closable,
-      onEscape: () => this.requestClose(),
+      onEscape: () => this.requestClose('escape'),
       restoreFocus: true,
       initialFocus: dialog as HTMLElement,
     });
@@ -252,7 +260,7 @@ export class Modal extends BaseComponent {
   private bindClickOutside(): void {
     const dialog = this._shadowRoot.querySelector('.dialog') as HTMLElement | null;
     if (!dialog || this._cleanupClickOutside || !this._closable) return;
-    this._cleanupClickOutside = onClickOutside(dialog, () => this.requestClose(), {
+    this._cleanupClickOutside = onClickOutside(dialog, () => this.requestClose('overlay'), {
       ignoreElements: [],
     });
   }

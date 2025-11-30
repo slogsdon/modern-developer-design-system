@@ -7,7 +7,7 @@
  * - Flexible slot-based content
  */
 
-import { BaseComponent } from '../../base';
+import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import type { BaseComponentProps, Booleanish } from '../props';
 
@@ -20,7 +20,15 @@ export interface ItemProps extends BaseComponentProps {
   value?: string;
 }
 
-export class Item extends BaseComponent {
+export interface ItemEventMap extends ComponentEventMap {
+  'dev-item:click': CustomEvent<{
+    label: string;
+    value: string;
+    selected: boolean;
+  }>;
+}
+
+export class Item extends BaseComponent<ItemEventMap> {
   private _selected: boolean = false;
   private _disabled: boolean = false;
   private _label: string = '';
@@ -133,15 +141,11 @@ export class Item extends BaseComponent {
   private handleClick = () => {
     if (this._disabled) return;
 
-    this.dispatchEvent(new CustomEvent('item-click', {
-      detail: {
-        label: this._label,
-        value: this._value,
-        selected: this._selected,
-      },
-      bubbles: true,
-      composed: true,
-    }));
+    this.emit('dev-item:click', {
+      label: this._label,
+      value: this._value,
+      selected: this._selected,
+    });
   };
 
   protected render(): void {

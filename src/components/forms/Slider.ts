@@ -1,4 +1,4 @@
-import { BaseComponent } from '../../base';
+import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import { escapeHtml, debounce } from '../../utils';
 import type { BaseComponentProps, Numberish } from '../props';
@@ -11,7 +11,11 @@ export interface SliderProps extends BaseComponentProps {
   value?: Numberish;
 }
 
-export class Slider extends BaseComponent {
+export interface SliderEventMap extends ComponentEventMap {
+  'dev-slider:change': CustomEvent<{ value: number }>;
+}
+
+export class Slider extends BaseComponent<SliderEventMap> {
   static formAssociated = true;
 
   private _internals: ElementInternals;
@@ -22,13 +26,7 @@ export class Slider extends BaseComponent {
   private _value: number = 50;
   private _label: string = '';
   private emitChange = debounce((value: number) => {
-    this.dispatchEvent(
-      new CustomEvent('change', {
-        detail: { value },
-        bubbles: true,
-        composed: true,
-      })
-    );
+    this.emit('dev-slider:change', { value });
   }, 80);
 
   constructor() {

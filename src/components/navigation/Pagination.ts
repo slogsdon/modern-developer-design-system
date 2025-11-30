@@ -1,4 +1,4 @@
-import { BaseComponent } from '../../base';
+import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import type { BaseComponentProps, Numberish } from '../props';
 
@@ -7,7 +7,11 @@ export interface PaginationProps extends BaseComponentProps {
   'total-pages'?: Numberish;
 }
 
-export class Pagination extends BaseComponent {
+export interface PaginationEventMap extends ComponentEventMap {
+  'dev-pagination:change': CustomEvent<{ page: number; previousPage: number }>;
+}
+
+export class Pagination extends BaseComponent<PaginationEventMap> {
   // Total page count and current page position.
   private _totalPages: number = 1;
   private _page: number = 1;
@@ -161,14 +165,9 @@ export class Pagination extends BaseComponent {
   private changePage(next: number): void {
     const clamped = Math.min(Math.max(next, 1), this._totalPages);
     if (clamped === this._page) return;
+    const previousPage = this._page;
     this._page = clamped;
-    this.dispatchEvent(
-      new CustomEvent('change', {
-        detail: { page: clamped },
-        bubbles: true,
-        composed: true,
-      })
-    );
+    this.emit('dev-pagination:change', { page: clamped, previousPage });
     this.render();
   }
 }

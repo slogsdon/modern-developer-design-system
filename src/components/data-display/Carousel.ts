@@ -8,7 +8,7 @@
  * - Swipe support
  */
 
-import { BaseComponent } from '../../base';
+import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
 import type { BaseComponentProps, Booleanish, Numberish } from '../props';
 
@@ -21,7 +21,14 @@ export interface CarouselProps extends BaseComponentProps {
   'show-controls'?: Booleanish;
 }
 
-export class Carousel extends BaseComponent {
+export interface CarouselEventMap extends ComponentEventMap {
+  'dev-carousel:change': CustomEvent<{
+    currentIndex: number;
+    slideCount: number;
+  }>;
+}
+
+export class Carousel extends BaseComponent<CarouselEventMap> {
   private _currentIndex: number = 0;
   private _autoPlay: boolean = false;
   private _interval: number = 3000;
@@ -418,12 +425,10 @@ export class Carousel extends BaseComponent {
       this._ignoreSlotChange = false;
     });
 
-    // Dispatch change event
-    this.dispatchEvent(new CustomEvent('slide-change', {
-      detail: { currentIndex: this._currentIndex, slideCount: this.slideCount },
-      bubbles: true,
-      composed: true,
-    }));
+    this.emit('dev-carousel:change', {
+      currentIndex: this._currentIndex,
+      slideCount: this.slideCount,
+    });
   }
 }
 

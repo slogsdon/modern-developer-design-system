@@ -1,4 +1,4 @@
-import { BaseComponent } from '../../base';
+import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import type { BaseComponentProps, Booleanish } from '../props';
 
@@ -11,7 +11,12 @@ export interface TagProps extends BaseComponentProps {
   dismissible?: Booleanish;
 }
 
-export class Tag extends BaseComponent {
+export interface TagEventMap extends ComponentEventMap {
+  'dev-tag:dismiss': CustomEvent<Record<string, never>>;
+  'dev-tag:toggle': CustomEvent<{ selected: boolean }>;
+}
+
+export class Tag extends BaseComponent<TagEventMap> {
   // Visual style, dismiss affordance, selection state, and filter behavior flag.
   private _variant: TagVariant = 'solid';
   private _dismissible: boolean = false;
@@ -123,9 +128,7 @@ export class Tag extends BaseComponent {
 
     const remove = this._shadowRoot.querySelector('.remove');
     remove?.addEventListener('click', () => {
-      this.dispatchEvent(
-        new CustomEvent('dismiss', { bubbles: true, composed: true })
-      );
+      this.emit('dev-tag:dismiss', {});
       this.remove();
     });
 
@@ -138,13 +141,7 @@ export class Tag extends BaseComponent {
         } else {
           this.removeAttribute('selected');
         }
-        this.dispatchEvent(
-          new CustomEvent('toggle', {
-            detail: { selected: this._selected },
-            bubbles: true,
-            composed: true,
-          })
-        );
+        this.emit('dev-tag:toggle', { selected: this._selected });
         this.render();
       });
     }

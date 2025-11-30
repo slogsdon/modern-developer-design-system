@@ -1,9 +1,19 @@
-import { BaseComponent } from '../../base';
+import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import { escapeHtml, debounce } from '../../utils';
 import type { BaseComponentProps, Booleanish, Numberish } from '../props';
 
 export type InputState = 'default' | 'success' | 'error';
+
+export interface InputEventDetail {
+  value: string;
+  name: string;
+}
+
+export interface InputEventMap extends ComponentEventMap {
+  'dev-input:input': CustomEvent<InputEventDetail>;
+  'dev-input:change': CustomEvent<InputEventDetail>;
+}
 
 export interface InputProps extends BaseComponentProps {
   label?: string;
@@ -21,7 +31,7 @@ export interface InputProps extends BaseComponentProps {
   disabled?: Booleanish;
 }
 
-export class Input extends BaseComponent {
+export class Input extends BaseComponent<InputEventMap> {
   static formAssociated = true;
 
   private _internals: ElementInternals;
@@ -47,22 +57,10 @@ export class Input extends BaseComponent {
   // Placeholder text for the control.
   private _placeholder: string = '';
   private emitInput = debounce((value: string) => {
-    this.dispatchEvent(
-      new CustomEvent('input', {
-        detail: { value },
-        bubbles: true,
-        composed: true,
-      })
-    );
+    this.emit('dev-input:input', { value, name: this._name });
   }, 120);
   private emitChange = debounce((value: string) => {
-    this.dispatchEvent(
-      new CustomEvent('change', {
-        detail: { value },
-        bubbles: true,
-        composed: true,
-      })
-    );
+    this.emit('dev-input:change', { value, name: this._name });
   }, 120);
 
   constructor() {

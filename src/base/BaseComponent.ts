@@ -1,11 +1,17 @@
-/**
- * Base class for all web components in the design system
- * Provides common functionality for theme handling and lifecycle management
- */
-
 import { ColorTheme } from '../tokens';
 
-export abstract class BaseComponent extends HTMLElement {
+// Typed event map used by components to describe their CustomEvent payloads.
+export interface ComponentEventMap extends Record<string, CustomEvent<unknown>> {
+  [key: string]: CustomEvent<unknown>;
+};
+
+/**
+ * Base class for all web components in the design system.
+ * Provides theme handling, lifecycle management, and standardized event emission.
+ */
+export abstract class BaseComponent<
+  Events extends ComponentEventMap = ComponentEventMap
+> extends HTMLElement {
   // Current theme reflected on the host; defaults to light until a `theme` attribute is set.
   protected _theme: ColorTheme = 'light';
   // Shared open shadow root for all components to encapsulate styles and markup.
@@ -60,5 +66,59 @@ export abstract class BaseComponent extends HTMLElement {
       (result, str, i) => result + str + (values[i] || ''),
       ''
     );
+  }
+
+  /**
+   * Emit a CustomEvent with consistent defaults (bubbles + composed).
+   * Components should prefer this to ensure predictable event behavior across the library.
+   */
+  protected emit<K extends keyof Events>(
+    type: K,
+    detail: Events[K]['detail'],
+    options: Omit<CustomEventInit<Events[K]['detail']>, 'detail'> = {}
+  ): Events[K] {
+    const event = new CustomEvent(String(type), {
+      bubbles: true,
+      composed: true,
+      ...options,
+      detail,
+    }) as Events[K];
+    this.dispatchEvent(event);
+    return event;
+  }
+
+  // Overload 1: For strongly-typed custom events
+  addEventListener<K extends keyof Events>(
+    type: K,
+    listener: (this: this, ev: Events[K]) => void,
+    options?: boolean | AddEventListenerOptions
+  ): void;
+
+  // Overload 2: Standard HTMLElement event map (e.g., 'click', 'mouseover')
+  addEventListener<K extends keyof HTMLElementEventMap>(
+    type: K,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any,
+    options?: boolean | AddEventListenerOptions
+  ): void;
+
+  // Overload 3: Fallback for generic string event types and EventListenerOrEventListenerObject
+  addEventListener(
+    type: string,
+    listener: EventListenerOrEventListenerObject,
+    options?: boolean | AddEventListenerOptions
+  ): void;
+
+  // Implementation of all overloads
+  addEventListener(
+    type: string, // Broadest type for 'type' parameter
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    listener: EventListenerOrEventListenerObject | ((this: any, ev: any) => any), // Broadest type for 'listener'
+    options?: boolean | AddEventListenerOptions
+  ): void {
+    // Call the superclass's addEventListener
+    // Type assertion is necessary here because TypeScript can't always reconcile
+    // the specific listener types of the overloads with this single implementation signature.
+    super.addEventListener(type, listener as EventListenerOrEventListenerObject, options);
   }
 }

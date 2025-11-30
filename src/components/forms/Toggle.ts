@@ -1,4 +1,4 @@
-import { BaseComponent } from '../../base';
+import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import type { BaseComponentProps, Booleanish } from '../props';
 
@@ -9,7 +9,11 @@ export interface ToggleProps extends BaseComponentProps {
   disabled?: Booleanish;
 }
 
-export class Toggle extends BaseComponent {
+export interface ToggleEventMap extends ComponentEventMap {
+  'dev-toggle:change': CustomEvent<{ checked: boolean }>;
+}
+
+export class Toggle extends BaseComponent<ToggleEventMap> {
   static formAssociated = true;
 
   private _internals: ElementInternals;
@@ -165,13 +169,7 @@ export class Toggle extends BaseComponent {
           this.removeAttribute('checked');
         }
         this._internals.setFormValue(this._checked ? 'on' : null);
-        this.dispatchEvent(
-          new CustomEvent('change', {
-            detail: { checked: this._checked },
-            bubbles: true,
-            composed: true,
-          })
-        );
+        this.emit('dev-toggle:change', { checked: this._checked });
       });
     }
   }

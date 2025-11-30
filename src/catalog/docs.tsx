@@ -65,6 +65,13 @@ const docs = {
       },
     ],
     slots: [{ name: 'default', description: 'Label text.' }],
+    events: [
+      {
+        name: 'dev-checkbox:change',
+        type: 'CustomEvent<{ checked: boolean }>',
+        description: 'Emitted when the checked state changes.',
+      },
+    ],
   },
   input: {
     stories: [{ id: 'default', label: 'Text + textarea', usage: componentLookup.input.usage }],
@@ -94,6 +101,18 @@ const docs = {
       { name: 'disabled', type: 'boolean', default: 'false', description: 'Prevents interaction and dims the control/label.' },
     ],
     slots: [{ name: 'default', description: 'Not used; component manages internal input.' }],
+    events: [
+      {
+        name: 'dev-input:input',
+        type: 'CustomEvent<{ value: string }>',
+        description: 'Emitted on every keystroke as the user types.',
+      },
+      {
+        name: 'dev-input:change',
+        type: 'CustomEvent<{ value: string; name: string }>',
+        description: 'Emitted when the input loses focus after the value has changed.',
+      },
+    ],
   },
   'number-stepper': {
     stories: [{ id: 'default', label: 'Stepper', usage: componentLookup['number-stepper'].usage }],
@@ -104,6 +123,13 @@ const docs = {
       { name: 'step', type: 'number', default: '1', description: 'Increment/decrement step.' },
     ],
     slots: [{ name: 'default', description: 'Label text above the control.' }],
+    events: [
+      {
+        name: 'dev-number-stepper:change',
+        type: 'CustomEvent<{ value: number }>',
+        description: 'Emitted when the value changes via increment/decrement buttons.',
+      },
+    ],
   },
   'radio-group': {
     stories: [{ id: 'default', label: 'Inline + segmented', usage: componentLookup['radio-group'].usage }],
@@ -125,6 +151,13 @@ const docs = {
     slots: [
       { name: '<option>', description: 'Option elements supply label/value and optional data-hint.' },
     ],
+    events: [
+      {
+        name: 'dev-radio-group:change',
+        type: 'CustomEvent<{ value: string }>',
+        description: 'Emitted when the selected option changes.',
+      },
+    ],
   },
   slider: {
     stories: [{ id: 'default', label: 'Slider', usage: componentLookup.slider.usage }],
@@ -135,6 +168,13 @@ const docs = {
       { name: 'step', type: 'number', default: '1', description: 'Increment granularity.' },
     ],
     slots: [{ name: 'default', description: 'Label displayed above the track.' }],
+    events: [
+      {
+        name: 'dev-slider:change',
+        type: 'CustomEvent<{ value: number }>',
+        description: 'Emitted when the slider value changes.',
+      },
+    ],
   },
   toggle: {
     stories: [{ id: 'default', label: 'Toggle', usage: componentLookup.toggle.usage }],
@@ -143,6 +183,13 @@ const docs = {
       { name: 'disabled', type: 'boolean', default: 'false', description: 'Prevents interaction.' },
     ],
     slots: [{ name: 'default', description: 'Label text.' }],
+    events: [
+      {
+        name: 'dev-toggle:change',
+        type: 'CustomEvent<{ checked: boolean }>',
+        description: 'Emitted when the toggle state changes.',
+      },
+    ],
   },
   'button-group': {
     stories: [{ id: 'default', label: 'Button group', usage: componentLookup['button-group'].usage }],
@@ -189,6 +236,13 @@ const docs = {
       },
     ],
     slots: [{ name: 'default', description: 'Elements with value attributes to toggle.' }],
+    events: [
+      {
+        name: 'dev-toggle-group:change',
+        type: 'CustomEvent<{ value: string | string[] }>',
+        description: 'Emitted when the selection changes.',
+      },
+    ],
   },
   breadcrumbs: {
     stories: [{ id: 'default', label: 'Breadcrumbs', usage: componentLookup.breadcrumbs.usage }],
@@ -209,6 +263,13 @@ const docs = {
       { name: 'total-pages', type: 'number', default: '1', description: 'Total number of pages.' },
     ],
     slots: [{ name: 'default', description: 'No slots; buttons are generated.' }],
+    events: [
+      {
+        name: 'dev-pagination:change',
+        type: 'CustomEvent<{ page: number; previousPage: number }>',
+        description: 'Emitted when the page changes.',
+      },
+    ],
   },
   steps: {
     stories: [{ id: 'default', label: 'Steps', usage: componentLookup.steps.usage }],
@@ -228,6 +289,13 @@ const docs = {
     stories: [{ id: 'default', label: 'Tabs', usage: componentLookup.tabs.usage }],
     props: [{ name: 'selected-index', type: 'number', default: '0', description: 'Active tab index.' }],
     slots: [{ name: '<div data-label>', description: 'Panels with data-label attribute become tabs.' }],
+    events: [
+      {
+        name: 'dev-tabs:change',
+        type: 'CustomEvent<{ selectedIndex: number; previousIndex: number }>',
+        description: 'Emitted when the active tab changes.',
+      },
+    ],
   },
   toolbar: {
     stories: [{ id: 'default', label: 'Toolbar', usage: componentLookup.toolbar.usage }],
@@ -240,9 +308,23 @@ const docs = {
   },
   menubar: {
     stories: [{ id: 'default', label: 'Menubar', usage: componentLookup.menubar.usage }],
+    events: [
+      {
+        name: 'dev-menubar:item-select',
+        type: 'CustomEvent<{ item: HTMLElement }>',
+        description: 'Emitted when a menu item is selected.',
+      },
+    ],
   },
   'navigation-menu': {
     stories: [{ id: 'default', label: 'Navigation menu', usage: componentLookup['navigation-menu'].usage }],
+    events: [
+      {
+        name: 'dev-navigation-menu:navigate',
+        type: 'CustomEvent<{ item: HTMLElement }>',
+        description: 'Emitted when a navigation item is clicked.',
+      },
+    ],
   },
   alert: {
     stories: [{ id: 'default', label: 'Alert', usage: componentLookup.alert.usage }],
@@ -262,6 +344,13 @@ const docs = {
       { name: 'heading', type: 'string', default: '""', description: 'Optional heading text.' },
     ],
     slots: [{ name: 'default', description: 'Body copy of the alert.' }],
+    events: [
+      {
+        name: 'dev-alert:close',
+        type: 'CustomEvent<{ reason: string }>',
+        description: 'Emitted when the alert is dismissed.',
+      },
+    ],
   },
   callout: {
     stories: [{ id: 'default', label: 'Callout', usage: componentLookup.callout.usage }],
@@ -290,6 +379,13 @@ const docs = {
       { name: 'title', type: 'string', default: '""', description: 'Optional heading for aria-labeling.' },
     ],
     slots: [{ name: 'default', description: 'Dialog body content and actions.' }],
+    events: [
+      {
+        name: 'dev-modal:close',
+        type: 'CustomEvent<{ reason: "escape" | "overlay" | "button" }>',
+        description: 'Emitted when the modal is closed.',
+      },
+    ],
   },
   progress: {
     stories: [{ id: 'default', label: 'Progress', usage: componentLookup.progress.usage }],
@@ -383,6 +479,13 @@ const docs = {
       { name: 'open-indexes', type: 'string', default: '0', description: 'Comma-delimited open indices.' },
     ],
     slots: [{ name: '<div data-label>', description: 'Section content; data-label becomes trigger text.' }],
+    events: [
+      {
+        name: 'dev-accordion:toggle',
+        type: 'CustomEvent<{ index: number; open: boolean }>',
+        description: 'Emitted when an accordion section is toggled.',
+      },
+    ],
   },
   avatar: {
     stories: [{ id: 'default', label: 'Avatar', usage: componentLookup.avatar.usage }],
@@ -474,6 +577,18 @@ const docs = {
       { name: 'selected', type: 'boolean', default: 'false', description: 'Selected state (when filter=true).' },
     ],
     slots: [{ name: 'default', description: 'Tag label.' }],
+    events: [
+      {
+        name: 'dev-tag:dismiss',
+        type: 'CustomEvent<{}>',
+        description: 'Emitted when the tag is dismissed (dismissible=true).',
+      },
+      {
+        name: 'dev-tag:toggle',
+        type: 'CustomEvent<{ selected: boolean }>',
+        description: 'Emitted when the tag filter state is toggled (filter=true).',
+      },
+    ],
   },
   'aspect-ratio': {
     stories: [{ id: 'default', label: 'Aspect ratio', usage: componentLookup['aspect-ratio'].usage }],
@@ -489,6 +604,13 @@ const docs = {
   },
   carousel: {
     stories: [{ id: 'default', label: 'Carousel', usage: componentLookup.carousel.usage }],
+    events: [
+      {
+        name: 'dev-carousel:change',
+        type: 'CustomEvent<{ currentIndex: number; previousIndex: number }>',
+        description: 'Emitted when the active slide changes.',
+      },
+    ],
   },
   calendar: {
     stories: [{ id: 'default', label: 'Range selection', usage: componentLookup.calendar.usage }],
@@ -508,6 +630,13 @@ const docs = {
       },
     ],
     slots: [{ name: 'default', description: 'Not used; driven by attributes.' }],
+    events: [
+      {
+        name: 'dev-calendar:select',
+        type: 'CustomEvent<{ mode: string; selected: string | string[] }>',
+        description: 'Emitted when date selection changes.',
+      },
+    ],
   },
   chart: {
     stories: [{ id: 'default', label: 'Area', usage: componentLookup.chart.usage }],
@@ -603,6 +732,13 @@ const docs = {
       { name: 'nav', description: 'Navigation links for the sidebar column.' },
       { name: 'default', description: 'Main content area.' },
     ],
+    events: [
+      {
+        name: 'dev-sidebar:toggle',
+        type: 'CustomEvent<{ collapsed: boolean }>',
+        description: 'Emitted when the sidebar collapse state changes.',
+      },
+    ],
   },
   spacer: {
     stories: [{ id: 'default', label: 'Spacer', usage: componentLookup.spacer.usage }],
@@ -619,6 +755,18 @@ const docs = {
   },
   resizable: {
     stories: [{ id: 'default', label: 'Resizable', usage: componentLookup.resizable.usage }],
+    events: [
+      {
+        name: 'dev-resizable:resize',
+        type: 'CustomEvent<{ width: number; height: number }>',
+        description: 'Emitted during resize operations.',
+      },
+      {
+        name: 'dev-resizable:resize-end',
+        type: 'CustomEvent<{ width: number; height: number }>',
+        description: 'Emitted when resize operation completes.',
+      },
+    ],
   },
   stack: {
     stories: [{ id: 'default', label: 'Stack', usage: componentLookup.stack.usage }],
@@ -635,6 +783,13 @@ const docs = {
   },
   item: {
     stories: [{ id: 'default', label: 'Item', usage: componentLookup.item.usage }],
+    events: [
+      {
+        name: 'dev-item:click',
+        type: 'CustomEvent<{ value: string; disabled: boolean }>',
+        description: 'Emitted when the item is clicked.',
+      },
+    ],
   },
   'sticky-footer': {
     stories: [{ id: 'default', label: 'Sticky footer', usage: componentLookup['sticky-footer'].usage }],
@@ -660,6 +815,18 @@ const docs = {
   },
   form: {
     stories: [{ id: 'default', label: 'Form', usage: componentLookup.form.usage }],
+    events: [
+      {
+        name: 'dev-form:submit',
+        type: 'CustomEvent<{ data: Record<string, unknown>; formData: FormData }>',
+        description: 'Emitted when the form is submitted.',
+      },
+      {
+        name: 'dev-form:reset',
+        type: 'CustomEvent<{}>',
+        description: 'Emitted when the form is reset.',
+      },
+    ],
   },
   select: {
     stories: [{ id: 'default', label: 'Select', usage: componentLookup.select.usage }],
@@ -676,6 +843,13 @@ const docs = {
       { name: 'open', type: 'boolean', default: 'false', description: 'Controls dropdown visibility.' },
     ],
     slots: [{ name: '<option>', description: 'Option elements provide label and value for selection.' }],
+    events: [
+      {
+        name: 'dev-select:change',
+        type: 'CustomEvent<{ value: string | string[] }>',
+        description: 'Emitted when the selection changes.',
+      },
+    ],
   },
   combobox: {
     stories: [{ id: 'default', label: 'Combobox', usage: componentLookup.combobox.usage }],
@@ -686,6 +860,13 @@ const docs = {
       { name: 'open', type: 'boolean', default: 'false', description: 'Controls dropdown visibility.' },
     ],
     slots: [{ name: '<option>', description: 'Option elements provide searchable items with label and value.' }],
+    events: [
+      {
+        name: 'dev-combobox:change',
+        type: 'CustomEvent<{ value: string; label: string }>',
+        description: 'Emitted when an option is selected.',
+      },
+    ],
   },
   'date-picker': {
     stories: [{ id: 'default', label: 'Date picker', usage: componentLookup['date-picker'].usage }],
@@ -697,6 +878,13 @@ const docs = {
       { name: 'disabled', type: 'boolean', default: 'false', description: 'Prevents toggling the calendar and input focus.' },
     ],
     slots: [{ name: 'default', description: 'Not used; controlled via attributes.' }],
+    events: [
+      {
+        name: 'dev-date-picker:change',
+        type: 'CustomEvent<{ mode: string; selected: string | string[] }>',
+        description: 'Emitted when date selection changes.',
+      },
+    ],
   },
   'input-otp': {
     stories: [{ id: 'default', label: 'Input OTP', usage: componentLookup['input-otp'].usage }],
@@ -707,6 +895,18 @@ const docs = {
       { name: 'disabled', type: 'boolean', default: 'false', description: 'Prevents input interaction.' },
     ],
     slots: [{ name: 'default', description: 'No slots; controlled by attributes.' }],
+    events: [
+      {
+        name: 'dev-input-otp:change',
+        type: 'CustomEvent<{ value: string }>',
+        description: 'Emitted when the OTP value changes.',
+      },
+      {
+        name: 'dev-input-otp:complete',
+        type: 'CustomEvent<{ value: string }>',
+        description: 'Emitted when all OTP slots are filled.',
+      },
+    ],
   },
   sheet: {
     stories: [{ id: 'default', label: 'Sheet', usage: componentLookup.sheet.usage }],
@@ -716,6 +916,13 @@ const docs = {
       { name: 'title', type: 'string', default: '""', description: 'Optional title for the sheet header.' },
     ],
     slots: [{ name: 'default', description: 'Sheet content area.' }],
+    events: [
+      {
+        name: 'dev-sheet:close',
+        type: 'CustomEvent<{ reason: "escape" | "overlay" | "button" }>',
+        description: 'Emitted when the sheet is closed.',
+      },
+    ],
   },
   command: {
     stories: [{ id: 'default', label: 'Command', usage: componentLookup.command.usage }],
@@ -734,12 +941,26 @@ const docs = {
         description: 'Command items with data attributes (id, label, icon, group, shortcut).',
       },
     ],
+    events: [
+      {
+        name: 'dev-command:select',
+        type: 'CustomEvent<{ item: HTMLElement }>',
+        description: 'Emitted when a command item is selected.',
+      },
+    ],
   },
   'context-menu': {
     stories: [{ id: 'default', label: 'Context menu', usage: componentLookup['context-menu'].usage }],
     props: [{ name: 'open', type: 'boolean', default: 'false', description: 'Controls visibility of the menu.' }],
     slots: [
       { name: 'default', description: 'No slots; items controlled via setItems() and setTrigger() methods.' },
+    ],
+    events: [
+      {
+        name: 'dev-context-menu:item-select',
+        type: 'CustomEvent<{ item: HTMLElement }>',
+        description: 'Emitted when a context menu item is selected.',
+      },
     ],
   },
 } satisfies Record<ComponentId, ComponentDoc>;

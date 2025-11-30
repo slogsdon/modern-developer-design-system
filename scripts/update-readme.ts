@@ -12,6 +12,7 @@ import {
   baseProps,
   ComponentCatalog,
   ComponentDocs,
+  ComponentEvent,
   ComponentProp,
   ComponentSlot,
   patterns,
@@ -140,14 +141,14 @@ const formatSlots = (slots: ComponentSlot[] | undefined = []) => {
   return lines.join('\n');
 };
 
-// const formatEvents = (events = []) => {
-//   if (!events.length) return '';
-//   const lines = ['**Events:**'];
-//   events.forEach((event) => {
-//     lines.push(`- \`${event.name}\` - ${event.description}`);
-//   });
-//   return lines.join('\n');
-// };
+const formatEvents = (events: ComponentEvent[] = []) => {
+  if (!events.length) return '';
+  const lines = ['**Events:**'];
+  events.forEach((event) => {
+    lines.push(`- \`${event.name}\` - \`${event.type}\` - ${event.description}`);
+  });
+  return lines.join('\n');
+};
 
 const buildPreviewSection = () => {
   return [
@@ -189,9 +190,9 @@ const buildComponentsSection = async (catalog: ComponentCatalog, domains: {key: 
       const doc = docs?.[key] ?? {};
       const propsBlock = doc.props ? formatProps(doc.props, baseProps) : '';
       const slotsBlock = formatSlots(doc.slots);
-      // const eventsBlock = formatEvents(doc.events);
+      const eventsBlock = formatEvents(doc.events);
 
-      [propsBlock, slotsBlock].forEach((block) => {
+      [propsBlock, slotsBlock, eventsBlock].forEach((block) => {
         if (block) {
           lines.push(block);
           lines.push('');

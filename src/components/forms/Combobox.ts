@@ -7,7 +7,7 @@
  * - Accessible ARIA combobox pattern
  */
 
-import { BaseComponent } from '../../base';
+import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
 import type { BaseComponentProps, Booleanish } from '../props';
 
@@ -23,7 +23,11 @@ export interface ComboboxProps extends BaseComponentProps {
   disabled?: Booleanish;
 }
 
-export class Combobox extends BaseComponent {
+export interface ComboboxEventMap extends ComponentEventMap {
+  'dev-combobox:change': CustomEvent<{ value: string; label: string }>;
+}
+
+export class Combobox extends BaseComponent<ComboboxEventMap> {
   private _open: boolean = false;
   private _value: string = '';
   private _searchQuery: string = '';
@@ -164,11 +168,7 @@ export class Combobox extends BaseComponent {
     this._searchQuery = optionLabel;
     this.open = false;
 
-    this.dispatchEvent(new CustomEvent('change', {
-      detail: { value: this._value },
-      bubbles: true,
-      composed: true,
-    }));
+    this.emit('dev-combobox:change', { value: this._value, label: optionLabel });
 
     this.render();
   };

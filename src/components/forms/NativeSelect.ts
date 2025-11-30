@@ -6,7 +6,7 @@
  * - Support for validation states
  */
 
-import { BaseComponent } from '../../base';
+import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import { escapeHtml } from '../../utils';
 import type { BaseComponentProps, Booleanish } from '../props';
@@ -24,7 +24,13 @@ export interface NativeSelectProps extends BaseComponentProps {
   placeholder?: string;
 }
 
-export class NativeSelect extends BaseComponent {
+export interface NativeSelectEventMap extends ComponentEventMap {
+  'dev-native-select:change': CustomEvent<{ value: string }>;
+  'dev-native-select:focus': CustomEvent<{ value: string }>;
+  'dev-native-select:blur': CustomEvent<{ value: string }>;
+}
+
+export class NativeSelect extends BaseComponent<NativeSelectEventMap> {
   private _state: NativeSelectState = 'default';
   private _size: NativeSelectSize = 'md';
   private _disabled: boolean = false;
@@ -219,33 +225,17 @@ export class NativeSelect extends BaseComponent {
       select.addEventListener('change', event => {
         const target = event.target as HTMLSelectElement;
         this._value = target.value;
-        this.dispatchEvent(
-          new CustomEvent('change', {
-            detail: { value: this._value },
-            bubbles: true,
-            composed: true,
-          })
-        );
+        this.emit('dev-native-select:change', { value: this._value });
       });
 
       // Emit focus events
       select.addEventListener('focus', () => {
-        this.dispatchEvent(
-          new CustomEvent('focus', {
-            bubbles: true,
-            composed: true,
-          })
-        );
+        this.emit('dev-native-select:focus', { value: this._value });
       });
 
       // Emit blur events
       select.addEventListener('blur', () => {
-        this.dispatchEvent(
-          new CustomEvent('blur', {
-            bubbles: true,
-            composed: true,
-          })
-        );
+        this.emit('dev-native-select:blur', { value: this._value });
       });
     }
   }

@@ -1,4 +1,4 @@
-import { BaseComponent } from '../../base';
+import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors, typography, spacing } from '../../tokens';
 import {
   escapeHtml,
@@ -19,7 +19,14 @@ export interface TabsProps extends BaseComponentProps {
   'selected-index'?: Numberish;
 }
 
-export class Tabs extends BaseComponent {
+export interface TabsEventMap extends ComponentEventMap {
+  'dev-tabs:change': CustomEvent<{
+    selectedIndex: number;
+    previousIndex: number;
+  }>;
+}
+
+export class Tabs extends BaseComponent<TabsEventMap> {
   // Currently selected tab index and base id for tab/panel associations.
   private _selectedIndex: number = 0;
   private _id: string = `tabs-${Math.random().toString(36).slice(2)}`;
@@ -250,14 +257,12 @@ export class Tabs extends BaseComponent {
       return;
     }
 
+    const previousIndex = this._selectedIndex;
     this._selectedIndex = index;
-    this.dispatchEvent(
-      new CustomEvent('change', {
-        detail: { index, label: items[index]?.label },
-        bubbles: true,
-        composed: true,
-      })
-    );
+    this.emit('dev-tabs:change', {
+      selectedIndex: index,
+      previousIndex,
+    });
     this.render();
     if (focusAfterRender) {
       restoreFocus(() => {

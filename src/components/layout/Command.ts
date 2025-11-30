@@ -7,7 +7,7 @@
  * - Icon and shortcut support
  */
 
-import { BaseComponent } from '../../base';
+import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
 import type { BaseComponentProps, Booleanish } from '../props';
 
@@ -26,7 +26,11 @@ export interface CommandProps extends BaseComponentProps {
   open?: Booleanish;
 }
 
-export class Command extends BaseComponent {
+export interface CommandEventMap extends ComponentEventMap {
+  'dev-command:select': CustomEvent<{ item: CommandItem }>;
+}
+
+export class Command extends BaseComponent<CommandEventMap> {
   private _open: boolean = false;
   private _placeholder: string = 'Type a command...';
   private _searchQuery: string = '';
@@ -168,11 +172,7 @@ export class Command extends BaseComponent {
     this.open = false;
     this._searchQuery = '';
 
-    this.dispatchEvent(new CustomEvent('command-select', {
-      detail: { item },
-      bubbles: true,
-      composed: true,
-    }));
+    this.emit('dev-command:select', { item });
 
     if (item.onSelect) {
       item.onSelect();

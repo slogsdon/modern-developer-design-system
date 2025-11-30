@@ -238,6 +238,10 @@
           <div class="sb-meta-title">Slots</div>
           <ul id="sbSlots" class="sb-meta-list"></ul>
         </div>
+        <div class="sb-meta-card">
+          <div class="sb-meta-title">Events</div>
+          <ul id="sbEvents" class="sb-meta-list"></ul>
+        </div>
       </section>
 
       <section class="sb-code">
@@ -280,6 +284,7 @@
     const sbLabel = document.getElementById('sbLabel');
     const sbProps = document.getElementById('sbProps');
     const sbSlots = document.getElementById('sbSlots');
+    const sbEvents = document.getElementById('sbEvents');
     const sbStories = document.getElementById('sbStories');
     const sbMeta = document.getElementById('sbMeta');
 
@@ -403,6 +408,25 @@ applyDesignSystemMocks(window);
         .join('');
     }
 
+    function renderEvents(metaKey) {
+      if (!sbEvents) return;
+      const doc = mode === 'components' ? componentDocs[metaKey] : null;
+      const events = (doc && doc.events) || [];
+      if (events.length === 0) {
+        sbEvents.innerHTML = '<li class="sb-meta-item"><span class="sb-meta-desc">No custom events</span></li>';
+        return;
+      }
+      sbEvents.innerHTML = events
+        .map(
+          (event) => `<li class="sb-meta-item">
+            <span class="sb-meta-label">${event.name}</span>
+            <span class="sb-meta-type">${event.type}</span>
+            <span class="sb-meta-desc">${event.description || ''}</span>
+          </li>`
+        )
+        .join('');
+    }
+
     function buildSidebar() {
       sbList.innerHTML = '';
       sbLabel.textContent = mode === 'components' ? 'Components' : 'Patterns';
@@ -469,9 +493,11 @@ applyDesignSystemMocks(window);
       if (mode === 'components') {
         renderProps(key);
         renderSlots(key);
+        renderEvents(key);
       } else {
         if (sbProps) sbProps.innerHTML = '';
         if (sbSlots) sbSlots.innerHTML = '';
+        if (sbEvents) sbEvents.innerHTML = '';
         if (sbStories) sbStories.innerHTML = '';
       }
 

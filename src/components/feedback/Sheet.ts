@@ -7,7 +7,7 @@
  * - Keyboard support (Escape to close)
  */
 
-import { BaseComponent } from '../../base';
+import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
 import { createFocusTrap, onClickOutside, reducedMotionStyles } from '../../utils';
 import type { BaseComponentProps, Booleanish } from '../props';
@@ -20,7 +20,13 @@ export interface SheetProps extends BaseComponentProps {
   open?: Booleanish;
 }
 
-export class Sheet extends BaseComponent {
+export interface SheetEventMap extends ComponentEventMap {
+  'dev-sheet:close': CustomEvent<{
+    reason: 'escape' | 'backdrop' | 'button' | 'programmatic';
+  }>;
+}
+
+export class Sheet extends BaseComponent<SheetEventMap> {
   private _open: boolean = false;
   private _side: SheetSide = 'right';
   private _title: string = '';
@@ -90,13 +96,15 @@ export class Sheet extends BaseComponent {
 
   private handleBackdropClick = (e: Event) => {
     if (e.target === e.currentTarget) {
-      this.close();
+      this.close('backdrop');
     }
   };
 
-  public close() {
+  public close(
+    reason: SheetEventMap['dev-sheet:close']['detail']['reason'] = 'programmatic'
+  ) {
     this.open = false;
-    this.dispatchEvent(new CustomEvent('close', { bubbles: true, composed: true }));
+    this.emit('dev-sheet:close', { reason });
   }
 
   private handleOpenChange(): void {
@@ -260,7 +268,7 @@ export class Sheet extends BaseComponent {
 
     const closeButton = this._shadowRoot.querySelector('.sheet-close');
     if (closeButton) {
-      closeButton.addEventListener('click', () => this.close());
+      closeButton.addEventListener('click', () => this.close('button'));
     }
   }
 
@@ -270,7 +278,7 @@ export class Sheet extends BaseComponent {
     if (!sheet) return;
     this._focusTrap = createFocusTrap(sheet, {
       allowEscape: true,
-      onEscape: () => this.close(),
+      onEscape: () => this.close('escape'),
       restoreFocus: true,
       initialFocus: sheet as HTMLElement,
     });
@@ -286,7 +294,7 @@ export class Sheet extends BaseComponent {
     if (this._cleanupClickOutside) return;
     const sheet = this._shadowRoot.querySelector('.sheet-content') as HTMLElement | null;
     if (!sheet) return;
-    this._cleanupClickOutside = onClickOutside(sheet, () => this.close());
+    this._cleanupClickOutside = onClickOutside(sheet, () => this.close('backdrop'));
   }
 
   private removeClickOutside(): void {

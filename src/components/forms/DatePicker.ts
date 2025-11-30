@@ -1,4 +1,4 @@
-import { BaseComponent } from '../../base';
+import { BaseComponent, ComponentEventMap } from '../../base/BaseComponent';
 import { colors, spacing, typography, borderRadius, shadows } from '../../tokens';
 import { escapeHtml } from '../../utils';
 import type { BaseComponentProps, Booleanish } from '../props';
@@ -18,7 +18,11 @@ export interface DatePickerProps extends BaseComponentProps {
   disabled?: Booleanish;
 }
 
-export class DatePicker extends BaseComponent {
+export interface DatePickerEventMap extends ComponentEventMap {
+  'dev-date-picker:change': CustomEvent<SelectionPayload>;
+}
+
+export class DatePicker extends BaseComponent<DatePickerEventMap> {
   // Mode flag, normalized values, and open state for the calendar overlay.
   private _mode: PickerMode = 'single';
   private _value: Date[] = [];
@@ -260,13 +264,7 @@ export class DatePicker extends BaseComponent {
   }
 
   private emitChange(detail: SelectionPayload): void {
-    this.dispatchEvent(
-      new CustomEvent<SelectionPayload>('date-change', {
-        detail,
-        bubbles: true,
-        composed: true,
-      })
-    );
+    this.emit('dev-date-picker:change', detail);
   }
 
   private toIso(date: Date): string {
