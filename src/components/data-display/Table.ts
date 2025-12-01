@@ -7,6 +7,7 @@ type ColumnConfig = {
   key: string;
   label: string;
   sortable?: boolean;
+  type?: 'string' | 'number' | 'date';
 };
 
 type SortDirection = 'asc' | 'desc' | null;
@@ -228,18 +229,54 @@ export class Table extends BaseComponent {
     this.render();
   }
 
-  // Sort rows lexically by the active column; leaves unsorted when no sort set.
+  // Sort rows by the active column with type-aware comparison (string, number, or date).
   private getSortedRows(): Record<string, unknown>[] {
     if (!this._sortKey || !this._sortDirection) return this._rows;
+
+    const column = this._columns.find(col => col.key === this._sortKey);
+    const type = column?.type || 'string';
+
     const sorted = [...this._rows].sort((a, b) => {
       const aVal = a[this._sortKey!];
       const bVal = b[this._sortKey!];
+
+      // Handle null/undefined values - always sort to the end
       if (aVal === bVal) return 0;
-      if (aVal === undefined || aVal === null) return -1;
-      if (bVal === undefined || bVal === null) return 1;
-      return String(aVal).localeCompare(String(bVal));
+      if (aVal === undefined || aVal === null) return 1;
+      if (bVal === undefined || bVal === null) return -1;
+
+      // Type-aware comparison
+      let comparison = 0;
+      switch (type) {
+        case 'number': {
+          const numA = Number(aVal);
+          const numB = Number(bVal);
+          // Handle NaN cases
+          if (isNaN(numA) && isNaN(numB)) return 0;
+          if (isNaN(numA)) return 1;
+          if (isNaN(numB)) return -1;
+          comparison = numA - numB;
+          break;
+        }
+        case 'date': {
+          const dateA = new Date(aVal as string | number | Date);
+          const dateB = new Date(bVal as string | number | Date);
+          // Handle invalid dates
+          if (isNaN(dateA.getTime()) && isNaN(dateB.getTime())) return 0;
+          if (isNaN(dateA.getTime())) return 1;
+          if (isNaN(dateB.getTime())) return -1;
+          comparison = dateA.getTime() - dateB.getTime();
+          break;
+        }
+        default:
+          // String comparison using locale-aware sorting
+          comparison = String(aVal).localeCompare(String(bVal));
+      }
+
+      return this._sortDirection === 'asc' ? comparison : -comparison;
     });
-    return this._sortDirection === 'asc' ? sorted : sorted.reverse();
+
+    return sorted;
   }
 
   private parseJson<T>(value: string | null): T | null {
