@@ -8,7 +8,7 @@
  */
 
 import { BaseComponent, ComponentEventMap } from '../../base';
-import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
+import { colors, typography, spacing, borderRadius, getShadow } from '../../tokens';
 import type { BaseComponentProps } from '../props';
 
 export type NavigationMenuItem = {
@@ -232,7 +232,7 @@ export class NavigationMenu extends BaseComponent<NavigationMenuEventMap> {
           background: ${theme.background.elevated};
           border: 1px solid ${theme.border.default};
           border-radius: ${borderRadius.sm};
-          box-shadow: ${shadows.lg};
+          box-shadow: ${getShadow(this._theme, 'subtle')};
           list-style: none;
           margin: 0;
           padding: ${spacing[1]} 0;

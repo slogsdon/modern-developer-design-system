@@ -8,7 +8,7 @@
  */
 
 import { BaseComponent } from '../../base';
-import { colors, spacing, borderRadius, shadows } from '../../tokens';
+import { colors, spacing, borderRadius, getShadow } from '../../tokens';
 import { onClickOutside, reducedMotionStyles } from '../../utils';
 import type { BaseComponentProps, Booleanish } from '../props';
 
@@ -237,7 +237,7 @@ export class Popover extends BaseComponent {
           background: ${theme.background.elevated};
           border: 1px solid ${theme.border.default};
           border-radius: ${borderRadius.md};
-          box-shadow: ${shadows.lg};
+          box-shadow: ${getShadow(this._theme, 'subtle')};
           padding: ${spacing[4]};
           max-width: 320px;
           opacity: ${this._open ? '1' : '0'};

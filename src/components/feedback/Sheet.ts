@@ -8,7 +8,7 @@
  */
 
 import { BaseComponent, ComponentEventMap } from '../../base';
-import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
+import { colors, typography, spacing, borderRadius, getShadow } from '../../tokens';
 import { createFocusTrap, onClickOutside, reducedMotionStyles } from '../../utils';
 import type { BaseComponentProps, Booleanish } from '../props';
 
@@ -173,7 +173,7 @@ export class Sheet extends BaseComponent<SheetEventMap> {
             height: min(80vh, 500px);
           `}
           background: ${theme.background.primary};
-          box-shadow: ${shadows.xl};
+          box-shadow: ${getShadow(this._theme, 'subtle')};
           z-index: 1000;
           display: flex;
           flex-direction: column;

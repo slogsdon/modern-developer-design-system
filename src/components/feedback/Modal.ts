@@ -1,5 +1,5 @@
 import { BaseComponent, ComponentEventMap } from '../../base';
-import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
+import { colors, typography, spacing, borderRadius, getShadow } from '../../tokens';
 import type { BaseComponentProps, Booleanish } from '../props';
 import {
   escapeHtml,
@@ -157,7 +157,7 @@ export class Modal extends BaseComponent<ModalEventMap> {
           color: ${theme.text.primary};
           border-radius: ${borderRadius.lg};
           padding: ${spacing[6]};
-          box-shadow: ${shadows.md};
+          box-shadow: ${getShadow(this._theme, 'subtle')};
           border: 1px solid ${theme.border.subtle};
           ${sizeStyles}
           width: calc(100% - ${spacing[8]});

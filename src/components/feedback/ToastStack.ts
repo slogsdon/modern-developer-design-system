@@ -1,5 +1,5 @@
 import { BaseComponent } from '../../base';
-import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
+import { colors, typography, spacing, borderRadius, getShadow } from '../../tokens';
 import type { BaseComponentProps } from '../props';
 import { escapeHtml } from '../../utils';
 
@@ -82,7 +82,7 @@ export class ToastStack extends BaseComponent {
           border: 1px solid ${theme.border.subtle};
           background: ${theme.background.elevated};
           color: ${theme.text.primary};
-          box-shadow: ${shadows.md};
+          box-shadow: ${getShadow(this._theme, 'subtle')};
           display: grid;
           gap: ${spacing[2]};
         }

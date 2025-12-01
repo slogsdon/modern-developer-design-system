@@ -8,7 +8,7 @@
  */
 
 import { BaseComponent, ComponentEventMap } from '../../base';
-import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
+import { colors, typography, spacing, borderRadius, getShadow } from '../../tokens';
 import type { BaseComponentProps } from '../props';
 
 export type MenubarItem = {
@@ -201,7 +201,7 @@ export class Menubar extends BaseComponent<MenubarEventMap> {
           background: ${theme.background.elevated};
           border: 1px solid ${theme.border.default};
           border-radius: ${borderRadius.sm};
-          box-shadow: ${shadows.lg};
+          box-shadow: ${getShadow(this._theme, 'subtle')};
           padding: ${spacing[1]} 0;
           z-index: 1000;
           opacity: 0;

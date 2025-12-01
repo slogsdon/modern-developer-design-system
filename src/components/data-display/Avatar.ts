@@ -1,5 +1,5 @@
 import { BaseComponent } from '../../base';
-import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
+import { colors, typography, spacing, borderRadius, getShadow } from '../../tokens';
 import { escapeHtml } from '../../utils';
 import type { BaseComponentProps, Numberish } from '../props';
 
@@ -77,7 +77,7 @@ export class Avatar extends BaseComponent {
           font-family: ${typography.fonts.serif};
           font-size: ${typography.sizes.base};
           font-weight: ${typography.weights.semibold};
-          box-shadow: ${shadows.sm};
+          box-shadow: ${getShadow(this._theme, 'subtle')};
           position: relative;
         }
 
@@ -165,7 +165,7 @@ export class AvatarGroup extends BaseComponent {
 
         ::slotted(dev-avatar) {
           margin-left: -${spacing[2]};
-          box-shadow: ${shadows.md};
+          box-shadow: ${getShadow(this._theme, 'subtle')};
         }
 
         ::slotted(dev-avatar:first-of-type) {

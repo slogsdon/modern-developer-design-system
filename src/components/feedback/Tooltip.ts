@@ -1,5 +1,5 @@
 import { BaseComponent } from '../../base';
-import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
+import { colors, typography, spacing, borderRadius, getShadow } from '../../tokens';
 import { escapeHtml, onClickOutside, reducedMotionStyles } from '../../utils';
 import type { BaseComponentProps, Booleanish } from '../props';
 
@@ -89,7 +89,7 @@ export class Tooltip extends BaseComponent {
           transform: var(--tooltip-transform) translateY(4px);
           transition: opacity 0.15s ease, transform 0.15s ease;
           border: 1px solid ${theme.border.subtle};
-          box-shadow: ${shadows.sm};
+          box-shadow: ${getShadow(this._theme, 'subtle')};
           z-index: 10;
         }
 

@@ -8,7 +8,7 @@
  */
 
 import { BaseComponent } from '../../base';
-import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
+import { colors, typography, spacing, borderRadius, getShadow } from '../../tokens';
 import { onClickOutside, reducedMotionStyles } from '../../utils';
 import type { BaseComponentProps, Booleanish, Numberish } from '../props';
 
@@ -236,7 +236,7 @@ export class HoverCard extends BaseComponent {
           background: ${theme.background.elevated};
           border: 1px solid ${theme.border.default};
           border-radius: ${borderRadius.md};
-          box-shadow: ${shadows.lg};
+          box-shadow: ${getShadow(this._theme, 'subtle')};
           padding: ${spacing[4]};
           min-width: 240px;
           max-width: 360px;

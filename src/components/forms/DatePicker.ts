@@ -1,5 +1,5 @@
 import { BaseComponent, ComponentEventMap } from '../../base/BaseComponent';
-import { colors, spacing, typography, borderRadius, shadows } from '../../tokens';
+import { colors, spacing, typography, borderRadius, getShadow, shadows } from '../../tokens';
 import { escapeHtml } from '../../utils';
 import type { BaseComponentProps, Booleanish } from '../props';
 
@@ -155,7 +155,7 @@ export class DatePicker extends BaseComponent<DatePickerEventMap> {
           background: ${theme.background.primary};
           cursor: ${this._disabled ? 'not-allowed' : 'pointer'};
           opacity: ${this._disabled ? 0.6 : 1};
-          box-shadow: ${shadows.none};
+          box-shadow: ${shadows.light.none};
         }
 
         .field:focus-within {
@@ -192,7 +192,7 @@ export class DatePicker extends BaseComponent<DatePickerEventMap> {
           background: ${theme.background.primary};
           border: 1px solid ${theme.border.subtle};
           border-radius: ${borderRadius.lg};
-          box-shadow: ${shadows.md};
+          box-shadow: ${getShadow(this._theme, 'subtle')};
         }
       </style>
       <div class="picker">

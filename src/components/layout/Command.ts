@@ -8,7 +8,7 @@
  */
 
 import { BaseComponent, ComponentEventMap } from '../../base';
-import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
+import { colors, typography, spacing, borderRadius, getShadow } from '../../tokens';
 import type { BaseComponentProps, Booleanish } from '../props';
 
 export type CommandItem = {
@@ -273,7 +273,7 @@ export class Command extends BaseComponent<CommandEventMap> {
           background: ${theme.background.elevated};
           border: 1px solid ${theme.border.default};
           border-radius: ${borderRadius.md};
-          box-shadow: ${shadows.xl};
+          box-shadow: ${getShadow(this._theme, 'subtle')};
           z-index: 1000;
           display: flex;
           flex-direction: column;

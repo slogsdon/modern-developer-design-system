@@ -9,7 +9,7 @@
  */
 
 import { BaseComponent, ComponentEventMap } from '../../base';
-import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
+import { colors, typography, spacing, borderRadius, getShadow } from '../../tokens';
 import type { BaseComponentProps, Booleanish, Numberish } from '../props';
 
 export interface CarouselProps extends BaseComponentProps {
@@ -304,7 +304,7 @@ export class Carousel extends BaseComponent<CarouselEventMap> {
           font-size: ${typography.sizes.lg};
           pointer-events: auto;
           transition: all 0.2s ease;
-          box-shadow: ${shadows.md};
+          box-shadow: ${getShadow(this._theme, 'subtle')};
           opacity: ${this._showControls ? '1' : '0'};
           visibility: ${this._showControls ? 'visible' : 'hidden'};
         }
@@ -340,7 +340,7 @@ export class Carousel extends BaseComponent<CarouselEventMap> {
           border-radius: 50%;
           cursor: pointer;
           transition: all 0.2s ease;
-          box-shadow: ${shadows.sm};
+          box-shadow: ${getShadow(this._theme, 'subtle')};
         }
 
         .carousel-indicator.active {

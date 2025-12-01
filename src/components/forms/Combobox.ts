@@ -8,7 +8,7 @@
  */
 
 import { BaseComponent, ComponentEventMap } from '../../base';
-import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
+import { colors, typography, spacing, borderRadius, getShadow } from '../../tokens';
 import type { BaseComponentProps, Booleanish } from '../props';
 
 export type ComboboxOption = {
@@ -281,7 +281,7 @@ export class Combobox extends BaseComponent<ComboboxEventMap> {
           background: ${theme.background.elevated};
           border: 1px solid ${theme.border.default};
           border-radius: ${borderRadius.sm};
-          box-shadow: ${shadows.lg};
+          box-shadow: ${getShadow(this._theme, 'subtle')};
           max-height: 300px;
           overflow-y: auto;
           z-index: 1000;

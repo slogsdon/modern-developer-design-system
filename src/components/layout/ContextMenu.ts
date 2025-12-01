@@ -8,7 +8,7 @@
  */
 
 import { BaseComponent, ComponentEventMap } from '../../base';
-import { colors, typography, spacing, borderRadius, shadows } from '../../tokens';
+import { colors, typography, spacing, borderRadius, getShadow } from '../../tokens';
 import type { BaseComponentProps, Booleanish } from '../props';
 
 export type ContextMenuItem = {
@@ -200,7 +200,7 @@ export class ContextMenu extends BaseComponent<ContextMenuEventMap> {
           background: ${theme.background.elevated};
           border: 1px solid ${theme.border.default};
           border-radius: ${borderRadius.sm};
-          box-shadow: ${shadows.lg};
+          box-shadow: ${getShadow(this._theme, 'subtle')};
           min-width: 200px;
           z-index: 1000;
           padding: ${spacing[1]} 0;

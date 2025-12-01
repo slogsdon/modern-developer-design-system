@@ -1,5 +1,5 @@
 import { BaseComponent } from '../../base';
-import { colors, typography, spacing, shadows } from '../../tokens';
+import { colors, typography, spacing, getShadow } from '../../tokens';
 import type { BaseComponentProps, Booleanish } from '../props';
 
 export interface StickyFooterProps extends BaseComponentProps {
@@ -32,7 +32,7 @@ export class StickyFooter extends BaseComponent {
           align-items: center;
           justify-content: space-between;
           gap: ${spacing[3]};
-          box-shadow: ${shadows.sm};
+          box-shadow: ${getShadow(this._theme, 'subtle')};
         }
 
         .content {

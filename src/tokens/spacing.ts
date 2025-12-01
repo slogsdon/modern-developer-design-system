@@ -34,8 +34,12 @@ export const borderRadius = {
 } as const;
 
 /**
- * Shadow presets tuned for low-elevation UI; multiple keys intentionally
- * share the same value to discourage heavy depth in the anti-bootstrap style.
+ * @deprecated Use theme-aware shadows from './shadows' instead.
+ * This export is kept for backward compatibility but will be removed in a future version.
+ *
+ * Migration:
+ * - import { getShadow } from '../tokens/shadows'
+ * - Replace shadows.sm with getShadow(this._theme, 'subtle')
  */
 export const shadows = {
   none: 'none',
