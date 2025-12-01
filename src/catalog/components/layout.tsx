@@ -138,26 +138,37 @@ export const layout = {
       description:
         'Keyboard-first command palette (Cmd/Ctrl+K) for power users. Inspired by VS Code, Slack, Linear. Enables fast navigation and actions without mouse. Perfect for developer tools, productivity apps, or complex dashboards. Supports fuzzy search and keyboard shortcuts.',
       usage: () => {
-        const palette = (<dev-command id="cmdPalette" theme="light" placeholder="Type a command&hellip;">
-          <div data-command-item data-id="new" data-label="Create new file" data-icon="📄" data-group="File" data-shortcut="Cmd+N"></div>
-          <div data-command-item data-id="save" data-label="Save file" data-icon="💾" data-group="File" data-shortcut="Cmd+S"></div>
-          <div data-command-item data-id="search" data-label="Search files" data-icon="🔍" data-group="Edit" data-shortcut="Cmd+P"></div>
-          <div data-command-item data-id="settings" data-label="Open settings" data-icon="⚙️" data-group="View"></div>
-        </dev-command>);
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         (globalThis as any).__appendSupportScript?.(`
-  const palette = document.getElementById('cmdPalette');
-  palette?.setItems?.([
-    { label: 'Create new file', shortcut: 'Cmd+N' },
-    { label: 'Save file', shortcut: 'Cmd+S' },
-    { label: 'Search files', shortcut: 'Cmd+P' },
-    { label: 'Open settings' },
-  ]);
+  window.addEventListener('DOMContentLoaded', () => {
+    const palette = document.getElementById('cmdPalette');
+    const openBtn = document.getElementById('cmdPaletteBtn');
+
+    if (palette && palette.setItems) {
+      palette.setItems([
+        { label: 'Create new file', shortcut: 'Cmd+N' },
+        { label: 'Save file', shortcut: 'Cmd+S' },
+        { label: 'Search files', shortcut: 'Cmd+P' },
+        { label: 'Open settings' },
+      ]);
+    }
+
+    if (openBtn && palette) {
+      openBtn.addEventListener('click', () => {
+        palette.open = true;
+      });
+    }
+  });
         `);
         return (
           <div>
-            <dev-button onClick={() => palette.open = true} theme="light" variant="secondary" size="sm">Open Command Palette</dev-button>
-            {palette}
+            <dev-button id="cmdPaletteBtn" theme="light" variant="secondary" size="sm">Open Command Palette</dev-button>
+            <dev-command id="cmdPalette" theme="light" placeholder="Type a command&hellip;">
+              <div data-command-item data-id="new" data-label="Create new file" data-icon="📄" data-group="File" data-shortcut="Cmd+N"></div>
+              <div data-command-item data-id="save" data-label="Save file" data-icon="💾" data-group="File" data-shortcut="Cmd+S"></div>
+              <div data-command-item data-id="search" data-label="Search files" data-icon="🔍" data-group="Edit" data-shortcut="Cmd+P"></div>
+              <div data-command-item data-id="settings" data-label="Open settings" data-icon="⚙️" data-group="View"></div>
+            </dev-command>
           </div>
         )
       },
@@ -167,35 +178,29 @@ export const layout = {
       description:
         'Right-click contextual actions menu. Provides native-feeling interactions for file managers, kanban boards, or content editors. Shows relevant actions based on selected item. Includes keyboard shortcuts display for discoverability.',
       usage: () => {
-        const menu = (<dev-context-menu id="ctxMenu" theme="light"></dev-context-menu>);
-        menu.setItems([
-          { label: 'Copy', icon: '📋', shortcut: 'Cmd+C' },
-          { label: 'Cut', icon: '✂️', shortcut: 'Cmd+X' },
-          { label: 'Paste', icon: '📄', shortcut: 'Cmd+V' },
-          { separator: true },
-          { label: 'Delete', icon: '🗑️', shortcut: 'Del' },
-        ]);
-        const target = (<div id="ctxTarget" style={{ padding: '2rem', border: '2px dashed #2e7d6e', borderRadius: '0.5rem', textAlign: 'center', cursor: 'default' }}>
-          Right-click me to open context menu
-        </div>);
-        menu.setTrigger(target);
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         (globalThis as any).__appendSupportScript?.(`
-  const ctxMenu = document.getElementById('ctxMenu');
-  const ctxTarget = document.getElementById('ctxTarget');
-  ctxMenu?.setItems?.([
-    { label: 'Copy', icon: '📋', shortcut: 'Cmd+C' },
-    { label: 'Cut', icon: '✂️', shortcut: 'Cmd+X' },
-    { label: 'Paste', icon: '📄', shortcut: 'Cmd+V' },
-    { separator: true },
-    { label: 'Delete', icon: '🗑️', shortcut: 'Del' },
-  ]);
-  ctxMenu?.setTrigger?.(ctxTarget);
+  window.addEventListener('DOMContentLoaded', () => {
+    const ctxMenu = document.getElementById('ctxMenu');
+    const ctxTarget = document.getElementById('ctxTarget');
+    if (ctxMenu && ctxTarget && ctxMenu.setItems && ctxMenu.setTrigger) {
+      ctxMenu.setItems([
+        { label: 'Copy', icon: '📋', shortcut: 'Cmd+C' },
+        { label: 'Cut', icon: '✂️', shortcut: 'Cmd+X' },
+        { label: 'Paste', icon: '📄', shortcut: 'Cmd+V' },
+        { separator: true },
+        { label: 'Delete', icon: '🗑️', shortcut: 'Del' },
+      ]);
+      ctxMenu.setTrigger(ctxTarget);
+    }
+  });
         `);
         return (
           <div>
-            {target}
-            {menu}
+            <div id="ctxTarget" style={{ padding: '2rem', border: '2px dashed #2e7d6e', borderRadius: '0.5rem', textAlign: 'center', cursor: 'default' }}>
+              Right-click me to open context menu
+            </div>
+            <dev-context-menu id="ctxMenu" theme="light"></dev-context-menu>
           </div>
         );
       }

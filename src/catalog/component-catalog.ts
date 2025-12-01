@@ -1,4 +1,4 @@
-import type { ComponentDomain, ComponentCatalogItem } from './types';
+import type { ComponentDomain, ComponentCatalogItemList, ComponentCatalogItem } from './types';
 import { forms } from './components/forms.tsx';
 import { navigation } from './components/navigation.tsx';
 import { feedback } from './components/feedback.tsx';
@@ -12,7 +12,7 @@ export const componentCatalog = {
   feedback,
   'data-display': dataDisplay,
   layout,
-} as const satisfies Record<ComponentDomain, { title: string; items: Record<string, unknown> }>;
+} as const satisfies Record<ComponentDomain, { title: string; items: Record<string, ComponentCatalogItem> }>;
 
 // Domain metadata
 export const componentDomains = [
@@ -31,4 +31,4 @@ export type ComponentId = {
 // Flatten all components into a lookup map
 export const componentLookup = Object.fromEntries(
   componentDomains.flatMap((domain) => Object.entries(componentCatalog[domain.key].items))
-) as Record<ComponentId, ComponentCatalogItem>;
+) as ComponentCatalogItemList;

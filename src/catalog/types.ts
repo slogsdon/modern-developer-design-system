@@ -2,12 +2,16 @@
 export interface ComponentCatalogItem {
   title: string;
   description: string;
-  usage: () => Node;
+  usage: () => HTMLElement|DocumentFragment;
+}
+
+export interface ComponentCatalogItemList {
+  [key: string]: ComponentCatalogItem;
 }
 
 export interface DomainComponentCatalog {
   title: string;
-  items: Record<string, ComponentCatalogItem>;
+  items: ComponentCatalogItemList;
 }
 
 export type ComponentDomain = 'forms' | 'navigation' | 'feedback' | 'data-display' | 'layout';
@@ -26,7 +30,7 @@ export type ComponentStory = {
   id: string;
   label: string;
   description?: string;
-  usage: () => Node;
+  usage: () => HTMLElement|DocumentFragment;
 };
 
 export type ComponentProp = {

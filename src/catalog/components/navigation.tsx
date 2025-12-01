@@ -79,67 +79,39 @@ await client.deploy();`}
       description:
         'Desktop-style horizontal menu bar with nested dropdowns and keyboard shortcuts. Use for app navigation (File/Edit/View), developer tools, or content editors. Provides familiar desktop UX with full keyboard support (arrows, Enter, Esc).',
       usage: () => {
-        const menubar = (<dev-menubar id="appMenubar" theme="light"></dev-menubar>);
-        menubar.setItems([
-          {
-            label: 'File',
-            items: [
-              { label: 'New File', shortcut: 'Cmd+N' },
-              { label: 'Open File', shortcut: 'Cmd+O' },
-              { separator: true },
-              { label: 'Save', shortcut: 'Cmd+S' },
-              { label: 'Save As&hellip;', shortcut: 'Cmd+Shift+S' },
-            ],
-          },
-          {
-            label: 'Edit',
-            items: [
-              { label: 'Undo', shortcut: 'Cmd+Z' },
-              { label: 'Redo', shortcut: 'Cmd+Shift+Z' },
-              { separator: true },
-              { label: 'Cut', shortcut: 'Cmd+X' },
-              { label: 'Copy', shortcut: 'Cmd+C' },
-              { label: 'Paste', shortcut: 'Cmd+V' },
-            ],
-          },
-          {
-            label: 'View',
-            items: [
-              { label: 'Zoom In', shortcut: 'Cmd++' },
-              { label: 'Zoom Out', shortcut: 'Cmd+-' },
-              { label: 'Reset Zoom', shortcut: 'Cmd+0' },
-            ],
-          },
-        ]);
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         (globalThis as any).__appendSupportScript?.(`
-  const menubar = document.getElementById('appMenubar');
-  menubar?.setItems?.([
-    { label: 'File', items: [
-      { label: 'New File', shortcut: 'Cmd+N' },
-      { label: 'Open File', shortcut: 'Cmd+O' },
-      { separator: true },
-      { label: 'Save', shortcut: 'Cmd+S' },
-      { label: 'Save As…', shortcut: 'Cmd+Shift+S' },
-    ]},
-    { label: 'Edit', items: [
-      { label: 'Undo', shortcut: 'Cmd+Z' },
-      { label: 'Redo', shortcut: 'Cmd+Shift+Z' },
-      { separator: true },
-      { label: 'Cut', shortcut: 'Cmd+X' },
-      { label: 'Copy', shortcut: 'Cmd+C' },
-      { label: 'Paste', shortcut: 'Cmd+V' },
-    ]},
-    { label: 'View', items: [
-      { label: 'Zoom In', shortcut: 'Cmd++' },
-      { label: 'Zoom Out', shortcut: 'Cmd+-' },
-      { label: 'Reset Zoom', shortcut: 'Cmd+0' },
-    ]},
-  ]);
+  window.addEventListener('DOMContentLoaded', () => {
+    const menubar = document.getElementById('appMenubar');
+    if (menubar && menubar.setItems) {
+      menubar.setItems([
+        { label: 'File', items: [
+          { label: 'New File', shortcut: 'Cmd+N' },
+          { label: 'Open File', shortcut: 'Cmd+O' },
+          { separator: true },
+          { label: 'Save', shortcut: 'Cmd+S' },
+          { label: 'Save As…', shortcut: 'Cmd+Shift+S' },
+        ]},
+        { label: 'Edit', items: [
+          { label: 'Undo', shortcut: 'Cmd+Z' },
+          { label: 'Redo', shortcut: 'Cmd+Shift+Z' },
+          { separator: true },
+          { label: 'Cut', shortcut: 'Cmd+X' },
+          { label: 'Copy', shortcut: 'Cmd+C' },
+          { label: 'Paste', shortcut: 'Cmd+V' },
+        ]},
+        { label: 'View', items: [
+          { label: 'Zoom In', shortcut: 'Cmd++' },
+          { label: 'Zoom Out', shortcut: 'Cmd+-' },
+          { label: 'Reset Zoom', shortcut: 'Cmd+0' },
+        ]},
+      ]);
+    }
+  });
         `);
         return (
           <div>
-            {menubar}
+            <dev-menubar id="appMenubar" theme="light"></dev-menubar>
           </div>
         );
       },
@@ -149,48 +121,31 @@ await client.deploy();`}
       description:
         'Multi-level navigation with nested dropdown menus. Perfect for marketing sites, e-commerce (category hierarchies), or knowledge bases. Supports unlimited nesting depth. More web-native than Menubar, less desktop-focused.',
       usage: () => {
-        const navMenu = (<dev-navigation-menu id="navMenu" theme="light"></dev-navigation-menu>);
-        navMenu.setItems([
-          { label: 'Home', href: '#home' },
-          {
-            label: 'Products',
-            children: [
-              { label: 'All Products', href: '#products' },
-              { label: 'New Arrivals', href: '#new' },
-              {
-                label: 'Categories',
-                children: [
-                  { label: 'Electronics', href: '#electronics' },
-                  { label: 'Clothing', href: '#clothing' },
-                  { label: 'Books', href: '#books' },
-                ],
-              },
-            ],
-          },
-          { label: 'About', href: '#about' },
-          { label: 'Contact', href: '#contact' },
-        ]);
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         (globalThis as any).__appendSupportScript?.(`
-  const navMenu = document.getElementById('navMenu');
-  navMenu?.setItems?.([
-    { label: 'Home', href: '#home' },
-    { label: 'Products', children: [
-      { label: 'All Products', href: '#products' },
-      { label: 'New Arrivals', href: '#new' },
-      { label: 'Categories', children: [
-        { label: 'Electronics', href: '#electronics' },
-        { label: 'Clothing', href: '#clothing' },
-        { label: 'Books', href: '#books' },
-      ]},
-    ]},
-    { label: 'About', href: '#about' },
-    { label: 'Contact', href: '#contact' },
-  ]);
+  window.addEventListener('DOMContentLoaded', () => {
+    const navMenu = document.getElementById('navMenu');
+    if (navMenu && navMenu.setItems) {
+      navMenu.setItems([
+        { label: 'Home', href: '#home' },
+        { label: 'Products', children: [
+          { label: 'All Products', href: '#products' },
+          { label: 'New Arrivals', href: '#new' },
+          { label: 'Categories', children: [
+            { label: 'Electronics', href: '#electronics' },
+            { label: 'Clothing', href: '#clothing' },
+            { label: 'Books', href: '#books' },
+          ]},
+        ]},
+        { label: 'About', href: '#about' },
+        { label: 'Contact', href: '#contact' },
+      ]);
+    }
+  });
         `);
         return (
           <div>
-            {navMenu}
+            <dev-navigation-menu id="navMenu" theme="light"></dev-navigation-menu>
           </div>
         );
       },

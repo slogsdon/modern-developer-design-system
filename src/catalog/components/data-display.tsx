@@ -159,10 +159,6 @@ export const dataDisplay = {
       description:
         'Standalone month grid for date selection without input field. Use when building custom date pickers or scheduling interfaces. Supports same modes as DatePicker (single/multiple/range). More flexible than DatePicker but requires custom UI integration.',
       usage: () => {
-        const calendar = (<dev-calendar id="demoCalendar" theme="light" mode="range" month="2024-08" selected='["2024-08-05","2024-08-08"]'></dev-calendar>);
-        calendar.addEventListener('date-select', (e: CustomEvent) => {
-          console.log('Selected', e.detail);
-        });
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         (globalThis as any).__appendSupportScript?.(`
   const demoCalendar = document.getElementById('demoCalendar');
@@ -172,7 +168,7 @@ export const dataDisplay = {
         `);
         return (
           <div style={{ maxWidth: '420px' }}>
-            {calendar}
+            <dev-calendar id="demoCalendar" theme="light" mode="range" month="2024-08" selected='["2024-08-05","2024-08-08"]'></dev-calendar>
           </div>
         );
       },

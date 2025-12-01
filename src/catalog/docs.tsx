@@ -10,7 +10,7 @@ const docs = {
       {
         id: 'variants',
         label: 'Variants + sizes',
-        description: 'Primary/secondary/ghost with sm-md-lg scale.',
+        description: 'Interactive buttons with three visual variants and sizes. Use primary for main actions (submit, save), secondary for supporting actions (cancel, back), and ghost for low-emphasis actions (help, dismiss). Ideal for forms, modals, toolbars, and CTAs.',
         usage: componentLookup.button.usage,
       },
       {

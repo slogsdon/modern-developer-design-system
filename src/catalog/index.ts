@@ -27,8 +27,22 @@ export { componentDocs } from './docs.tsx';
 // Backward compatibility: export combined catalogs object
 import { componentLookup } from './component-catalog';
 import { patterns } from './patterns';
+import { ComponentCatalogItemList } from './types';
 
-export const catalogs = {
+export interface Catalogs {
+  [key: string]: ComponentCatalogItemList | ComponentPatterns;
+  components: ComponentCatalogItemList;
+  patterns: ComponentPatterns;
+}
+export interface ComponentPattern {
+    title: string;
+    description: string;
+    usage: string;
+}
+export interface ComponentPatterns {
+  [key: string]: ComponentPattern;
+}
+export const catalogs: Catalogs = {
   components: componentLookup,
   patterns,
 };

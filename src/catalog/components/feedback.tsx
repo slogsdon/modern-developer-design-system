@@ -129,26 +129,26 @@ export const feedback = {
       description:
         "Rich content overlay anchored to trigger element. Use for menus, option pickers, or content that needs more space than tooltips. Click-triggered (vs tooltip's hover). Great for filter panels, color pickers, or inline forms.",
       usage: () => {
-        const popover = (<dev-popover id="myPopover" theme="light" placement="bottom">
-          <p style={{ margin: '0' }}>This is a popover with additional content and actions.</p>
-        </dev-popover>) as import('../../components/feedback/Popover').Popover;
-        const button = (<dev-button id="popoverTrigger" theme="light" variant="secondary" size="sm" onClick={() => popover.toggle()}>
-            Open Popover
-          </dev-button>) as import('../../components/forms/Button').Button;
-        
-        popover.setTrigger(button);
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         (globalThis as any).__appendSupportScript?.(`
-  const popover = document.getElementById('myPopover');
-  const trigger = document.getElementById('popoverTrigger');
-  popover?.setTrigger?.(trigger);
-  trigger?.addEventListener('click', () => popover?.toggle?.());
+  window.addEventListener('DOMContentLoaded', () => {
+    const popover = document.getElementById('myPopover');
+    const trigger = document.getElementById('popoverTrigger');
+    if (popover && trigger && popover.setTrigger && popover.toggle) {
+      popover.setTrigger(trigger);
+      trigger.addEventListener('click', () => popover.toggle());
+    }
+  });
         `);
 
         return (
           <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-            {button}
-            {popover}
+            <dev-button id="popoverTrigger" theme="light" variant="secondary" size="sm">
+              Open Popover
+            </dev-button>
+            <dev-popover id="myPopover" theme="light" placement="bottom">
+              <p style={{ margin: '0' }}>This is a popover with additional content and actions.</p>
+            </dev-popover>
           </div>
         );
       },
@@ -158,24 +158,24 @@ export const feedback = {
       description:
         'Preview card triggered by hover (with delay). Perfect for user profiles (@mentions), link previews, or item details in lists. Provides rich context without navigation. More patient than tooltips (waits before showing).',
       usage: () => {
-        const card = (<dev-hover-card id="userCard" theme="light" placement="right">
-          <div slot="title" style={{ fontWeight: 600, marginBottom: '0.5rem' }}>User Profile</div>
-          <p style={{ margin: '0', fontSize: '0.9rem', color: '#6f6658' }}>Full-stack developer with 5 years of experience building web applications.</p>
-        </dev-hover-card>) as import('../../components/feedback/HoverCard').HoverCard;
-        const trigger = <span id="hoverCardTrigger" style={{ textDecoration: 'underline', cursor: 'pointer' }}>@username</span>;
-        
-        card.setTrigger(trigger);
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         (globalThis as any).__appendSupportScript?.(`
-  const hoverCard = document.getElementById('userCard');
-  const trigger = document.getElementById('hoverCardTrigger');
-  hoverCard?.setTrigger?.(trigger);
+  window.addEventListener('DOMContentLoaded', () => {
+    const hoverCard = document.getElementById('userCard');
+    const trigger = document.getElementById('hoverCardTrigger');
+    if (hoverCard && trigger && hoverCard.setTrigger) {
+      hoverCard.setTrigger(trigger);
+    }
+  });
         `);
 
         return (
           <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-            {trigger}
-            {card}
+            <span id="hoverCardTrigger" style={{ textDecoration: 'underline', cursor: 'pointer' }}>@username</span>
+            <dev-hover-card id="userCard" theme="light" placement="right">
+              <div slot="title" style={{ fontWeight: 600, marginBottom: '0.5rem' }}>User Profile</div>
+              <p style={{ margin: '0', fontSize: '0.9rem', color: '#6f6658' }}>Full-stack developer with 5 years of experience building web applications.</p>
+            </dev-hover-card>
           </div>
         );
       },
@@ -185,39 +185,43 @@ export const feedback = {
       description:
         'Slide-in panel from screen edges (right/left/top/bottom). Use for detail views, filters, shopping carts, or settings. Less blocking than Modal, more spacious than Popover. Mobile-friendly (especially bottom sheets). Keeps main content visible.',
       usage: () => {
-        const sheet1 = (<dev-sheet id="sheet1" theme="light" side="right" title="Sheet Title">
-          <p style={{ margin: '0 0 1rem 0' }}>This is a sheet that slides in from the right side.</p>
-          <p style={{ margin: '0' }}>Use sheets for secondary content, forms, or detail views.</p>
-        </dev-sheet>) as import('../../components/feedback/Sheet').Sheet;
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        (globalThis as any).__appendSupportScript?.(`
+  window.addEventListener('DOMContentLoaded', () => {
+    const sheet1 = document.getElementById('sheet1');
+    const sheet2 = document.getElementById('sheet2');
+    const btn1 = document.getElementById('sheetBtn1');
+    const btn2 = document.getElementById('sheetBtn2');
 
-        const sheet2 = (<dev-sheet id="sheet2" theme="light" side="bottom" title="Bottom Sheet">
-          <p style={{ margin: '0' }}>This sheet slides in from the bottom.</p>
-        </dev-sheet>) as import('../../components/feedback/Sheet').Sheet;
+    if (btn1 && sheet1) {
+      btn1.addEventListener('click', () => {
+        sheet1.open = true;
+      });
+    }
+
+    if (btn2 && sheet2) {
+      btn2.addEventListener('click', () => {
+        sheet2.open = true;
+      });
+    }
+  });
+        `);
 
         return (
           <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-            <dev-button
-              theme="light"
-              variant="secondary"
-              size="sm"
-              onClick={() => {
-                sheet1.open = true;
-              }}
-            >
+            <dev-button id="sheetBtn1" theme="light" variant="secondary" size="sm">
               Open Right Sheet
             </dev-button>
-            <dev-button
-              theme="light"
-              variant="secondary"
-              size="sm"
-              onClick={() => {
-                sheet2.open = true;
-              }}
-            >
+            <dev-button id="sheetBtn2" theme="light" variant="secondary" size="sm">
               Open Bottom Sheet
             </dev-button>
-            {sheet1}
-            {sheet2}
+            <dev-sheet id="sheet1" theme="light" side="right" title="Sheet Title">
+              <p style={{ margin: '0 0 1rem 0' }}>This is a sheet that slides in from the right side.</p>
+              <p style={{ margin: '0' }}>Use sheets for secondary content, forms, or detail views.</p>
+            </dev-sheet>
+            <dev-sheet id="sheet2" theme="light" side="bottom" title="Bottom Sheet">
+              <p style={{ margin: '0' }}>This sheet slides in from the bottom.</p>
+            </dev-sheet>
           </div>
         );
       },

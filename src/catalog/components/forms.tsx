@@ -187,11 +187,6 @@ export const forms = {
       description:
         'Visual calendar for selecting dates. Supports single dates (appointments, deadlines), multiple dates (recurring events), or date ranges (booking systems, reports). Better UX than manual text entry. Prevents invalid dates and formats consistently as ISO strings.',
       usage: () => {
-        const datePicker = (<dev-date-picker id="datePickerRange" theme="light" label="Availability" mode="range" value='["2024-08-05","2024-08-09"]'></dev-date-picker>);
-        const datePicker2 = (<dev-date-picker id="datePickerSingle" theme="light" placeholder="Pick a launch date"></dev-date-picker>);
-        datePicker.addEventListener('date-change', (e: CustomEvent) => {
-          console.log('Date changed', e.detail);
-        });
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         (globalThis as any).__appendSupportScript?.(`
   const rangePicker = document.getElementById('datePickerRange');
@@ -201,8 +196,8 @@ export const forms = {
         `);
         return (
           <div style={{ display: 'grid', gap: '1rem', maxWidth: '340px' }}>
-            {datePicker}
-            {datePicker2}
+            <dev-date-picker id="datePickerRange" theme="light" label="Availability" mode="range" value='["2024-08-05","2024-08-09"]'></dev-date-picker>
+            <dev-date-picker id="datePickerSingle" theme="light" placeholder="Pick a launch date"></dev-date-picker>
           </div>
         );
       },
@@ -223,20 +218,6 @@ export const forms = {
       description:
         'Container for managing form state, validation, and submissions. Automatically collects values from named inputs and dispatches form-submit events with structured data. Handles reset/submit buttons. Use for login, signup, settings, or any multi-field data entry.',
       usage: () => {
-        const form = (<dev-form id="demoForm" theme="light">
-          <div style={{ display: 'grid', gap: '1rem', maxWidth: '400px' }}>
-            <dev-input theme="light" label="Email" required name="email" placeholder="you@example.com"></dev-input>
-            <dev-input theme="light" label="Password" required name="password" type="password" placeholder="••••••••"></dev-input>
-            <div style={{ display: 'flex', gap: '0.75rem' }}>
-              <dev-button theme="light" type="submit">Submit</dev-button>
-              <dev-button theme="light" variant="secondary" type="reset">Reset</dev-button>
-            </div>
-          </div>
-        </dev-form>);
-        form.addEventListener('form-submit', (e: CustomEvent) => {
-          console.log('Form submitted:', e.detail.data);
-          alert('Form submitted! Check console for data.');
-        });
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         (globalThis as any).__appendSupportScript?.(`
   const demoForm = document.getElementById('demoForm');
@@ -245,7 +226,18 @@ export const forms = {
     alert('Form submitted! Check console for data.');
   });
         `);
-        return form;
+        return (
+          <dev-form id="demoForm" theme="light">
+            <div style={{ display: 'grid', gap: '1rem', maxWidth: '400px' }}>
+              <dev-input theme="light" label="Email" required name="email" placeholder="you@example.com"></dev-input>
+              <dev-input theme="light" label="Password" required name="password" type="password" placeholder="••••••••"></dev-input>
+              <div style={{ display: 'flex', gap: '0.75rem' }}>
+                <dev-button theme="light" type="submit">Submit</dev-button>
+                <dev-button theme="light" variant="secondary" type="reset">Reset</dev-button>
+              </div>
+            </div>
+          </dev-form>
+        );
       },
     },
   },
