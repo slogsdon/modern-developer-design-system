@@ -16,10 +16,34 @@ export class Split extends BaseComponent {
     return [...super.observedAttributes, 'gap', 'ratio'];
   }
 
+  get gap(): string {
+    return this._gap;
+  }
+
+  set gap(value: string) {
+    if (value) {
+      this.setAttribute('gap', value);
+    } else {
+      this.removeAttribute('gap');
+    }
+  }
+
+  get ratio(): string {
+    return this._ratio;
+  }
+
+  set ratio(value: string) {
+    if (value) {
+      this.setAttribute('ratio', value);
+    } else {
+      this.removeAttribute('ratio');
+    }
+  }
+
   attributeChangedCallback(name: string, oldValue: string, newValue: string) {
     super.attributeChangedCallback(name, oldValue, newValue);
-    if (name === 'gap' && newValue) this._gap = newValue;
-    if (name === 'ratio' && newValue) this._ratio = newValue;
+    if (name === 'gap') this._gap = newValue || spacing[6];
+    if (name === 'ratio') this._ratio = newValue || '1fr 1fr';
     this.render();
   }
 

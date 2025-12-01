@@ -16,11 +16,47 @@ export class Cluster extends BaseComponent {
     return [...super.observedAttributes, 'gap', 'align', 'justify'];
   }
 
+  get gap(): string {
+    return this._gap;
+  }
+
+  set gap(value: string) {
+    if (value) {
+      this.setAttribute('gap', value);
+    } else {
+      this.removeAttribute('gap');
+    }
+  }
+
+  get align(): string {
+    return this._align;
+  }
+
+  set align(value: string) {
+    if (value) {
+      this.setAttribute('align', value);
+    } else {
+      this.removeAttribute('align');
+    }
+  }
+
+  get justify(): string {
+    return this._justify;
+  }
+
+  set justify(value: string) {
+    if (value) {
+      this.setAttribute('justify', value);
+    } else {
+      this.removeAttribute('justify');
+    }
+  }
+
   attributeChangedCallback(name: string, oldValue: string, newValue: string) {
     super.attributeChangedCallback(name, oldValue, newValue);
-    if (name === 'gap' && newValue) this._gap = newValue;
-    if (name === 'align' && newValue) this._align = newValue;
-    if (name === 'justify' && newValue) this._justify = newValue;
+    if (name === 'gap') this._gap = newValue || spacing[3];
+    if (name === 'align') this._align = newValue || 'center';
+    if (name === 'justify') this._justify = newValue || 'flex-start';
     this.render();
   }
 

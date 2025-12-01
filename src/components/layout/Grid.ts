@@ -17,14 +17,46 @@ export class Grid extends BaseComponent {
     return [...super.observedAttributes, 'columns', 'gap', 'min'];
   }
 
+  get columns(): number {
+    return this._columns;
+  }
+
+  set columns(value: number) {
+    this.setAttribute('columns', String(value));
+  }
+
+  get gap(): string {
+    return this._gap;
+  }
+
+  set gap(value: string) {
+    if (value) {
+      this.setAttribute('gap', value);
+    } else {
+      this.removeAttribute('gap');
+    }
+  }
+
+  get min(): string {
+    return this._min;
+  }
+
+  set min(value: string) {
+    if (value) {
+      this.setAttribute('min', value);
+    } else {
+      this.removeAttribute('min');
+    }
+  }
+
   attributeChangedCallback(name: string, oldValue: string, newValue: string) {
     super.attributeChangedCallback(name, oldValue, newValue);
     if (name === 'columns') {
       const parsed = parseInt(newValue, 10);
-      if (!Number.isNaN(parsed)) this._columns = parsed;
+      this._columns = Number.isNaN(parsed) ? 3 : parsed;
     }
-    if (name === 'gap' && newValue) this._gap = newValue;
-    if (name === 'min' && newValue) this._min = newValue;
+    if (name === 'gap') this._gap = newValue || spacing[4];
+    if (name === 'min') this._min = newValue || '240px';
     this.render();
   }
 

@@ -16,14 +16,38 @@ export class Stack extends BaseComponent {
     return [...super.observedAttributes, 'gap', 'align'];
   }
 
+  get gap(): string {
+    return this._gap;
+  }
+
+  set gap(value: string) {
+    if (value) {
+      this.setAttribute('gap', value);
+    } else {
+      this.removeAttribute('gap');
+    }
+  }
+
+  get align(): string {
+    return this._align;
+  }
+
+  set align(value: string) {
+    if (value) {
+      this.setAttribute('align', value);
+    } else {
+      this.removeAttribute('align');
+    }
+  }
+
   attributeChangedCallback(name: string, oldValue: string, newValue:string) {
     super.attributeChangedCallback(name, oldValue, newValue);
-    if (name === 'gap' && newValue) {
-      this._gap = newValue;
+    if (name === 'gap') {
+      this._gap = newValue || spacing[4];
       this.render();
     }
-    if (name === 'align' && newValue) {
-      this._align = newValue;
+    if (name === 'align') {
+      this._align = newValue || 'stretch';
       this.render();
     }
   }
