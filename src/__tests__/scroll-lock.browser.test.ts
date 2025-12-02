@@ -37,13 +37,13 @@ describe('Modal - Scroll Lock without Layout Shift', () => {
   it('prevents layout shift when modal opens', async () => {
     // Ensure scrollbar is visible
     window.scrollTo(0, 100);
-    await new Promise(resolve => setTimeout(resolve, 50));
+    await new Promise(resolve => setTimeout(resolve, 5));
 
     const initialWidth = document.body.offsetWidth;
 
     // Open modal
     modal.setAttribute('open', '');
-    await new Promise(resolve => setTimeout(resolve, 100));
+    await new Promise(resolve => setTimeout(resolve, 10));
 
     const widthWithModal = document.body.offsetWidth;
     const paddingWithModal = getComputedStyle(document.body).paddingRight;
@@ -60,20 +60,20 @@ describe('Modal - Scroll Lock without Layout Shift', () => {
 
   it('locks body scroll when modal opens', async () => {
     modal.setAttribute('open', '');
-    await new Promise(resolve => setTimeout(resolve, 100));
+    await new Promise(resolve => setTimeout(resolve, 10));
 
     expect(document.body.style.overflow).toBe('hidden');
   });
 
   it('restores scroll when modal closes', async () => {
     modal.setAttribute('open', '');
-    await new Promise(resolve => setTimeout(resolve, 100));
+    await new Promise(resolve => setTimeout(resolve, 10));
 
     expect(document.body.style.overflow).toBe('hidden');
 
     // Close modal
     modal.removeAttribute('open');
-    await new Promise(resolve => setTimeout(resolve, 100));
+    await new Promise(resolve => setTimeout(resolve, 10));
 
     expect(document.body.style.overflow).toBe('');
     expect(document.body.style.paddingRight).toBe('');
@@ -83,7 +83,7 @@ describe('Modal - Scroll Lock without Layout Shift', () => {
     const expectedScrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
 
     modal.setAttribute('open', '');
-    await new Promise(resolve => setTimeout(resolve, 100));
+    await new Promise(resolve => setTimeout(resolve, 10));
 
     const appliedPadding = document.body.style.paddingRight;
 
@@ -98,11 +98,11 @@ describe('Modal - Scroll Lock without Layout Shift', () => {
     // Open and close multiple times
     for (let i = 0; i < 3; i++) {
       modal.setAttribute('open', '');
-      await new Promise(resolve => setTimeout(resolve, 50));
+      await new Promise(resolve => setTimeout(resolve, 5));
       expect(document.body.style.overflow).toBe('hidden');
 
       modal.removeAttribute('open');
-      await new Promise(resolve => setTimeout(resolve, 50));
+      await new Promise(resolve => setTimeout(resolve, 5));
       expect(document.body.style.overflow).toBe('');
       expect(document.body.style.paddingRight).toBe('');
     }
@@ -133,7 +133,7 @@ describe('Drawer - Scroll Lock without Layout Shift', () => {
     const initialWidth = document.body.offsetWidth;
 
     drawer.setAttribute('open', '');
-    await new Promise(resolve => setTimeout(resolve, 100));
+    await new Promise(resolve => setTimeout(resolve, 10));
 
     const widthWithDrawer = document.body.offsetWidth;
     expect(widthWithDrawer).toBe(initialWidth);
@@ -141,17 +141,17 @@ describe('Drawer - Scroll Lock without Layout Shift', () => {
 
   it('locks body scroll when drawer opens', async () => {
     drawer.setAttribute('open', '');
-    await new Promise(resolve => setTimeout(resolve, 100));
+    await new Promise(resolve => setTimeout(resolve, 10));
 
     expect(document.body.style.overflow).toBe('hidden');
   });
 
   it('restores scroll when drawer closes', async () => {
     drawer.setAttribute('open', '');
-    await new Promise(resolve => setTimeout(resolve, 100));
+    await new Promise(resolve => setTimeout(resolve, 10));
 
     drawer.removeAttribute('open');
-    await new Promise(resolve => setTimeout(resolve, 100));
+    await new Promise(resolve => setTimeout(resolve, 10));
 
     expect(document.body.style.overflow).toBe('');
     expect(document.body.style.paddingRight).toBe('');
@@ -163,12 +163,12 @@ describe('Drawer - Scroll Lock without Layout Shift', () => {
     for (const side of sides) {
       drawer.setAttribute('side', side);
       drawer.setAttribute('open', '');
-      await new Promise(resolve => setTimeout(resolve, 50));
+      await new Promise(resolve => setTimeout(resolve, 5));
 
       expect(document.body.style.overflow).toBe('hidden');
 
       drawer.removeAttribute('open');
-      await new Promise(resolve => setTimeout(resolve, 50));
+      await new Promise(resolve => setTimeout(resolve, 5));
 
       expect(document.body.style.overflow).toBe('');
     }
@@ -199,7 +199,7 @@ describe('Sheet - Scroll Lock without Layout Shift', () => {
     const initialWidth = document.body.offsetWidth;
 
     sheet.setAttribute('open', '');
-    await new Promise(resolve => setTimeout(resolve, 100));
+    await new Promise(resolve => setTimeout(resolve, 10));
 
     const widthWithSheet = document.body.offsetWidth;
     expect(widthWithSheet).toBe(initialWidth);
@@ -207,17 +207,17 @@ describe('Sheet - Scroll Lock without Layout Shift', () => {
 
   it('locks body scroll when sheet opens', async () => {
     sheet.setAttribute('open', '');
-    await new Promise(resolve => setTimeout(resolve, 100));
+    await new Promise(resolve => setTimeout(resolve, 10));
 
     expect(document.body.style.overflow).toBe('hidden');
   });
 
   it('restores scroll when sheet closes', async () => {
     sheet.setAttribute('open', '');
-    await new Promise(resolve => setTimeout(resolve, 100));
+    await new Promise(resolve => setTimeout(resolve, 10));
 
     sheet.removeAttribute('open');
-    await new Promise(resolve => setTimeout(resolve, 100));
+    await new Promise(resolve => setTimeout(resolve, 10));
 
     expect(document.body.style.overflow).toBe('');
     expect(document.body.style.paddingRight).toBe('');
@@ -247,12 +247,12 @@ describe('Cross-browser Scroll Lock Behavior', () => {
   it('handles pages without scrollbar (scrollbarWidth = 0)', async () => {
     // Remove tall content to eliminate scrollbar
     tallContent.style.height = '100px';
-    await new Promise(resolve => setTimeout(resolve, 50));
+    await new Promise(resolve => setTimeout(resolve, 5));
 
     const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
 
     modal.setAttribute('open', '');
-    await new Promise(resolve => setTimeout(resolve, 100));
+    await new Promise(resolve => setTimeout(resolve, 10));
 
     // Should still lock scroll
     expect(document.body.style.overflow).toBe('hidden');
@@ -266,11 +266,11 @@ describe('Cross-browser Scroll Lock Behavior', () => {
   it('maintains consistent behavior across viewport sizes', async () => {
     // Test at current size
     modal.setAttribute('open', '');
-    await new Promise(resolve => setTimeout(resolve, 100));
+    await new Promise(resolve => setTimeout(resolve, 10));
     expect(document.body.style.overflow).toBe('hidden');
 
     modal.removeAttribute('open');
-    await new Promise(resolve => setTimeout(resolve, 50));
+    await new Promise(resolve => setTimeout(resolve, 5));
 
     // Note: We can't actually resize the window in tests, but we verify
     // the calculation is based on current measurements

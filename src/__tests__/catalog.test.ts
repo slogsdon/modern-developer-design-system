@@ -1,26 +1,15 @@
-import { describe, it, expect, beforeAll } from 'vitest';
-import type { ComponentCatalog, ComponentDocs, ComponentProp } from '../catalog';
-
-let componentCatalog: ComponentCatalog;
-let componentDocs: ComponentDocs;
-let baseProps: ComponentProp[];
+import { describe, it, expect } from 'vitest';
+import {componentCatalog, componentDocs, baseProps} from '../catalog';
 
 const tagOverrides: Record<string, string> = {
   toast: 'dev-toast-stack',
 };
 
-beforeAll(async () => {
-  const catalogs = await import('../catalog');
-  componentCatalog = catalogs.componentCatalog;
-  componentDocs = catalogs.componentDocs;
-  baseProps = catalogs.baseProps;
-});
-
 describe('component catalog docs', () => {
-  it('provides docs and stories for each component', () => {
-    const componentEntries = Object.entries(componentCatalog);
-    componentEntries.forEach(([_key, domain]) => {
-      Object.entries(domain.items).forEach(([componentKey, component]) => {
+  const componentEntries = Object.entries(componentCatalog);
+  componentEntries.forEach(([_key, domain]) => {
+    Object.entries(domain.items).forEach(([componentKey, component]) => {
+      it(`provides docs and stories for each component - ${componentKey}`, () => {
         expect(component.title).toBeTruthy();
         expect(component.description).toBeTruthy();
 
@@ -44,10 +33,10 @@ describe('component catalog docs', () => {
     });
   });
 
-  it('renders valid story fragments with component tags', () => {
-    Object.entries(componentDocs).forEach(([key, docs]) => {
-      if (!docs.stories) return;
-      docs.stories.forEach((story) => {
+  Object.entries(componentDocs).forEach(([key, docs]) => {
+    if (!docs.stories) return;
+    docs.stories.forEach((story) => {
+      it(`renders valid story fragments with component tags - ${key}`, () => {
         const usageNode = story.usage();
         const tagName = tagOverrides[key] ?? `dev-${key}`;
 

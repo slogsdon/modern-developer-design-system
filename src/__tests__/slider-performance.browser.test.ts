@@ -26,7 +26,7 @@ describe('Slider Performance - Surgical DOM Updates', () => {
     slider.setAttribute('value', '50');
 
     // Wait for initial render
-    await new Promise(resolve => setTimeout(resolve, 50));
+    await new Promise(resolve => setTimeout(resolve, 5));
 
     const shadowRoot = slider.shadowRoot;
     expect(shadowRoot).not.toBeNull();
@@ -46,7 +46,7 @@ describe('Slider Performance - Surgical DOM Updates', () => {
 
     // Simulate drag by updating value
     slider.setAttribute('value', '75');
-    await new Promise(resolve => setTimeout(resolve, 50));
+    await new Promise(resolve => setTimeout(resolve, 5));
 
     // Verify elements are the same instances (not re-rendered)
     const newFill = shadowRoot!.querySelector('.fill') as HTMLElement;
@@ -69,7 +69,7 @@ describe('Slider Performance - Surgical DOM Updates', () => {
     slider.setAttribute('max', '100');
     slider.setAttribute('value', '50');
 
-    await new Promise(resolve => setTimeout(resolve, 50));
+    await new Promise(resolve => setTimeout(resolve, 5));
 
     const input = slider.shadowRoot!.querySelector('input') as HTMLInputElement;
     input.focus();
@@ -78,7 +78,7 @@ describe('Slider Performance - Surgical DOM Updates', () => {
 
     // Update value while focused
     slider.setAttribute('value', '60');
-    await new Promise(resolve => setTimeout(resolve, 50));
+    await new Promise(resolve => setTimeout(resolve, 5));
 
     // Focus should be maintained
     expect(document.activeElement).toBe(slider);
@@ -88,7 +88,7 @@ describe('Slider Performance - Surgical DOM Updates', () => {
     slider.setAttribute('min', '0');
     slider.setAttribute('max', '100');
 
-    await new Promise(resolve => setTimeout(resolve, 50));
+    await new Promise(resolve => setTimeout(resolve, 5));
 
     const fill = slider.shadowRoot!.querySelector('.fill') as HTMLElement;
 
@@ -103,7 +103,7 @@ describe('Slider Performance - Surgical DOM Updates', () => {
 
     for (const { value, expected } of testCases) {
       slider.setAttribute('value', String(value));
-      await new Promise(resolve => setTimeout(resolve, 20));
+      await new Promise(resolve => setTimeout(resolve, 2));
       expect(fill.style.width).toBe(expected);
     }
   });
@@ -113,12 +113,12 @@ describe('Slider Performance - Surgical DOM Updates', () => {
     slider.setAttribute('max', '100');
     slider.setAttribute('value', '25');
 
-    await new Promise(resolve => setTimeout(resolve, 50));
+    await new Promise(resolve => setTimeout(resolve, 5));
 
     const input = slider.shadowRoot!.querySelector('input') as HTMLInputElement;
 
     slider.setAttribute('value', '80');
-    await new Promise(resolve => setTimeout(resolve, 50));
+    await new Promise(resolve => setTimeout(resolve, 5));
 
     expect(input.getAttribute('aria-valuenow')).toBe('80');
     expect(input.value).toBe('80');
@@ -129,7 +129,7 @@ describe('Slider Performance - Surgical DOM Updates', () => {
     slider.setAttribute('max', '100');
     slider.setAttribute('value', '0');
 
-    await new Promise(resolve => setTimeout(resolve, 50));
+    await new Promise(resolve => setTimeout(resolve, 5));
 
     const shadowRoot = slider.shadowRoot!;
     const initialFill = shadowRoot.querySelector('.fill');
@@ -141,7 +141,7 @@ describe('Slider Performance - Surgical DOM Updates', () => {
       slider.setAttribute('value', String(i));
     }
 
-    await new Promise(resolve => setTimeout(resolve, 100));
+    await new Promise(resolve => setTimeout(resolve, 10));
     const endTime = performance.now();
 
     // Verify element wasn't recreated
@@ -163,14 +163,14 @@ describe('Slider Performance - Surgical DOM Updates', () => {
     slider.setAttribute('step', '1');
     slider.setAttribute('value', '50');
 
-    await new Promise(resolve => setTimeout(resolve, 50));
+    await new Promise(resolve => setTimeout(resolve, 5));
 
     const input = slider.shadowRoot!.querySelector('input') as HTMLInputElement;
     const initialInput = input;
 
     // Update step
     slider.setAttribute('step', '5');
-    await new Promise(resolve => setTimeout(resolve, 50));
+    await new Promise(resolve => setTimeout(resolve, 5));
 
     // Verify input wasn't recreated
     const newInput = slider.shadowRoot!.querySelector('input');
@@ -183,7 +183,7 @@ describe('Slider Performance - Surgical DOM Updates', () => {
     slider.setAttribute('max', '50');
     slider.setAttribute('value', '30');
 
-    await new Promise(resolve => setTimeout(resolve, 50));
+    await new Promise(resolve => setTimeout(resolve, 5));
 
     const fill = slider.shadowRoot!.querySelector('.fill') as HTMLElement;
 
@@ -196,14 +196,14 @@ describe('Slider Performance - Surgical DOM Updates', () => {
     slider.setAttribute('max', '200');
     slider.setAttribute('value', '123');
 
-    await new Promise(resolve => setTimeout(resolve, 50));
+    await new Promise(resolve => setTimeout(resolve, 5));
 
     const valueDisplay = slider.shadowRoot!.querySelector('.value') as HTMLElement;
     expect(valueDisplay.textContent).toBe('123');
 
     // Update and verify
     slider.setAttribute('value', '156');
-    await new Promise(resolve => setTimeout(resolve, 50));
+    await new Promise(resolve => setTimeout(resolve, 5));
     expect(valueDisplay.textContent).toBe('156');
   });
 });
