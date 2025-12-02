@@ -38,6 +38,21 @@ export class Combobox extends BaseComponent<ComboboxEventMap> {
   private _filteredOptions: ComboboxOption[] = [];
   private _activeIndex: number = -1;
 
+  /**
+   * Supported keyboard shortcuts
+   * @readonly
+   */
+  static get keyboardShortcuts() {
+    return {
+      'ArrowDown': 'Navigate to next option',
+      'ArrowUp': 'Navigate to previous option',
+      'Enter': 'Select focused option',
+      'Escape': 'Close dropdown',
+      'Home': 'Navigate to first option',
+      'End': 'Navigate to last option',
+    };
+  }
+
   static get observedAttributes(): string[] {
     return [
       ...super.observedAttributes,
@@ -354,6 +369,7 @@ export class Combobox extends BaseComponent<ComboboxEventMap> {
         aria-expanded="${this._open}"
         aria-autocomplete="list"
         aria-controls="combobox-listbox"
+        aria-keyshortcuts="ArrowDown ArrowUp Enter Escape Home End"
       />
       <div class="combobox-dropdown" role="listbox" id="combobox-listbox">
         ${this._filteredOptions.length === 0 ? renderEmptyState({

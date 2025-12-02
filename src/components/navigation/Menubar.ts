@@ -33,6 +33,22 @@ export class Menubar extends BaseComponent<MenubarEventMap> {
   private _openMenuIndex: number = -1;
   private _activeSubmenuIndex: number = -1;
 
+  /**
+   * Supported keyboard shortcuts
+   * @readonly
+   */
+  static get keyboardShortcuts() {
+    return {
+      'ArrowLeft/ArrowRight': 'Navigate between menu items',
+      'ArrowDown': 'Open submenu or navigate items',
+      'ArrowUp': 'Navigate submenu items',
+      'Enter/Space': 'Activate menu item',
+      'Escape': 'Close menu',
+      'Home': 'Focus first menu item',
+      'End': 'Focus last menu item',
+    };
+  }
+
   static get observedAttributes(): string[] {
     return [...super.observedAttributes];
   }

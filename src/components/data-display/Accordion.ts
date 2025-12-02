@@ -28,6 +28,20 @@ export class Accordion extends BaseComponent<AccordionEventMap> {
   private _cleanupSlotObserver: (() => void) | null = null;
   private _lastItemCount: number = 0;
 
+  /**
+   * Supported keyboard shortcuts
+   * @readonly
+   */
+  static get keyboardShortcuts() {
+    return {
+      'ArrowUp/ArrowDown': 'Navigate between sections',
+      'ArrowLeft/ArrowRight': 'Navigate between sections',
+      'Home': 'Focus first section',
+      'End': 'Focus last section',
+      'Enter/Space': 'Toggle focused section',
+    };
+  }
+
   static get observedAttributes(): string[] {
     return [...super.observedAttributes, 'multiple', 'open-indexes'];
   }
@@ -164,6 +178,7 @@ export class Accordion extends BaseComponent<AccordionEventMap> {
                   aria-controls="${item.panelId}"
                   id="${item.triggerId}"
                   data-index="${index}"
+                  aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Home End"
                 >
                   <span>${escapeHtml(item.label)}</span>
                   <span class="chevron">></span>

@@ -32,6 +32,21 @@ export class NavigationMenu extends BaseComponent<NavigationMenuEventMap> {
   private _openMenus: Set<string> = new Set();
   private _orientation: 'horizontal' | 'vertical' = 'horizontal';
 
+  /**
+   * Supported keyboard shortcuts
+   * @readonly
+   */
+  static get keyboardShortcuts() {
+    return {
+      'ArrowLeft/ArrowRight': 'Navigate between menu items (horizontal)',
+      'ArrowUp/ArrowDown': 'Navigate between menu items (vertical) or submenu',
+      'Enter/Space': 'Activate menu item or open submenu',
+      'Escape': 'Close current submenu',
+      'Home': 'Focus first menu item',
+      'End': 'Focus last menu item',
+    };
+  }
+
   static get observedAttributes(): string[] {
     return [...super.observedAttributes, 'orientation'];
   }

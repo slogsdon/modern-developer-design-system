@@ -35,6 +35,19 @@ export class Calendar extends BaseComponent<CalendarEventMap> {
   private _selected: Date[] = [];
   private _viewDate: Date = new Date();
 
+  /**
+   * Supported keyboard shortcuts
+   * @readonly
+   */
+  static get keyboardShortcuts() {
+    return {
+      'ArrowKeys': 'Navigate between dates (in grid)',
+      'Enter/Space': 'Select focused date',
+      'PageUp': 'Previous month',
+      'PageDown': 'Next month',
+    };
+  }
+
   static get observedAttributes(): string[] {
     return [...super.observedAttributes, 'mode', 'selected', 'month'];
   }

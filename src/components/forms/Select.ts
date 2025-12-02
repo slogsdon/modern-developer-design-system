@@ -38,6 +38,21 @@ export class Select extends BaseComponent<SelectEventMap> {
   private _options: SelectOption[] = [];
   private _activeIndex: number = -1;
 
+  /**
+   * Supported keyboard shortcuts
+   * @readonly
+   */
+  static get keyboardShortcuts() {
+    return {
+      'Enter/Space': 'Open dropdown or select option',
+      'Escape': 'Close dropdown',
+      'ArrowDown': 'Navigate to next option',
+      'ArrowUp': 'Navigate to previous option',
+      'Home': 'Navigate to first option',
+      'End': 'Navigate to last option',
+    };
+  }
+
   static get observedAttributes(): string[] {
     return [
       ...super.observedAttributes,
@@ -387,6 +402,7 @@ export class Select extends BaseComponent<SelectEventMap> {
         aria-expanded="${this._open}"
         aria-haspopup="listbox"
         aria-disabled="${this._disabled}"
+        aria-keyshortcuts="Enter Space Escape ArrowDown ArrowUp Home End"
         tabindex="${this._disabled ? '-1' : '0'}"
       >
         <span class="${selectedOptions.length === 0 ? 'placeholder' : ''}">${displayText}</span>

@@ -36,6 +36,18 @@ export class RadioGroup extends BaseComponent<RadioGroupEventMap> {
   private _roving: ReturnType<typeof createRovingTabindex> | null = null;
   private _rovingOrientation: RadioOrientation = 'horizontal';
 
+  /**
+   * Supported keyboard shortcuts
+   * @readonly
+   */
+  static get keyboardShortcuts() {
+    return {
+      'ArrowUp/ArrowDown': 'Navigate between options (vertical)',
+      'ArrowLeft/ArrowRight': 'Navigate between options (horizontal)',
+      'Space': 'Select focused option',
+    };
+  }
+
   static get observedAttributes(): string[] {
     return [
       ...super.observedAttributes,
@@ -185,7 +197,7 @@ export class RadioGroup extends BaseComponent<RadioGroupEventMap> {
           background: ${theme.background.elevated};
         }
       </style>
-      <div class="group" role="radiogroup" aria-orientation="${this._orientation}">
+      <div class="group" role="radiogroup" aria-orientation="${this._orientation}" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight">
         ${this._options
           .map(
             (option, index) => `

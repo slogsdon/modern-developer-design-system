@@ -35,6 +35,19 @@ export class Tabs extends BaseComponent<TabsEventMap> {
   private _cleanupSlotObserver: (() => void) | null = null;
   private _lastChildCount: number = 0;
 
+  /**
+   * Supported keyboard shortcuts
+   * @readonly
+   */
+  static get keyboardShortcuts() {
+    return {
+      'ArrowLeft/ArrowRight': 'Navigate between tabs',
+      'Home': 'Focus first tab',
+      'End': 'Focus last tab',
+      'Enter/Space': 'Activate focused tab',
+    };
+  }
+
   static get observedAttributes(): string[] {
     return [...super.observedAttributes, 'selected-index'];
   }
@@ -153,7 +166,7 @@ export class Tabs extends BaseComponent<TabsEventMap> {
         }
       </style>
       <slot data-observer="items"></slot>
-      <div class="tablist" role="tablist">
+      <div class="tablist" role="tablist" aria-keyshortcuts="ArrowLeft ArrowRight Home End">
         ${items
           .map((item, index) => {
             const isSelected = index === clampedIndex;
