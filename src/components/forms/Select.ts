@@ -9,6 +9,7 @@
 
 import { BaseComponent, ComponentEventMap } from '../../base/BaseComponent';
 import { colors, typography, spacing, borderRadius, getShadow } from '../../tokens';
+import { renderEmptyState } from '../../utils';
 import type { BaseComponentProps, Booleanish } from '../props';
 
 export type SelectOption = {
@@ -374,6 +375,11 @@ export class Select extends BaseComponent<SelectEventMap> {
         .select-dropdown::-webkit-scrollbar-thumb:hover {
           background: ${theme.text.secondary};
         }
+
+        .empty-state {
+          color: ${theme.text.secondary};
+          font-size: ${typography.sizes.sm};
+        }
       </style>
       <div
         class="select-trigger${this._disabled ? ' disabled' : ''}${this._open ? ' open' : ''}"
@@ -387,7 +393,15 @@ export class Select extends BaseComponent<SelectEventMap> {
         <span class="chevron">▼</span>
       </div>
       <div class="select-dropdown" role="listbox" aria-multiselectable="${this._multiple}">
-        ${this._options.map((option, index) => {
+        ${this._options.length === 0 ? renderEmptyState({
+          message: 'No options available',
+          icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>`,
+          size: 'sm',
+        }) : this._options.map((option, index) => {
           const isSelected = selectedValues.includes(option.value);
           const isActive = index === this._activeIndex;
           return `

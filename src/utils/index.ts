@@ -82,6 +82,78 @@ export function setFormValidity(
   internals.setValidity(flags, message);
 }
 
+/**
+ * Generate consistent empty state HTML for components
+ *
+ * @param {Object} options - Empty state configuration
+ * @param {string} options.message - Main message to display
+ * @param {string} options.icon - SVG icon markup (optional)
+ * @param {string} options.size - Size variant: 'sm' | 'md' | 'lg' (default: 'md')
+ * @param {boolean} options.hasSlot - Whether to include an action slot (default: false)
+ * @param {string} options.slotName - Name of the action slot (default: 'empty-action')
+ * @param {string} options.spacing - CSS spacing values
+ * @returns {string} HTML markup for empty state
+ *
+ * @example
+ * ```typescript
+ * const html = renderEmptyState({
+ *   message: 'No items found',
+ *   icon: '<svg>...</svg>',
+ *   size: 'md',
+ *   hasSlot: true
+ * });
+ * ```
+ */
+export function renderEmptyState(options: {
+  message: string;
+  icon?: string;
+  size?: 'sm' | 'md' | 'lg';
+  hasSlot?: boolean;
+  slotName?: string;
+  spacing?: { padding?: string; iconSize?: string; gap?: string };
+}): string {
+  const {
+    message,
+    icon,
+    size = 'md',
+    hasSlot = false,
+    slotName = 'empty-action',
+    spacing = {},
+  } = options;
+
+  // Size-based defaults
+  const sizeConfig = {
+    sm: { padding: '2rem 1rem', iconSize: '24px', gap: '0.5rem' },
+    md: { padding: '3rem 1.5rem', iconSize: '32px', gap: '0.75rem' },
+    lg: { padding: '4rem 2rem', iconSize: '48px', gap: '1rem' },
+  };
+
+  const config = { ...sizeConfig[size], ...spacing };
+
+  const iconMarkup = icon
+    ? `<div class="empty-icon" style="width: ${config.iconSize}; height: ${config.iconSize}; margin: 0 auto ${config.gap} auto; opacity: 0.3;">${icon}</div>`
+    : '';
+
+  const slotMarkup = hasSlot
+    ? `<div class="empty-action" style="margin-top: ${config.gap};"><slot name="${slotName}"></slot></div>`
+    : '';
+
+  return `
+    <div class="empty-state" role="status" aria-live="polite" style="
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: ${config.padding};
+      text-align: center;
+    ">
+      ${iconMarkup}
+      <div>${escapeHtml(message)}</div>
+      ${slotMarkup}
+    </div>
+  `;
+}
+
 // =============================================================================
 // Module Exports
 // =============================================================================

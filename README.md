@@ -596,38 +596,42 @@ Desktop-style horizontal menu bar with nested dropdowns and keyboard shortcuts. 
   <dev-menubar id="appMenubar" theme="light"></dev-menubar>
 </div>
 <script>
-  const menubar = document.getElementById("appMenubar");
-  menubar?.setItems?.([
-    {
-      label: "File",
-      items: [
-        { label: "New File", shortcut: "Cmd+N" },
-        { label: "Open File", shortcut: "Cmd+O" },
-        { separator: true },
-        { label: "Save", shortcut: "Cmd+S" },
-        { label: "Save As…", shortcut: "Cmd+Shift+S" },
-      ],
-    },
-    {
-      label: "Edit",
-      items: [
-        { label: "Undo", shortcut: "Cmd+Z" },
-        { label: "Redo", shortcut: "Cmd+Shift+Z" },
-        { separator: true },
-        { label: "Cut", shortcut: "Cmd+X" },
-        { label: "Copy", shortcut: "Cmd+C" },
-        { label: "Paste", shortcut: "Cmd+V" },
-      ],
-    },
-    {
-      label: "View",
-      items: [
-        { label: "Zoom In", shortcut: "Cmd++" },
-        { label: "Zoom Out", shortcut: "Cmd+-" },
-        { label: "Reset Zoom", shortcut: "Cmd+0" },
-      ],
-    },
-  ]);
+  window.addEventListener("DOMContentLoaded", () => {
+    const menubar = document.getElementById("appMenubar");
+    if (menubar && menubar.setItems) {
+      menubar.setItems([
+        {
+          label: "File",
+          items: [
+            { label: "New File", shortcut: "Cmd+N" },
+            { label: "Open File", shortcut: "Cmd+O" },
+            { separator: true },
+            { label: "Save", shortcut: "Cmd+S" },
+            { label: "Save As…", shortcut: "Cmd+Shift+S" },
+          ],
+        },
+        {
+          label: "Edit",
+          items: [
+            { label: "Undo", shortcut: "Cmd+Z" },
+            { label: "Redo", shortcut: "Cmd+Shift+Z" },
+            { separator: true },
+            { label: "Cut", shortcut: "Cmd+X" },
+            { label: "Copy", shortcut: "Cmd+C" },
+            { label: "Paste", shortcut: "Cmd+V" },
+          ],
+        },
+        {
+          label: "View",
+          items: [
+            { label: "Zoom In", shortcut: "Cmd++" },
+            { label: "Zoom Out", shortcut: "Cmd+-" },
+            { label: "Reset Zoom", shortcut: "Cmd+0" },
+          ],
+        },
+      ]);
+    }
+  });
 </script>
 ```
 
@@ -643,27 +647,31 @@ Multi-level navigation with nested dropdown menus. Perfect for marketing sites, 
   <dev-navigation-menu id="navMenu" theme="light"></dev-navigation-menu>
 </div>
 <script>
-  const navMenu = document.getElementById("navMenu");
-  navMenu?.setItems?.([
-    { label: "Home", href: "#home" },
-    {
-      label: "Products",
-      children: [
-        { label: "All Products", href: "#products" },
-        { label: "New Arrivals", href: "#new" },
+  window.addEventListener("DOMContentLoaded", () => {
+    const navMenu = document.getElementById("navMenu");
+    if (navMenu && navMenu.setItems) {
+      navMenu.setItems([
+        { label: "Home", href: "#home" },
         {
-          label: "Categories",
+          label: "Products",
           children: [
-            { label: "Electronics", href: "#electronics" },
-            { label: "Clothing", href: "#clothing" },
-            { label: "Books", href: "#books" },
+            { label: "All Products", href: "#products" },
+            { label: "New Arrivals", href: "#new" },
+            {
+              label: "Categories",
+              children: [
+                { label: "Electronics", href: "#electronics" },
+                { label: "Clothing", href: "#clothing" },
+                { label: "Books", href: "#books" },
+              ],
+            },
           ],
         },
-      ],
-    },
-    { label: "About", href: "#about" },
-    { label: "Contact", href: "#contact" },
-  ]);
+        { label: "About", href: "#about" },
+        { label: "Contact", href: "#contact" },
+      ]);
+    }
+  });
 </script>
 ```
 
@@ -866,10 +874,14 @@ Rich content overlay anchored to trigger element. Use for menus, option pickers,
   </dev-popover>
 </div>
 <script>
-  const popover = document.getElementById("myPopover");
-  const trigger = document.getElementById("popoverTrigger");
-  popover?.setTrigger?.(trigger);
-  trigger?.addEventListener("click", () => popover?.toggle?.());
+  window.addEventListener("DOMContentLoaded", () => {
+    const popover = document.getElementById("myPopover");
+    const trigger = document.getElementById("popoverTrigger");
+    if (popover && trigger && popover.setTrigger && popover.toggle) {
+      popover.setTrigger(trigger);
+      trigger.addEventListener("click", () => popover.toggle());
+    }
+  });
 </script>
 ```
 
@@ -897,9 +909,13 @@ Preview card triggered by hover (with delay). Perfect for user profiles (@mentio
   </dev-hover-card>
 </div>
 <script>
-  const hoverCard = document.getElementById("userCard");
-  const trigger = document.getElementById("hoverCardTrigger");
-  hoverCard?.setTrigger?.(trigger);
+  window.addEventListener("DOMContentLoaded", () => {
+    const hoverCard = document.getElementById("userCard");
+    const trigger = document.getElementById("hoverCardTrigger");
+    if (hoverCard && trigger && hoverCard.setTrigger) {
+      hoverCard.setTrigger(trigger);
+    }
+  });
 </script>
 ```
 
@@ -922,8 +938,8 @@ Slide-in panel from screen edges (right/left/top/bottom). Use for detail views, 
 
 ```html
 <div style="display: flex; gap: 0.75rem; flex-wrap: wrap">
-  <dev-button theme="light" variant="secondary" size="sm">Open Right Sheet</dev-button>
-  <dev-button theme="light" variant="secondary" size="sm">Open Bottom Sheet</dev-button>
+  <dev-button id="sheetBtn1" theme="light" variant="secondary" size="sm">Open Right Sheet</dev-button>
+  <dev-button id="sheetBtn2" theme="light" variant="secondary" size="sm">Open Bottom Sheet</dev-button>
   <dev-sheet id="sheet1" theme="light" side="right" title="Sheet Title">
     <p style="margin: 0px 0px 1rem 0px">This is a sheet that slides in from the right side.</p>
     <p style="margin: 0px">Use sheets for secondary content, forms, or detail views.</p>
@@ -932,6 +948,26 @@ Slide-in panel from screen edges (right/left/top/bottom). Use for detail views, 
     <p style="margin: 0px">This sheet slides in from the bottom.</p>
   </dev-sheet>
 </div>
+<script>
+  window.addEventListener("DOMContentLoaded", () => {
+    const sheet1 = document.getElementById("sheet1");
+    const sheet2 = document.getElementById("sheet2");
+    const btn1 = document.getElementById("sheetBtn1");
+    const btn2 = document.getElementById("sheetBtn2");
+
+    if (btn1 && sheet1) {
+      btn1.addEventListener("click", () => {
+        sheet1.open = true;
+      });
+    }
+
+    if (btn2 && sheet2) {
+      btn2.addEventListener("click", () => {
+        sheet2.open = true;
+      });
+    }
+  });
+</script>
 ```
 
 **Attributes:**
@@ -1129,6 +1165,7 @@ Simple data table with optional sorting. Use for small-to-medium datasets (under
 
 **Slots:**
 - `default` - Not used; data-driven via attributes.
+- `empty-action` - Optional action button shown in empty state.
 
 #### Tag
 
@@ -1335,6 +1372,7 @@ Full-featured table with built-in filtering, sorting, and pagination. Use for la
 
 **Slots:**
 - `default` - Not used; data-driven via attributes.
+- `empty-action` - Optional action button shown in empty state.
 
 ### Layout
 
@@ -1591,7 +1629,7 @@ Keyboard-first command palette (Cmd/Ctrl+K) for power users. Inspired by VS Code
 
 ```html
 <div>
-  <dev-button theme="light" variant="secondary" size="sm">Open Command Palette</dev-button>
+  <dev-button id="cmdPaletteBtn" theme="light" variant="secondary" size="sm">Open Command Palette</dev-button>
   <dev-command id="cmdPalette" theme="light" placeholder="Type a command…">
     <div
       data-command-item=""
@@ -1618,13 +1656,25 @@ Keyboard-first command palette (Cmd/Ctrl+K) for power users. Inspired by VS Code
   </dev-command>
 </div>
 <script>
-  const palette = document.getElementById("cmdPalette");
-  palette?.setItems?.([
-    { label: "Create new file", shortcut: "Cmd+N" },
-    { label: "Save file", shortcut: "Cmd+S" },
-    { label: "Search files", shortcut: "Cmd+P" },
-    { label: "Open settings" },
-  ]);
+  window.addEventListener("DOMContentLoaded", () => {
+    const palette = document.getElementById("cmdPalette");
+    const openBtn = document.getElementById("cmdPaletteBtn");
+
+    if (palette && palette.setItems) {
+      palette.setItems([
+        { label: "Create new file", shortcut: "Cmd+N" },
+        { label: "Save file", shortcut: "Cmd+S" },
+        { label: "Search files", shortcut: "Cmd+P" },
+        { label: "Open settings" },
+      ]);
+    }
+
+    if (openBtn && palette) {
+      openBtn.addEventListener("click", () => {
+        palette.open = true;
+      });
+    }
+  });
 </script>
 ```
 
@@ -1659,16 +1709,20 @@ Right-click contextual actions menu. Provides native-feeling interactions for fi
   <dev-context-menu id="ctxMenu" theme="light"></dev-context-menu>
 </div>
 <script>
-  const ctxMenu = document.getElementById("ctxMenu");
-  const ctxTarget = document.getElementById("ctxTarget");
-  ctxMenu?.setItems?.([
-    { label: "Copy", icon: "📋", shortcut: "Cmd+C" },
-    { label: "Cut", icon: "✂️", shortcut: "Cmd+X" },
-    { label: "Paste", icon: "📄", shortcut: "Cmd+V" },
-    { separator: true },
-    { label: "Delete", icon: "🗑️", shortcut: "Del" },
-  ]);
-  ctxMenu?.setTrigger?.(ctxTarget);
+  window.addEventListener("DOMContentLoaded", () => {
+    const ctxMenu = document.getElementById("ctxMenu");
+    const ctxTarget = document.getElementById("ctxTarget");
+    if (ctxMenu && ctxTarget && ctxMenu.setItems && ctxMenu.setTrigger) {
+      ctxMenu.setItems([
+        { label: "Copy", icon: "📋", shortcut: "Cmd+C" },
+        { label: "Cut", icon: "✂️", shortcut: "Cmd+X" },
+        { label: "Paste", icon: "📄", shortcut: "Cmd+V" },
+        { separator: true },
+        { label: "Delete", icon: "🗑️", shortcut: "Del" },
+      ]);
+      ctxMenu.setTrigger(ctxTarget);
+    }
+  });
 </script>
 ```
 

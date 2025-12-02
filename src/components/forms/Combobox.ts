@@ -9,6 +9,7 @@
 
 import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors, typography, spacing, borderRadius, getShadow } from '../../tokens';
+import { renderEmptyState } from '../../utils';
 import type { BaseComponentProps, Booleanish } from '../props';
 
 export type ComboboxOption = {
@@ -320,8 +321,6 @@ export class Combobox extends BaseComponent<ComboboxEventMap> {
         }
 
         .combobox-empty {
-          padding: ${spacing[4]};
-          text-align: center;
           color: ${theme.text.secondary};
           font-family: ${typography.fonts.serif};
           font-size: ${typography.sizes.sm};
@@ -357,9 +356,14 @@ export class Combobox extends BaseComponent<ComboboxEventMap> {
         aria-controls="combobox-listbox"
       />
       <div class="combobox-dropdown" role="listbox" id="combobox-listbox">
-        ${this._filteredOptions.length === 0 ? `
-          <div class="combobox-empty">No options found</div>
-        ` : this._filteredOptions.map((option, index) => {
+        ${this._filteredOptions.length === 0 ? renderEmptyState({
+          message: 'No options found',
+          icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.35-4.35" />
+          </svg>`,
+          size: 'sm',
+        }) : this._filteredOptions.map((option, index) => {
           const isSelected = option.value === this._value;
           const isActive = index === this._activeIndex;
           return `

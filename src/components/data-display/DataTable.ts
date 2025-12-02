@@ -1,6 +1,6 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
-import { escapeHtml } from '../../utils';
+import { escapeHtml, renderEmptyState } from '../../utils';
 import type { BaseComponentProps, Numberish } from '../props';
 
 type ColumnConfig = {
@@ -83,6 +83,47 @@ export class DataTable extends BaseComponent {
     const totalPages = Math.max(1, Math.ceil(sorted.length / this._pageSize));
     this._page = Math.min(this._page, totalPages);
     const pageRows = this.paginateRows(sorted);
+    const isEmpty = !this._rows || this._rows.length === 0;
+    const isLoading = this._loading;
+
+    // If empty and not loading, render empty state with slot support
+    if (isEmpty && !isLoading) {
+      const tableIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+        <path d="M3 9h18" />
+        <path d="M9 21V9" />
+      </svg>`;
+
+      this._shadowRoot.innerHTML = `
+        <style>
+          :host {
+            display: block;
+            font-family: ${typography.fonts.serif};
+          }
+
+          .wrapper {
+            border: 1px dashed ${theme.border.subtle};
+            border-radius: ${borderRadius.lg};
+            background: ${theme.background.primary};
+            overflow: hidden;
+          }
+
+          .empty-state {
+            color: ${theme.text.secondary};
+          }
+        </style>
+        <div class="wrapper">
+          ${renderEmptyState({
+            message: this._emptyText,
+            icon: tableIcon,
+            size: 'lg',
+            hasSlot: true,
+            slotName: 'empty-action',
+          })}
+        </div>
+      `;
+      return;
+    }
 
     this._shadowRoot.innerHTML = `
       <style>

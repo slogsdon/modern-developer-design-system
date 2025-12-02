@@ -1,6 +1,6 @@
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
-import { escapeHtml } from '../../utils';
+import { escapeHtml, renderEmptyState } from '../../utils';
 import type { BaseComponentProps, Booleanish } from '../props';
 
 type ColumnConfig = {
@@ -68,6 +68,41 @@ export class Table extends BaseComponent {
   protected render(): void {
     const theme = colors[this._theme];
     const sortedRows = this.getSortedRows();
+    const isEmpty = !this._rows || this._rows.length === 0;
+    const isLoading = this._loading;
+
+    // If empty and not loading, render empty state with slot support
+    if (isEmpty && !isLoading) {
+      const tableIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+        <path d="M3 9h18" />
+        <path d="M9 21V9" />
+      </svg>`;
+
+      this._shadowRoot.innerHTML = `
+        <style>
+          :host {
+            display: block;
+            font-family: ${typography.fonts.serif};
+          }
+
+          .empty-state {
+            background: ${theme.background.primary};
+            border: 1px dashed ${theme.border.subtle};
+            border-radius: ${borderRadius.md};
+            color: ${theme.text.secondary};
+          }
+        </style>
+        ${renderEmptyState({
+          message: this._emptyText,
+          icon: tableIcon,
+          size: 'lg',
+          hasSlot: true,
+          slotName: 'empty-action',
+        })}
+      `;
+      return;
+    }
 
     // Re-render to reflect sorted data, status rows, and token-styled headers/body.
     this._shadowRoot.innerHTML = `

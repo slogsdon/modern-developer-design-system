@@ -567,7 +567,25 @@ const docs = {
     slots: [{ name: 'actions', description: 'Action buttons placed below text.' }],
   },
   table: {
-    stories: [{ id: 'default', label: 'Table', usage: componentLookup.table.usage }],
+    stories: [
+      { id: 'default', label: 'Table', usage: componentLookup.table.usage },
+      {
+        id: 'empty',
+        label: 'Empty state',
+        description: 'Table with no data shows a helpful empty state with optional action slot.',
+        usage: () => (
+          <div style={{ display: 'grid', gap: '1rem' }}>
+            <dev-table
+              theme="light"
+              columns='[{"key":"name","label":"Name"},{"key":"email","label":"Email"}]'
+              rows='[]'
+              empty-text="No users found">
+              <dev-button slot="empty-action" theme="light" variant="primary" size="sm">Add User</dev-button>
+            </dev-table>
+          </div>
+        ),
+      },
+    ],
     props: [
       {
         name: 'columns',
@@ -584,7 +602,10 @@ const docs = {
         description: 'Message when no rows exist.',
       },
     ],
-    slots: [{ name: 'default', description: 'Not used; data-driven via attributes.' }],
+    slots: [
+      { name: 'default', description: 'Not used; data-driven via attributes.' },
+      { name: 'empty-action', description: 'Optional action button shown in empty state.' },
+    ],
   },
   tag: {
     stories: [{ id: 'default', label: 'Tag', usage: componentLookup.tag.usage }],
@@ -665,7 +686,26 @@ const docs = {
     slots: [{ name: 'default', description: 'Not used; data-driven via attributes.' }],
   },
   'data-table': {
-    stories: [{ id: 'default', label: 'Filterable', usage: componentLookup['data-table'].usage }],
+    stories: [
+      { id: 'default', label: 'Filterable', usage: componentLookup['data-table'].usage },
+      {
+        id: 'empty',
+        label: 'Empty state',
+        description: 'DataTable with no data shows a helpful empty state with optional action slot.',
+        usage: () => (
+          <div style={{ display: 'grid', gap: '1rem' }}>
+            <dev-data-table
+              theme="light"
+              page-size="5"
+              columns='[{"key":"service","label":"Service"},{"key":"region","label":"Region"}]'
+              rows='[]'
+              empty-text="No services configured">
+              <dev-button slot="empty-action" theme="light" variant="primary" size="sm">Add Service</dev-button>
+            </dev-data-table>
+          </div>
+        ),
+      },
+    ],
     props: [
       { name: 'columns', type: 'JSON', default: '[]', description: 'Column definitions with label/sortable.' },
       { name: 'rows', type: 'JSON', default: '[]', description: 'Row objects keyed by column keys.' },
@@ -673,7 +713,10 @@ const docs = {
       { name: 'loading', type: 'boolean', default: 'false', description: 'Show loading placeholder row.' },
       { name: 'empty-text', type: 'string', default: 'No results found', description: 'Empty state copy.' },
     ],
-    slots: [{ name: 'default', description: 'Not used; data-driven via attributes.' }],
+    slots: [
+      { name: 'default', description: 'Not used; data-driven via attributes.' },
+      { name: 'empty-action', description: 'Optional action button shown in empty state.' },
+    ],
   },
   'card-layout': {
     stories: [{ id: 'default', label: 'Card layout', usage: componentLookup['card-layout'].usage }],
@@ -847,7 +890,21 @@ const docs = {
     ],
   },
   select: {
-    stories: [{ id: 'default', label: 'Select', usage: componentLookup.select.usage }],
+    stories: [
+      { id: 'default', label: 'Select', usage: componentLookup.select.usage },
+      {
+        id: 'empty',
+        label: 'Empty state',
+        description: 'Select with no options shows a helpful empty state message.',
+        usage: () => (
+          <div style={{ display: 'grid', gap: '1rem', maxWidth: '320px' }}>
+            <dev-select theme="light" placeholder="Choose a framework">
+              {/* No options provided - empty state will be shown when opened */}
+            </dev-select>
+          </div>
+        ),
+      },
+    ],
     props: [
       { name: 'placeholder', type: 'string', default: 'Select option', description: 'Text shown when no value is selected.' },
       {
@@ -870,7 +927,21 @@ const docs = {
     ],
   },
   combobox: {
-    stories: [{ id: 'default', label: 'Combobox', usage: componentLookup.combobox.usage }],
+    stories: [
+      { id: 'default', label: 'Combobox', usage: componentLookup.combobox.usage },
+      {
+        id: 'empty',
+        label: 'Empty/filtered state',
+        description: 'Combobox shows an empty state when no options match the search query.',
+        usage: () => (
+          <div style={{ maxWidth: '320px' }}>
+            <dev-combobox theme="light" placeholder="Search frameworks…">
+              {/* No options provided - empty state will be shown */}
+            </dev-combobox>
+          </div>
+        ),
+      },
+    ],
     props: [
       { name: 'placeholder', type: 'string', default: 'Search&hellip;', description: 'Placeholder text for the search input.' },
       { name: 'value', type: 'string', default: '""', description: 'Currently selected value.' },
