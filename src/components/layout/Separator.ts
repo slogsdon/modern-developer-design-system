@@ -85,7 +85,7 @@ export class Separator extends BaseComponent {
             height: 100%;
             margin: 0 ${this._spacing};
           `}
-          background-color: ${theme.border.default};
+          background-color: var(--dev-separator-color, ${theme.border.default});
           border: none;
         }
       </style>

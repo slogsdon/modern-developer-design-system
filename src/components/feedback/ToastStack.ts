@@ -70,50 +70,50 @@ export class ToastStack extends BaseComponent {
           top: ${spacing[6]};
           right: ${spacing[6]};
           display: grid;
-          gap: ${spacing[3]};
+          gap: var(--dev-toast-stack-gap, ${spacing[3]});
           z-index: 1100;
           max-width: 360px;
-          font-family: ${typography.fonts.serif};
+          font-family: var(--dev-toast-stack-font-family, ${typography.fonts.serif});
         }
 
         .toast {
-          border-radius: ${borderRadius.md};
-          padding: ${spacing[4]};
-          border: 1px solid ${theme.border.subtle};
-          background: ${theme.background.elevated};
-          color: ${theme.text.primary};
-          box-shadow: ${getShadow(this._theme, 'subtle')};
+          border-radius: var(--dev-toast-stack-radius, ${borderRadius.md});
+          padding: var(--dev-toast-stack-padding, ${spacing[4]});
+          border: 1px solid var(--dev-toast-stack-border-color, ${theme.border.subtle});
+          background: var(--dev-toast-stack-bg, ${theme.background.elevated});
+          color: var(--dev-toast-stack-color, ${theme.text.primary});
+          box-shadow: var(--dev-toast-stack-shadow, ${getShadow(this._theme, 'subtle')});
           display: grid;
-          gap: ${spacing[2]};
+          gap: var(--dev-toast-stack-gap, ${spacing[2]});
         }
 
         .header {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: ${spacing[2]};
+          gap: var(--dev-toast-stack-gap, ${spacing[2]});
         }
 
         .title {
           margin: 0;
-          font-size: ${typography.sizes.base};
-          font-weight: ${typography.weights.semibold};
+          font-size: var(--dev-toast-stack-font-size, ${typography.sizes.base});
+          font-weight: var(--dev-toast-stack-font-weight, ${typography.weights.semibold});
         }
 
         .message {
           margin: 0;
-          font-size: ${typography.sizes.sm};
-          color: ${theme.text.secondary};
+          font-size: var(--dev-toast-stack-font-size, ${typography.sizes.sm});
+          color: var(--dev-toast-stack-color, ${theme.text.secondary});
           line-height: ${typography.lineHeights.normal};
         }
 
         .close {
           background: transparent;
           border: none;
-          color: ${theme.text.secondary};
+          color: var(--dev-toast-stack-color, ${theme.text.secondary});
           cursor: pointer;
-          padding: ${spacing[1]};
-          border-radius: ${borderRadius.sm};
+          padding: var(--dev-toast-stack-padding, ${spacing[1]});
+          border-radius: var(--dev-toast-stack-radius, ${borderRadius.sm});
           transition: opacity 0.15s ease;
         }
 
@@ -129,7 +129,7 @@ export class ToastStack extends BaseComponent {
         .bar {
           display: block;
           height: 4px;
-          border-radius: ${borderRadius.full};
+          border-radius: var(--dev-toast-stack-radius, ${borderRadius.full});
           background: ${theme.accent.primary};
           width: 100%;
           opacity: 0.3;

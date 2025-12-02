@@ -161,109 +161,109 @@ export class Calendar extends BaseComponent<CalendarEventMap> {
       <style>
         :host {
           display: block;
-          font-family: ${typography.fonts.serif};
-          color: ${theme.text.primary};
+          font-family: var(--dev-calendar-font-family, ${typography.fonts.serif});
+          color: var(--dev-calendar-text, ${theme.text.primary});
         }
 
         .calendar {
-          border: 1px solid ${theme.border.subtle};
-          border-radius: ${borderRadius.lg};
-          background: ${theme.background.primary};
-          padding: ${spacing[4]};
+          border: var(--dev-calendar-border-width, 1px) solid var(--dev-calendar-border-color, ${theme.border.subtle});
+          border-radius: var(--dev-calendar-radius, ${borderRadius.lg});
+          background: var(--dev-calendar-bg, ${theme.background.primary});
+          padding: var(--dev-calendar-padding, ${spacing[4]});
           display: grid;
-          gap: ${spacing[4]};
+          gap: var(--dev-calendar-gap, ${spacing[4]});
         }
 
         .header {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: ${spacing[2]};
+          gap: var(--dev-calendar-header-gap, ${spacing[2]});
         }
 
         .title {
           margin: 0;
-          font-size: ${typography.sizes.lg};
-          font-weight: ${typography.weights.semibold};
+          font-size: var(--dev-calendar-title-font-size, ${typography.sizes.lg});
+          font-weight: var(--dev-calendar-title-font-weight, ${typography.weights.semibold});
         }
 
         .nav {
           display: inline-flex;
           align-items: center;
-          gap: ${spacing[2]};
+          gap: var(--dev-calendar-nav-gap, ${spacing[2]});
         }
 
         button {
           font: inherit;
-          background: ${theme.background.secondary};
-          color: ${theme.text.primary};
-          border: 1px solid ${theme.border.subtle};
-          border-radius: ${borderRadius.md};
-          padding: ${spacing[2]} ${spacing[3]};
+          background: var(--dev-calendar-button-bg, ${theme.background.secondary});
+          color: var(--dev-calendar-button-text, ${theme.text.primary});
+          border: var(--dev-calendar-button-border-width, 1px) solid var(--dev-calendar-button-border-color, ${theme.border.subtle});
+          border-radius: var(--dev-calendar-button-radius, ${borderRadius.md});
+          padding: var(--dev-calendar-button-padding, ${spacing[2]} ${spacing[3]});
           cursor: pointer;
-          transition: opacity 0.15s ease;
+          transition: var(--dev-calendar-button-transition, opacity 0.15s ease);
         }
 
         button:hover {
-          opacity: 0.9;
+          opacity: var(--dev-calendar-button-hover-opacity, 0.9);
         }
 
         button:focus-visible {
-          outline: 2px solid ${theme.accent.primary};
-          outline-offset: 2px;
+          outline: var(--dev-calendar-button-focus-outline-width, 2px) solid var(--dev-calendar-button-focus-outline-color, ${theme.accent.primary});
+          outline-offset: var(--dev-calendar-button-focus-outline-offset, 2px);
         }
 
         .grid {
           display: grid;
           grid-template-columns: repeat(7, minmax(0, 1fr));
-          gap: ${spacing[2]};
+          gap: var(--dev-calendar-grid-gap, ${spacing[2]});
         }
 
         .weekday {
           text-align: center;
-          font-size: ${typography.sizes.sm};
-          color: ${theme.text.secondary};
+          font-size: var(--dev-calendar-weekday-font-size, ${typography.sizes.sm});
+          color: var(--dev-calendar-weekday-text, ${theme.text.secondary});
         }
 
         .day {
           width: 100%;
           aspect-ratio: 1 / 1;
-          background: ${theme.background.secondary};
-          border: 1px solid ${theme.border.subtle};
-          color: ${theme.text.primary};
+          background: var(--dev-calendar-day-bg, ${theme.background.secondary});
+          border: var(--dev-calendar-day-border-width, 1px) solid var(--dev-calendar-day-border-color, ${theme.border.subtle});
+          color: var(--dev-calendar-day-text, ${theme.text.primary});
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          border-radius: ${borderRadius.md};
+          border-radius: var(--dev-calendar-day-radius, ${borderRadius.md});
           position: relative;
         }
 
         .day[data-outside="true"] {
-          color: ${theme.text.secondary};
-          opacity: 0.6;
+          color: var(--dev-calendar-day-outside-text, ${theme.text.secondary});
+          opacity: var(--dev-calendar-day-outside-opacity, 0.6);
         }
 
         .day[data-today="true"]::after {
           content: '';
           position: absolute;
-          bottom: 6px;
-          width: 6px;
-          height: 6px;
+          bottom: var(--dev-calendar-day-today-dot-bottom, 6px);
+          width: var(--dev-calendar-day-today-dot-size, 6px);
+          height: var(--dev-calendar-day-today-dot-size, 6px);
           border-radius: ${borderRadius.full};
-          background: ${theme.accent.primary};
-          opacity: 0.8;
+          background: var(--dev-calendar-day-today-dot-color, ${theme.accent.primary});
+          opacity: var(--dev-calendar-day-today-dot-opacity, 0.8);
         }
 
         .day[data-selected="true"] {
-          background: ${theme.accent.primary};
-          color: ${theme.text.inverse};
-          border-color: ${theme.accent.primary};
+          background: var(--dev-calendar-day-selected-bg, ${theme.accent.primary});
+          color: var(--dev-calendar-day-selected-text, ${theme.text.inverse});
+          border-color: var(--dev-calendar-day-selected-border, ${theme.accent.primary});
         }
 
         .day[data-in-range="true"] {
-          background: rgba(46, 125, 110, 0.12);
-          color: ${theme.text.primary};
-          border-color: ${theme.border.subtle};
+          background: var(--dev-calendar-day-in-range-bg, rgba(46, 125, 110, 0.12));
+          color: var(--dev-calendar-day-in-range-text, ${theme.text.primary});
+          border-color: var(--dev-calendar-day-in-range-border, ${theme.border.subtle});
         }
       </style>
       <div class="calendar" role="grid" aria-label="Calendar">

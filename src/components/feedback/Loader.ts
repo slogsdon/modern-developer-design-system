@@ -42,7 +42,7 @@ export class Spinner extends BaseComponent {
           width: ${this._size};
           height: ${this._size};
           border-radius: 50%;
-          border: 2px solid ${theme.border.subtle};
+          border: 2px solid var(--dev-loader-border-color, ${theme.border.subtle});
           border-top-color: ${theme.accent.primary};
           animation: spin 0.9s linear infinite;
         }

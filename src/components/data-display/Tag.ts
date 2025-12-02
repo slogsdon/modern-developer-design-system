@@ -66,13 +66,13 @@ export class Tag extends BaseComponent<TagEventMap> {
       this._variant === 'outline'
         ? `
             background: transparent;
-            color: ${theme.text.primary};
-            border: 1px solid ${theme.border.default};
+            color: var(--dev-tag-color, ${theme.text.primary});
+            border: 1px solid var(--dev-tag-border-color, ${theme.border.default});
           `
         : `
-            background: ${theme.background.secondary};
-            color: ${theme.text.primary};
-            border: 1px solid ${theme.border.subtle};
+            background: var(--dev-tag-bg, ${theme.background.secondary});
+            color: var(--dev-tag-color, ${theme.text.primary});
+            border: 1px solid var(--dev-tag-border-color, ${theme.border.subtle});
           `;
 
     const selectedStyles = this._selected
@@ -89,11 +89,11 @@ export class Tag extends BaseComponent<TagEventMap> {
         .tag {
           display: inline-flex;
           align-items: center;
-          gap: ${spacing[2]};
-          padding: ${spacing[2]} ${spacing[3]};
-          border-radius: ${borderRadius.full};
-          font-family: ${typography.fonts.serif};
-          font-size: ${typography.sizes.sm};
+          gap: var(--dev-tag-gap, ${spacing[2]});
+          padding: var(--dev-tag-padding, ${spacing[2]}) ${spacing[3]};
+          border-radius: var(--dev-tag-radius, ${borderRadius.full});
+          font-family: var(--dev-tag-font-family, ${typography.fonts.serif});
+          font-size: var(--dev-tag-font-size, ${typography.sizes.sm});
           line-height: 1;
           cursor: ${this._filter ? 'pointer' : 'default'};
           transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
@@ -111,7 +111,7 @@ export class Tag extends BaseComponent<TagEventMap> {
           color: inherit;
           cursor: pointer;
           padding: 0;
-          font-size: ${typography.sizes.sm};
+          font-size: var(--dev-tag-font-size, ${typography.sizes.sm});
         }
 
         .remove:focus-visible,

@@ -103,7 +103,7 @@ export class Typography extends BaseComponent {
         }
 
         .typography {
-          font-family: ${typography.fonts.serif};
+          font-family: var(--dev-typography-font-family, ${typography.fonts.serif});
           color: ${colorValue};
           text-align: ${this._align};
           font-weight: ${weightValue};
@@ -118,8 +118,8 @@ export class Typography extends BaseComponent {
 
         /* Code element specific styles */
         code {
-          font-family: ${typography.fonts.mono};
-          background: ${theme.background.elevated};
+          font-family: var(--dev-typography-font-family, ${typography.fonts.mono});
+          background: var(--dev-typography-bg, ${theme.background.elevated});
           padding: 0.125em 0.25em;
           border-radius: 0.25em;
           font-size: 0.9em;
@@ -130,7 +130,7 @@ export class Typography extends BaseComponent {
           border-left: 4px solid ${theme.accent.primary};
           padding-left: 1em;
           font-style: italic;
-          color: ${theme.text.secondary};
+          color: var(--dev-typography-color, ${theme.text.secondary});
         }
 
         ::slotted(a) {
@@ -144,7 +144,7 @@ export class Typography extends BaseComponent {
 
         ::slotted(strong),
         ::slotted(b) {
-          font-weight: ${typography.weights.bold};
+          font-weight: var(--dev-typography-font-weight, ${typography.weights.bold});
         }
 
         ::slotted(em),
@@ -153,8 +153,8 @@ export class Typography extends BaseComponent {
         }
 
         ::slotted(code) {
-          font-family: ${typography.fonts.mono};
-          background: ${theme.background.elevated};
+          font-family: var(--dev-typography-font-family, ${typography.fonts.mono});
+          background: var(--dev-typography-bg, ${theme.background.elevated});
           padding: 0.125em 0.25em;
           border-radius: 0.25em;
           font-size: 0.9em;
@@ -181,20 +181,20 @@ export class Typography extends BaseComponent {
         letter-spacing: -0.01em;
       `,
       body: `
-        font-size: ${typography.sizes.base};
+        font-size: var(--dev-typography-font-size, ${typography.sizes.base});
         line-height: ${typography.lineHeights.normal};
       `,
       caption: `
-        font-size: ${typography.sizes.sm};
+        font-size: var(--dev-typography-font-size, ${typography.sizes.sm});
         line-height: ${typography.lineHeights.normal};
-        color: ${theme.text.secondary};
+        color: var(--dev-typography-color, ${theme.text.secondary});
       `,
       overline: `
-        font-size: ${typography.sizes.xs};
+        font-size: var(--dev-typography-font-size, ${typography.sizes.xs});
         line-height: ${typography.lineHeights.normal};
         text-transform: uppercase;
         letter-spacing: 0.05em;
-        color: ${theme.text.secondary};
+        color: var(--dev-typography-color, ${theme.text.secondary});
       `,
     };
 

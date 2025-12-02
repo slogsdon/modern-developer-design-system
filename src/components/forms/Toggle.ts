@@ -79,15 +79,15 @@ export class Toggle extends BaseComponent<ToggleEventMap> {
       <style>
         :host {
           display: inline-block;
-          font-family: ${typography.fonts.serif};
+          font-family: var(--dev-toggle-font-family, ${typography.fonts.serif});
         }
 
         label {
           display: inline-flex;
           align-items: center;
-          gap: ${spacing[3]};
+          gap: var(--dev-toggle-gap, ${spacing[3]});
           cursor: ${this._disabled ? 'not-allowed' : 'pointer'};
-          color: ${theme.text.primary};
+          color: var(--dev-toggle-color, ${theme.text.primary});
           user-select: none;
         }
 
@@ -100,9 +100,9 @@ export class Toggle extends BaseComponent<ToggleEventMap> {
         .track {
           width: 2.5rem;
           height: 1.375rem;
-          border-radius: ${borderRadius.full};
-          background: ${theme.background.secondary};
-          border: 1px solid ${theme.border.subtle};
+          border-radius: var(--dev-toggle-radius, ${borderRadius.full});
+          background: var(--dev-toggle-bg, ${theme.background.secondary});
+          border: 1px solid var(--dev-toggle-border-color, ${theme.border.subtle});
           display: inline-flex;
           align-items: center;
           padding: 0 ${spacing[1]};
@@ -113,9 +113,9 @@ export class Toggle extends BaseComponent<ToggleEventMap> {
         .thumb {
           width: 1rem;
           height: 1rem;
-          border-radius: ${borderRadius.full};
-          background: ${theme.background.primary};
-          border: 1px solid ${theme.border.default};
+          border-radius: var(--dev-toggle-radius, ${borderRadius.full});
+          background: var(--dev-toggle-bg, ${theme.background.primary});
+          border: 1px solid var(--dev-toggle-border-color, ${theme.border.default});
           transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
           transform: translateX(0);
         }
@@ -128,7 +128,7 @@ export class Toggle extends BaseComponent<ToggleEventMap> {
         .native:checked + .track .thumb {
           transform: translateX(1.05rem);
           background: ${theme.text.inverse};
-          border-color: ${theme.text.inverse};
+          border-color: var(--dev-toggle-color, ${theme.text.inverse});
         }
 
         .native:focus-visible + .track {
@@ -137,9 +137,9 @@ export class Toggle extends BaseComponent<ToggleEventMap> {
         }
 
         .label {
-          font-size: ${typography.sizes.base};
+          font-size: var(--dev-toggle-font-size, ${typography.sizes.base});
           line-height: ${typography.lineHeights.normal};
-          color: ${theme.text.primary};
+          color: var(--dev-toggle-color, ${theme.text.primary});
         }
 
         :host([disabled]) label {

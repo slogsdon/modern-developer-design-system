@@ -25,24 +25,24 @@ export class StickyFooter extends BaseComponent {
         }
 
         .bar {
-          background: ${theme.background.primary};
+          background: var(--dev-sticky-footer-bg, ${theme.background.primary});
           border-top: 1px solid ${theme.border.subtle};
-          padding: ${spacing[3]} ${spacing[4]};
+          padding: var(--dev-sticky-footer-padding, ${spacing[3]}) ${spacing[4]};
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: ${spacing[3]};
-          box-shadow: ${getShadow(this._theme, 'subtle')};
+          gap: var(--dev-sticky-footer-gap, ${spacing[3]});
+          box-shadow: var(--dev-sticky-footer-shadow, ${getShadow(this._theme, 'subtle')});
         }
 
         .content {
-          color: ${theme.text.secondary};
-          font-family: ${typography.fonts.serif};
+          color: var(--dev-sticky-footer-color, ${theme.text.secondary});
+          font-family: var(--dev-sticky-footer-font-family, ${typography.fonts.serif});
         }
 
         .actions {
           display: inline-flex;
-          gap: ${spacing[2]};
+          gap: var(--dev-sticky-footer-gap, ${spacing[2]});
         }
       </style>
       <div class="bar">

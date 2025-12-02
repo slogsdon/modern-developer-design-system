@@ -141,7 +141,7 @@ export class Modal extends BaseComponent<ModalEventMap> {
           align-items: center;
           justify-content: center;
           z-index: 1000;
-          font-family: ${typography.fonts.serif};
+          font-family: var(--dev-modal-font-family, ${typography.fonts.serif});
         }
 
         .overlay {
@@ -153,12 +153,12 @@ export class Modal extends BaseComponent<ModalEventMap> {
 
         .dialog {
           position: relative;
-          background: ${theme.background.primary};
-          color: ${theme.text.primary};
-          border-radius: ${borderRadius.lg};
-          padding: ${spacing[6]};
-          box-shadow: ${getShadow(this._theme, 'subtle')};
-          border: 1px solid ${theme.border.subtle};
+          background: var(--dev-modal-bg, ${theme.background.primary});
+          color: var(--dev-modal-color, ${theme.text.primary});
+          border-radius: var(--dev-modal-radius, ${borderRadius.lg});
+          padding: var(--dev-modal-padding, ${spacing[6]});
+          box-shadow: var(--dev-modal-shadow, ${getShadow(this._theme, 'subtle')});
+          border: 1px solid var(--dev-modal-border-color, ${theme.border.subtle});
           ${sizeStyles}
           width: calc(100% - ${spacing[8]});
           max-height: calc(100% - ${spacing[12]});
@@ -170,23 +170,23 @@ export class Modal extends BaseComponent<ModalEventMap> {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: ${spacing[3]};
+          gap: var(--dev-modal-gap, ${spacing[3]});
           margin-bottom: ${spacing[4]};
         }
 
         .title {
           font-size: ${typography.sizes['2xl']};
-          font-weight: ${typography.weights.semibold};
+          font-weight: var(--dev-modal-font-weight, ${typography.weights.semibold});
           margin: 0;
         }
 
         .close {
           background: transparent;
           border: none;
-          color: ${theme.text.secondary};
+          color: var(--dev-modal-color, ${theme.text.secondary});
           cursor: pointer;
-          padding: ${spacing[2]};
-          border-radius: ${borderRadius.sm};
+          padding: var(--dev-modal-padding, ${spacing[2]});
+          border-radius: var(--dev-modal-radius, ${borderRadius.sm});
           transition: opacity 0.15s ease;
         }
 
@@ -201,10 +201,10 @@ export class Modal extends BaseComponent<ModalEventMap> {
 
         .content {
           display: grid;
-          gap: ${spacing[4]};
-          color: ${theme.text.secondary};
+          gap: var(--dev-modal-gap, ${spacing[4]});
+          color: var(--dev-modal-color, ${theme.text.secondary});
           line-height: ${typography.lineHeights.normal};
-          font-size: ${typography.sizes.base};
+          font-size: var(--dev-modal-font-size, ${typography.sizes.base});
         }
         ${reducedMotionStyles()}
       </style>

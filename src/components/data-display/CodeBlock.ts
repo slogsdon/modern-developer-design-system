@@ -118,23 +118,23 @@ export class CodeBlock extends BaseComponent {
         }
 
         .code-container {
-          background: ${theme.background.code};
-          border-radius: ${borderRadius.lg};
+          background: var(--dev-code-block-bg, ${theme.background.code});
+          border-radius: var(--dev-code-block-radius, ${borderRadius.lg});
           overflow: hidden;
-          font-family: ${typography.fonts.mono};
-          font-size: ${typography.sizes.sm};
+          font-family: var(--dev-code-block-font-family, ${typography.fonts.mono});
+          font-size: var(--dev-code-block-font-size, ${typography.sizes.sm});
           line-height: ${typography.lineHeights.relaxed};
         }
 
         .filename-bar {
-          background: ${theme.background.elevated};
-          padding: ${spacing[3]} ${spacing[4]};
-          border: 1px solid ${theme.border.subtle};
+          background: var(--dev-code-block-bg, ${theme.background.elevated});
+          padding: var(--dev-code-block-padding, ${spacing[3]}) ${spacing[4]};
+          border: 1px solid var(--dev-code-block-border-color, ${theme.border.subtle});
         }
 
         .filename {
-          color: ${theme.text.secondary};
-          font-size: ${typography.sizes.sm};
+          color: var(--dev-code-block-color, ${theme.text.secondary});
+          font-size: var(--dev-code-block-font-size, ${typography.sizes.sm});
         }
 
         .code-wrapper {
@@ -143,14 +143,14 @@ export class CodeBlock extends BaseComponent {
         }
 
         .line-numbers {
-          padding: ${spacing[4]} ${spacing[3]};
-          color: ${theme.text.secondary};
+          padding: var(--dev-code-block-padding, ${spacing[4]}) ${spacing[3]};
+          color: var(--dev-code-block-color, ${theme.text.secondary});
           user-select: none;
           text-align: right;
           border-right: 1px solid ${theme.border.subtle};
           min-width: 3rem;
-          font-family: ${typography.fonts.mono};
-          font-size: ${typography.sizes.sm};
+          font-family: var(--dev-code-block-font-family, ${typography.fonts.mono});
+          font-size: var(--dev-code-block-font-size, ${typography.sizes.sm});
           line-height: ${typography.lineHeights.relaxed};
         }
 
@@ -160,19 +160,19 @@ export class CodeBlock extends BaseComponent {
 
         .code-content {
           flex: 1;
-          padding: ${spacing[4]};
+          padding: var(--dev-code-block-padding, ${spacing[4]});
           overflow-x: auto;
         }
 
         .code-line {
-          color: ${theme.text.inverse};
+          color: var(--dev-code-block-color, ${theme.text.inverse});
           white-space: pre;
         }
 
         /* Syntax highlighting classes */
         .keyword {
           color: ${theme.syntax.keyword};
-          font-weight: ${typography.weights.semibold};
+          font-weight: var(--dev-code-block-font-weight, ${typography.weights.semibold});
         }
 
         .string {

@@ -132,27 +132,27 @@ export class DatePicker extends BaseComponent<DatePickerEventMap> {
       <style>
         :host {
           display: block;
-          font-family: ${typography.fonts.serif};
-          color: ${theme.text.primary};
+          font-family: var(--dev-date-picker-font-family, ${typography.fonts.serif});
+          color: var(--dev-date-picker-color, ${theme.text.primary});
           position: relative;
         }
 
         .label {
           display: block;
           margin-bottom: ${spacing[1]};
-          font-size: ${typography.sizes.sm};
-          color: ${theme.text.secondary};
+          font-size: var(--dev-date-picker-font-size, ${typography.sizes.sm});
+          color: var(--dev-date-picker-color, ${theme.text.secondary});
         }
 
         .field {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: ${spacing[2]};
-          padding: ${spacing[2]} ${spacing[3]};
-          border: 1px solid ${theme.border.subtle};
-          border-radius: ${borderRadius.md};
-          background: ${theme.background.primary};
+          gap: var(--dev-date-picker-gap, ${spacing[2]});
+          padding: var(--dev-date-picker-padding, ${spacing[2]}) ${spacing[3]};
+          border: 1px solid var(--dev-date-picker-border-color, ${theme.border.subtle});
+          border-radius: var(--dev-date-picker-radius, ${borderRadius.md});
+          background: var(--dev-date-picker-bg, ${theme.background.primary});
           cursor: ${this._disabled ? 'not-allowed' : 'pointer'};
           opacity: ${this._disabled ? 0.6 : 1};
           box-shadow: ${shadows.light.none};
@@ -166,19 +166,19 @@ export class DatePicker extends BaseComponent<DatePickerEventMap> {
         .value {
           flex: 1;
           color: ${display ? theme.text.primary : theme.text.secondary};
-          font-size: ${typography.sizes.base};
+          font-size: var(--dev-date-picker-font-size, ${typography.sizes.base});
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
         }
 
         .placeholder {
-          color: ${theme.text.secondary};
+          color: var(--dev-date-picker-color, ${theme.text.secondary});
         }
 
         .chevron {
-          font-size: ${typography.sizes.sm};
-          color: ${theme.text.secondary};
+          font-size: var(--dev-date-picker-font-size, ${typography.sizes.sm});
+          color: var(--dev-date-picker-color, ${theme.text.secondary});
         }
 
         .popover {
@@ -189,10 +189,10 @@ export class DatePicker extends BaseComponent<DatePickerEventMap> {
           width: max-content;
           max-width: 420px;
           display: ${this._open ? 'block' : 'none'};
-          background: ${theme.background.primary};
-          border: 1px solid ${theme.border.subtle};
-          border-radius: ${borderRadius.lg};
-          box-shadow: ${getShadow(this._theme, 'subtle')};
+          background: var(--dev-date-picker-bg, ${theme.background.primary});
+          border: 1px solid var(--dev-date-picker-border-color, ${theme.border.subtle});
+          border-radius: var(--dev-date-picker-radius, ${borderRadius.lg});
+          box-shadow: var(--dev-date-picker-shadow, ${getShadow(this._theme, 'subtle')});
         }
       </style>
       <div class="picker">

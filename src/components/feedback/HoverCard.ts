@@ -233,11 +233,11 @@ export class HoverCard extends BaseComponent {
         .hover-card-content {
           position: fixed;
           z-index: 1000;
-          background: ${theme.background.elevated};
-          border: 1px solid ${theme.border.default};
-          border-radius: ${borderRadius.md};
-          box-shadow: ${getShadow(this._theme, 'subtle')};
-          padding: ${spacing[4]};
+          background: var(--dev-hover-card-bg, ${theme.background.elevated});
+          border: 1px solid var(--dev-hover-card-border-color, ${theme.border.default});
+          border-radius: var(--dev-hover-card-radius, ${borderRadius.md});
+          box-shadow: var(--dev-hover-card-shadow, ${getShadow(this._theme, 'subtle')});
+          padding: var(--dev-hover-card-padding, ${spacing[4]});
           min-width: 240px;
           max-width: 360px;
           opacity: ${this._open ? '1' : '0'};
@@ -252,17 +252,17 @@ export class HoverCard extends BaseComponent {
         }
 
         .hover-card-title {
-          font-family: ${typography.fonts.serif};
-          font-size: ${typography.sizes.base};
-          font-weight: ${typography.weights.semibold};
-          color: ${theme.text.primary};
+          font-family: var(--dev-hover-card-font-family, ${typography.fonts.serif});
+          font-size: var(--dev-hover-card-font-size, ${typography.sizes.base});
+          font-weight: var(--dev-hover-card-font-weight, ${typography.weights.semibold});
+          color: var(--dev-hover-card-color, ${theme.text.primary});
           margin: 0 0 ${spacing[1]} 0;
         }
 
         .hover-card-description {
-          font-family: ${typography.fonts.serif};
-          font-size: ${typography.sizes.sm};
-          color: ${theme.text.secondary};
+          font-family: var(--dev-hover-card-font-family, ${typography.fonts.serif});
+          font-size: var(--dev-hover-card-font-size, ${typography.sizes.sm});
+          color: var(--dev-hover-card-color, ${theme.text.secondary});
           margin: 0;
           line-height: ${typography.lineHeights.relaxed};
         }

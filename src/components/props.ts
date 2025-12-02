@@ -12,5 +12,7 @@ export type BaseComponentProps = EventHandlers & {
   id?: string;
   theme?: Theme;
   slot?: string;
+  class?: string;
+  className?: string;
   children?: Node | string | number | boolean | null | Array<Node | string | number | boolean | null>;
 };

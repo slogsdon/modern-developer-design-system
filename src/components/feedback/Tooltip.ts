@@ -75,12 +75,12 @@ export class Tooltip extends BaseComponent {
           position: fixed;
           inset: 0 auto auto 0;
           transform: translate(-9999px, -9999px);
-          padding: ${spacing[2]} ${spacing[3]};
-          background: ${theme.background.code};
-          color: ${theme.text.inverse};
-          border-radius: ${borderRadius.sm};
-          font-family: ${typography.fonts.serif};
-          font-size: ${typography.sizes.sm};
+          padding: var(--dev-tooltip-padding, ${spacing[2]}) ${spacing[3]};
+          background: var(--dev-tooltip-bg, ${theme.background.code});
+          color: var(--dev-tooltip-color, ${theme.text.inverse});
+          border-radius: var(--dev-tooltip-radius, ${borderRadius.sm});
+          font-family: var(--dev-tooltip-font-family, ${typography.fonts.serif});
+          font-size: var(--dev-tooltip-font-size, ${typography.sizes.sm});
           line-height: ${typography.lineHeights.normal};
           white-space: nowrap;
           pointer-events: none;
@@ -88,8 +88,8 @@ export class Tooltip extends BaseComponent {
           transform-origin: 50% 50%;
           transform: var(--tooltip-transform) translateY(4px);
           transition: opacity 0.15s ease, transform 0.15s ease;
-          border: 1px solid ${theme.border.subtle};
-          box-shadow: ${getShadow(this._theme, 'subtle')};
+          border: 1px solid var(--dev-tooltip-border-color, ${theme.border.subtle});
+          box-shadow: var(--dev-tooltip-shadow, ${getShadow(this._theme, 'subtle')});
           z-index: 10;
         }
 

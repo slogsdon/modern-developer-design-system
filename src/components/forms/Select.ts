@@ -273,127 +273,127 @@ export class Select extends BaseComponent<SelectEventMap> {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          padding: ${spacing[3]} ${spacing[4]};
-          background: ${theme.background.primary};
-          border: 1px solid ${theme.border.default};
-          border-radius: ${borderRadius.sm};
-          font-family: ${typography.fonts.serif};
-          font-size: ${typography.sizes.base};
-          color: ${theme.text.primary};
+          padding: var(--dev-select-trigger-padding, ${spacing[3]} ${spacing[4]});
+          background: var(--dev-select-trigger-bg, ${theme.background.primary});
+          border: var(--dev-select-trigger-border-width, 1px) solid var(--dev-select-trigger-border-color, ${theme.border.default});
+          border-radius: var(--dev-select-trigger-radius, ${borderRadius.sm});
+          font-family: var(--dev-select-trigger-font-family, ${typography.fonts.serif});
+          font-size: var(--dev-select-trigger-font-size, ${typography.sizes.base});
+          color: var(--dev-select-trigger-text, ${theme.text.primary});
           cursor: pointer;
-          transition: all 0.2s ease;
+          transition: var(--dev-select-trigger-transition, all 0.2s ease);
           user-select: none;
         }
 
         .select-trigger:hover:not(.disabled) {
-          border-color: ${theme.text.secondary};
+          border-color: var(--dev-select-trigger-hover-border-color, ${theme.text.secondary});
         }
 
         .select-trigger:focus-visible {
-          outline: 2px solid ${theme.accent.primary};
-          outline-offset: 2px;
+          outline: var(--dev-select-trigger-focus-outline-width, 2px) solid var(--dev-select-trigger-focus-outline-color, ${theme.accent.primary});
+          outline-offset: var(--dev-select-trigger-focus-outline-offset, 2px);
         }
 
         .select-trigger.disabled {
-          opacity: 0.5;
+          opacity: var(--dev-select-trigger-disabled-opacity, 0.5);
           cursor: not-allowed;
-          background: ${theme.background.elevated};
+          background: var(--dev-select-trigger-disabled-bg, ${theme.background.elevated});
         }
 
         .select-trigger.open {
-          border-color: ${theme.accent.primary};
-          box-shadow: 0 0 0 1px ${theme.accent.primary};
+          border-color: var(--dev-select-trigger-open-border-color, ${theme.accent.primary});
+          box-shadow: var(--dev-select-trigger-open-shadow, 0 0 0 1px ${theme.accent.primary});
         }
 
         .placeholder {
-          color: ${theme.text.secondary};
+          color: var(--dev-select-placeholder-text, ${theme.text.secondary});
         }
 
         .chevron {
-          margin-left: ${spacing[2]};
-          transition: transform 0.2s ease;
-          color: ${theme.text.secondary};
+          margin-left: var(--dev-select-chevron-margin-left, ${spacing[2]});
+          transition: var(--dev-select-chevron-transition, transform 0.2s ease);
+          color: var(--dev-select-chevron-color, ${theme.text.secondary});
         }
 
         .select-trigger.open .chevron {
-          transform: rotate(180deg);
+          transform: var(--dev-select-chevron-open-transform, rotate(180deg));
         }
 
         .select-dropdown {
           position: absolute;
-          top: calc(100% + ${spacing[1]});
+          top: calc(100% + var(--dev-select-dropdown-offset, ${spacing[1]}));
           left: 0;
           right: 0;
-          background: ${theme.background.elevated};
-          border: 1px solid ${theme.border.default};
-          border-radius: ${borderRadius.sm};
-          box-shadow: ${getShadow(this._theme, 'subtle')};
-          max-height: 300px;
+          background: var(--dev-select-dropdown-bg, ${theme.background.elevated});
+          border: var(--dev-select-dropdown-border-width, 1px) solid var(--dev-select-dropdown-border-color, ${theme.border.default});
+          border-radius: var(--dev-select-dropdown-radius, ${borderRadius.sm});
+          box-shadow: var(--dev-select-dropdown-shadow, ${getShadow(this._theme, 'subtle')});
+          max-height: var(--dev-select-dropdown-max-height, 300px);
           overflow-y: auto;
-          z-index: 1000;
+          z-index: var(--dev-select-dropdown-z-index, 1000);
           opacity: ${this._open ? '1' : '0'};
           visibility: ${this._open ? 'visible' : 'hidden'};
           transform: ${this._open ? 'translateY(0)' : 'translateY(-8px)'};
-          transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+          transition: var(--dev-select-dropdown-transition, opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease);
         }
 
         .select-option {
-          padding: ${spacing[2]} ${spacing[4]};
-          font-family: ${typography.fonts.serif};
-          font-size: ${typography.sizes.sm};
-          color: ${theme.text.primary};
+          padding: var(--dev-select-option-padding, ${spacing[2]} ${spacing[4]});
+          font-family: var(--dev-select-option-font-family, ${typography.fonts.serif});
+          font-size: var(--dev-select-option-font-size, ${typography.sizes.sm});
+          color: var(--dev-select-option-text, ${theme.text.primary});
           cursor: pointer;
-          transition: background 0.15s ease;
+          transition: var(--dev-select-option-transition, background 0.15s ease);
           display: flex;
           align-items: center;
-          gap: ${spacing[2]};
+          gap: var(--dev-select-option-gap, ${spacing[2]});
         }
 
         .select-option:hover:not(.disabled) {
-          background: ${theme.background.primary};
+          background: var(--dev-select-option-hover-bg, ${theme.background.primary});
         }
 
         .select-option.active {
-          background: ${theme.background.primary};
+          background: var(--dev-select-option-active-bg, ${theme.background.primary});
         }
 
         .select-option.selected {
-          background: ${theme.accent.primary}15;
-          color: ${theme.accent.primary};
-          font-weight: ${typography.weights.medium};
+          background: var(--dev-select-option-selected-bg, ${theme.accent.primary}15);
+          color: var(--dev-select-option-selected-text, ${theme.accent.primary});
+          font-weight: var(--dev-select-option-selected-font-weight, ${typography.weights.medium});
         }
 
         .select-option.disabled {
-          opacity: 0.5;
+          opacity: var(--dev-select-option-disabled-opacity, 0.5);
           cursor: not-allowed;
         }
 
         .checkmark {
           margin-left: auto;
-          font-size: ${typography.sizes.xs};
+          font-size: var(--dev-select-checkmark-font-size, ${typography.sizes.xs});
         }
 
         /* Custom scrollbar */
         .select-dropdown::-webkit-scrollbar {
-          width: 8px;
+          width: var(--dev-select-scrollbar-width, 8px);
         }
 
         .select-dropdown::-webkit-scrollbar-track {
-          background: ${theme.background.elevated};
+          background: var(--dev-select-scrollbar-track-bg, ${theme.background.elevated});
         }
 
         .select-dropdown::-webkit-scrollbar-thumb {
-          background: ${theme.border.default};
-          border-radius: ${borderRadius.sm};
+          background: var(--dev-select-scrollbar-thumb-bg, ${theme.border.default});
+          border-radius: var(--dev-select-scrollbar-thumb-radius, ${borderRadius.sm});
         }
 
         .select-dropdown::-webkit-scrollbar-thumb:hover {
-          background: ${theme.text.secondary};
+          background: var(--dev-select-scrollbar-thumb-hover-bg, ${theme.text.secondary});
         }
 
         .empty-state {
-          color: ${theme.text.secondary};
-          font-size: ${typography.sizes.sm};
+          color: var(--dev-select-empty-state-text, ${theme.text.secondary});
+          font-size: var(--dev-select-empty-state-font-size, ${typography.sizes.sm});
         }
       </style>
       <div

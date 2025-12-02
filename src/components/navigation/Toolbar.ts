@@ -17,28 +17,28 @@ export class Toolbar extends BaseComponent {
       <style>
         :host {
           display: block;
-          font-family: ${typography.fonts.serif};
+          font-family: var(--dev-toolbar-font-family, ${typography.fonts.serif});
         }
 
         .toolbar {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: ${spacing[3]};
-          padding: ${spacing[3]} ${spacing[1]};
+          gap: var(--dev-toolbar-gap, ${spacing[3]});
+          padding: var(--dev-toolbar-padding, ${spacing[3]}) ${spacing[1]};
           border-bottom: 1px solid ${theme.border.subtle};
         }
 
         .title {
           font-size: ${typography.sizes['2xl']};
-          font-weight: ${typography.weights.semibold};
-          color: ${theme.text.primary};
+          font-weight: var(--dev-toolbar-font-weight, ${typography.weights.semibold});
+          color: var(--dev-toolbar-color, ${theme.text.primary});
           margin: 0;
         }
 
         .actions {
           display: inline-flex;
-          gap: ${spacing[2]};
+          gap: var(--dev-toolbar-gap, ${spacing[2]});
           align-items: center;
         }
       </style>

@@ -110,49 +110,49 @@ export class RadioGroup extends BaseComponent<RadioGroupEventMap> {
       <style>
         :host {
           display: block;
-          font-family: ${typography.fonts.serif};
+          font-family: var(--dev-radio-group-font-family, ${typography.fonts.serif});
         }
 
         .group {
           display: ${this._orientation === 'horizontal' ? 'inline-flex' : 'grid'};
-          gap: ${spacing[3]};
+          gap: var(--dev-radio-group-gap, ${spacing[3]});
           align-items: stretch;
         }
 
         .segment {
           display: inline-flex;
           align-items: center;
-          gap: ${spacing[2]};
-          border: 1px solid ${theme.border.subtle};
-          background: ${theme.background.primary};
-          color: ${theme.text.primary};
-          padding: ${spacing[3]} ${spacing[4]};
-          border-radius: ${borderRadius.md};
+          gap: var(--dev-radio-group-segment-gap, ${spacing[2]});
+          border: var(--dev-radio-group-segment-border-width, 1px) solid var(--dev-radio-group-segment-border-color, ${theme.border.subtle});
+          background: var(--dev-radio-group-segment-bg, ${theme.background.primary});
+          color: var(--dev-radio-group-segment-text, ${theme.text.primary});
+          padding: var(--dev-radio-group-segment-padding, ${spacing[3]} ${spacing[4]});
+          border-radius: var(--dev-radio-group-segment-radius, ${borderRadius.md});
           cursor: pointer;
-          transition: border-color 0.15s ease, background-color 0.15s ease;
-          min-width: 96px;
+          transition: var(--dev-radio-group-segment-transition, border-color 0.15s ease, background-color 0.15s ease);
+          min-width: var(--dev-radio-group-segment-min-width, 96px);
         }
 
         .segment[aria-checked="true"] {
-          border-color: ${theme.accent.primary};
-          background: ${theme.background.secondary};
+          border-color: var(--dev-radio-group-segment-checked-border-color, ${theme.accent.primary});
+          background: var(--dev-radio-group-segment-checked-bg, ${theme.background.secondary});
         }
 
         .segment:focus-visible {
-          outline: 2px solid ${theme.accent.primary};
-          outline-offset: 2px;
+          outline: var(--dev-radio-group-segment-focus-outline-width, 2px) solid var(--dev-radio-group-segment-focus-outline-color, ${theme.accent.primary});
+          outline-offset: var(--dev-radio-group-segment-focus-outline-offset, 2px);
         }
 
         .segment[data-disabled="true"] {
-          opacity: 0.6;
+          opacity: var(--dev-radio-group-segment-disabled-opacity, 0.6);
           cursor: not-allowed;
         }
 
         .dot {
-          width: 14px;
-          height: 14px;
+          width: var(--dev-radio-group-dot-size, 14px);
+          height: var(--dev-radio-group-dot-size, 14px);
           border-radius: 50%;
-          border: 1px solid ${theme.border.default};
+          border: var(--dev-radio-group-dot-border-width, 1px) solid var(--dev-radio-group-dot-border-color, ${theme.border.default});
           display: inline-flex;
           align-items: center;
           justify-content: center;
@@ -161,40 +161,40 @@ export class RadioGroup extends BaseComponent<RadioGroupEventMap> {
 
         .dot::after {
           content: '';
-          width: 8px;
-          height: 8px;
+          width: var(--dev-radio-group-dot-inner-size, 8px);
+          height: var(--dev-radio-group-dot-inner-size, 8px);
           border-radius: 50%;
-          background: ${theme.accent.primary};
+          background: var(--dev-radio-group-dot-checked-bg, ${theme.accent.primary});
           transform: scale(0);
-          transition: transform 0.15s ease;
+          transition: var(--dev-radio-group-dot-transition, transform 0.15s ease);
         }
 
         .segment[aria-checked="true"] .dot::after {
-          transform: scale(1);
+          transform: var(--dev-radio-group-dot-checked-transform, scale(1));
         }
 
         .label {
-          font-size: ${typography.sizes.base};
-          color: ${theme.text.primary};
+          font-size: var(--dev-radio-group-label-font-size, ${typography.sizes.base});
+          color: var(--dev-radio-group-label-text, ${theme.text.primary});
           display: grid;
-          gap: ${spacing[1]};
+          gap: var(--dev-radio-group-label-gap, ${spacing[1]});
         }
 
         .hint {
-          font-size: ${typography.sizes.sm};
-          color: ${theme.text.secondary};
+          font-size: var(--dev-radio-group-hint-font-size, ${typography.sizes.sm});
+          color: var(--dev-radio-group-hint-text, ${theme.text.secondary});
         }
 
         .segmented {
-          border-radius: ${borderRadius.md};
-          padding: ${spacing[3]} ${spacing[4]};
-          background: ${theme.background.secondary};
-          border: 1px solid ${theme.border.subtle};
+          border-radius: var(--dev-radio-group-segmented-radius, ${borderRadius.md});
+          padding: var(--dev-radio-group-segmented-padding, ${spacing[3]} ${spacing[4]});
+          background: var(--dev-radio-group-segmented-bg, ${theme.background.secondary});
+          border: var(--dev-radio-group-segmented-border-width, 1px) solid var(--dev-radio-group-segmented-border-color, ${theme.border.subtle});
         }
 
         .segmented[aria-checked="true"] {
-          border-color: ${theme.accent.primary};
-          background: ${theme.background.elevated};
+          border-color: var(--dev-radio-group-segmented-checked-border-color, ${theme.accent.primary});
+          background: var(--dev-radio-group-segmented-checked-bg, ${theme.background.elevated});
         }
       </style>
       <div class="group" role="radiogroup" aria-orientation="${this._orientation}" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight">

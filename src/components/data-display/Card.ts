@@ -67,20 +67,20 @@ export class Card extends BaseComponent {
         }
 
         .card {
-          background: ${theme.background.elevated};
-          border: 1px solid ${theme.border.subtle};
-          border-radius: ${borderRadius.md};
-          padding: ${spacing[this._padding]};
-          box-shadow: ${shadow};
-          transition: all 150ms ease;
+          background: var(--dev-card-bg, ${theme.background.elevated});
+          border: 1px solid var(--dev-card-border-color, var(--dev-card-border-color, ${theme.border.subtle}));
+          border-radius: var(--dev-card-radius, ${borderRadius.md});
+          padding: var(--dev-card-padding, ${spacing[this._padding]});
+          box-shadow: var(--dev-card-shadow, ${shadow});
+          transition: var(--dev-card-transition, all 150ms ease);
         }
 
         ::slotted([slot="header"]) {
-          margin-bottom: ${spacing[4]};
+          margin-bottom: var(--dev-card-header-margin-bottom, ${spacing[4]});
         }
 
         ::slotted([slot="footer"]) {
-          margin-top: ${spacing[4]};
+          margin-top: var(--dev-card-footer-margin-top, ${spacing[4]});
         }
       </style>
       <div class="card">

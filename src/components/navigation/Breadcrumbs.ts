@@ -34,15 +34,15 @@ export class Breadcrumbs extends BaseComponent {
       <style>
         :host {
           display: block;
-          font-family: ${typography.fonts.serif};
+          font-family: var(--dev-breadcrumbs-font-family, ${typography.fonts.serif});
         }
 
         nav {
           display: flex;
-          gap: ${spacing[2]};
+          gap: var(--dev-breadcrumbs-gap, ${spacing[2]});
           align-items: center;
-          color: ${theme.text.secondary};
-          font-size: ${typography.sizes.sm};
+          color: var(--dev-breadcrumbs-color, ${theme.text.secondary});
+          font-size: var(--dev-breadcrumbs-font-size, ${typography.sizes.sm});
         }
 
         a {
@@ -51,16 +51,16 @@ export class Breadcrumbs extends BaseComponent {
         }
 
         a:hover {
-          color: ${theme.text.primary};
+          color: var(--dev-breadcrumbs-color, ${theme.text.primary});
         }
 
         .current {
-          color: ${theme.text.primary};
-          font-weight: ${typography.weights.semibold};
+          color: var(--dev-breadcrumbs-color, ${theme.text.primary});
+          font-weight: var(--dev-breadcrumbs-font-weight, ${typography.weights.semibold});
         }
 
         .separator {
-          color: ${theme.text.secondary};
+          color: var(--dev-breadcrumbs-color, ${theme.text.secondary});
         }
 
         slot[data-observer="items"] {

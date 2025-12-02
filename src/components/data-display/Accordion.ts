@@ -99,61 +99,61 @@ export class Accordion extends BaseComponent<AccordionEventMap> {
       <style>
         :host {
           display: block;
-          font-family: ${typography.fonts.serif};
+          font-family: var(--dev-accordion-font-family, ${typography.fonts.serif});
         }
 
         .accordion {
           display: grid;
-          gap: ${spacing[2]};
+          gap: var(--dev-accordion-gap, ${spacing[2]});
         }
 
         .item {
-          border: 1px solid ${theme.border.subtle};
-          border-radius: ${borderRadius.md};
-          background: ${theme.background.elevated};
+          border: var(--dev-accordion-item-border-width, 1px) solid var(--dev-accordion-item-border-color, ${theme.border.subtle});
+          border-radius: var(--dev-accordion-item-radius, ${borderRadius.md});
+          background: var(--dev-accordion-item-bg, ${theme.background.elevated});
         }
 
         .trigger {
           width: 100%;
           border: none;
-          background: transparent;
-          color: ${theme.text.primary};
+          background: var(--dev-accordion-trigger-bg, transparent);
+          color: var(--dev-accordion-trigger-text, ${theme.text.primary});
           display: flex;
           align-items: center;
           justify-content: space-between;
-          padding: ${spacing[4]};
+          padding: var(--dev-accordion-trigger-padding, ${spacing[4]});
           cursor: pointer;
-          font-size: ${typography.sizes.base};
-          font-weight: ${typography.weights.semibold};
-          border-radius: ${borderRadius.md};
-          transition: color 0.15s ease, opacity 0.15s ease, background-color 0.15s ease;
+          font-size: var(--dev-accordion-trigger-font-size, ${typography.sizes.base});
+          font-weight: var(--dev-accordion-trigger-font-weight, ${typography.weights.semibold});
+          border-radius: var(--dev-accordion-trigger-radius, ${borderRadius.md});
+          transition: var(--dev-accordion-trigger-transition, color 0.15s ease, opacity 0.15s ease, background-color 0.15s ease);
         }
 
         .trigger:hover {
-          opacity: 0.9;
+          opacity: var(--dev-accordion-trigger-hover-opacity, 0.9);
         }
 
         .trigger:focus-visible {
-          outline: 2px solid ${theme.accent.primary};
-          outline-offset: 2px;
+          outline: var(--dev-accordion-trigger-focus-outline-width, 2px) solid var(--dev-accordion-trigger-focus-outline-color, ${theme.accent.primary});
+          outline-offset: var(--dev-accordion-trigger-focus-outline-offset, 2px);
         }
 
         .chevron {
           display: inline-block;
-          transition: transform 0.15s ease, color 0.15s ease;
-          color: ${theme.text.secondary};
+          transition: var(--dev-accordion-chevron-transition, transform 0.15s ease, color 0.15s ease);
+          color: var(--dev-accordion-chevron-color, ${theme.text.secondary});
         }
 
         .item.open .chevron {
-          transform: rotate(90deg);
-          color: ${theme.accent.primary};
+          transform: var(--dev-accordion-chevron-open-transform, rotate(90deg));
+          color: var(--dev-accordion-chevron-open-color, ${theme.accent.primary});
         }
 
         .panel {
-          padding: 0 ${spacing[4]} ${spacing[4]};
-          border-top: 1px solid ${theme.border.subtle};
+          padding: var(--dev-accordion-panel-padding, 0 ${spacing[4]} ${spacing[4]});
+          border-top: var(--dev-accordion-panel-border-width, 1px) solid var(--dev-accordion-panel-border-color, ${theme.border.subtle});
           display: none;
-          color: ${theme.text.primary};
+          color: var(--dev-accordion-panel-text, ${theme.text.primary});
         }
 
         .panel.open {

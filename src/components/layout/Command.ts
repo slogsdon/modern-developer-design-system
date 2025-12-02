@@ -270,10 +270,10 @@ export class Command extends BaseComponent<CommandEventMap> {
           transform: translateX(-50%);
           width: min(90vw, 600px);
           max-height: 60vh;
-          background: ${theme.background.elevated};
-          border: 1px solid ${theme.border.default};
-          border-radius: ${borderRadius.md};
-          box-shadow: ${getShadow(this._theme, 'subtle')};
+          background: var(--dev-command-bg, ${theme.background.elevated});
+          border: 1px solid var(--dev-command-border-color, ${theme.border.default});
+          border-radius: var(--dev-command-radius, ${borderRadius.md});
+          box-shadow: var(--dev-command-shadow, ${getShadow(this._theme, 'subtle')});
           z-index: 1000;
           display: flex;
           flex-direction: column;
@@ -293,18 +293,18 @@ export class Command extends BaseComponent<CommandEventMap> {
 
         .command-input {
           width: 100%;
-          padding: ${spacing[4]} ${spacing[5]};
+          padding: var(--dev-command-padding, ${spacing[4]}) ${spacing[5]};
           border: none;
           border-bottom: 1px solid ${theme.border.default};
           background: transparent;
-          font-family: ${typography.fonts.serif};
-          font-size: ${typography.sizes.lg};
-          color: ${theme.text.primary};
+          font-family: var(--dev-command-font-family, ${typography.fonts.serif});
+          font-size: var(--dev-command-font-size, ${typography.sizes.lg});
+          color: var(--dev-command-color, ${theme.text.primary});
           outline: none;
         }
 
         .command-input::placeholder {
-          color: ${theme.text.secondary};
+          color: var(--dev-command-color, ${theme.text.secondary});
         }
 
         .command-list {
@@ -313,7 +313,7 @@ export class Command extends BaseComponent<CommandEventMap> {
         }
 
         .command-group {
-          padding: ${spacing[3]} 0;
+          padding: var(--dev-command-padding, ${spacing[3]}) 0;
         }
 
         .command-group:not(:last-child) {
@@ -322,10 +322,10 @@ export class Command extends BaseComponent<CommandEventMap> {
 
         .command-group-title {
           padding: 0 ${spacing[5]} ${spacing[2]};
-          font-family: ${typography.fonts.serif};
-          font-size: ${typography.sizes.xs};
-          font-weight: ${typography.weights.semibold};
-          color: ${theme.text.secondary};
+          font-family: var(--dev-command-font-family, ${typography.fonts.serif});
+          font-size: var(--dev-command-font-size, ${typography.sizes.xs});
+          font-weight: var(--dev-command-font-weight, ${typography.weights.semibold});
+          color: var(--dev-command-color, ${theme.text.secondary});
           text-transform: uppercase;
           letter-spacing: 0.05em;
         }
@@ -333,17 +333,17 @@ export class Command extends BaseComponent<CommandEventMap> {
         .command-item {
           display: flex;
           align-items: center;
-          gap: ${spacing[3]};
-          padding: ${spacing[2]} ${spacing[5]};
-          font-family: ${typography.fonts.serif};
-          font-size: ${typography.sizes.base};
-          color: ${theme.text.primary};
+          gap: var(--dev-command-gap, ${spacing[3]});
+          padding: var(--dev-command-padding, ${spacing[2]}) ${spacing[5]};
+          font-family: var(--dev-command-font-family, ${typography.fonts.serif});
+          font-size: var(--dev-command-font-size, ${typography.sizes.base});
+          color: var(--dev-command-color, ${theme.text.primary});
           cursor: pointer;
           transition: background 0.15s ease;
         }
 
         .command-item:hover:not(.disabled) {
-          background: ${theme.background.primary};
+          background: var(--dev-command-bg, ${theme.background.primary});
         }
 
         .command-item.active {
@@ -357,7 +357,7 @@ export class Command extends BaseComponent<CommandEventMap> {
 
         .command-icon {
           flex-shrink: 0;
-          font-size: ${typography.sizes.lg};
+          font-size: var(--dev-command-font-size, ${typography.sizes.lg});
         }
 
         .command-label {
@@ -366,25 +366,25 @@ export class Command extends BaseComponent<CommandEventMap> {
 
         .command-shortcut {
           display: flex;
-          gap: ${spacing[1]};
-          font-family: ${typography.fonts.mono};
-          font-size: ${typography.sizes.xs};
-          color: ${theme.text.secondary};
+          gap: var(--dev-command-gap, ${spacing[1]});
+          font-family: var(--dev-command-font-family, ${typography.fonts.mono});
+          font-size: var(--dev-command-font-size, ${typography.sizes.xs});
+          color: var(--dev-command-color, ${theme.text.secondary});
         }
 
         .command-key {
-          padding: ${spacing[1]} ${spacing[2]};
-          background: ${theme.background.primary};
-          border: 1px solid ${theme.border.default};
-          border-radius: ${borderRadius.sm};
+          padding: var(--dev-command-padding, ${spacing[1]}) ${spacing[2]};
+          background: var(--dev-command-bg, ${theme.background.primary});
+          border: 1px solid var(--dev-command-border-color, ${theme.border.default});
+          border-radius: var(--dev-command-radius, ${borderRadius.sm});
         }
 
         .command-empty {
-          padding: ${spacing[8]} ${spacing[5]};
+          padding: var(--dev-command-padding, ${spacing[8]}) ${spacing[5]};
           text-align: center;
-          color: ${theme.text.secondary};
-          font-family: ${typography.fonts.serif};
-          font-size: ${typography.sizes.sm};
+          color: var(--dev-command-color, ${theme.text.secondary});
+          font-family: var(--dev-command-font-family, ${typography.fonts.serif});
+          font-size: var(--dev-command-font-size, ${typography.sizes.sm});
         }
 
         /* Custom scrollbar */
@@ -393,12 +393,12 @@ export class Command extends BaseComponent<CommandEventMap> {
         }
 
         .command-list::-webkit-scrollbar-track {
-          background: ${theme.background.elevated};
+          background: var(--dev-command-bg, ${theme.background.elevated});
         }
 
         .command-list::-webkit-scrollbar-thumb {
           background: ${theme.border.default};
-          border-radius: ${borderRadius.sm};
+          border-radius: var(--dev-command-radius, ${borderRadius.sm});
         }
 
         .command-list::-webkit-scrollbar-thumb:hover {

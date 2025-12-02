@@ -222,13 +222,13 @@ export class ToggleGroup extends BaseComponent<ToggleGroupEventMap> {
         }
 
         button {
-          font-family: ${typography.fonts.serif};
-          font-size: ${typography.sizes.sm};
-          font-weight: ${typography.weights.medium};
-          padding: ${spacing[2]} ${spacing[4]};
-          border: 1px solid ${theme.border.default};
-          background: ${theme.background.primary};
-          color: ${theme.text.primary};
+          font-family: var(--dev-toggle-group-font-family, ${typography.fonts.serif});
+          font-size: var(--dev-toggle-group-font-size, ${typography.sizes.sm});
+          font-weight: var(--dev-toggle-group-font-weight, ${typography.weights.medium});
+          padding: var(--dev-toggle-group-padding, ${spacing[2]}) ${spacing[4]};
+          border: 1px solid var(--dev-toggle-group-border-color, ${theme.border.default});
+          background: var(--dev-toggle-group-bg, ${theme.background.primary});
+          color: var(--dev-toggle-group-color, ${theme.text.primary});
           cursor: pointer;
           transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
           position: relative;
@@ -241,7 +241,7 @@ export class ToggleGroup extends BaseComponent<ToggleGroupEventMap> {
 
         ${isVertical ? `
           button:first-child {
-            border-radius: ${borderRadius.sm} ${borderRadius.sm} 0 0;
+            border-radius: var(--dev-toggle-group-radius, ${borderRadius.sm}) ${borderRadius.sm} 0 0;
           }
 
           button:last-child {
@@ -253,7 +253,7 @@ export class ToggleGroup extends BaseComponent<ToggleGroupEventMap> {
           }
         ` : `
           button:first-child {
-            border-radius: ${borderRadius.sm} 0 0 ${borderRadius.sm};
+            border-radius: var(--dev-toggle-group-radius, ${borderRadius.sm}) 0 0 ${borderRadius.sm};
           }
 
           button:last-child {
@@ -266,12 +266,12 @@ export class ToggleGroup extends BaseComponent<ToggleGroupEventMap> {
         `}
 
         button:only-child {
-          border-radius: ${borderRadius.sm};
-          border: 1px solid ${theme.border.default};
+          border-radius: var(--dev-toggle-group-radius, ${borderRadius.sm});
+          border: 1px solid var(--dev-toggle-group-border-color, ${theme.border.default});
         }
 
         button:hover:not(:disabled):not(.active) {
-          background: ${theme.background.elevated};
+          background: var(--dev-toggle-group-bg, ${theme.background.elevated});
         }
 
         button.active {

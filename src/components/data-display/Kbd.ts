@@ -98,25 +98,25 @@ export class Kbd extends BaseComponent {
         :host {
           display: inline-flex;
           align-items: center;
-          gap: ${spacing[1]};
+          gap: var(--dev-kbd-gap, ${spacing[1]});
         }
 
         .kbd-container {
           display: inline-flex;
           align-items: center;
-          gap: ${spacing[1]};
+          gap: var(--dev-kbd-gap, ${spacing[1]});
         }
 
         .key {
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          font-family: ${typography.fonts.mono};
-          font-weight: ${typography.weights.medium};
-          color: ${theme.text.primary};
-          background: ${theme.background.elevated};
-          border: 1px solid ${theme.border.default};
-          border-radius: ${borderRadius.sm};
+          font-family: var(--dev-kbd-font-family, ${typography.fonts.mono});
+          font-weight: var(--dev-kbd-font-weight, ${typography.weights.medium});
+          color: var(--dev-kbd-color, ${theme.text.primary});
+          background: var(--dev-kbd-bg, ${theme.background.elevated});
+          border: 1px solid var(--dev-kbd-border-color, ${theme.border.default});
+          border-radius: var(--dev-kbd-radius, ${borderRadius.sm});
           box-shadow: 0 1px 0 ${theme.border.default},
                       0 2px 2px ${theme.background.secondary};
           ${sizeStyles}
@@ -137,13 +137,13 @@ export class Kbd extends BaseComponent {
             ${theme.background.primary}00 0%,
             ${theme.background.secondary}20 100%
           );
-          border-radius: ${borderRadius.sm};
+          border-radius: var(--dev-kbd-radius, ${borderRadius.sm});
           pointer-events: none;
         }
 
         .separator {
-          color: ${theme.text.secondary};
-          font-size: ${typography.sizes.sm};
+          color: var(--dev-kbd-color, ${theme.text.secondary});
+          font-size: var(--dev-kbd-font-size, ${typography.sizes.sm});
           user-select: none;
         }
       </style>
@@ -163,20 +163,20 @@ export class Kbd extends BaseComponent {
   private getSizeStyles(): string {
     const sizes = {
       sm: `
-        padding: ${spacing[2]} ${spacing[6]};
-        font-size: ${typography.sizes.xs};
+        padding: var(--dev-kbd-padding, ${spacing[2]}) ${spacing[6]};
+        font-size: var(--dev-kbd-font-size, ${typography.sizes.xs});
         min-width: ${spacing[5]};
         min-height: ${spacing[5]};
       `,
       md: `
-        padding: ${spacing[4]} ${spacing[8]};
-        font-size: ${typography.sizes.sm};
+        padding: var(--dev-kbd-padding, ${spacing[4]}) ${spacing[8]};
+        font-size: var(--dev-kbd-font-size, ${typography.sizes.sm});
         min-width: ${spacing[6]};
         min-height: ${spacing[6]};
       `,
       lg: `
-        padding: ${spacing[6]} ${spacing[12]};
-        font-size: ${typography.sizes.base};
+        padding: var(--dev-kbd-padding, ${spacing[6]}) ${spacing[12]};
+        font-size: var(--dev-kbd-font-size, ${typography.sizes.base});
         min-width: ${spacing[8]};
         min-height: ${spacing[8]};
       `,

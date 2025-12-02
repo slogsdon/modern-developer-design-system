@@ -90,14 +90,14 @@ export class Slider extends BaseComponent<SliderEventMap> {
       <style>
         :host {
           display: block;
-          font-family: ${typography.fonts.serif};
+          font-family: var(--dev-slider-font-family, ${typography.fonts.serif});
         }
 
         label {
           display: grid;
-          gap: ${spacing[2]};
-          color: ${theme.text.secondary};
-          font-size: ${typography.sizes.sm};
+          gap: var(--dev-slider-gap, ${spacing[2]});
+          color: var(--dev-slider-color, ${theme.text.secondary});
+          font-size: var(--dev-slider-font-size, ${typography.sizes.sm});
         }
 
         .track {
@@ -109,8 +109,8 @@ export class Slider extends BaseComponent<SliderEventMap> {
           -webkit-appearance: none;
           width: 100%;
           height: 6px;
-          background: ${theme.background.secondary};
-          border-radius: ${borderRadius.full};
+          background: var(--dev-slider-bg, ${theme.background.secondary});
+          border-radius: var(--dev-slider-radius, ${borderRadius.full});
           outline: none;
         }
 
@@ -120,7 +120,7 @@ export class Slider extends BaseComponent<SliderEventMap> {
           width: 18px;
           height: 18px;
           background: ${theme.accent.primary};
-          border-radius: ${borderRadius.full};
+          border-radius: var(--dev-slider-radius, ${borderRadius.full});
           cursor: pointer;
           border: none;
         }
@@ -129,7 +129,7 @@ export class Slider extends BaseComponent<SliderEventMap> {
           width: 18px;
           height: 18px;
           background: ${theme.accent.primary};
-          border-radius: ${borderRadius.full};
+          border-radius: var(--dev-slider-radius, ${borderRadius.full});
           cursor: pointer;
           border: none;
         }
@@ -141,14 +141,14 @@ export class Slider extends BaseComponent<SliderEventMap> {
           height: 6px;
           transform: translateY(-50%);
           background: ${theme.accent.primary};
-          border-radius: ${borderRadius.full};
+          border-radius: var(--dev-slider-radius, ${borderRadius.full});
           width: ${percent}%;
           pointer-events: none;
         }
 
         .value {
-          font-size: ${typography.sizes.sm};
-          color: ${theme.text.primary};
+          font-size: var(--dev-slider-font-size, ${typography.sizes.sm});
+          color: var(--dev-slider-color, ${theme.text.primary});
           justify-self: end;
         }
       </style>

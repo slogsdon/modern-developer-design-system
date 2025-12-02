@@ -79,15 +79,15 @@ export class Checkbox extends BaseComponent<CheckboxEventMap> {
       <style>
         :host {
           display: inline-block;
-          font-family: ${typography.fonts.serif};
+          font-family: var(--dev-checkbox-font-family, ${typography.fonts.serif});
         }
 
         label {
           display: inline-flex;
           align-items: center;
-          gap: ${spacing[3]};
+          gap: var(--dev-checkbox-gap, ${spacing[3]});
           cursor: ${this._disabled ? 'not-allowed' : 'pointer'};
-          color: ${theme.text.primary};
+          color: var(--dev-checkbox-color, ${theme.text.primary});
           user-select: none;
         }
 
@@ -100,9 +100,9 @@ export class Checkbox extends BaseComponent<CheckboxEventMap> {
         .box {
           width: 1.125rem;
           height: 1.125rem;
-          border-radius: ${borderRadius.sm};
-          border: 1px solid ${theme.border.default};
-          background: ${theme.background.primary};
+          border-radius: var(--dev-checkbox-radius, ${borderRadius.sm});
+          border: 1px solid var(--dev-checkbox-border-color, ${theme.border.default});
+          background: var(--dev-checkbox-bg, ${theme.background.primary});
           display: inline-flex;
           align-items: center;
           justify-content: center;
@@ -134,9 +134,9 @@ export class Checkbox extends BaseComponent<CheckboxEventMap> {
         }
 
         .label {
-          font-size: ${typography.sizes.base};
+          font-size: var(--dev-checkbox-font-size, ${typography.sizes.base});
           line-height: ${typography.lineHeights.normal};
-          color: ${theme.text.primary};
+          color: var(--dev-checkbox-color, ${theme.text.primary});
         }
 
         :host([disabled]) label {

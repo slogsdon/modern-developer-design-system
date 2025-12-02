@@ -234,11 +234,11 @@ export class Popover extends BaseComponent {
         .popover-content {
           position: fixed;
           z-index: 1000;
-          background: ${theme.background.elevated};
-          border: 1px solid ${theme.border.default};
-          border-radius: ${borderRadius.md};
-          box-shadow: ${getShadow(this._theme, 'subtle')};
-          padding: ${spacing[4]};
+          background: var(--dev-popover-bg, ${theme.background.elevated});
+          border: 1px solid var(--dev-popover-border-color, ${theme.border.default});
+          border-radius: var(--dev-popover-radius, ${borderRadius.md});
+          box-shadow: var(--dev-popover-shadow, ${getShadow(this._theme, 'subtle')});
+          padding: var(--dev-popover-padding, ${spacing[4]});
           max-width: 320px;
           opacity: ${this._open ? '1' : '0'};
           visibility: ${this._open ? 'visible' : 'hidden'};

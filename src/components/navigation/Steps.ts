@@ -58,39 +58,39 @@ export class Steps extends BaseComponent {
       <style>
         :host {
           display: block;
-          font-family: ${typography.fonts.serif};
+          font-family: var(--dev-steps-font-family, ${typography.fonts.serif});
         }
 
         .steps {
           display: ${this._orientation === 'horizontal' ? 'grid' : 'grid'};
           grid-auto-flow: ${this._orientation === 'horizontal' ? 'column' : 'row'};
-          gap: ${spacing[4]};
+          gap: var(--dev-steps-gap, ${spacing[4]});
         }
 
         .step {
           display: grid;
-          gap: ${spacing[1]};
+          gap: var(--dev-steps-gap, ${spacing[1]});
           align-items: start;
           grid-template-columns: auto 1fr;
-          column-gap: ${spacing[2]};
+          column-gap: var(--dev-steps-gap, ${spacing[2]});
         }
 
         .marker {
           width: 22px;
           height: 22px;
-          border-radius: ${borderRadius.full};
-          border: 1px solid ${theme.border.subtle};
+          border-radius: var(--dev-steps-radius, ${borderRadius.full});
+          border: 1px solid var(--dev-steps-border-color, ${theme.border.subtle});
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          font-size: ${typography.sizes.sm};
-          color: ${theme.text.secondary};
-          background: ${theme.background.primary};
+          font-size: var(--dev-steps-font-size, ${typography.sizes.sm});
+          color: var(--dev-steps-color, ${theme.text.secondary});
+          background: var(--dev-steps-bg, ${theme.background.primary});
         }
 
         .step[data-state="complete"] .marker {
           background: ${theme.accent.primary};
-          color: ${theme.text.inverse};
+          color: var(--dev-steps-color, ${theme.text.inverse});
           border-color: ${theme.accent.primary};
         }
 
@@ -100,15 +100,15 @@ export class Steps extends BaseComponent {
         }
 
         .label {
-          font-size: ${typography.sizes.base};
-          font-weight: ${typography.weights.medium};
-          color: ${theme.text.primary};
+          font-size: var(--dev-steps-font-size, ${typography.sizes.base});
+          font-weight: var(--dev-steps-font-weight, ${typography.weights.medium});
+          color: var(--dev-steps-color, ${theme.text.primary});
         }
 
         .description {
           grid-column: 2;
-          color: ${theme.text.secondary};
-          font-size: ${typography.sizes.sm};
+          color: var(--dev-steps-color, ${theme.text.secondary});
+          font-size: var(--dev-steps-font-size, ${typography.sizes.sm});
           line-height: ${typography.lineHeights.normal};
         }
       </style>

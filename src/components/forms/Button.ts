@@ -110,28 +110,28 @@ export class Button extends BaseComponent {
         }
 
         button {
-          font-family: ${typography.fonts.serif};
-          font-weight: ${typography.weights.medium};
+          font-family: var(--dev-button-font-family, ${typography.fonts.serif});
+          font-weight: var(--dev-button-font-weight, ${typography.weights.medium});
           border: none;
-          border-radius: ${borderRadius.sm};
+          border-radius: var(--dev-button-radius, ${borderRadius.sm});
           cursor: pointer;
-          transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+          transition: var(--dev-button-transition, opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease);
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          gap: ${spacing[2]};
+          gap: var(--dev-button-gap, ${spacing[2]});
           ${sizeStyles}
           ${variantStyles}
         }
 
         button:disabled {
-          opacity: 0.4;
+          opacity: var(--dev-button-disabled-opacity, 0.4);
           cursor: not-allowed;
         }
 
         button:focus-visible {
-          outline: 2px solid ${theme.accent.primary};
-          outline-offset: 2px;
+          outline: var(--dev-button-focus-outline-width, 2px) solid var(--dev-button-focus-outline-color, ${theme.accent.primary});
+          outline-offset: var(--dev-button-focus-outline-offset, 2px);
         }
 
         .spinner {
@@ -171,16 +171,16 @@ export class Button extends BaseComponent {
   private getSizeStyles(): string {
     const sizes = {
       sm: `
-        padding: ${spacing[2]} ${spacing[4]};
-        font-size: ${typography.sizes.sm};
+        padding: var(--dev-button-sm-padding-y, ${spacing[2]}) var(--dev-button-sm-padding-x, ${spacing[4]});
+        font-size: var(--dev-button-sm-font-size, ${typography.sizes.sm});
       `,
       md: `
-        padding: ${spacing[3]} ${spacing[6]};
-        font-size: ${typography.sizes.base};
+        padding: var(--dev-button-md-padding-y, ${spacing[3]}) var(--dev-button-md-padding-x, ${spacing[6]});
+        font-size: var(--dev-button-md-font-size, ${typography.sizes.base});
       `,
       lg: `
-        padding: ${spacing[4]} ${spacing[8]};
-        font-size: ${typography.sizes.lg};
+        padding: var(--dev-button-lg-padding-y, ${spacing[4]}) var(--dev-button-lg-padding-x, ${spacing[8]});
+        font-size: var(--dev-button-lg-font-size, ${typography.sizes.lg});
       `,
     };
 
@@ -193,37 +193,51 @@ export class Button extends BaseComponent {
 
     const variants = {
       primary: `
-        background: ${theme.accent.primary};
-        color: #FFFFFF;
+        background: var(--dev-button-primary-bg, ${theme.accent.primary});
+        color: var(--dev-button-primary-text, #FFFFFF);
       `,
       secondary: `
-        background: transparent;
-        color: ${theme.text.primary};
-        border: 1px solid ${theme.border.default};
+        background: var(--dev-button-secondary-bg, transparent);
+        color: var(--dev-button-secondary-text, ${theme.text.primary});
+        border: 1px solid var(--dev-button-secondary-border, ${theme.border.default});
       `,
       ghost: `
-        background: transparent;
-        color: ${theme.text.primary};
+        background: var(--dev-button-ghost-bg, transparent);
+        color: var(--dev-button-ghost-text, ${theme.text.primary});
       `,
     };
 
     const hoverVariants = {
       primary: `
         button:hover:not(:disabled) {
-          opacity: 0.9;
+          background: var(--dev-button-primary-hover-bg, ${theme.accent.primary});
+          opacity: var(--dev-button-primary-hover-opacity, 0.9);
+          color: var(--dev-button-primary-hover-text, #FFFFFF);
         }
         button:active:not(:disabled) {
-          opacity: 0.85;
+          background: var(--dev-button-primary-active-bg, ${theme.accent.primary});
+          opacity: var(--dev-button-primary-active-opacity, 0.85);
+          color: var(--dev-button-primary-active-text, #FFFFFF);
         }
       `,
       secondary: `
         button:hover:not(:disabled) {
-          border-color: ${theme.text.primary};
+          background: var(--dev-button-secondary-hover-bg, transparent);
+          border-color: var(--dev-button-secondary-hover-border, ${theme.text.primary});
+          color: var(--dev-button-secondary-hover-text, ${theme.text.primary});
+        }
+        button:active:not(:disabled) {
+          background: var(--dev-button-secondary-active-bg, ${theme.background.secondary});
+          border-color: var(--dev-button-secondary-active-border, ${theme.text.primary});
         }
       `,
       ghost: `
         button:hover:not(:disabled) {
-          background: ${theme.background.elevated};
+          background: var(--dev-button-ghost-hover-bg, ${theme.background.elevated});
+          color: var(--dev-button-ghost-hover-text, ${theme.text.primary});
+        }
+        button:active:not(:disabled) {
+          background: var(--dev-button-ghost-active-bg, ${theme.background.secondary});
         }
       `,
     };

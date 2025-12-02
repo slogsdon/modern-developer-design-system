@@ -190,7 +190,7 @@ export class Textarea extends BaseComponent<TextareaEventMap> {
       <style>
         :host {
           display: block;
-          font-family: ${typography.fonts.serif};
+          font-family: var(--dev-textarea-font-family, ${typography.fonts.serif});
         }
 
         .textarea-wrapper {
@@ -203,21 +203,21 @@ export class Textarea extends BaseComponent<TextareaEventMap> {
           min-height: calc(${this._rows} * 1.5em + ${spacing[6]});
           ${this._maxRows ? `max-height: calc(${this._maxRows} * 1.5em + ${spacing[6]});` : ''}
           border: 1px solid ${stateTokens.border};
-          border-radius: ${borderRadius.sm};
+          border-radius: var(--dev-textarea-radius, ${borderRadius.sm});
           background: ${stateTokens.background};
-          color: ${theme.text.primary};
-          font-size: ${typography.sizes.base};
+          color: var(--dev-textarea-color, ${theme.text.primary});
+          font-size: var(--dev-textarea-font-size, ${typography.sizes.base});
           line-height: ${typography.lineHeights.normal};
-          padding: ${spacing[3]} ${spacing[4]};
+          padding: var(--dev-textarea-padding, ${spacing[3]}) ${spacing[4]};
           transition: border-color 0.15s ease, background-color 0.15s ease;
           box-sizing: border-box;
-          font-family: ${typography.fonts.serif};
+          font-family: var(--dev-textarea-font-family, ${typography.fonts.serif});
           resize: ${resizeStyle};
           outline: none;
         }
 
         textarea::placeholder {
-          color: ${theme.text.secondary};
+          color: var(--dev-textarea-color, ${theme.text.secondary});
           opacity: 0.8;
         }
 
@@ -227,14 +227,14 @@ export class Textarea extends BaseComponent<TextareaEventMap> {
         }
 
         textarea:disabled {
-          background: ${theme.background.secondary};
-          color: ${theme.text.secondary};
+          background: var(--dev-textarea-bg, ${theme.background.secondary});
+          color: var(--dev-textarea-color, ${theme.text.secondary});
           cursor: not-allowed;
         }
 
         textarea:read-only {
-          background: ${theme.background.secondary};
-          color: ${theme.text.primary};
+          background: var(--dev-textarea-bg, ${theme.background.secondary});
+          color: var(--dev-textarea-color, ${theme.text.primary});
           cursor: default;
         }
 
@@ -243,11 +243,11 @@ export class Textarea extends BaseComponent<TextareaEventMap> {
           position: absolute;
           bottom: ${spacing[2]};
           right: ${spacing[2]};
-          font-size: ${typography.sizes.xs};
-          color: ${theme.text.secondary};
-          background: ${theme.background.primary};
-          padding: ${spacing[1]} ${spacing[2]};
-          border-radius: ${borderRadius.sm};
+          font-size: var(--dev-textarea-font-size, ${typography.sizes.xs});
+          color: var(--dev-textarea-color, ${theme.text.secondary});
+          background: var(--dev-textarea-bg, ${theme.background.primary});
+          padding: var(--dev-textarea-padding, ${spacing[1]}) ${spacing[2]};
+          border-radius: var(--dev-textarea-radius, ${borderRadius.sm});
           pointer-events: none;
         }
       </style>

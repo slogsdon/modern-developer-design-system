@@ -63,7 +63,7 @@ export class Stack extends BaseComponent {
       <style>
         :host {
           display: grid;
-          gap: ${this._gap};
+          gap: var(--dev-stack-gap, ${this._gap});
           align-items: ${this._align};
         }
       </style>

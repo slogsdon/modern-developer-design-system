@@ -46,21 +46,21 @@ export class Badge extends BaseComponent {
       <style>
         :host {
           display: inline-block;
-          font-family: ${typography.fonts.serif};
+          font-family: var(--dev-badge-font-family, ${typography.fonts.serif});
         }
 
         .badge {
           display: inline-flex;
           align-items: center;
-          gap: ${spacing[2]};
-          padding: ${spacing[1]} ${spacing[3]};
-          border-radius: ${borderRadius.md};
-          background: ${palette.background};
-          border: 1px solid ${palette.border};
-          color: ${palette.text};
-          font-size: ${typography.sizes.sm};
-          font-weight: ${typography.weights.medium};
-          line-height: ${typography.lineHeights.normal};
+          gap: var(--dev-badge-gap, ${spacing[2]});
+          padding: var(--dev-badge-padding-y, ${spacing[1]}) var(--dev-badge-padding-x, ${spacing[3]});
+          border-radius: var(--dev-badge-radius, ${borderRadius.md});
+          background: var(--dev-badge-${this._variant}-bg, var(--dev-badge-bg, ${palette.background}));
+          border: 1px solid var(--dev-badge-${this._variant}-border-color, var(--dev-badge-border-color, ${palette.border}));
+          color: var(--dev-badge-${this._variant}-text, var(--dev-badge-text, ${palette.text}));
+          font-size: var(--dev-badge-font-size, ${typography.sizes.sm});
+          font-weight: var(--dev-badge-font-weight, ${typography.weights.medium});
+          line-height: var(--dev-badge-line-height, ${typography.lineHeights.normal});
           white-space: nowrap;
         }
       </style>

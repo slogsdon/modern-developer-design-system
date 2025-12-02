@@ -46,26 +46,26 @@ export class SidebarShell extends BaseComponent<SidebarEventMap> {
           display: grid;
           grid-template-columns: ${this._collapsed ? '64px' : this._width} 1fr;
           min-height: 100vh;
-          background: ${theme.background.primary};
-          color: ${theme.text.primary};
-          font-family: ${typography.fonts.serif};
+          background: var(--dev-sidebar-shell-bg, ${theme.background.primary});
+          color: var(--dev-sidebar-shell-color, ${theme.text.primary});
+          font-family: var(--dev-sidebar-shell-font-family, ${typography.fonts.serif});
         }
 
         nav {
           border-right: 1px solid ${theme.border.subtle};
-          padding: ${spacing[4]} ${spacing[3]};
+          padding: var(--dev-sidebar-shell-padding, ${spacing[4]}) ${spacing[3]};
           display: grid;
-          gap: ${spacing[3]};
+          gap: var(--dev-sidebar-shell-gap, ${spacing[3]});
         }
 
         .toggle {
           background: transparent;
           border: none;
-          color: ${theme.text.secondary};
+          color: var(--dev-sidebar-shell-color, ${theme.text.secondary});
           justify-self: ${this._collapsed ? 'center' : 'end'};
           cursor: pointer;
-          padding: ${spacing[2]};
-          border-radius: ${borderRadius.sm};
+          padding: var(--dev-sidebar-shell-padding, ${spacing[2]});
+          border-radius: var(--dev-sidebar-shell-radius, ${borderRadius.sm});
         }
 
         .toggle:focus-visible {
@@ -75,25 +75,25 @@ export class SidebarShell extends BaseComponent<SidebarEventMap> {
 
         .nav a {
           display: grid;
-          gap: ${spacing[2]};
+          gap: var(--dev-sidebar-shell-gap, ${spacing[2]});
         }
 
         ::slotted(a) {
           text-decoration: none;
-          color: ${theme.text.secondary};
-          padding: ${spacing[2]} ${spacing[3]};
-          border-radius: ${borderRadius.md};
+          color: var(--dev-sidebar-shell-color, ${theme.text.secondary});
+          padding: var(--dev-sidebar-shell-padding, ${spacing[2]}) ${spacing[3]};
+          border-radius: var(--dev-sidebar-shell-radius, ${borderRadius.md});
           display: block;
         }
 
         ::slotted(a[data-active="true"]) {
           color: ${theme.accent.primary};
-          background: ${theme.background.secondary};
+          background: var(--dev-sidebar-shell-bg, ${theme.background.secondary});
         }
 
         main {
-          padding: ${spacing[6]};
-          background: ${theme.background.secondary};
+          padding: var(--dev-sidebar-shell-padding, ${spacing[6]});
+          background: var(--dev-sidebar-shell-bg, ${theme.background.secondary});
         }
       </style>
       <nav>

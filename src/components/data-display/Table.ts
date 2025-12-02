@@ -83,14 +83,14 @@ export class Table extends BaseComponent {
         <style>
           :host {
             display: block;
-            font-family: ${typography.fonts.serif};
+            font-family: var(--dev-table-font-family, ${typography.fonts.serif});
           }
 
           .empty-state {
-            background: ${theme.background.primary};
-            border: 1px dashed ${theme.border.subtle};
-            border-radius: ${borderRadius.md};
-            color: ${theme.text.secondary};
+            background: var(--dev-table-bg, ${theme.background.primary});
+            border: 1px dashed var(--dev-table-border-color, ${theme.border.subtle});
+            border-radius: var(--dev-table-radius, ${borderRadius.md});
+            color: var(--dev-table-color, ${theme.text.secondary});
           }
         </style>
         ${renderEmptyState({
@@ -109,25 +109,25 @@ export class Table extends BaseComponent {
       <style>
         :host {
           display: block;
-          font-family: ${typography.fonts.serif};
+          font-family: var(--dev-table-font-family, ${typography.fonts.serif});
           overflow-x: auto;
         }
 
         table {
           width: 100%;
           border-collapse: collapse;
-          background: ${theme.background.primary};
-          color: ${theme.text.primary};
+          background: var(--dev-table-bg, ${theme.background.primary});
+          color: var(--dev-table-color, ${theme.text.primary});
         }
 
         thead {
           text-align: left;
-          font-size: ${typography.sizes.sm};
-          color: ${theme.text.secondary};
+          font-size: var(--dev-table-font-size, ${typography.sizes.sm});
+          color: var(--dev-table-color, ${theme.text.secondary});
         }
 
         th, td {
-          padding: ${spacing[3]} ${spacing[4]};
+          padding: var(--dev-table-padding, ${spacing[3]}) ${spacing[4]};
           border-bottom: 1px solid ${theme.border.subtle};
           vertical-align: middle;
         }
@@ -139,37 +139,37 @@ export class Table extends BaseComponent {
           font: inherit;
           display: inline-flex;
           align-items: center;
-          gap: ${spacing[1]};
+          gap: var(--dev-table-gap, ${spacing[1]});
           cursor: pointer;
           padding: 0;
         }
 
         th button:hover {
-          color: ${theme.text.primary};
+          color: var(--dev-table-color, ${theme.text.primary});
         }
 
         .arrow {
-          font-size: ${typography.sizes.sm};
+          font-size: var(--dev-table-font-size, ${typography.sizes.sm});
           opacity: 0.7;
         }
 
         tbody tr:hover {
-          background: ${theme.background.secondary};
+          background: var(--dev-table-bg, ${theme.background.secondary});
         }
 
         .status-row {
           text-align: center;
-          padding: ${spacing[6]};
-          color: ${theme.text.secondary};
+          padding: var(--dev-table-padding, ${spacing[6]});
+          color: var(--dev-table-color, ${theme.text.secondary});
         }
 
         .pill {
           display: inline-block;
-          background: ${theme.background.secondary};
-          color: ${theme.text.secondary};
-          padding: ${spacing[1]} ${spacing[2]};
-          border-radius: ${borderRadius.full};
-          font-size: ${typography.sizes.sm};
+          background: var(--dev-table-bg, ${theme.background.secondary});
+          color: var(--dev-table-color, ${theme.text.secondary});
+          padding: var(--dev-table-padding, ${spacing[1]}) ${spacing[2]};
+          border-radius: var(--dev-table-radius, ${borderRadius.full});
+          font-size: var(--dev-table-font-size, ${typography.sizes.sm});
         }
       </style>
       <table role="table">

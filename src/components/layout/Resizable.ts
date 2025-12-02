@@ -230,8 +230,8 @@ export class Resizable extends BaseComponent<ResizableEventMap> {
 
         .resize-handle {
           ${isHorizontal ? `width: 8px; cursor: col-resize;` : `height: 8px; cursor: row-resize;`}
-          background: ${theme.background.primary};
-          border: 1px solid ${theme.border.default};
+          background: var(--dev-resizable-bg, ${theme.background.primary});
+          border: 1px solid var(--dev-resizable-border-color, ${theme.border.default});
           position: relative;
           flex-shrink: 0;
           opacity: ${this._resizable ? '1' : '0'};

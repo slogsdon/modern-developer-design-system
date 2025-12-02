@@ -151,7 +151,7 @@ export class AlertDialog extends BaseComponent<AlertDialogEventMap> {
           display: flex;
           align-items: center;
           justify-content: center;
-          padding: ${spacing[4]};
+          padding: var(--dev-alert-dialog-padding, ${spacing[4]});
         }
 
         @keyframes fadeIn {
@@ -164,8 +164,8 @@ export class AlertDialog extends BaseComponent<AlertDialogEventMap> {
         }
 
         .dialog {
-          background: ${theme.background.primary};
-          border-radius: ${borderRadius.lg};
+          background: var(--dev-alert-dialog-bg, ${theme.background.primary});
+          border-radius: var(--dev-alert-dialog-radius, ${borderRadius.lg});
           box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
           max-width: 500px;
           width: 100%;
@@ -186,40 +186,40 @@ export class AlertDialog extends BaseComponent<AlertDialogEventMap> {
         }
 
         .dialog-header {
-          padding: ${spacing[6]};
+          padding: var(--dev-alert-dialog-padding, ${spacing[6]});
           border-bottom: 1px solid ${theme.border.default};
         }
 
         .dialog-content {
-          padding: ${spacing[6]};
+          padding: var(--dev-alert-dialog-padding, ${spacing[6]});
         }
 
         .dialog-footer {
-          padding: ${spacing[6]};
+          padding: var(--dev-alert-dialog-padding, ${spacing[6]});
           border-top: 1px solid ${theme.border.default};
           display: flex;
           justify-content: flex-end;
-          gap: ${spacing[3]};
+          gap: var(--dev-alert-dialog-gap, ${spacing[3]});
         }
 
         ::slotted([slot="title"]) {
-          font-family: ${typography.fonts.serif};
-          font-size: ${typography.sizes.lg};
-          font-weight: ${typography.weights.semibold};
-          color: ${theme.text.primary};
+          font-family: var(--dev-alert-dialog-font-family, ${typography.fonts.serif});
+          font-size: var(--dev-alert-dialog-font-size, ${typography.sizes.lg});
+          font-weight: var(--dev-alert-dialog-font-weight, ${typography.weights.semibold});
+          color: var(--dev-alert-dialog-color, ${theme.text.primary});
           margin: 0;
         }
 
         ::slotted([slot="description"]) {
-          font-family: ${typography.fonts.serif};
-          font-size: ${typography.sizes.sm};
-          color: ${theme.text.secondary};
+          font-family: var(--dev-alert-dialog-font-family, ${typography.fonts.serif});
+          font-size: var(--dev-alert-dialog-font-size, ${typography.sizes.sm});
+          color: var(--dev-alert-dialog-color, ${theme.text.secondary});
           margin: ${spacing[2]} 0 0;
         }
 
         ::slotted([slot="actions"]) {
           display: flex;
-          gap: ${spacing[3]};
+          gap: var(--dev-alert-dialog-gap, ${spacing[3]});
         }
         ${reducedMotionStyles()}
       </style>

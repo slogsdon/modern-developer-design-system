@@ -16,6 +16,40 @@ export const feedback = {
           <dev-alert theme="light" variant="danger" heading="Action required" closable>Update your webhook URL.</dev-alert>
         </div>
       ),
+      stories: {
+        'default': {
+          label: 'Default',
+          description: '',
+        },
+        'css-custom-properties': {
+          label: 'CSS Custom Properties',
+          description: 'Customize alert appearance using CSS custom properties',
+          usage: () => (
+            <>
+              <style>{`
+                .custom-alert-1 {
+                  --dev-alert-info-bg: #dbeafe;
+                  --dev-alert-info-border: #3b82f6;
+                  --dev-alert-info-text: #1e40af;
+                }
+                .custom-alert-2 {
+                  --dev-alert-success-bg: #d1fae5;
+                  --dev-alert-success-border: #10b981;
+                  --dev-alert-radius: 12px;
+                }
+              `}</style>
+              <div style={{ display: 'grid', gap: '1rem' }}>
+                <dev-alert theme="light" variant="info" heading="Custom blue" class="custom-alert-1">
+                  Blue-themed alert message.
+                </dev-alert>
+                <dev-alert theme="light" variant="success" heading="Custom green" class="custom-alert-2">
+                  Green with rounded corners.
+                </dev-alert>
+              </div>
+            </>
+          ),
+        },
+      },
     },
     callout: {
       title: 'Callout',
@@ -26,6 +60,32 @@ export const feedback = {
           Use the new preview tier for test tenants without touching production billing.
         </dev-callout>
       ),
+      stories: {
+        'default': {
+          label: 'Default',
+          description: '',
+        },
+        'css-custom-properties': {
+          label: 'CSS Custom Properties',
+          description: 'Customize callout appearance using CSS custom properties',
+          usage: () => (
+            <>
+              <style>{`
+                .custom-callout {
+                  --dev-callout-bg: #fef3c7;
+                  --dev-callout-border: #f59e0b;
+                  --dev-callout-title-color: #78350f;
+                  --dev-callout-text-color: #92400e;
+                  --dev-callout-padding: 24px;
+                }
+              `}</style>
+              <dev-callout theme="light" tone="info" title="Custom amber callout" class="custom-callout">
+                This callout uses custom amber colors for a distinct appearance.
+              </dev-callout>
+            </>
+          ),
+        },
+      },
     },
     modal: {
       title: 'Modal',
@@ -44,6 +104,32 @@ export const feedback = {
           </dev-stack>
         </dev-modal>
       ),
+      stories: {
+        'default': {
+          label: 'Default',
+          description: '',
+        },
+        'css-custom-properties': {
+          label: 'CSS Custom Properties',
+          description: 'Customize modal appearance using CSS custom properties',
+          usage: () => (
+            <>
+              <style>{`
+                .custom-modal {
+                  --dev-modal-bg: #fdf4ff;
+                  --dev-modal-border: #d946ef;
+                  --dev-modal-overlay-bg: rgba(147, 51, 234, 0.3);
+                  --dev-modal-radius: 16px;
+                  --dev-modal-shadow: 0 20px 50px rgba(147, 51, 234, 0.3);
+                }
+              `}</style>
+              <dev-modal theme="light" title="Purple themed" open size="sm" class="custom-modal">
+                <p>This modal has custom purple styling and larger border radius.</p>
+              </dev-modal>
+            </>
+          ),
+        },
+      },
     },
     progress: {
       title: 'Progress',
@@ -55,6 +141,37 @@ export const feedback = {
           <dev-progress theme="light" label="Integration tests" value="18" max="24" show-value="true"></dev-progress>
         </div>
       ),
+      stories: {
+        'default': {
+          label: 'Default',
+          description: '',
+        },
+        'css-custom-properties': {
+          label: 'CSS Custom Properties',
+          description: 'Customize progress bar appearance using CSS custom properties',
+          usage: () => (
+            <>
+              <style>{`
+                .custom-progress-1 {
+                  --dev-progress-track-bg: #e0e7ff;
+                  --dev-progress-fill-bg: #6366f1;
+                  --dev-progress-height: 12px;
+                  --dev-progress-radius: 8px;
+                }
+                .custom-progress-2 {
+                  --dev-progress-track-bg: #fce7f3;
+                  --dev-progress-fill-bg: #ec4899;
+                  --dev-progress-height: 8px;
+                }
+              `}</style>
+              <div style={{ display: 'grid', gap: '1rem' }}>
+                <dev-progress theme="light" label="Indigo theme" value="75" class="custom-progress-1"></dev-progress>
+                <dev-progress theme="light" label="Pink theme" value="45" class="custom-progress-2"></dev-progress>
+              </div>
+            </>
+          ),
+        },
+      },
     },
     skeleton: {
       title: 'Skeleton',
@@ -67,6 +184,34 @@ export const feedback = {
           <dev-skeleton theme="light" width="90%" height="48px"></dev-skeleton>
         </div>
       ),
+      stories: {
+        'default': {
+          label: 'Default',
+          description: '',
+        },
+        'css-custom-properties': {
+          label: 'CSS Custom Properties',
+          description: 'Customize skeleton appearance using CSS custom properties',
+          usage: () => (
+            <>
+              <style>{`
+                .custom-skeleton {
+                  --dev-skeleton-bg: linear-gradient(90deg, #fce7f3 25%, #fbcfe8 50%, #fce7f3 75%);
+                  --dev-skeleton-radius: 12px;
+                }
+              `}</style>
+              <div style={{ display: 'grid', gap: '0.75rem', maxWidth: '420px' }}>
+                <div class="custom-skeleton">
+                  <dev-skeleton theme="light" width="100%" height="16px"></dev-skeleton>
+                </div>
+                <div class="custom-skeleton">
+                  <dev-skeleton theme="light" width="80%" height="16px"></dev-skeleton>
+                </div>
+              </div>
+            </>
+          ),
+        },
+      },
     },
     spinner: {
       title: 'Spinner',
@@ -78,6 +223,39 @@ export const feedback = {
           <span style={{ color: '#6f6658' }}>Fetching data&hellip;</span>
         </div>
       ),
+      stories: {
+        'default': {
+          label: 'Default',
+          description: '',
+        },
+        'css-custom-properties': {
+          label: 'CSS Custom Properties',
+          description: 'Customize spinner appearance using CSS custom properties',
+          usage: () => (
+            <>
+              <style>{`
+                .custom-spinner-1 {
+                  --dev-spinner-color: #7c3aed;
+                  --dev-spinner-size: 32px;
+                  --dev-spinner-border-width: 4px;
+                }
+                .custom-spinner-2 {
+                  --dev-spinner-color: #dc2626;
+                  --dev-spinner-size: 24px;
+                }
+              `}</style>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
+                <div class="custom-spinner-1">
+                  <dev-spinner theme="light"></dev-spinner>
+                </div>
+                <div class="custom-spinner-2">
+                  <dev-spinner theme="light"></dev-spinner>
+                </div>
+              </div>
+            </>
+          ),
+        },
+      },
     },
     toast: {
       title: 'Toast Stack',
@@ -113,6 +291,32 @@ export const feedback = {
           </>
         );
       },
+      stories: {
+        'default': {
+          label: 'Toast Queue',
+          description: '',
+        },
+        'css-custom-properties': {
+          label: 'CSS Custom Properties',
+          description: 'Customize toast appearance using CSS custom properties',
+          usage: () => (
+            <>
+              <style>{`
+                .custom-toast-stack {
+                  --dev-toast-bg: #fef3c7;
+                  --dev-toast-border: #f59e0b;
+                  --dev-toast-text: #78350f;
+                  --dev-toast-radius: 12px;
+                  --dev-toast-shadow: 0 8px 24px rgba(245, 158, 11, 0.3);
+                }
+              `}</style>
+              <div class="custom-toast-stack">
+                <dev-toast-stack id="customToastStack" theme="light"></dev-toast-stack>
+              </div>
+            </>
+          ),
+        },
+      },
     },
     tooltip: {
       title: 'Tooltip',
@@ -123,6 +327,34 @@ export const feedback = {
           <dev-button slot="trigger" theme="light" variant="secondary" size="sm">Hover me</dev-button>
         </dev-tooltip>
       ),
+      stories: {
+        'default': {
+          label: 'Default',
+          description: '',
+        },
+        'css-custom-properties': {
+          label: 'CSS Custom Properties',
+          description: 'Customize tooltip appearance using CSS custom properties',
+          usage: () => (
+            <>
+              <style>{`
+                .custom-tooltip {
+                  --dev-tooltip-bg: #7c3aed;
+                  --dev-tooltip-text: white;
+                  --dev-tooltip-padding: 12px 16px;
+                  --dev-tooltip-radius: 8px;
+                  --dev-tooltip-font-size: 14px;
+                }
+              `}</style>
+              <div class="custom-tooltip">
+                <dev-tooltip theme="light" text="Custom purple tooltip" placement="top">
+                  <dev-button slot="trigger" theme="light" variant="secondary" size="sm">Hover me</dev-button>
+                </dev-tooltip>
+              </div>
+            </>
+          ),
+        },
+      },
     },
     popover: {
       title: 'Popover',
@@ -152,6 +384,34 @@ export const feedback = {
           </div>
         );
       },
+      stories: {
+        'default': {
+          label: 'Default',
+          description: '',
+        },
+        'css-custom-properties': {
+          label: 'CSS Custom Properties',
+          description: 'Customize popover appearance using CSS custom properties',
+          usage: () => (
+            <>
+              <style>{`
+                .custom-popover {
+                  --dev-popover-bg: #ecfeff;
+                  --dev-popover-border: #06b6d4;
+                  --dev-popover-shadow: 0 10px 40px rgba(6, 182, 212, 0.3);
+                  --dev-popover-radius: 12px;
+                  --dev-popover-padding: 20px;
+                }
+              `}</style>
+              <div class="custom-popover">
+                <dev-popover theme="light" open placement="bottom">
+                  <p style={{ margin: '0' }}>Custom cyan-themed popover.</p>
+                </dev-popover>
+              </div>
+            </>
+          ),
+        },
+      },
     },
     'hover-card': {
       title: 'Hover Card',
@@ -178,6 +438,34 @@ export const feedback = {
             </dev-hover-card>
           </div>
         );
+      },
+      stories: {
+        'default': {
+          label: 'Default',
+          description: '',
+        },
+        'css-custom-properties': {
+          label: 'CSS Custom Properties',
+          description: 'Customize hover card appearance using CSS custom properties',
+          usage: () => (
+            <>
+              <style>{`
+                .custom-hover-card {
+                  --dev-hover-card-bg: #fef3c7;
+                  --dev-hover-card-border: #fbbf24;
+                  --dev-hover-card-shadow: 0 8px 32px rgba(251, 191, 36, 0.3);
+                  --dev-hover-card-radius: 12px;
+                }
+              `}</style>
+              <div class="custom-hover-card">
+                <dev-hover-card theme="light" open placement="bottom">
+                  <div slot="title">Custom Card</div>
+                  <p style={{ margin: '0' }}>Yellow-themed hover card.</p>
+                </dev-hover-card>
+              </div>
+            </>
+          ),
+        },
       },
     },
     sheet: {
@@ -224,6 +512,34 @@ export const feedback = {
             </dev-sheet>
           </div>
         );
+      },
+      stories: {
+        'default': {
+          label: 'Default ',
+          description: '',
+        },
+        'css-custom-properties': {
+          label: 'CSS Custom Properties',
+          description: 'Customize sheet appearance using CSS custom properties',
+          usage: () => (
+            <>
+              <style>{`
+                .custom-sheet {
+                  --dev-sheet-bg: #f3e8ff;
+                  --dev-sheet-border: #a78bfa;
+                  --dev-sheet-overlay-bg: rgba(124, 58, 237, 0.3);
+                  --dev-sheet-width: 400px;
+                  --dev-sheet-shadow: -4px 0 24px rgba(124, 58, 237, 0.2);
+                }
+              `}</style>
+              <div class="custom-sheet">
+                <dev-sheet theme="light" side="right" title="Custom Sheet" open>
+                  <p style={{ margin: '0' }}>Purple-themed sheet with custom styling.</p>
+                </dev-sheet>
+              </div>
+            </>
+          ),
+        },
       },
     },
   },

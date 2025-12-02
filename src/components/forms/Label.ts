@@ -112,20 +112,20 @@ export class Label extends BaseComponent {
         }
 
         label {
-          font-family: ${typography.fonts.serif};
-          font-size: ${typography.sizes.sm};
-          font-weight: ${typography.weights.medium};
+          font-family: var(--dev-label-font-family, ${typography.fonts.serif});
+          font-size: var(--dev-label-font-size, ${typography.sizes.sm});
+          font-weight: var(--dev-label-font-weight, ${typography.weights.medium});
           color: ${this._disabled ? theme.text.secondary : theme.text.primary};
           cursor: ${this._disabled ? 'not-allowed' : 'pointer'};
           user-select: none;
           display: inline-flex;
           align-items: center;
-          gap: ${spacing[1]};
+          gap: var(--dev-label-gap, ${spacing[1]});
         }
 
         .required {
           color: ${theme.accent.primary || theme.accent.primary};
-          font-weight: ${typography.weights.semibold};
+          font-weight: var(--dev-label-font-weight, ${typography.weights.semibold});
         }
 
         ::slotted(*) {

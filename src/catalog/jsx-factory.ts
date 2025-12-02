@@ -1,10 +1,26 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+declare global {
+  //eslint-disable-next-line @typescript-eslint/no-namespace
+  namespace JSX {
+    interface IntrinsicElements {
+      // allow any intrinsic element
+      [tagName: string]: any;
+      style: {
+        children?: string | string[];
+      };
+    }
+  }
+}
+
 //eslint-disable-next-line @typescript-eslint/no-namespace
 declare namespace h {
   export type Element = HTMLElement;
   export interface IntrinsicElements extends JSX.IntrinsicElements {
     // allow any intrinsic element
     [tagName: string]: any;
+    style: {
+      children?: string | string[];
+    };
   }
 }
 

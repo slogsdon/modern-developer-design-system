@@ -3,6 +3,11 @@ export interface ComponentCatalogItem {
   title: string;
   description: string;
   usage: () => HTMLElement|DocumentFragment;
+  stories?: Record<string, {
+    label: string;
+    description: string;
+    usage?: () => HTMLElement|DocumentFragment;
+  }>;
 }
 
 export interface ComponentCatalogItemList {

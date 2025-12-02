@@ -73,7 +73,7 @@ export class Cluster extends BaseComponent {
           display: flex;
           align-items: ${this._align};
           justify-content: ${this._justify};
-          gap: ${this._gap};
+          gap: var(--dev-cluster-gap, ${this._gap});
           flex-wrap: wrap;
         }
       </style>

@@ -39,43 +39,43 @@ export class EmptyState extends BaseComponent {
       <style>
         :host {
           display: block;
-          font-family: ${typography.fonts.serif};
+          font-family: var(--dev-empty-state-font-family, ${typography.fonts.serif});
         }
 
         .empty {
           text-align: center;
-          padding: ${spacing[10]};
-          border: 1px dashed ${theme.border.subtle};
-          border-radius: ${borderRadius.lg};
-          background: ${theme.background.primary};
-          color: ${theme.text.secondary};
+          padding: var(--dev-empty-state-padding, ${spacing[10]});
+          border: 1px dashed var(--dev-empty-state-border-color, ${theme.border.subtle});
+          border-radius: var(--dev-empty-state-radius, ${borderRadius.lg});
+          background: var(--dev-empty-state-bg, ${theme.background.primary});
+          color: var(--dev-empty-state-color, ${theme.text.secondary});
           display: grid;
-          gap: ${spacing[3]};
+          gap: var(--dev-empty-state-gap, ${spacing[3]});
           justify-items: center;
         }
 
         .icon {
           font-size: ${typography.sizes['3xl']};
-          color: ${theme.text.secondary};
+          color: var(--dev-empty-state-color, ${theme.text.secondary});
         }
 
         .title {
           margin: 0;
-          color: ${theme.text.primary};
+          color: var(--dev-empty-state-color, ${theme.text.primary});
           font-size: ${typography.sizes['2xl']};
-          font-weight: ${typography.weights.semibold};
+          font-weight: var(--dev-empty-state-font-weight, ${typography.weights.semibold});
         }
 
         .description {
           margin: 0;
-          color: ${theme.text.secondary};
-          font-size: ${typography.sizes.base};
+          color: var(--dev-empty-state-color, ${theme.text.secondary});
+          font-size: var(--dev-empty-state-font-size, ${typography.sizes.base});
           line-height: ${typography.lineHeights.normal};
         }
 
         .actions {
           display: inline-flex;
-          gap: ${spacing[2]};
+          gap: var(--dev-empty-state-gap, ${spacing[2]});
         }
       </style>
       <div class="empty" role="status" aria-live="polite" aria-atomic="true">

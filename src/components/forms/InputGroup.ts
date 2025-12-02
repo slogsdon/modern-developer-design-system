@@ -57,9 +57,9 @@ export class InputGroup extends BaseComponent {
           align-items: stretch;
           width: 100%;
           position: relative;
-          background: ${theme.background.primary};
-          border: 1px solid ${theme.border.default};
-          border-radius: ${borderRadius.sm};
+          background: var(--dev-input-group-bg, ${theme.background.primary});
+          border: 1px solid var(--dev-input-group-border-color, ${theme.border.default});
+          border-radius: var(--dev-input-group-radius, ${borderRadius.sm});
           transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
@@ -72,7 +72,7 @@ export class InputGroup extends BaseComponent {
         .input-group.disabled {
           opacity: 0.5;
           cursor: not-allowed;
-          background: ${theme.background.elevated};
+          background: var(--dev-input-group-bg, ${theme.background.elevated});
         }
 
         .prefix,
@@ -80,16 +80,16 @@ export class InputGroup extends BaseComponent {
           display: flex;
           align-items: center;
           padding: 0 ${spacing[3]};
-          color: ${theme.text.secondary};
-          font-family: ${typography.fonts.serif};
-          font-size: ${typography.sizes.sm};
-          background: ${theme.background.elevated};
+          color: var(--dev-input-group-color, ${theme.text.secondary});
+          font-family: var(--dev-input-group-font-family, ${typography.fonts.serif});
+          font-size: var(--dev-input-group-font-size, ${typography.sizes.sm});
+          background: var(--dev-input-group-bg, ${theme.background.elevated});
           user-select: none;
         }
 
         .prefix {
           border-right: 1px solid ${theme.border.default};
-          border-radius: ${borderRadius.sm} 0 0 ${borderRadius.sm};
+          border-radius: var(--dev-input-group-radius, ${borderRadius.sm}) 0 0 ${borderRadius.sm};
         }
 
         .suffix {

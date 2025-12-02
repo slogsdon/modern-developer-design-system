@@ -160,14 +160,14 @@ export class Item extends BaseComponent<ItemEventMap> {
         .item {
           display: flex;
           align-items: center;
-          gap: ${spacing[3]};
-          padding: ${spacing[3]} ${spacing[4]};
+          gap: var(--dev-item-gap, ${spacing[3]});
+          padding: var(--dev-item-padding, ${spacing[3]}) ${spacing[4]};
           background: ${this._selected ? `${theme.accent.primary}15` : 'transparent'};
-          border-radius: ${borderRadius.sm};
+          border-radius: var(--dev-item-radius, ${borderRadius.sm});
           color: ${this._selected ? theme.accent.primary : theme.text.primary};
           cursor: ${this._disabled ? 'not-allowed' : 'pointer'};
-          font-family: ${typography.fonts.serif};
-          font-size: ${typography.sizes.base};
+          font-family: var(--dev-item-font-family, ${typography.fonts.serif});
+          font-size: var(--dev-item-font-size, ${typography.sizes.base});
           transition: background 0.15s ease, color 0.15s ease;
           opacity: ${this._disabled ? '0.5' : '1'};
           user-select: none;
@@ -183,7 +183,7 @@ export class Item extends BaseComponent<ItemEventMap> {
 
         .item-icon {
           flex-shrink: 0;
-          font-size: ${typography.sizes.xl};
+          font-size: var(--dev-item-font-size, ${typography.sizes.xl});
           display: ${this._icon ? 'block' : 'none'};
         }
 
@@ -193,38 +193,38 @@ export class Item extends BaseComponent<ItemEventMap> {
         }
 
         .item-label {
-          font-weight: ${typography.weights.medium};
+          font-weight: var(--dev-item-font-weight, ${typography.weights.medium});
           color: inherit;
           display: ${this._label ? 'block' : 'none'};
         }
 
         .item-description {
-          font-size: ${typography.sizes.sm};
-          color: ${theme.text.secondary};
+          font-size: var(--dev-item-font-size, ${typography.sizes.sm});
+          color: var(--dev-item-color, ${theme.text.secondary});
           margin-top: ${spacing[1]};
           display: ${this._description ? 'block' : 'none'};
         }
 
         .item-trailing {
           flex-shrink: 0;
-          color: ${theme.text.secondary};
+          color: var(--dev-item-color, ${theme.text.secondary});
         }
 
         .item-checkmark {
-          font-size: ${typography.sizes.base};
+          font-size: var(--dev-item-font-size, ${typography.sizes.base});
           color: ${theme.accent.primary};
           display: ${this._selected ? 'block' : 'none'};
         }
 
         ::slotted([slot="icon"]) {
           flex-shrink: 0;
-          font-size: ${typography.sizes.xl};
+          font-size: var(--dev-item-font-size, ${typography.sizes.xl});
         }
 
         ::slotted([slot="trailing"]) {
           flex-shrink: 0;
-          font-size: ${typography.sizes.sm};
-          color: ${theme.text.secondary};
+          font-size: var(--dev-item-font-size, ${typography.sizes.sm});
+          color: var(--dev-item-color, ${theme.text.secondary});
         }
       </style>
       <div

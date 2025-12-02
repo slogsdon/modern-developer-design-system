@@ -299,40 +299,40 @@ export class Input extends BaseComponent<InputEventMap> {
       <style>
         :host {
           display: block;
-          font-family: ${typography.fonts.serif};
+          font-family: var(--dev-input-font-family, ${typography.fonts.serif});
         }
 
         .field {
           display: flex;
           flex-direction: column;
-          gap: ${spacing[2]};
+          gap: var(--dev-input-gap, ${spacing[2]});
         }
 
         label {
-          font-size: ${typography.sizes.sm};
-          font-weight: ${typography.weights.semibold};
+          font-size: var(--dev-input-font-size, ${typography.sizes.sm});
+          font-weight: var(--dev-input-font-weight, ${typography.weights.semibold});
           color: ${this._disabled ? theme.text.secondary : theme.text.primary};
           display: inline-flex;
           align-items: center;
-          gap: ${spacing[1]};
+          gap: var(--dev-input-gap, ${spacing[1]});
         }
 
         .control {
           width: 100%;
           border: 1px solid ${stateTokens.border};
-          border-radius: ${borderRadius.sm};
+          border-radius: var(--dev-input-radius, ${borderRadius.sm});
           background: ${stateTokens.background};
-          color: ${theme.text.primary};
-          font-size: ${typography.sizes.base};
+          color: var(--dev-input-color, ${theme.text.primary});
+          font-size: var(--dev-input-font-size, ${typography.sizes.base});
           line-height: ${typography.lineHeights.normal};
-          padding: ${spacing[3]} ${spacing[4]};
+          padding: var(--dev-input-padding, ${spacing[3]}) ${spacing[4]};
           transition: border-color 0.15s ease, background-color 0.15s ease;
           box-sizing: border-box;
-          font-family: ${typography.fonts.serif};
+          font-family: var(--dev-input-font-family, ${typography.fonts.serif});
         }
 
         .control::placeholder {
-          color: ${theme.text.secondary};
+          color: var(--dev-input-color, ${theme.text.secondary});
           opacity: 0.8;
         }
 
@@ -342,13 +342,13 @@ export class Input extends BaseComponent<InputEventMap> {
         }
 
         .control:disabled {
-          background: ${theme.background.secondary};
-          color: ${theme.text.secondary};
+          background: var(--dev-input-bg, ${theme.background.secondary});
+          color: var(--dev-input-color, ${theme.text.secondary});
           cursor: not-allowed;
         }
 
         .help {
-          font-size: ${typography.sizes.sm};
+          font-size: var(--dev-input-font-size, ${typography.sizes.sm});
           color: ${stateTokens.help};
           line-height: ${typography.lineHeights.normal};
           margin: 0;
@@ -360,7 +360,7 @@ export class Input extends BaseComponent<InputEventMap> {
 
         .required {
           color: ${theme.accent.primary};
-          font-weight: ${typography.weights.semibold};
+          font-weight: var(--dev-input-font-weight, ${typography.weights.semibold});
         }
       </style>
       <div class="field">

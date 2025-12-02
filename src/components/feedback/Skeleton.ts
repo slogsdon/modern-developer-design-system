@@ -167,7 +167,7 @@ export class Skeleton extends BaseComponent {
       rectangle: `
         width: ${this._width};
         height: ${this._height};
-        border-radius: ${borderRadius.sm};
+        border-radius: var(--dev-skeleton-radius, ${borderRadius.sm});
       `,
       circle: `
         width: ${this._width};
@@ -177,7 +177,7 @@ export class Skeleton extends BaseComponent {
       text: `
         width: ${this._width};
         height: ${this._height};
-        border-radius: ${borderRadius.sm};
+        border-radius: var(--dev-skeleton-radius, ${borderRadius.sm});
       `,
     };
 

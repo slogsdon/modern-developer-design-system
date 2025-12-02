@@ -1,43 +1,22 @@
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 import { h } from './jsx-factory';
-import type { ComponentDoc, ComponentDocs } from './types';
+import type { ComponentDoc, ComponentDocs, ComponentStory } from './types';
 import type { ComponentId } from './component-catalog';
 import { componentLookup } from './component-catalog';
 
+const useComponentStories = (componentId: ComponentId) => {
+  return Object.entries(componentLookup[componentId].stories || []).map((value) => {
+    const [id, obj] = value;
+    if (!obj.usage) {
+      obj.usage = componentLookup[componentId].usage;
+    }
+    return Object.assign(obj, {id}) as ComponentStory;
+  });
+};
+
 const docs = {
   button: {
-    stories: [
-      {
-        id: 'variants',
-        label: 'Variants + sizes',
-        description: 'Interactive buttons with three visual variants and sizes. Use primary for main actions (submit, save), secondary for supporting actions (cancel, back), and ghost for low-emphasis actions (help, dismiss). Ideal for forms, modals, toolbars, and CTAs.',
-        usage: componentLookup.button.usage,
-      },
-      {
-        id: 'disabled',
-        label: 'Disabled/focus',
-        description: 'Disabled state with focus-visible ring.',
-        usage: () => (
-          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-            <dev-button theme="light" disabled>Disabled</dev-button>
-            <dev-button theme="light" variant="secondary" disabled>Secondary</dev-button>
-            <dev-button theme="light" variant="ghost">Focus me</dev-button>
-          </div>
-        )
-      },
-      {
-        id: 'loading',
-        label: 'Loading state',
-        description: 'Shows spinner and disables interaction during async operations.',
-        usage: () => (
-          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-            <dev-button theme="light" loading>Loading...</dev-button>
-            <dev-button theme="light" variant="secondary" loading>Saving</dev-button>
-            <dev-button theme="light" variant="ghost" loading>Processing</dev-button>
-          </div>
-        )
-      },
-    ],
+    stories: useComponentStories('button'),
     props: [
       {
         name: 'variant',
@@ -67,7 +46,7 @@ const docs = {
     slots: [{ name: 'default', description: 'Button label or inline content.' }],
   },
   checkbox: {
-    stories: [{ id: 'default', label: 'Default', usage: componentLookup.checkbox.usage }],
+    stories: useComponentStories('checkbox'),
     props: [
       {
         name: 'checked',
@@ -92,7 +71,7 @@ const docs = {
     ],
   },
   input: {
-    stories: [{ id: 'default', label: 'Text + textarea', usage: componentLookup.input.usage }],
+    stories: useComponentStories('input'),
     props: [
       { name: 'label', type: 'string', default: '""', description: 'Top label text.' },
       { name: 'description', type: 'string', default: '""', description: 'Helper text shown below the control.' },
@@ -133,7 +112,7 @@ const docs = {
     ],
   },
   'number-stepper': {
-    stories: [{ id: 'default', label: 'Stepper', usage: componentLookup['number-stepper'].usage }],
+    stories: useComponentStories('number-stepper'),
     props: [
       { name: 'value', type: 'number', default: '0', description: 'Current numeric value.' },
       { name: 'min', type: 'number', default: '0', description: 'Lower bound; disables decrement below it.' },
@@ -150,7 +129,7 @@ const docs = {
     ],
   },
   'radio-group': {
-    stories: [{ id: 'default', label: 'Inline + segmented', usage: componentLookup['radio-group'].usage }],
+    stories: useComponentStories('radio-group'),
     props: [
       { name: 'value', type: 'string', default: '""', description: 'Selected option value.' },
       {
@@ -178,7 +157,7 @@ const docs = {
     ],
   },
   slider: {
-    stories: [{ id: 'default', label: 'Slider', usage: componentLookup.slider.usage }],
+    stories: useComponentStories('slider'),
     props: [
       { name: 'value', type: 'number', default: '50', description: 'Current value within the range.' },
       { name: 'min', type: 'number', default: '0', description: 'Lower bound for the slider.' },
@@ -195,7 +174,7 @@ const docs = {
     ],
   },
   toggle: {
-    stories: [{ id: 'default', label: 'Toggle', usage: componentLookup.toggle.usage }],
+    stories: useComponentStories('toggle'),
     props: [
       { name: 'checked', type: 'boolean', default: 'false', description: 'On/off state.' },
       { name: 'disabled', type: 'boolean', default: 'false', description: 'Prevents interaction.' },
@@ -210,7 +189,7 @@ const docs = {
     ],
   },
   'button-group': {
-    stories: [{ id: 'default', label: 'Button group', usage: componentLookup['button-group'].usage }],
+    stories: useComponentStories('button-group'),
     props: [
       {
         name: 'orientation',
@@ -222,7 +201,7 @@ const docs = {
     slots: [{ name: 'default', description: 'Button children to group together.' }],
   },
   'input-group': {
-    stories: [{ id: 'default', label: 'Input group', usage: componentLookup['input-group'].usage }],
+    stories: useComponentStories('input-group'),
     props: [{ name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the entire group.' }],
     slots: [
       { name: 'prefix', description: 'Content shown before the input.' },
@@ -231,7 +210,7 @@ const docs = {
     ],
   },
   'toggle-group': {
-    stories: [{ id: 'default', label: 'Toggle group', usage: componentLookup['toggle-group'].usage }],
+    stories: useComponentStories('toggle-group'),
     props: [
       { name: 'type', type: 'single | multiple', default: 'single', description: 'Selection mode for the group.' },
       {
@@ -263,7 +242,7 @@ const docs = {
     ],
   },
   breadcrumbs: {
-    stories: [{ id: 'default', label: 'Breadcrumbs', usage: componentLookup.breadcrumbs.usage }],
+    stories: useComponentStories('breadcrumbs'),
     props: [
       {
         name: 'items',
@@ -275,7 +254,7 @@ const docs = {
     slots: [{ name: '<a>', description: 'Anchor elements for each crumb (preferred).' }],
   },
   pagination: {
-    stories: [{ id: 'default', label: 'Pager', usage: componentLookup.pagination.usage }],
+    stories: useComponentStories('pagination'),
     props: [
       { name: 'page', type: 'number', default: '1', description: 'Current page index (1-based).' },
       { name: 'total-pages', type: 'number', default: '1', description: 'Total number of pages.' },
@@ -290,7 +269,7 @@ const docs = {
     ],
   },
   steps: {
-    stories: [{ id: 'default', label: 'Steps', usage: componentLookup.steps.usage }],
+    stories: useComponentStories('steps'),
     props: [
       { name: 'steps', type: 'JSON', default: '[]', description: 'Array of {label, description, state} objects.' },
       { name: 'current', type: 'number', default: '0', description: 'Index for current step.' },
@@ -304,7 +283,7 @@ const docs = {
     slots: [{ name: 'default', description: 'Optional child nodes with data-label/description.' }],
   },
   tabs: {
-    stories: [{ id: 'default', label: 'Tabs', usage: componentLookup.tabs.usage }],
+    stories: useComponentStories('tabs'),
     props: [{ name: 'selected-index', type: 'number', default: '0', description: 'Active tab index.' }],
     slots: [{ name: '<div data-label>', description: 'Panels with data-label attribute become tabs.' }],
     events: [
@@ -316,7 +295,7 @@ const docs = {
     ],
   },
   toolbar: {
-    stories: [{ id: 'default', label: 'Toolbar', usage: componentLookup.toolbar.usage }],
+    stories: useComponentStories('toolbar'),
     props: [],
     slots: [
       { name: 'title', description: 'Primary title content.' },
@@ -325,7 +304,7 @@ const docs = {
     ],
   },
   menubar: {
-    stories: [{ id: 'default', label: 'Menubar', usage: componentLookup.menubar.usage }],
+    stories: useComponentStories('menubar'),
     events: [
       {
         name: 'dev-menubar:item-select',
@@ -335,7 +314,7 @@ const docs = {
     ],
   },
   'navigation-menu': {
-    stories: [{ id: 'default', label: 'Navigation menu', usage: componentLookup['navigation-menu'].usage }],
+    stories: useComponentStories('navigation-menu'),
     events: [
       {
         name: 'dev-navigation-menu:navigate',
@@ -345,7 +324,7 @@ const docs = {
     ],
   },
   alert: {
-    stories: [{ id: 'default', label: 'Alert', usage: componentLookup.alert.usage }],
+    stories: useComponentStories('alert'),
     props: [
       {
         name: 'variant',
@@ -371,7 +350,7 @@ const docs = {
     ],
   },
   callout: {
-    stories: [{ id: 'default', label: 'Callout', usage: componentLookup.callout.usage }],
+    stories: useComponentStories('callout'),
     props: [
       {
         name: 'tone',
@@ -384,7 +363,7 @@ const docs = {
     slots: [{ name: 'default', description: 'Body content.' }],
   },
   modal: {
-    stories: [{ id: 'default', label: 'Modal', usage: componentLookup.modal.usage }],
+    stories: useComponentStories('modal'),
     props: [
       { name: 'open', type: 'boolean', default: 'false', description: 'Controls visibility of the dialog.' },
       { name: 'size', type: 'sm | md | lg', default: 'md', description: 'Max width preset for the dialog.' },
@@ -406,7 +385,7 @@ const docs = {
     ],
   },
   progress: {
-    stories: [{ id: 'default', label: 'Progress', usage: componentLookup.progress.usage }],
+    stories: useComponentStories('progress'),
     props: [
       { name: 'value', type: 'number', default: '0', description: 'Current progress value.' },
       { name: 'max', type: 'number', default: '100', description: 'Upper bound for the progress bar.' },
@@ -421,7 +400,7 @@ const docs = {
     slots: [{ name: 'default', description: 'No slots; value is driven by attributes.' }],
   },
   skeleton: {
-    stories: [{ id: 'default', label: 'Skeleton', usage: componentLookup.skeleton.usage }],
+    stories: useComponentStories('skeleton'),
     props: [
       { name: 'width', type: 'string', default: '100%', description: 'CSS width of the placeholder.' },
       { name: 'height', type: 'string', default: '1.5rem', description: 'CSS height of the placeholder.' },
@@ -430,17 +409,17 @@ const docs = {
     slots: [{ name: 'default', description: 'Decorative; no slots used.' }],
   },
   spinner: {
-    stories: [{ id: 'default', label: 'Spinner', usage: componentLookup.spinner.usage }],
+    stories: useComponentStories('spinner'),
     props: [{ name: 'size', type: 'string', default: '1.5rem', description: 'Diameter of the spinner.' }],
     slots: [{ name: 'default', description: 'Decorative; no slots used.' }],
   },
   toast: {
-    stories: [{ id: 'default', label: 'Toast queue', usage: componentLookup.toast.usage }],
+    stories: useComponentStories('toast'),
     props: [],
     slots: [{ name: 'default', description: 'Mounted stack; trigger via queue-toast events.' }],
   },
   tooltip: {
-    stories: [{ id: 'default', label: 'Tooltip', usage: componentLookup.tooltip.usage }],
+    stories: useComponentStories('tooltip'),
     props: [
       { name: 'text', type: 'string', default: '""', description: 'Message content (or use default slot).' },
       {
@@ -457,7 +436,7 @@ const docs = {
     ],
   },
   popover: {
-    stories: [{ id: 'default', label: 'Popover', usage: componentLookup.popover.usage }],
+    stories: useComponentStories('popover'),
     props: [
       { name: 'open', type: 'boolean', default: 'false', description: 'Controls visibility of the popover.' },
       {
@@ -471,7 +450,7 @@ const docs = {
     slots: [{ name: 'default', description: 'Popover content.' }],
   },
   'hover-card': {
-    stories: [{ id: 'default', label: 'Hover card', usage: componentLookup['hover-card'].usage }],
+    stories: useComponentStories('hover-card'),
     props: [
       { name: 'open', type: 'boolean', default: 'false', description: 'Controls visibility of the card.' },
       {
@@ -491,7 +470,7 @@ const docs = {
     ],
   },
   accordion: {
-    stories: [{ id: 'default', label: 'Accordion', usage: componentLookup.accordion.usage }],
+    stories: useComponentStories('accordion'),
     props: [
       { name: 'multiple', type: 'boolean', default: 'false', description: 'Allow multiple panels open at once.' },
       { name: 'open-indexes', type: 'string', default: '0', description: 'Comma-delimited open indices.' },
@@ -506,7 +485,7 @@ const docs = {
     ],
   },
   avatar: {
-    stories: [{ id: 'default', label: 'Avatar', usage: componentLookup.avatar.usage }],
+    stories: useComponentStories('avatar'),
     props: [
       { name: 'src', type: 'string', default: '""', description: 'Image source for the avatar.' },
       { name: 'name', type: 'string', default: '""', description: 'Used for initials and aria-label.' },
@@ -515,12 +494,12 @@ const docs = {
     slots: [{ name: 'default', description: 'No slots; set src/name attributes.' }],
   },
   'avatar-group': {
-    stories: [{ id: 'default', label: 'Avatar group', usage: componentLookup['avatar-group'].usage }],
+    stories: useComponentStories('avatar-group'),
     props: [{ name: 'max', type: 'number', default: '4', description: 'Maximum avatars before overflow counter.' }],
     slots: [{ name: '<dev-avatar>', description: 'Avatar children to render in the stack.' }],
   },
   badge: {
-    stories: [{ id: 'default', label: 'Badge', usage: componentLookup.badge.usage }],
+    stories: useComponentStories('badge'),
     props: [
       {
         name: 'variant',
@@ -532,7 +511,7 @@ const docs = {
     slots: [{ name: 'default', description: 'Inline text/emoji/icon.' }],
   },
   card: {
-    stories: [{ id: 'default', label: 'Card', usage: componentLookup.card.usage }],
+    stories: useComponentStories('card'),
     props: [
       { name: 'elevation', type: 'none | sm | md | lg', default: 'md', description: 'Shadow preset for the surface.' },
       { name: 'padding', type: 'spacing token', default: '6', description: 'Padding scale using spacing tokens.' },
@@ -544,7 +523,7 @@ const docs = {
     ],
   },
   'code-block': {
-    stories: [{ id: 'default', label: 'Code block', usage: componentLookup['code-block'].usage }],
+    stories: useComponentStories('code-block'),
     props: [
       { name: 'language', type: 'string', default: 'typescript', description: 'Language hint for highlighting.' },
       { name: 'filename', type: 'string', default: '""', description: 'Optional top label for the code.' },
@@ -558,7 +537,7 @@ const docs = {
     slots: [{ name: 'default', description: 'Code content as text.' }],
   },
   'empty-state': {
-    stories: [{ id: 'default', label: 'Empty state', usage: componentLookup['empty-state'].usage }],
+    stories: useComponentStories('empty-state'),
     props: [
       { name: 'title', type: 'string', default: '""', description: 'Headline for the empty state.' },
       { name: 'description', type: 'string', default: '""', description: 'Supporting text.' },
@@ -567,25 +546,7 @@ const docs = {
     slots: [{ name: 'actions', description: 'Action buttons placed below text.' }],
   },
   table: {
-    stories: [
-      { id: 'default', label: 'Table', usage: componentLookup.table.usage },
-      {
-        id: 'empty',
-        label: 'Empty state',
-        description: 'Table with no data shows a helpful empty state with optional action slot.',
-        usage: () => (
-          <div style={{ display: 'grid', gap: '1rem' }}>
-            <dev-table
-              theme="light"
-              columns='[{"key":"name","label":"Name"},{"key":"email","label":"Email"}]'
-              rows='[]'
-              empty-text="No users found">
-              <dev-button slot="empty-action" theme="light" variant="primary" size="sm">Add User</dev-button>
-            </dev-table>
-          </div>
-        ),
-      },
-    ],
+    stories: useComponentStories('table'),
     props: [
       {
         name: 'columns',
@@ -608,7 +569,7 @@ const docs = {
     ],
   },
   tag: {
-    stories: [{ id: 'default', label: 'Tag', usage: componentLookup.tag.usage }],
+    stories: useComponentStories('tag'),
     props: [
       { name: 'variant', type: 'solid | outline', default: 'solid', description: 'Fill vs outline style.' },
       { name: 'dismissible', type: 'boolean', default: 'false', description: 'Show close button when set.' },
@@ -630,7 +591,7 @@ const docs = {
     ],
   },
   'aspect-ratio': {
-    stories: [{ id: 'default', label: 'Aspect ratio', usage: componentLookup['aspect-ratio'].usage }],
+    stories: useComponentStories('aspect-ratio'),
     props: [
       {
         name: 'ratio',
@@ -642,7 +603,7 @@ const docs = {
     slots: [{ name: 'default', description: 'Content to maintain aspect ratio for.' }],
   },
   carousel: {
-    stories: [{ id: 'default', label: 'Carousel', usage: componentLookup.carousel.usage }],
+    stories: useComponentStories('carousel'),
     events: [
       {
         name: 'dev-carousel:change',
@@ -652,7 +613,7 @@ const docs = {
     ],
   },
   calendar: {
-    stories: [{ id: 'default', label: 'Range selection', usage: componentLookup.calendar.usage }],
+    stories: useComponentStories('calendar'),
     props: [
       { name: 'mode', type: 'single | multiple | range', default: 'single', description: 'Selection behavior.' },
       {
@@ -678,7 +639,7 @@ const docs = {
     ],
   },
   chart: {
-    stories: [{ id: 'default', label: 'Area', usage: componentLookup.chart.usage }],
+    stories: useComponentStories('chart'),
     props: [
       { name: 'type', type: 'line | bar | area', default: 'line', description: 'Chart visualization style.' },
       { name: 'data', type: 'JSON', default: '[]', description: 'Array of { label, value } or number list.' },
@@ -686,26 +647,7 @@ const docs = {
     slots: [{ name: 'default', description: 'Not used; data-driven via attributes.' }],
   },
   'data-table': {
-    stories: [
-      { id: 'default', label: 'Filterable', usage: componentLookup['data-table'].usage },
-      {
-        id: 'empty',
-        label: 'Empty state',
-        description: 'DataTable with no data shows a helpful empty state with optional action slot.',
-        usage: () => (
-          <div style={{ display: 'grid', gap: '1rem' }}>
-            <dev-data-table
-              theme="light"
-              page-size="5"
-              columns='[{"key":"service","label":"Service"},{"key":"region","label":"Region"}]'
-              rows='[]'
-              empty-text="No services configured">
-              <dev-button slot="empty-action" theme="light" variant="primary" size="sm">Add Service</dev-button>
-            </dev-data-table>
-          </div>
-        ),
-      },
-    ],
+    stories: useComponentStories('data-table'),
     props: [
       { name: 'columns', type: 'JSON', default: '[]', description: 'Column definitions with label/sortable.' },
       { name: 'rows', type: 'JSON', default: '[]', description: 'Row objects keyed by column keys.' },
@@ -719,7 +661,7 @@ const docs = {
     ],
   },
   'card-layout': {
-    stories: [{ id: 'default', label: 'Card layout', usage: componentLookup['card-layout'].usage }],
+    stories: useComponentStories('card-layout'),
     props: [
       { name: 'gap', type: 'string', default: '1rem', description: 'Gap between tiles.' },
       { name: 'columns', type: 'number', default: '3', description: 'Column hint when masonry=true.' },
@@ -733,7 +675,7 @@ const docs = {
     slots: [{ name: 'default', description: 'Card children to distribute in the grid/columns.' }],
   },
   cluster: {
-    stories: [{ id: 'default', label: 'Cluster', usage: componentLookup.cluster.usage }],
+    stories: useComponentStories('cluster'),
     props: [
       { name: 'gap', type: 'string', default: '0.75rem', description: 'Spacing between items.' },
       {
@@ -752,7 +694,7 @@ const docs = {
     slots: [{ name: 'default', description: 'Inline children (buttons, badges, etc).' }],
   },
   grid: {
-    stories: [{ id: 'default', label: 'Grid', usage: componentLookup.grid.usage }],
+    stories: useComponentStories('grid'),
     props: [
       { name: 'gap', type: 'string', default: '1rem', description: 'Gap between grid items.' },
       {
@@ -771,7 +713,7 @@ const docs = {
     slots: [{ name: 'default', description: 'Child cards/blocks to grid.' }],
   },
   'page-section': {
-    stories: [{ id: 'default', label: 'Page section', usage: componentLookup['page-section'].usage }],
+    stories: useComponentStories('page-section'),
     props: [
       { name: 'max-width', type: 'string', default: '1280px', description: 'Content max width.' },
       { name: 'padding', type: 'string', default: '80px 16px', description: 'Outer padding for the section.' },
@@ -784,7 +726,7 @@ const docs = {
     ],
   },
   sidebar: {
-    stories: [{ id: 'default', label: 'Sidebar shell', usage: componentLookup.sidebar.usage }],
+    stories: useComponentStories('sidebar'),
     props: [
       { name: 'collapsed', type: 'boolean', default: 'false', description: 'Collapses nav to compact width.' },
       { name: 'width', type: 'string', default: '260px', description: 'Expanded sidebar width.' },
@@ -802,12 +744,12 @@ const docs = {
     ],
   },
   spacer: {
-    stories: [{ id: 'default', label: 'Spacer', usage: componentLookup.spacer.usage }],
+    stories: useComponentStories('spacer'),
     props: [{ name: 'size', type: 'string', default: '24px', description: 'Height of the spacer block.' }],
     slots: [{ name: 'default', description: 'None; spacer renders empty block.' }],
   },
   split: {
-    stories: [{ id: 'default', label: 'Split', usage: componentLookup.split.usage }],
+    stories: useComponentStories('split'),
     props: [
       { name: 'gap', type: 'string', default: '24px', description: 'Gap between columns.' },
       { name: 'ratio', type: 'string', default: '1fr 1fr', description: 'Grid template columns value.' },
@@ -815,7 +757,7 @@ const docs = {
     slots: [{ name: 'default', description: 'Two (or more) children to place in the grid.' }],
   },
   resizable: {
-    stories: [{ id: 'default', label: 'Resizable', usage: componentLookup.resizable.usage }],
+    stories: useComponentStories('resizable'),
     events: [
       {
         name: 'dev-resizable:resize',
@@ -830,7 +772,7 @@ const docs = {
     ],
   },
   stack: {
-    stories: [{ id: 'default', label: 'Stack', usage: componentLookup.stack.usage }],
+    stories: useComponentStories('stack'),
     props: [
       { name: 'gap', type: 'string', default: '16px', description: 'Vertical spacing between children.' },
       {
@@ -843,7 +785,7 @@ const docs = {
     slots: [{ name: 'default', description: 'Child nodes stacked vertically.' }],
   },
   item: {
-    stories: [{ id: 'default', label: 'Item', usage: componentLookup.item.usage }],
+    stories: useComponentStories('item'),
     events: [
       {
         name: 'dev-item:click',
@@ -853,7 +795,7 @@ const docs = {
     ],
   },
   'sticky-footer': {
-    stories: [{ id: 'default', label: 'Sticky footer', usage: componentLookup['sticky-footer'].usage }],
+    stories: useComponentStories('sticky-footer'),
     props: [],
     slots: [
       { name: 'default', description: 'Left-aligned content.' },
@@ -861,7 +803,7 @@ const docs = {
     ],
   },
   'scroll-area': {
-    stories: [{ id: 'default', label: 'Scroll area', usage: componentLookup['scroll-area'].usage }],
+    stories: useComponentStories('scroll-area'),
     props: [
       {
         name: 'orientation',
@@ -875,7 +817,7 @@ const docs = {
     slots: [{ name: 'default', description: 'Scrollable content.' }],
   },
   form: {
-    stories: [{ id: 'default', label: 'Form', usage: componentLookup.form.usage }],
+    stories: useComponentStories('form'),
     events: [
       {
         name: 'dev-form:submit',
@@ -890,21 +832,7 @@ const docs = {
     ],
   },
   select: {
-    stories: [
-      { id: 'default', label: 'Select', usage: componentLookup.select.usage },
-      {
-        id: 'empty',
-        label: 'Empty state',
-        description: 'Select with no options shows a helpful empty state message.',
-        usage: () => (
-          <div style={{ display: 'grid', gap: '1rem', maxWidth: '320px' }}>
-            <dev-select theme="light" placeholder="Choose a framework">
-              {/* No options provided - empty state will be shown when opened */}
-            </dev-select>
-          </div>
-        ),
-      },
-    ],
+    stories: useComponentStories('select'),
     props: [
       { name: 'placeholder', type: 'string', default: 'Select option', description: 'Text shown when no value is selected.' },
       {
@@ -927,21 +855,7 @@ const docs = {
     ],
   },
   combobox: {
-    stories: [
-      { id: 'default', label: 'Combobox', usage: componentLookup.combobox.usage },
-      {
-        id: 'empty',
-        label: 'Empty/filtered state',
-        description: 'Combobox shows an empty state when no options match the search query.',
-        usage: () => (
-          <div style={{ maxWidth: '320px' }}>
-            <dev-combobox theme="light" placeholder="Search frameworks…">
-              {/* No options provided - empty state will be shown */}
-            </dev-combobox>
-          </div>
-        ),
-      },
-    ],
+    stories: useComponentStories('combobox'),
     props: [
       { name: 'placeholder', type: 'string', default: 'Search&hellip;', description: 'Placeholder text for the search input.' },
       { name: 'value', type: 'string', default: '""', description: 'Currently selected value.' },
@@ -958,7 +872,7 @@ const docs = {
     ],
   },
   'date-picker': {
-    stories: [{ id: 'default', label: 'Date picker', usage: componentLookup['date-picker'].usage }],
+    stories: useComponentStories('date-picker'),
     props: [
       { name: 'mode', type: 'single | multiple | range', default: 'single', description: 'Selection behavior.' },
       { name: 'value', type: 'string | JSON', default: '""', description: 'ISO string for single, JSON array for multiple/range.' },
@@ -976,7 +890,7 @@ const docs = {
     ],
   },
   'input-otp': {
-    stories: [{ id: 'default', label: 'Input OTP', usage: componentLookup['input-otp'].usage }],
+    stories: useComponentStories('input-otp'),
     props: [
       { name: 'length', type: 'number', default: '6', description: 'Number of character slots for the OTP.' },
       { name: 'type', type: 'text | number', default: 'number', description: 'Input type (numeric or alphanumeric).' },
@@ -998,7 +912,7 @@ const docs = {
     ],
   },
   sheet: {
-    stories: [{ id: 'default', label: 'Sheet', usage: componentLookup.sheet.usage }],
+    stories: useComponentStories('sheet'),
     props: [
       { name: 'open', type: 'boolean', default: 'false', description: 'Controls visibility of the sheet.' },
       { name: 'side', type: 'left | right | top | bottom', default: 'right', description: 'Edge from which the sheet slides in.' },
@@ -1014,7 +928,7 @@ const docs = {
     ],
   },
   command: {
-    stories: [{ id: 'default', label: 'Command', usage: componentLookup.command.usage }],
+    stories: useComponentStories('command'),
     props: [
       { name: 'open', type: 'boolean', default: 'false', description: 'Controls visibility of the command palette.' },
       {
@@ -1039,7 +953,7 @@ const docs = {
     ],
   },
   'context-menu': {
-    stories: [{ id: 'default', label: 'Context menu', usage: componentLookup['context-menu'].usage }],
+    stories: useComponentStories('context-menu'),
     props: [{ name: 'open', type: 'boolean', default: 'false', description: 'Controls visibility of the menu.' }],
     slots: [
       { name: 'default', description: 'No slots; items controlled via setItems() and setTrigger() methods.' },

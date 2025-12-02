@@ -172,8 +172,8 @@ export class Sheet extends BaseComponent<SheetEventMap> {
             right: 0;
             height: min(80vh, 500px);
           `}
-          background: ${theme.background.primary};
-          box-shadow: ${getShadow(this._theme, 'subtle')};
+          background: var(--dev-sheet-bg, ${theme.background.primary});
+          box-shadow: var(--dev-sheet-shadow, ${getShadow(this._theme, 'subtle')});
           z-index: 1000;
           display: flex;
           flex-direction: column;
@@ -186,33 +186,33 @@ export class Sheet extends BaseComponent<SheetEventMap> {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          padding: ${spacing[6]} ${spacing[6]} ${spacing[4]};
+          padding: var(--dev-sheet-padding, ${spacing[6]}) ${spacing[6]} ${spacing[4]};
           border-bottom: 1px solid ${theme.border.default};
         }
 
         .sheet-title {
-          font-family: ${typography.fonts.serif};
-          font-size: ${typography.sizes.xl};
-          font-weight: ${typography.weights.semibold};
-          color: ${theme.text.primary};
+          font-family: var(--dev-sheet-font-family, ${typography.fonts.serif});
+          font-size: var(--dev-sheet-font-size, ${typography.sizes.xl});
+          font-weight: var(--dev-sheet-font-weight, ${typography.weights.semibold});
+          color: var(--dev-sheet-color, ${theme.text.primary});
           margin: 0;
         }
 
         .sheet-close {
           background: transparent;
           border: none;
-          color: ${theme.text.secondary};
-          font-size: ${typography.sizes.xl};
+          color: var(--dev-sheet-color, ${theme.text.secondary});
+          font-size: var(--dev-sheet-font-size, ${typography.sizes.xl});
           cursor: pointer;
-          padding: ${spacing[2]};
-          border-radius: ${borderRadius.sm};
+          padding: var(--dev-sheet-padding, ${spacing[2]});
+          border-radius: var(--dev-sheet-radius, ${borderRadius.sm});
           transition: background 0.2s ease, color 0.2s ease;
           line-height: 1;
         }
 
         .sheet-close:hover {
-          background: ${theme.background.elevated};
-          color: ${theme.text.primary};
+          background: var(--dev-sheet-bg, ${theme.background.elevated});
+          color: var(--dev-sheet-color, ${theme.text.primary});
         }
 
         .sheet-close:focus-visible {
@@ -223,7 +223,7 @@ export class Sheet extends BaseComponent<SheetEventMap> {
         .sheet-body {
           flex: 1;
           overflow-y: auto;
-          padding: ${spacing[6]};
+          padding: var(--dev-sheet-padding, ${spacing[6]});
         }
 
         /* Custom scrollbar */
@@ -232,12 +232,12 @@ export class Sheet extends BaseComponent<SheetEventMap> {
         }
 
         .sheet-body::-webkit-scrollbar-track {
-          background: ${theme.background.elevated};
+          background: var(--dev-sheet-bg, ${theme.background.elevated});
         }
 
         .sheet-body::-webkit-scrollbar-thumb {
           background: ${theme.border.default};
-          border-radius: ${borderRadius.sm};
+          border-radius: var(--dev-sheet-radius, ${borderRadius.sm});
           border: 2px solid ${theme.background.elevated};
         }
 

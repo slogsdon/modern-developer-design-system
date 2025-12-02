@@ -130,16 +130,16 @@ export class Chart extends BaseComponent {
       <style>
         :host {
           display: block;
-          font-family: ${typography.fonts.serif};
+          font-family: var(--dev-chart-font-family, ${typography.fonts.serif});
         }
 
         .chart {
           width: 100%;
-          border: 1px solid ${theme.border.subtle};
-          border-radius: ${borderRadius.lg};
-          background: ${theme.background.primary};
-          padding: ${spacing[4]};
-          color: ${theme.text.primary};
+          border: 1px solid var(--dev-chart-border-color, var(--dev-chart-border-color, ${theme.border.subtle}));
+          border-radius: var(--dev-chart-radius, ${borderRadius.lg});
+          background: var(--dev-chart-bg, ${theme.background.primary});
+          padding: var(--dev-chart-padding, ${spacing[4]});
+          color: var(--dev-chart-color, ${theme.text.primary});
         }
 
         .header {
@@ -151,14 +151,14 @@ export class Chart extends BaseComponent {
 
         .title {
           margin: 0;
-          font-size: ${typography.sizes.base};
-          font-weight: ${typography.weights.semibold};
+          font-size: var(--dev-chart-font-size, ${typography.sizes.base});
+          font-weight: var(--dev-chart-font-weight, ${typography.weights.semibold});
         }
 
         .caption {
           margin: 0;
-          color: ${theme.text.secondary};
-          font-size: ${typography.sizes.sm};
+          color: var(--dev-chart-color, ${theme.text.secondary});
+          font-size: var(--dev-chart-font-size, ${typography.sizes.sm});
         }
 
         svg {
@@ -194,16 +194,16 @@ export class Chart extends BaseComponent {
             1,
             data.length
           )}, minmax(0, 1fr));
-          gap: ${spacing[2]};
+          gap: var(--dev-chart-gap, ${spacing[2]});
           margin-top: ${spacing[3]};
-          font-size: ${typography.sizes.sm};
-          color: ${theme.text.secondary};
+          font-size: var(--dev-chart-font-size, ${typography.sizes.sm});
+          color: var(--dev-chart-color, ${theme.text.secondary});
         }
 
         .empty {
           margin: 0;
-          font-size: ${typography.sizes.sm};
-          color: ${theme.text.secondary};
+          font-size: var(--dev-chart-font-size, ${typography.sizes.sm});
+          color: var(--dev-chart-color, ${theme.text.secondary});
         }
       </style>
       <div class="chart" role="img" aria-label="${escapeHtml(

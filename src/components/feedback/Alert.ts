@@ -87,15 +87,15 @@ export class Alert extends BaseComponent<AlertEventMap> {
       <style>
         :host {
           display: block;
-          font-family: ${typography.fonts.serif};
+          font-family: var(--dev-alert-font-family, ${typography.fonts.serif});
         }
 
         .alert {
           display: grid;
           grid-template-columns: 1fr auto;
-          gap: ${spacing[3]};
-          padding: ${spacing[5]};
-          border-radius: ${borderRadius.md};
+          gap: var(--dev-alert-gap, ${spacing[3]});
+          padding: var(--dev-alert-padding, ${spacing[5]});
+          border-radius: var(--dev-alert-radius, ${borderRadius.md});
           border: 1px solid ${palette.border};
           background: ${palette.background};
           color: ${palette.text};
@@ -103,18 +103,18 @@ export class Alert extends BaseComponent<AlertEventMap> {
 
         .content {
           display: grid;
-          gap: ${spacing[2]};
+          gap: var(--dev-alert-gap, ${spacing[2]});
         }
 
         .heading {
-          font-size: ${typography.sizes.base};
-          font-weight: ${typography.weights.semibold};
+          font-size: var(--dev-alert-font-size, ${typography.sizes.base});
+          font-weight: var(--dev-alert-font-weight, ${typography.weights.semibold});
           margin: 0;
           color: ${palette.text};
         }
 
         .body {
-          font-size: ${typography.sizes.base};
+          font-size: var(--dev-alert-font-size, ${typography.sizes.base});
           line-height: ${typography.lineHeights.normal};
           color: ${palette.text};
         }
@@ -125,9 +125,9 @@ export class Alert extends BaseComponent<AlertEventMap> {
           background: transparent;
           color: ${palette.text};
           cursor: pointer;
-          padding: ${spacing[1]};
-          font-size: ${typography.sizes.base};
-          border-radius: ${borderRadius.sm};
+          padding: var(--dev-alert-padding, ${spacing[1]});
+          font-size: var(--dev-alert-font-size, ${typography.sizes.base});
+          border-radius: var(--dev-alert-radius, ${borderRadius.sm});
           transition: opacity 0.15s ease, color 0.15s ease;
         }
 

@@ -114,13 +114,13 @@ export class ScrollArea extends BaseComponent {
         }
 
         .scroll-area::-webkit-scrollbar-track {
-          background: ${theme.background.elevated};
-          border-radius: ${borderRadius.sm};
+          background: var(--dev-scroll-area-bg, ${theme.background.elevated});
+          border-radius: var(--dev-scroll-area-radius, ${borderRadius.sm});
         }
 
         .scroll-area::-webkit-scrollbar-thumb {
           background: ${theme.border.default};
-          border-radius: ${borderRadius.sm};
+          border-radius: var(--dev-scroll-area-radius, ${borderRadius.sm});
           border: 2px solid ${theme.background.elevated};
           transition: background 0.2s ease;
         }
@@ -134,7 +134,7 @@ export class ScrollArea extends BaseComponent {
         }
 
         .scroll-area::-webkit-scrollbar-corner {
-          background: ${theme.background.elevated};
+          background: var(--dev-scroll-area-bg, ${theme.background.elevated});
         }
 
         /* Firefox scrollbar styling */
@@ -146,7 +146,7 @@ export class ScrollArea extends BaseComponent {
         /* Content wrapper */
         .scroll-content {
           min-width: min-content;
-          padding: ${spacing[1]};
+          padding: var(--dev-scroll-area-padding, ${spacing[1]});
         }
 
         /* Scroll indicators */

@@ -46,28 +46,28 @@ export class Callout extends BaseComponent {
       <style>
         :host {
           display: block;
-          font-family: ${typography.fonts.serif};
+          font-family: var(--dev-callout-font-family, ${typography.fonts.serif});
         }
 
         .callout {
-          border-radius: ${borderRadius.lg};
+          border-radius: var(--dev-callout-radius, ${borderRadius.lg});
           border: 1px solid ${palette.border};
           background: ${palette.background};
-          padding: ${spacing[5]};
+          padding: var(--dev-callout-padding, ${spacing[5]});
           display: grid;
-          gap: ${spacing[2]};
+          gap: var(--dev-callout-gap, ${spacing[2]});
         }
 
         .title {
           margin: 0;
           font-size: ${typography.sizes['2xl']};
-          font-weight: ${typography.weights.semibold};
+          font-weight: var(--dev-callout-font-weight, ${typography.weights.semibold});
           color: ${palette.text};
         }
 
         .body {
           color: ${palette.text};
-          font-size: ${typography.sizes.base};
+          font-size: var(--dev-callout-font-size, ${typography.sizes.base});
           line-height: ${typography.lineHeights.normal};
         }
       </style>

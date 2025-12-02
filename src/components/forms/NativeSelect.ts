@@ -137,7 +137,7 @@ export class NativeSelect extends BaseComponent<NativeSelectEventMap> {
       <style>
         :host {
           display: block;
-          font-family: ${typography.fonts.serif};
+          font-family: var(--dev-native-select-font-family, ${typography.fonts.serif});
         }
 
         .select-wrapper {
@@ -149,11 +149,11 @@ export class NativeSelect extends BaseComponent<NativeSelectEventMap> {
           appearance: none;
           width: 100%;
           border: 1px solid ${stateTokens.border};
-          border-radius: ${borderRadius.sm};
+          border-radius: var(--dev-native-select-radius, ${borderRadius.sm});
           background: ${stateTokens.background};
-          color: ${theme.text.primary};
-          font-size: ${typography.sizes.base};
-          font-family: ${typography.fonts.serif};
+          color: var(--dev-native-select-color, ${theme.text.primary});
+          font-size: var(--dev-native-select-font-size, ${typography.sizes.base});
+          font-family: var(--dev-native-select-font-family, ${typography.fonts.serif});
           line-height: ${typography.lineHeights.normal};
           ${sizeStyles}
           transition: border-color 0.15s ease, background-color 0.15s ease;
@@ -166,18 +166,18 @@ export class NativeSelect extends BaseComponent<NativeSelectEventMap> {
         }
 
         select:disabled {
-          background: ${theme.background.secondary};
-          color: ${theme.text.secondary};
+          background: var(--dev-native-select-bg, ${theme.background.secondary});
+          color: var(--dev-native-select-color, ${theme.text.secondary});
           cursor: not-allowed;
         }
 
         select option {
-          background: ${theme.background.primary};
-          color: ${theme.text.primary};
+          background: var(--dev-native-select-bg, ${theme.background.primary});
+          color: var(--dev-native-select-color, ${theme.text.primary});
         }
 
         select option:disabled {
-          color: ${theme.text.secondary};
+          color: var(--dev-native-select-color, ${theme.text.secondary});
         }
 
         /* Custom dropdown arrow */
@@ -195,8 +195,8 @@ export class NativeSelect extends BaseComponent<NativeSelectEventMap> {
         }
 
         ::slotted(option) {
-          background: ${theme.background.primary};
-          color: ${theme.text.primary};
+          background: var(--dev-native-select-bg, ${theme.background.primary});
+          color: var(--dev-native-select-color, ${theme.text.primary});
         }
       </style>
       <div class="select-wrapper">
@@ -281,16 +281,16 @@ export class NativeSelect extends BaseComponent<NativeSelectEventMap> {
   private getSizeStyles(): string {
     const sizes = {
       sm: `
-        padding: ${spacing[2]} ${spacing[8]} ${spacing[2]} ${spacing[3]};
-        font-size: ${typography.sizes.sm};
+        padding: var(--dev-native-select-padding, ${spacing[2]}) ${spacing[8]} ${spacing[2]} ${spacing[3]};
+        font-size: var(--dev-native-select-font-size, ${typography.sizes.sm});
       `,
       md: `
-        padding: ${spacing[3]} ${spacing[10]} ${spacing[3]} ${spacing[4]};
-        font-size: ${typography.sizes.base};
+        padding: var(--dev-native-select-padding, ${spacing[3]}) ${spacing[10]} ${spacing[3]} ${spacing[4]};
+        font-size: var(--dev-native-select-font-size, ${typography.sizes.base});
       `,
       lg: `
-        padding: ${spacing[4]} ${spacing[12]} ${spacing[4]} ${spacing[5]};
-        font-size: ${typography.sizes.lg};
+        padding: var(--dev-native-select-padding, ${spacing[4]}) ${spacing[12]} ${spacing[4]} ${spacing[5]};
+        font-size: var(--dev-native-select-font-size, ${typography.sizes.lg});
       `,
     };
 

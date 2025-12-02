@@ -67,7 +67,7 @@ export class ButtonGroup extends BaseComponent {
 
         ${isVertical ? `
           ::slotted(dev-button:first-child) {
-            border-radius: ${borderRadius.sm} ${borderRadius.sm} 0 0 !important;
+            border-radius: var(--dev-button-group-radius, ${borderRadius.sm}) ${borderRadius.sm} 0 0 !important;
           }
 
           ::slotted(dev-button:last-child) {
@@ -79,7 +79,7 @@ export class ButtonGroup extends BaseComponent {
           }
         ` : `
           ::slotted(dev-button:first-child) {
-            border-radius: ${borderRadius.sm} 0 0 ${borderRadius.sm} !important;
+            border-radius: var(--dev-button-group-radius, ${borderRadius.sm}) 0 0 ${borderRadius.sm} !important;
           }
 
           ::slotted(dev-button:last-child) {
@@ -92,7 +92,7 @@ export class ButtonGroup extends BaseComponent {
         `}
 
         ::slotted(dev-button:only-child) {
-          border-radius: ${borderRadius.sm} !important;
+          border-radius: var(--dev-button-group-radius, ${borderRadius.sm}) !important;
           margin: 0 !important;
         }
 

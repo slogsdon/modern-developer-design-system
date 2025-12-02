@@ -259,104 +259,104 @@ export class Combobox extends BaseComponent<ComboboxEventMap> {
 
         .combobox-input {
           width: 100%;
-          padding: ${spacing[3]} ${spacing[4]};
-          background: ${theme.background.primary};
-          border: 1px solid ${theme.border.default};
-          border-radius: ${borderRadius.sm};
-          font-family: ${typography.fonts.serif};
-          font-size: ${typography.sizes.base};
-          color: ${theme.text.primary};
-          transition: all 0.2s ease;
+          padding: var(--dev-combobox-input-padding, ${spacing[3]} ${spacing[4]});
+          background: var(--dev-combobox-input-bg, ${theme.background.primary});
+          border: var(--dev-combobox-input-border-width, 1px) solid var(--dev-combobox-input-border-color, ${theme.border.default});
+          border-radius: var(--dev-combobox-input-radius, ${borderRadius.sm});
+          font-family: var(--dev-combobox-input-font-family, ${typography.fonts.serif});
+          font-size: var(--dev-combobox-input-font-size, ${typography.sizes.base});
+          color: var(--dev-combobox-input-text, ${theme.text.primary});
+          transition: var(--dev-combobox-input-transition, all 0.2s ease);
         }
 
         .combobox-input:hover:not(:disabled) {
-          border-color: ${theme.text.secondary};
+          border-color: var(--dev-combobox-input-hover-border-color, ${theme.text.secondary});
         }
 
         .combobox-input:focus {
           outline: none;
-          border-color: ${theme.accent.primary};
-          box-shadow: 0 0 0 1px ${theme.accent.primary};
+          border-color: var(--dev-combobox-input-focus-border-color, ${theme.accent.primary});
+          box-shadow: var(--dev-combobox-input-focus-shadow, 0 0 0 1px ${theme.accent.primary});
         }
 
         .combobox-input:disabled {
-          opacity: 0.5;
+          opacity: var(--dev-combobox-input-disabled-opacity, 0.5);
           cursor: not-allowed;
-          background: ${theme.background.elevated};
+          background: var(--dev-combobox-input-disabled-bg, ${theme.background.elevated});
         }
 
         .combobox-input::placeholder {
-          color: ${theme.text.secondary};
+          color: var(--dev-combobox-input-placeholder-text, ${theme.text.secondary});
         }
 
         .combobox-dropdown {
           position: absolute;
-          top: calc(100% + ${spacing[1]});
+          top: calc(100% + var(--dev-combobox-dropdown-offset, ${spacing[1]}));
           left: 0;
           right: 0;
-          background: ${theme.background.elevated};
-          border: 1px solid ${theme.border.default};
-          border-radius: ${borderRadius.sm};
-          box-shadow: ${getShadow(this._theme, 'subtle')};
-          max-height: 300px;
+          background: var(--dev-combobox-dropdown-bg, ${theme.background.elevated});
+          border: var(--dev-combobox-dropdown-border-width, 1px) solid var(--dev-combobox-dropdown-border-color, ${theme.border.default});
+          border-radius: var(--dev-combobox-dropdown-radius, ${borderRadius.sm});
+          box-shadow: var(--dev-combobox-dropdown-shadow, ${getShadow(this._theme, 'subtle')});
+          max-height: var(--dev-combobox-dropdown-max-height, 300px);
           overflow-y: auto;
-          z-index: 1000;
+          z-index: var(--dev-combobox-dropdown-z-index, 1000);
           opacity: ${this._open ? '1' : '0'};
           visibility: ${this._open ? 'visible' : 'hidden'};
           transform: ${this._open ? 'translateY(0)' : 'translateY(-8px)'};
-          transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+          transition: var(--dev-combobox-dropdown-transition, opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease);
         }
 
         .combobox-option {
-          padding: ${spacing[2]} ${spacing[4]};
-          font-family: ${typography.fonts.serif};
-          font-size: ${typography.sizes.sm};
-          color: ${theme.text.primary};
+          padding: var(--dev-combobox-option-padding, ${spacing[2]} ${spacing[4]});
+          font-family: var(--dev-combobox-option-font-family, ${typography.fonts.serif});
+          font-size: var(--dev-combobox-option-font-size, ${typography.sizes.sm});
+          color: var(--dev-combobox-option-text, ${theme.text.primary});
           cursor: pointer;
-          transition: background 0.15s ease;
+          transition: var(--dev-combobox-option-transition, background 0.15s ease);
         }
 
         .combobox-option:hover:not(.disabled) {
-          background: ${theme.background.primary};
+          background: var(--dev-combobox-option-hover-bg, ${theme.background.primary});
         }
 
         .combobox-option.active {
-          background: ${theme.accent.primary}15;
+          background: var(--dev-combobox-option-active-bg, ${theme.accent.primary}15);
         }
 
         .combobox-option.selected {
-          background: ${theme.accent.primary}15;
-          color: ${theme.accent.primary};
-          font-weight: ${typography.weights.medium};
+          background: var(--dev-combobox-option-selected-bg, ${theme.accent.primary}15);
+          color: var(--dev-combobox-option-selected-text, ${theme.accent.primary});
+          font-weight: var(--dev-combobox-option-selected-font-weight, ${typography.weights.medium});
         }
 
         .combobox-option.disabled {
-          opacity: 0.5;
+          opacity: var(--dev-combobox-option-disabled-opacity, 0.5);
           cursor: not-allowed;
         }
 
         .combobox-empty {
-          color: ${theme.text.secondary};
-          font-family: ${typography.fonts.serif};
-          font-size: ${typography.sizes.sm};
+          color: var(--dev-combobox-empty-text, ${theme.text.secondary});
+          font-family: var(--dev-combobox-empty-font-family, ${typography.fonts.serif});
+          font-size: var(--dev-combobox-empty-font-size, ${typography.sizes.sm});
         }
 
         /* Custom scrollbar */
         .combobox-dropdown::-webkit-scrollbar {
-          width: 8px;
+          width: var(--dev-combobox-scrollbar-width, 8px);
         }
 
         .combobox-dropdown::-webkit-scrollbar-track {
-          background: ${theme.background.elevated};
+          background: var(--dev-combobox-scrollbar-track-bg, ${theme.background.elevated});
         }
 
         .combobox-dropdown::-webkit-scrollbar-thumb {
-          background: ${theme.border.default};
-          border-radius: ${borderRadius.sm};
+          background: var(--dev-combobox-scrollbar-thumb-bg, ${theme.border.default});
+          border-radius: var(--dev-combobox-scrollbar-thumb-radius, ${borderRadius.sm});
         }
 
         .combobox-dropdown::-webkit-scrollbar-thumb:hover {
-          background: ${theme.text.secondary};
+          background: var(--dev-combobox-scrollbar-thumb-hover-bg, ${theme.text.secondary});
         }
       </style>
       <input

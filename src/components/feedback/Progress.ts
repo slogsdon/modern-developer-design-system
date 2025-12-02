@@ -102,7 +102,7 @@ export class Progress extends BaseComponent {
       <style>
         :host {
           display: block;
-          font-family: ${typography.fonts.serif};
+          font-family: var(--dev-progress-font-family, ${typography.fonts.serif});
         }
 
         .label-row {
@@ -110,27 +110,27 @@ export class Progress extends BaseComponent {
           align-items: center;
           justify-content: space-between;
           margin-bottom: ${spacing[2]};
-          color: ${theme.text.secondary};
-          font-size: ${typography.sizes.sm};
-          font-weight: ${typography.weights.medium};
+          color: var(--dev-progress-color, ${theme.text.secondary});
+          font-size: var(--dev-progress-font-size, ${typography.sizes.sm});
+          font-weight: var(--dev-progress-font-weight, ${typography.weights.medium});
         }
 
         .label {
-          color: ${theme.text.primary};
-          font-size: ${typography.sizes.base};
-          font-weight: ${typography.weights.semibold};
+          color: var(--dev-progress-color, ${theme.text.primary});
+          font-size: var(--dev-progress-font-size, ${typography.sizes.base});
+          font-weight: var(--dev-progress-font-weight, ${typography.weights.semibold});
         }
 
         .value {
-          color: ${theme.text.secondary};
+          color: var(--dev-progress-color, ${theme.text.secondary});
         }
 
         .track {
           width: 100%;
           height: 0.75rem;
-          border-radius: ${borderRadius.md};
-          background: ${theme.background.secondary};
-          border: 1px solid ${theme.border.subtle};
+          border-radius: var(--dev-progress-radius, ${borderRadius.md});
+          background: var(--dev-progress-bg, ${theme.background.secondary});
+          border: 1px solid var(--dev-progress-border-color, ${theme.border.subtle});
           overflow: hidden;
         }
 

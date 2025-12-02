@@ -68,22 +68,22 @@ export class Pagination extends BaseComponent<PaginationEventMap> {
         :host {
           display: inline-flex;
           align-items: center;
-          gap: ${spacing[2]};
-          font-family: ${typography.fonts.serif};
+          gap: var(--dev-pagination-gap, ${spacing[2]});
+          font-family: var(--dev-pagination-font-family, ${typography.fonts.serif});
         }
 
         .pager {
           display: inline-flex;
           align-items: center;
-          gap: ${spacing[2]};
+          gap: var(--dev-pagination-gap, ${spacing[2]});
         }
 
         button {
-          border: 1px solid ${theme.border.subtle};
-          background: ${theme.background.primary};
-          color: ${theme.text.primary};
-          padding: ${spacing[2]} ${spacing[3]};
-          border-radius: ${borderRadius.sm};
+          border: 1px solid var(--dev-pagination-border-color, ${theme.border.subtle});
+          background: var(--dev-pagination-bg, ${theme.background.primary});
+          color: var(--dev-pagination-color, ${theme.text.primary});
+          padding: var(--dev-pagination-padding, ${spacing[2]}) ${spacing[3]};
+          border-radius: var(--dev-pagination-radius, ${borderRadius.sm});
           min-width: 36px;
           cursor: pointer;
           transition: border-color 0.15s ease, background-color 0.15s ease;
@@ -100,8 +100,8 @@ export class Pagination extends BaseComponent<PaginationEventMap> {
 
         button[aria-current="page"] {
           border-color: ${theme.accent.primary};
-          background: ${theme.background.secondary};
-          font-weight: ${typography.weights.semibold};
+          background: var(--dev-pagination-bg, ${theme.background.secondary});
+          font-weight: var(--dev-pagination-font-weight, ${typography.weights.semibold});
         }
 
         button:disabled {

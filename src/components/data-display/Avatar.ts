@@ -64,20 +64,20 @@ export class Avatar extends BaseComponent {
         }
 
         .avatar {
-          width: ${dimension};
-          height: ${dimension};
-          border-radius: ${borderRadius.full};
+          width: var(--dev-avatar-size, ${dimension});
+          height: var(--dev-avatar-size, ${dimension});
+          border-radius: var(--dev-avatar-radius, ${borderRadius.full});
           overflow: hidden;
-          border: 1px solid ${theme.border.subtle};
-          background: ${theme.background.secondary};
-          color: ${theme.text.primary};
+          border: 1px solid var(--dev-avatar-border-color, var(--dev-avatar-border-color, ${theme.border.subtle}));
+          background: var(--dev-avatar-bg, ${theme.background.secondary});
+          color: var(--dev-avatar-color, ${theme.text.primary});
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          font-family: ${typography.fonts.serif};
-          font-size: ${typography.sizes.base};
-          font-weight: ${typography.weights.semibold};
-          box-shadow: ${getShadow(this._theme, 'subtle')};
+          font-family: var(--dev-avatar-font-family, ${typography.fonts.serif});
+          font-size: var(--dev-avatar-font-size, ${typography.sizes.base});
+          font-weight: var(--dev-avatar-font-weight, ${typography.weights.semibold});
+          box-shadow: var(--dev-avatar-shadow, ${getShadow(this._theme, 'subtle')});
           position: relative;
         }
 
@@ -89,7 +89,7 @@ export class Avatar extends BaseComponent {
         }
 
         .initials {
-          letter-spacing: 0.02em;
+          letter-spacing: var(--dev-avatar-letter-spacing, 0.02em);
         }
       </style>
       <div class="avatar" aria-label="${escapeHtml(this._name)}">
@@ -164,8 +164,8 @@ export class AvatarGroup extends BaseComponent {
         }
 
         ::slotted(dev-avatar) {
-          margin-left: -${spacing[2]};
-          box-shadow: ${getShadow(this._theme, 'subtle')};
+          margin-left: var(--dev-avatar-group-overlap, -${spacing[2]});
+          box-shadow: var(--dev-avatar-group-shadow, ${getShadow(this._theme, 'subtle')});
         }
 
         ::slotted(dev-avatar:first-of-type) {
@@ -177,18 +177,18 @@ export class AvatarGroup extends BaseComponent {
         }
 
         .count {
-          margin-left: -${spacing[2]};
-          width: 44px;
-          height: 44px;
-          border-radius: ${borderRadius.full};
-          background: ${theme.background.secondary};
-          border: 1px solid ${theme.border.subtle};
+          margin-left: var(--dev-avatar-group-count-overlap, -${spacing[2]});
+          width: var(--dev-avatar-group-count-size, 44px);
+          height: var(--dev-avatar-group-count-size, 44px);
+          border-radius: var(--dev-avatar-group-count-radius, ${borderRadius.full});
+          background: var(--dev-avatar-group-count-bg, ${theme.background.secondary});
+          border: 1px solid var(--dev-avatar-group-count-border-color, var(--dev-avatar-border-color, ${theme.border.subtle}));
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          font-family: ${typography.fonts.serif};
-          font-size: ${typography.sizes.sm};
-          color: ${theme.text.secondary};
+          font-family: var(--dev-avatar-group-count-font-family, ${typography.fonts.serif});
+          font-size: var(--dev-avatar-group-count-font-size, ${typography.sizes.sm});
+          color: var(--dev-avatar-group-count-color, ${theme.text.secondary});
         }
       </style>
       <div class="group">

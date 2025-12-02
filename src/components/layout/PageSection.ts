@@ -42,7 +42,7 @@ export class PageSection extends BaseComponent {
           max-width: ${this._maxWidth};
           margin: 0 auto;
           display: grid;
-          gap: ${spacing[4]};
+          gap: var(--dev-page-section-gap, ${spacing[4]});
         }
       </style>
       <div class="inner">

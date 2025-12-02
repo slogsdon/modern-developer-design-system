@@ -167,7 +167,7 @@ export class Drawer extends BaseComponent<DrawerEventMap> {
 
         .drawer {
           position: fixed;
-          background: ${theme.background.primary};
+          background: var(--dev-drawer-bg, ${theme.background.primary});
           box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
           overflow-y: auto;
           overflow-x: hidden;
@@ -186,7 +186,7 @@ export class Drawer extends BaseComponent<DrawerEventMap> {
         }
 
         .drawer-content {
-          padding: ${spacing[6]};
+          padding: var(--dev-drawer-padding, ${spacing[6]});
           min-height: 100%;
         }
 

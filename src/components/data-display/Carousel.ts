@@ -263,8 +263,8 @@ export class Carousel extends BaseComponent<CarouselEventMap> {
         .carousel-container {
           position: relative;
           overflow: hidden;
-          border-radius: ${borderRadius.md};
-          background: ${theme.background.primary};
+          border-radius: var(--dev-carousel-radius, ${borderRadius.md});
+          background: var(--dev-carousel-bg, ${theme.background.primary});
         }
 
         .carousel-track {
@@ -294,25 +294,25 @@ export class Carousel extends BaseComponent<CarouselEventMap> {
           display: flex;
           align-items: center;
           justify-content: center;
-          width: 2.5rem;
-          height: 2.5rem;
-          background: ${theme.background.elevated};
-          border: 1px solid ${theme.border.default};
-          border-radius: 50%;
-          color: ${theme.text.primary};
+          width: var(--dev-carousel-button-size, 2.5rem);
+          height: var(--dev-carousel-button-size, 2.5rem);
+          background: var(--dev-carousel-button-bg, ${theme.background.elevated});
+          border: 1px solid var(--dev-carousel-button-border-color, var(--dev-carousel-border-color, ${theme.border.default}));
+          border-radius: var(--dev-carousel-button-radius, 50%);
+          color: var(--dev-carousel-button-color, ${theme.text.primary});
           cursor: pointer;
-          font-size: ${typography.sizes.lg};
+          font-size: var(--dev-carousel-button-font-size, ${typography.sizes.lg});
           pointer-events: auto;
-          transition: all 0.2s ease;
-          box-shadow: ${getShadow(this._theme, 'subtle')};
+          transition: var(--dev-carousel-button-transition, all 0.2s ease);
+          box-shadow: var(--dev-carousel-button-shadow, ${getShadow(this._theme, 'subtle')});
           opacity: ${this._showControls ? '1' : '0'};
           visibility: ${this._showControls ? 'visible' : 'hidden'};
         }
 
         .carousel-button:hover:not(:disabled) {
-          background: ${theme.accent.primary};
-          color: white;
-          border-color: ${theme.accent.primary};
+          background: var(--dev-carousel-button-hover-bg, ${theme.accent.primary});
+          color: var(--dev-carousel-button-hover-color, white);
+          border-color: var(--dev-carousel-button-hover-border-color, ${theme.accent.primary});
         }
 
         .carousel-button:disabled {
@@ -326,7 +326,7 @@ export class Carousel extends BaseComponent<CarouselEventMap> {
           left: 50%;
           transform: translateX(-50%);
           display: flex;
-          gap: ${spacing[2]};
+          gap: var(--dev-carousel-gap, ${spacing[2]});
           z-index: 10;
           opacity: ${this._showIndicators ? '1' : '0'};
           visibility: ${this._showIndicators ? 'visible' : 'hidden'};
@@ -335,19 +335,19 @@ export class Carousel extends BaseComponent<CarouselEventMap> {
         .carousel-indicator {
           width: 0.5rem;
           height: 0.5rem;
-          background: ${theme.background.elevated};
-          border: 1px solid ${theme.border.default};
+          background: var(--dev-carousel-bg, ${theme.background.elevated});
+          border: 1px solid var(--dev-carousel-border-color, ${theme.border.default});
           border-radius: 50%;
           cursor: pointer;
           transition: all 0.2s ease;
-          box-shadow: ${getShadow(this._theme, 'subtle')};
+          box-shadow: var(--dev-carousel-shadow, ${getShadow(this._theme, 'subtle')});
         }
 
         .carousel-indicator.active {
           background: ${theme.accent.primary};
           border-color: ${theme.accent.primary};
           width: 1.5rem;
-          border-radius: ${borderRadius.sm};
+          border-radius: var(--dev-carousel-radius, ${borderRadius.sm});
         }
 
         .carousel-indicator:hover:not(.active) {

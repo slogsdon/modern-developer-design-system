@@ -178,52 +178,52 @@ export class Menubar extends BaseComponent<MenubarEventMap> {
         .menubar {
           display: flex;
           align-items: center;
-          gap: ${spacing[1]};
-          padding: ${spacing[1]} ${spacing[2]};
-          background: ${theme.background.elevated};
-          border-bottom: 1px solid ${theme.border.default};
-          font-family: ${typography.fonts.serif};
-          font-size: ${typography.sizes.sm};
+          gap: var(--dev-menubar-gap, ${spacing[1]});
+          padding: var(--dev-menubar-padding, ${spacing[1]} ${spacing[2]});
+          background: var(--dev-menubar-bg, ${theme.background.elevated});
+          border-bottom: var(--dev-menubar-border-width, 1px) solid var(--dev-menubar-border-color, ${theme.border.default});
+          font-family: var(--dev-menubar-font-family, ${typography.fonts.serif});
+          font-size: var(--dev-menubar-font-size, ${typography.sizes.sm});
         }
 
         .menu-trigger {
           position: relative;
-          padding: ${spacing[2]} ${spacing[3]};
-          background: transparent;
+          padding: var(--dev-menubar-trigger-padding, ${spacing[2]} ${spacing[3]});
+          background: var(--dev-menubar-trigger-bg, transparent);
           border: none;
-          border-radius: ${borderRadius.sm};
-          color: ${theme.text.primary};
+          border-radius: var(--dev-menubar-trigger-radius, ${borderRadius.sm});
+          color: var(--dev-menubar-trigger-text, ${theme.text.primary});
           cursor: pointer;
           font-family: inherit;
           font-size: inherit;
-          transition: background 0.15s ease;
+          transition: var(--dev-menubar-trigger-transition, background 0.15s ease);
           user-select: none;
         }
 
         .menu-trigger:hover {
-          background: ${theme.background.primary};
+          background: var(--dev-menubar-trigger-hover-bg, ${theme.background.primary});
         }
 
         .menu-trigger.active {
-          background: ${theme.background.primary};
-          color: ${theme.accent.primary};
+          background: var(--dev-menubar-trigger-active-bg, ${theme.background.primary});
+          color: var(--dev-menubar-trigger-active-text, ${theme.accent.primary});
         }
 
         .menu-dropdown {
           position: absolute;
-          top: calc(100% + ${spacing[1]});
+          top: calc(100% + var(--dev-menubar-dropdown-offset, ${spacing[1]}));
           left: 0;
-          min-width: 200px;
-          background: ${theme.background.elevated};
-          border: 1px solid ${theme.border.default};
-          border-radius: ${borderRadius.sm};
-          box-shadow: ${getShadow(this._theme, 'subtle')};
-          padding: ${spacing[1]} 0;
-          z-index: 1000;
+          min-width: var(--dev-menubar-dropdown-min-width, 200px);
+          background: var(--dev-menubar-dropdown-bg, ${theme.background.elevated});
+          border: var(--dev-menubar-dropdown-border-width, 1px) solid var(--dev-menubar-dropdown-border-color, ${theme.border.default});
+          border-radius: var(--dev-menubar-dropdown-radius, ${borderRadius.sm});
+          box-shadow: var(--dev-menubar-dropdown-shadow, ${getShadow(this._theme, 'subtle')});
+          padding: var(--dev-menubar-dropdown-padding, ${spacing[1]} 0);
+          z-index: var(--dev-menubar-dropdown-z-index, 1000);
           opacity: 0;
           visibility: hidden;
           transform: translateY(-8px);
-          transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+          transition: var(--dev-menubar-dropdown-transition, opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease);
         }
 
         .menu-dropdown.open {
@@ -236,37 +236,37 @@ export class Menubar extends BaseComponent<MenubarEventMap> {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          padding: ${spacing[2]} ${spacing[4]};
-          color: ${theme.text.primary};
+          padding: var(--dev-menubar-item-padding, ${spacing[2]} ${spacing[4]});
+          color: var(--dev-menubar-item-text, ${theme.text.primary});
           cursor: pointer;
-          transition: background 0.15s ease;
+          transition: var(--dev-menubar-item-transition, background 0.15s ease);
           user-select: none;
         }
 
         .menu-item:hover:not(.disabled) {
-          background: ${theme.background.primary};
+          background: var(--dev-menubar-item-hover-bg, ${theme.background.primary});
         }
 
         .menu-item.active {
-          background: ${theme.accent.primary}15;
+          background: var(--dev-menubar-item-active-bg, ${theme.accent.primary}15);
         }
 
         .menu-item.disabled {
-          opacity: 0.5;
+          opacity: var(--dev-menubar-item-disabled-opacity, 0.5);
           cursor: not-allowed;
         }
 
         .menu-separator {
-          height: 1px;
-          background: ${theme.border.default};
-          margin: ${spacing[1]} 0;
+          height: var(--dev-menubar-separator-height, 1px);
+          background: var(--dev-menubar-separator-bg, ${theme.border.default});
+          margin: var(--dev-menubar-separator-margin, ${spacing[1]} 0);
         }
 
         .menu-shortcut {
-          font-family: ${typography.fonts.mono};
-          font-size: ${typography.sizes.xs};
-          color: ${theme.text.secondary};
-          margin-left: ${spacing[4]};
+          font-family: var(--dev-menubar-shortcut-font-family, ${typography.fonts.mono});
+          font-size: var(--dev-menubar-shortcut-font-size, ${typography.sizes.xs});
+          color: var(--dev-menubar-shortcut-text, ${theme.text.secondary});
+          margin-left: var(--dev-menubar-shortcut-margin-left, ${spacing[4]});
         }
       </style>
       <div class="menubar" role="menubar">

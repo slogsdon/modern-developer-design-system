@@ -98,18 +98,18 @@ export class DataTable extends BaseComponent {
         <style>
           :host {
             display: block;
-            font-family: ${typography.fonts.serif};
+            font-family: var(--dev-data-table-font-family, ${typography.fonts.serif});
           }
 
           .wrapper {
-            border: 1px dashed ${theme.border.subtle};
-            border-radius: ${borderRadius.lg};
-            background: ${theme.background.primary};
+            border: 1px dashed var(--dev-data-table-border-color, ${theme.border.subtle});
+            border-radius: var(--dev-data-table-radius, ${borderRadius.lg});
+            background: var(--dev-data-table-bg, ${theme.background.primary});
             overflow: hidden;
           }
 
           .empty-state {
-            color: ${theme.text.secondary};
+            color: var(--dev-data-table-color, ${theme.text.secondary});
           }
         </style>
         <div class="wrapper">
@@ -129,21 +129,21 @@ export class DataTable extends BaseComponent {
       <style>
         :host {
           display: block;
-          font-family: ${typography.fonts.serif};
+          font-family: var(--dev-data-table-font-family, ${typography.fonts.serif});
         }
 
         .wrapper {
-          border: 1px solid ${theme.border.subtle};
-          border-radius: ${borderRadius.lg};
-          background: ${theme.background.primary};
+          border: 1px solid var(--dev-data-table-border-color, ${theme.border.subtle});
+          border-radius: var(--dev-data-table-radius, ${borderRadius.lg});
+          background: var(--dev-data-table-bg, ${theme.background.primary});
           overflow: hidden;
         }
 
         .toolbar {
-          padding: ${spacing[3]} ${spacing[4]};
+          padding: var(--dev-data-table-padding, ${spacing[3]}) ${spacing[4]};
           border-bottom: 1px solid ${theme.border.subtle};
           display: flex;
-          gap: ${spacing[2]};
+          gap: var(--dev-data-table-gap, ${spacing[2]});
           align-items: center;
           justify-content: space-between;
           flex-wrap: wrap;
@@ -156,30 +156,30 @@ export class DataTable extends BaseComponent {
 
         .search input {
           width: 100%;
-          padding: ${spacing[2]} ${spacing[3]};
-          border: 1px solid ${theme.border.subtle};
-          border-radius: ${borderRadius.md};
-          background: ${theme.background.secondary};
-          color: ${theme.text.primary};
+          padding: var(--dev-data-table-padding, ${spacing[2]}) ${spacing[3]};
+          border: 1px solid var(--dev-data-table-border-color, ${theme.border.subtle});
+          border-radius: var(--dev-data-table-radius, ${borderRadius.md});
+          background: var(--dev-data-table-bg, ${theme.background.secondary});
+          color: var(--dev-data-table-color, ${theme.text.primary});
           font: inherit;
         }
 
         .table {
           width: 100%;
           border-collapse: collapse;
-          color: ${theme.text.primary};
+          color: var(--dev-data-table-color, ${theme.text.primary});
         }
 
         th, td {
-          padding: ${spacing[3]} ${spacing[4]};
+          padding: var(--dev-data-table-padding, ${spacing[3]}) ${spacing[4]};
           border-bottom: 1px solid ${theme.border.subtle};
-          font-size: ${typography.sizes.sm};
+          font-size: var(--dev-data-table-font-size, ${typography.sizes.sm});
           text-align: left;
         }
 
         thead {
-          background: ${theme.background.secondary};
-          color: ${theme.text.secondary};
+          background: var(--dev-data-table-bg, ${theme.background.secondary});
+          color: var(--dev-data-table-color, ${theme.text.secondary});
         }
 
         th button {
@@ -189,40 +189,40 @@ export class DataTable extends BaseComponent {
           font: inherit;
           display: inline-flex;
           align-items: center;
-          gap: ${spacing[1]};
+          gap: var(--dev-data-table-gap, ${spacing[1]});
           cursor: pointer;
           padding: 0;
         }
 
         th button:hover {
-          color: ${theme.text.primary};
+          color: var(--dev-data-table-color, ${theme.text.primary});
         }
 
         .status-row {
           text-align: center;
-          padding: ${spacing[6]} ${spacing[4]};
-          color: ${theme.text.secondary};
+          padding: var(--dev-data-table-padding, ${spacing[6]}) ${spacing[4]};
+          color: var(--dev-data-table-color, ${theme.text.secondary});
         }
 
         .pagination {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          padding: ${spacing[3]} ${spacing[4]};
-          gap: ${spacing[3]};
+          padding: var(--dev-data-table-padding, ${spacing[3]}) ${spacing[4]};
+          gap: var(--dev-data-table-gap, ${spacing[3]});
         }
 
         .pager {
           display: inline-flex;
-          gap: ${spacing[2]};
+          gap: var(--dev-data-table-gap, ${spacing[2]});
         }
 
         .pager button {
-          border: 1px solid ${theme.border.subtle};
-          background: ${theme.background.secondary};
-          color: ${theme.text.primary};
-          padding: ${spacing[2]} ${spacing[3]};
-          border-radius: ${borderRadius.md};
+          border: 1px solid var(--dev-data-table-border-color, ${theme.border.subtle});
+          background: var(--dev-data-table-bg, ${theme.background.secondary});
+          color: var(--dev-data-table-color, ${theme.text.primary});
+          padding: var(--dev-data-table-padding, ${spacing[2]}) ${spacing[3]};
+          border-radius: var(--dev-data-table-radius, ${borderRadius.md});
           cursor: pointer;
           transition: opacity 0.15s ease;
         }
@@ -238,8 +238,8 @@ export class DataTable extends BaseComponent {
 
         .count {
           margin: 0;
-          color: ${theme.text.secondary};
-          font-size: ${typography.sizes.sm};
+          color: var(--dev-data-table-color, ${theme.text.secondary});
+          font-size: var(--dev-data-table-font-size, ${typography.sizes.sm});
         }
       </style>
       <div class="wrapper">

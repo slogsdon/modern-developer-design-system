@@ -70,32 +70,32 @@ export class NumberStepper extends BaseComponent<NumberStepperEventMap> {
       <style>
         :host {
           display: inline-block;
-          font-family: ${typography.fonts.serif};
+          font-family: var(--dev-number-stepper-font-family, ${typography.fonts.serif});
         }
 
         label {
           display: grid;
-          gap: ${spacing[2]};
-          color: ${theme.text.secondary};
-          font-size: ${typography.sizes.sm};
+          gap: var(--dev-number-stepper-gap, ${spacing[2]});
+          color: var(--dev-number-stepper-color, ${theme.text.secondary});
+          font-size: var(--dev-number-stepper-font-size, ${typography.sizes.sm});
         }
 
         .control {
           display: inline-flex;
           align-items: center;
-          gap: ${spacing[2]};
-          border: 1px solid ${theme.border.subtle};
-          border-radius: ${borderRadius.md};
-          padding: ${spacing[1]} ${spacing[2]};
-          background: ${theme.background.primary};
+          gap: var(--dev-number-stepper-gap, ${spacing[2]});
+          border: 1px solid var(--dev-number-stepper-border-color, ${theme.border.subtle});
+          border-radius: var(--dev-number-stepper-radius, ${borderRadius.md});
+          padding: var(--dev-number-stepper-padding, ${spacing[1]}) ${spacing[2]};
+          background: var(--dev-number-stepper-bg, ${theme.background.primary});
         }
 
         input {
           width: 64px;
           border: none;
           text-align: center;
-          font-size: ${typography.sizes.base};
-          color: ${theme.text.primary};
+          font-size: var(--dev-number-stepper-font-size, ${typography.sizes.base});
+          color: var(--dev-number-stepper-color, ${theme.text.primary});
           background: transparent;
         }
 
@@ -106,11 +106,11 @@ export class NumberStepper extends BaseComponent<NumberStepperEventMap> {
 
         button {
           border: none;
-          background: ${theme.background.secondary};
-          color: ${theme.text.primary};
+          background: var(--dev-number-stepper-bg, ${theme.background.secondary});
+          color: var(--dev-number-stepper-color, ${theme.text.primary});
           width: 28px;
           height: 28px;
-          border-radius: ${borderRadius.sm};
+          border-radius: var(--dev-number-stepper-radius, ${borderRadius.sm});
           cursor: pointer;
         }
 

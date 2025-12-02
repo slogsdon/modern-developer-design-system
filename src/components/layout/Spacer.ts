@@ -33,7 +33,7 @@ export class Spacer extends BaseComponent {
       <style>
         :host {
           display: block;
-          height: ${this._size};
+          height: var(--dev-spacer-size, ${this._size});
           width: 100%;
         }
       </style>

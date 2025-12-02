@@ -226,7 +226,7 @@ export class InputOTP extends BaseComponent<InputOtpEventMap> {
 
         .otp-container {
           display: flex;
-          gap: ${spacing[2]};
+          gap: var(--dev-input-o-t-p-gap, ${spacing[2]});
           align-items: center;
         }
 
@@ -234,19 +234,19 @@ export class InputOTP extends BaseComponent<InputOtpEventMap> {
           width: 3rem;
           height: 3rem;
           text-align: center;
-          font-family: ${typography.fonts.mono};
-          font-size: ${typography.sizes.xl};
-          font-weight: ${typography.weights.semibold};
-          color: ${theme.text.primary};
-          background: ${theme.background.primary};
-          border: 2px solid ${theme.border.default};
-          border-radius: ${borderRadius.sm};
+          font-family: var(--dev-input-o-t-p-font-family, ${typography.fonts.mono});
+          font-size: var(--dev-input-o-t-p-font-size, ${typography.sizes.xl});
+          font-weight: var(--dev-input-o-t-p-font-weight, ${typography.weights.semibold});
+          color: var(--dev-input-o-t-p-color, ${theme.text.primary});
+          background: var(--dev-input-o-t-p-bg, ${theme.background.primary});
+          border: 2px solid var(--dev-input-o-t-p-border-color, ${theme.border.default});
+          border-radius: var(--dev-input-o-t-p-radius, ${borderRadius.sm});
           transition: all 0.2s ease;
           caret-color: ${theme.accent.primary};
         }
 
         .otp-input:hover:not(:disabled) {
-          border-color: ${theme.text.secondary};
+          border-color: var(--dev-input-o-t-p-color, ${theme.text.secondary});
         }
 
         .otp-input:focus {
@@ -258,12 +258,12 @@ export class InputOTP extends BaseComponent<InputOtpEventMap> {
         .otp-input:disabled {
           opacity: 0.5;
           cursor: not-allowed;
-          background: ${theme.background.elevated};
+          background: var(--dev-input-o-t-p-bg, ${theme.background.elevated});
         }
 
         .otp-separator {
-          color: ${theme.text.secondary};
-          font-weight: ${typography.weights.bold};
+          color: var(--dev-input-o-t-p-color, ${theme.text.secondary});
+          font-weight: var(--dev-input-o-t-p-font-weight, ${typography.weights.bold});
           user-select: none;
         }
 

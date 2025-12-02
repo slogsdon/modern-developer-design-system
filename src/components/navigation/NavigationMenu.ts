@@ -178,12 +178,12 @@ export class NavigationMenu extends BaseComponent<NavigationMenuEventMap> {
         .nav-menu {
           display: flex;
           flex-direction: ${this._orientation === 'horizontal' ? 'row' : 'column'};
-          gap: ${this._orientation === 'horizontal' ? spacing[2] : spacing[1]};
+          gap: ${this._orientation === 'horizontal' ? `var(--dev-navigation-menu-gap-horizontal, ${spacing[2]})` : `var(--dev-navigation-menu-gap-vertical, ${spacing[1]})`};
           list-style: none;
           margin: 0;
           padding: 0;
-          font-family: ${typography.fonts.serif};
-          font-size: ${typography.sizes.base};
+          font-family: var(--dev-navigation-menu-font-family, ${typography.fonts.serif});
+          font-size: var(--dev-navigation-menu-font-size, ${typography.sizes.base});
         }
 
         .nav-item {
@@ -193,69 +193,69 @@ export class NavigationMenu extends BaseComponent<NavigationMenuEventMap> {
         .nav-link {
           display: flex;
           align-items: center;
-          gap: ${spacing[2]};
-          padding: ${spacing[2]} ${spacing[3]};
-          color: ${theme.text.primary};
+          gap: var(--dev-navigation-menu-link-gap, ${spacing[2]});
+          padding: var(--dev-navigation-menu-link-padding, ${spacing[2]} ${spacing[3]});
+          color: var(--dev-navigation-menu-link-text, ${theme.text.primary});
           text-decoration: none;
-          background: transparent;
+          background: var(--dev-navigation-menu-link-bg, transparent);
           border: none;
-          border-radius: ${borderRadius.sm};
+          border-radius: var(--dev-navigation-menu-link-radius, ${borderRadius.sm});
           cursor: pointer;
           font-family: inherit;
           font-size: inherit;
-          transition: background 0.15s ease, color 0.15s ease;
+          transition: var(--dev-navigation-menu-link-transition, background 0.15s ease, color 0.15s ease);
           user-select: none;
           width: 100%;
           text-align: left;
         }
 
         .nav-link:hover:not(:disabled) {
-          background: ${theme.background.primary};
-          color: ${theme.accent.primary};
+          background: var(--dev-navigation-menu-link-hover-bg, ${theme.background.primary});
+          color: var(--dev-navigation-menu-link-hover-text, ${theme.accent.primary});
         }
 
         .nav-link.active {
-          background: ${theme.background.primary};
-          color: ${theme.accent.primary};
+          background: var(--dev-navigation-menu-link-active-bg, ${theme.background.primary});
+          color: var(--dev-navigation-menu-link-active-text, ${theme.accent.primary});
         }
 
         .nav-link:disabled,
         .nav-item.disabled .nav-link {
-          opacity: 0.5;
+          opacity: var(--dev-navigation-menu-link-disabled-opacity, 0.5);
           cursor: not-allowed;
         }
 
         .nav-icon {
           flex-shrink: 0;
-          font-size: ${typography.sizes.lg};
+          font-size: var(--dev-navigation-menu-icon-font-size, ${typography.sizes.lg});
         }
 
         .nav-chevron {
           margin-left: auto;
-          font-size: ${typography.sizes.xs};
-          transition: transform 0.2s ease;
+          font-size: var(--dev-navigation-menu-chevron-font-size, ${typography.sizes.xs});
+          transition: var(--dev-navigation-menu-chevron-transition, transform 0.2s ease);
         }
 
         .nav-link.active .nav-chevron {
-          transform: ${this._orientation === 'horizontal' ? 'rotate(180deg)' : 'rotate(90deg)'};
+          transform: ${this._orientation === 'horizontal' ? 'var(--dev-navigation-menu-chevron-active-transform-horizontal, rotate(180deg))' : 'var(--dev-navigation-menu-chevron-active-transform-vertical, rotate(90deg))'};
         }
 
         .nav-submenu {
           position: absolute;
-          ${this._orientation === 'horizontal' ? 'top: calc(100% + 4px); left: 0;' : 'top: 0; left: calc(100% + 4px);'}
-          min-width: 220px;
-          background: ${theme.background.elevated};
-          border: 1px solid ${theme.border.default};
-          border-radius: ${borderRadius.sm};
-          box-shadow: ${getShadow(this._theme, 'subtle')};
+          ${this._orientation === 'horizontal' ? 'top: calc(100% + var(--dev-navigation-menu-submenu-offset, 4px)); left: 0;' : 'top: 0; left: calc(100% + var(--dev-navigation-menu-submenu-offset, 4px));'}
+          min-width: var(--dev-navigation-menu-submenu-min-width, 220px);
+          background: var(--dev-navigation-menu-submenu-bg, ${theme.background.elevated});
+          border: var(--dev-navigation-menu-submenu-border-width, 1px) solid var(--dev-navigation-menu-submenu-border-color, ${theme.border.default});
+          border-radius: var(--dev-navigation-menu-submenu-radius, ${borderRadius.sm});
+          box-shadow: var(--dev-navigation-menu-submenu-shadow, ${getShadow(this._theme, 'subtle')});
           list-style: none;
           margin: 0;
-          padding: ${spacing[1]} 0;
-          z-index: 1000;
+          padding: var(--dev-navigation-menu-submenu-padding, ${spacing[1]} 0);
+          z-index: var(--dev-navigation-menu-submenu-z-index, 1000);
           opacity: 0;
           visibility: hidden;
           transform: translateY(-8px);
-          transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+          transition: var(--dev-navigation-menu-submenu-transition, opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease);
         }
 
         .nav-submenu.open {

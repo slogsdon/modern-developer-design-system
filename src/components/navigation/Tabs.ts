@@ -93,41 +93,41 @@ export class Tabs extends BaseComponent<TabsEventMap> {
       <style>
         :host {
           display: block;
-          font-family: ${typography.fonts.serif};
+          font-family: var(--dev-tabs-font-family, ${typography.fonts.serif});
         }
 
         .tablist {
           display: flex;
-          gap: ${spacing[3]};
-          border-bottom: 1px solid ${theme.border.subtle};
+          gap: var(--dev-tabs-list-gap, ${spacing[3]});
+          border-bottom: var(--dev-tabs-list-border-width, 1px) solid var(--dev-tabs-list-border-color, ${theme.border.subtle});
           align-items: flex-end;
         }
 
         .tab {
           position: relative;
           border: none;
-          background: transparent;
-          color: ${theme.text.secondary};
-          font-size: ${typography.sizes.base};
-          font-weight: ${typography.weights.medium};
-          padding: ${spacing[3]} ${spacing[1]};
+          background: var(--dev-tabs-tab-bg, transparent);
+          color: var(--dev-tabs-tab-text, ${theme.text.secondary});
+          font-size: var(--dev-tabs-tab-font-size, ${typography.sizes.base});
+          font-weight: var(--dev-tabs-tab-font-weight, ${typography.weights.medium});
+          padding: var(--dev-tabs-tab-padding, ${spacing[3]} ${spacing[1]});
           cursor: pointer;
-          transition: color 0.15s ease, opacity 0.15s ease;
+          transition: var(--dev-tabs-tab-transition, color 0.15s ease, opacity 0.15s ease);
         }
 
         .tab:hover {
-          color: ${theme.text.primary};
-          opacity: 0.9;
+          color: var(--dev-tabs-tab-hover-text, ${theme.text.primary});
+          opacity: var(--dev-tabs-tab-hover-opacity, 0.9);
         }
 
         .tab:focus-visible {
-          outline: 2px solid ${theme.accent.primary};
-          outline-offset: 2px;
+          outline: var(--dev-tabs-tab-focus-outline-width, 2px) solid var(--dev-tabs-tab-focus-outline-color, ${theme.accent.primary});
+          outline-offset: var(--dev-tabs-tab-focus-outline-offset, 2px);
         }
 
         .tab[aria-selected="true"] {
-          color: ${theme.text.primary};
-          font-weight: ${typography.weights.semibold};
+          color: var(--dev-tabs-tab-selected-text, ${theme.text.primary});
+          font-weight: var(--dev-tabs-tab-selected-font-weight, ${typography.weights.semibold});
         }
 
         .tab::after {
@@ -136,22 +136,22 @@ export class Tabs extends BaseComponent<TabsEventMap> {
           left: 0;
           right: 0;
           bottom: -1px;
-          height: 2px;
+          height: var(--dev-tabs-tab-indicator-height, 2px);
           background: transparent;
-          transition: background-color 0.15s ease;
+          transition: var(--dev-tabs-tab-indicator-transition, background-color 0.15s ease);
         }
 
         .tab[aria-selected="true"]::after {
-          background: ${theme.accent.primary};
+          background: var(--dev-tabs-tab-indicator-color, ${theme.accent.primary});
         }
 
         .panels {
-          margin-top: ${spacing[4]};
+          margin-top: var(--dev-tabs-panels-margin-top, ${spacing[4]});
         }
 
         .panel {
           display: none;
-          color: ${theme.text.primary};
+          color: var(--dev-tabs-panel-text, ${theme.text.primary});
         }
 
         .panel.active {
@@ -159,7 +159,7 @@ export class Tabs extends BaseComponent<TabsEventMap> {
         }
 
         .panel-inner {
-          padding: ${spacing[4]} ${spacing[1]} 0;
+          padding: var(--dev-tabs-panel-padding, ${spacing[4]} ${spacing[1]} 0);
         }
         slot[data-observer="items"] {
           display: none;

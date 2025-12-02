@@ -78,7 +78,7 @@ export class AspectRatio extends BaseComponent {
           width: 100%;
           padding-bottom: ${paddingBottom};
           overflow: hidden;
-          background: ${theme.background.elevated};
+          background: var(--dev-aspect-ratio-bg, ${theme.background.elevated});
         }
 
         .aspect-ratio-content {

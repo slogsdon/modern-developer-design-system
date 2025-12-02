@@ -197,13 +197,13 @@ export class ContextMenu extends BaseComponent<ContextMenuEventMap> {
 
         .context-menu {
           position: fixed;
-          background: ${theme.background.elevated};
-          border: 1px solid ${theme.border.default};
-          border-radius: ${borderRadius.sm};
-          box-shadow: ${getShadow(this._theme, 'subtle')};
+          background: var(--dev-context-menu-bg, ${theme.background.elevated});
+          border: 1px solid var(--dev-context-menu-border-color, ${theme.border.default});
+          border-radius: var(--dev-context-menu-radius, ${borderRadius.sm});
+          box-shadow: var(--dev-context-menu-shadow, ${getShadow(this._theme, 'subtle')});
           min-width: 200px;
           z-index: 1000;
-          padding: ${spacing[1]} 0;
+          padding: var(--dev-context-menu-padding, ${spacing[1]}) 0;
           opacity: ${this._open ? '1' : '0'};
           transform: ${this._open ? 'scale(1)' : 'scale(0.95)'};
           transform-origin: top left;
@@ -213,18 +213,18 @@ export class ContextMenu extends BaseComponent<ContextMenuEventMap> {
         .context-menu-item {
           display: flex;
           align-items: center;
-          gap: ${spacing[3]};
-          padding: ${spacing[2]} ${spacing[4]};
-          font-family: ${typography.fonts.serif};
-          font-size: ${typography.sizes.sm};
-          color: ${theme.text.primary};
+          gap: var(--dev-context-menu-gap, ${spacing[3]});
+          padding: var(--dev-context-menu-padding, ${spacing[2]}) ${spacing[4]};
+          font-family: var(--dev-context-menu-font-family, ${typography.fonts.serif});
+          font-size: var(--dev-context-menu-font-size, ${typography.sizes.sm});
+          color: var(--dev-context-menu-color, ${theme.text.primary});
           cursor: pointer;
           transition: background 0.15s ease;
           user-select: none;
         }
 
         .context-menu-item:hover:not(.disabled) {
-          background: ${theme.background.primary};
+          background: var(--dev-context-menu-bg, ${theme.background.primary});
         }
 
         .context-menu-item.active {
@@ -244,7 +244,7 @@ export class ContextMenu extends BaseComponent<ContextMenuEventMap> {
 
         .context-menu-icon {
           flex-shrink: 0;
-          font-size: ${typography.sizes.base};
+          font-size: var(--dev-context-menu-font-size, ${typography.sizes.base});
         }
 
         .context-menu-label {
@@ -252,9 +252,9 @@ export class ContextMenu extends BaseComponent<ContextMenuEventMap> {
         }
 
         .context-menu-shortcut {
-          font-family: ${typography.fonts.mono};
-          font-size: ${typography.sizes.xs};
-          color: ${theme.text.secondary};
+          font-family: var(--dev-context-menu-font-family, ${typography.fonts.mono});
+          font-size: var(--dev-context-menu-font-size, ${typography.sizes.xs});
+          color: var(--dev-context-menu-color, ${theme.text.secondary});
         }
       </style>
       <div
