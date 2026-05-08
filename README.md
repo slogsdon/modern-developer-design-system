@@ -1,3 +1,5 @@
+> **[shane.logsdon.io](https://shane.logsdon.io)** — writing and projects on agentic workflows, web standards, and payments engineering.
+
 # Modern Developer Design System
 
 A minimal, flat design system for developers. Inspired by **Flowglad** and **Zed**, built with native web components and zero dependencies.
