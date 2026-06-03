@@ -1,9 +1,3 @@
-/**
- * Card Component
- * Clean containers with optional elevation
- * Based on Flowglad/Zed card patterns
- */
-
 import { BaseComponent } from '../../base';
 import { colors, spacing, borderRadius, getShadow, type ShadowLevel } from '../../tokens';
 import type { BaseComponentProps } from '../props';
@@ -15,6 +9,39 @@ export interface CardProps extends BaseComponentProps {
   padding?: string | keyof typeof spacing;
 }
 
+/**
+ * Card Component
+ * A flexible and extensible content container.
+ *
+ * @element dev-card
+ *
+ * @attr {CardElevation} [elevation='subtle'] - The shadow level of the card.
+ * @attr {keyof typeof spacing} [padding=6] - The padding level of the card.
+ *
+ * @slot - The main content of the card.
+ * @slot header - The header content of the card.
+ * @slot footer - The footer content of the card.
+ *
+ * @csspart card - The main card container.
+ *
+ * @cssprop --dev-card-bg - The background color of the card.
+ * @cssprop --dev-card-border-color - The border color of the card.
+ * @cssprop --dev-card-radius - The border radius of the card.
+ * @cssprop --dev-card-padding - The padding of the card.
+ * @cssprop --dev-card-shadow - The box shadow of the card.
+ * @cssprop --dev-card-transition - The transition for the card.
+ * @cssprop --dev-card-header-margin-bottom - The margin-bottom for the header slot.
+ * @cssprop --dev-card-footer-margin-top - The margin-top for the footer slot.
+ *
+ * @example
+ * ```html
+ * <dev-card>
+ *   <div slot="header">Header</div>
+ *   Body
+ *   <div slot="footer">Footer</div>
+ * </dev-card>
+ * ```
+ */
 export class Card extends BaseComponent {
   // Visual depth and padding scale for the container.
   private _elevation: CardElevation = 'subtle';
@@ -39,6 +66,11 @@ export class Card extends BaseComponent {
     }
   }
 
+  /**
+   * The shadow level of the card.
+   * @type {CardElevation}
+   * @default 'subtle'
+   */
   get elevation(): CardElevation {
     return this._elevation;
   }
@@ -47,6 +79,11 @@ export class Card extends BaseComponent {
     this.setAttribute('elevation', value);
   }
 
+  /**
+   * The padding level of the card.
+   * @type {keyof typeof spacing}
+   * @default 6
+   */
   get padding(): keyof typeof spacing {
     return this._padding;
   }
@@ -83,7 +120,7 @@ export class Card extends BaseComponent {
           margin-top: var(--dev-card-footer-margin-top, ${spacing[4]});
         }
       </style>
-      <div class="card">
+      <div class="card" part="card">
         <slot name="header"></slot>
         <slot></slot>
         <slot name="footer"></slot>

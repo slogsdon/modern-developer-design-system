@@ -15,6 +15,40 @@ export interface NumberStepperEventMap extends ComponentEventMap {
   'dev-number-stepper:change': CustomEvent<{ value: number }>;
 }
 
+/**
+ * Number Stepper Component
+ * A form input forincrementing or decrementing a numerical value.
+ *
+ * @element dev-number-stepper
+ *
+ * @fires {CustomEvent<{ value: number }>} dev-number-stepper:change - Emitted when the value changes.
+ *
+ * @attr {string} [label] - An accessible label for the number stepper.
+ * @attr {number} [min=0] - The minimum allowed value.
+ * @attr {number} [max=100] - The maximum allowed value.
+ * @attr {number} [step=1] - The amount to increment or decrement the value by.
+ * @attr {number} [value=0] - The current value of the stepper.
+ *
+ * @csspart label - The label for the stepper.
+ * @csspart control - The main container for the input and buttons.
+ * @csspart input - The number input field.
+ * @csspart decrease-button - The button to decrease the value.
+ * @csspart increase-button - The button to increase the value.
+ *
+ * @cssprop --dev-number-stepper-font-family - The font family for the stepper.
+ * @cssprop --dev-number-stepper-gap - The gap between elements in the control.
+ * @cssprop --dev-number-stepper-color - The text color of the label.
+ * @cssprop --dev-number-stepper-font-size - The font size for the label and input.
+ * @cssprop --dev-number-stepper-border-color - The border color of the control.
+ * @cssprop --dev-number-stepper-radius - The border radius of the control and buttons.
+ * @cssprop --dev-number-stepper-padding - The padding of the control.
+ * @cssprop --dev-number-stepper-bg - The background color of the control and buttons.
+ *
+ * @example
+ * ```html
+ * <dev-number-stepper label="Quantity" min="1" max="10" value="5"></dev-number-stepper>
+ * ```
+ */
 export class NumberStepper extends BaseComponent<NumberStepperEventMap> {
   // Numeric bounds, step, current value, and optional label.
   private _min: number = 0;
@@ -124,12 +158,12 @@ export class NumberStepper extends BaseComponent<NumberStepperEventMap> {
           cursor: not-allowed;
         }
       </style>
-      <label>
+      <label part="label">
         ${this._label ? escapeHtml(this._label) : ''}
-        <div class="control">
-          <button type="button" data-dir="-1" aria-label="Decrease value" ${this._value <= this._min ? 'disabled' : ''}>-</button>
-          <input type="number" value="${this._value}" min="${this._min}" max="${this._max}" step="${this._step}">
-          <button type="button" data-dir="1" aria-label="Increase value" ${this._value >= this._max ? 'disabled' : ''}>+</button>
+        <div class="control" part="control">
+          <button type="button" part="decrease-button" data-dir="-1" aria-label="Decrease value" ${this._value <= this._min ? 'disabled' : ''}>-</button>
+          <input type="number" part="input" value="${this._value}" min="${this._min}" max="${this._max}" step="${this._step}">
+          <button type="button" part="increase-button" data-dir="1" aria-label="Increase value" ${this._value >= this._max ? 'disabled' : ''}>+</button>
         </div>
       </label>
     `;

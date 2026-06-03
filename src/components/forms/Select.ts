@@ -1,12 +1,3 @@
-/**
- * Select Component
- * Custom select component with keyboard navigation and search
- * - Single and multiple selection modes
- * - Keyboard navigation support
- * - Custom styling and theming
- * - Accessible ARIA patterns
- */
-
 import { BaseComponent, ComponentEventMap } from '../../base/BaseComponent';
 import { colors, typography, spacing, borderRadius, getShadow } from '../../tokens';
 import { renderEmptyState } from '../../utils';
@@ -29,6 +20,98 @@ export interface SelectEventMap extends ComponentEventMap {
   'dev-select:change': CustomEvent<{ value: string | string[] }>;
 }
 
+/**
+ * Select Component
+ * A custom select component that provides a searchable dropdown for selecting options.
+ *
+ * @element dev-select
+ *
+ * @fires {CustomEvent<{ value: string | string[] }>} dev-select:change - Emitted when the selected value(s) change.
+ *
+ * @attr {string} [placeholder='Select option'] - The placeholder text displayed when no option is selected.
+ * @attr {boolean} [multiple=false] - If true, allows multiple options to be selected.
+ * @attr {string} [value] - The currently selected value(s). For multiple selections, a comma-separated string.
+ * @attr {boolean} [disabled=false] - Whether the select is disabled.
+ *
+ * @slot - `option` elements to populate the dropdown.
+ *
+ * @csspart trigger - The button that opens/closes the dropdown.
+ * @csspart placeholder - The placeholder text displayed in the trigger.
+ * @csspart chevron - The dropdown arrow icon.
+ * @csspart dropdown - The container for the dropdown options.
+ * @csspart option - A single option in the dropdown.
+ * @csspart active-option - The currently active (highlighted) option.
+ * @csspart selected-option - The currently selected option.
+ * @csspart checkmark - The checkmark icon for selected multiple options.
+ * @csspart empty-state - The message shown when no options are available.
+ *
+ * @cssprop --dev-select-trigger-padding - The padding of the select trigger.
+ * @cssprop --dev-select-trigger-bg - The background color of the select trigger.
+ * @cssprop --dev-select-trigger-border-width - The border width of the select trigger.
+ * @cssprop --dev-select-trigger-border-color - The border color of the select trigger.
+ * @cssprop --dev-select-trigger-radius - The border radius of the select trigger.
+ * @cssprop --dev-select-trigger-font-family - The font family for the select trigger text.
+ * @cssprop --dev-select-trigger-font-size - The font size for the select trigger text.
+ * @cssprop --dev-select-trigger-text - The text color of the select trigger.
+ * @cssprop --dev-select-trigger-transition - The transition for the select trigger.
+ * @cssprop --dev-select-trigger-hover-border-color - The border color of the select trigger on hover.
+ * @cssprop --dev-select-trigger-focus-outline-width - The focus outline width for the select trigger.
+ * @cssprop --dev-select-trigger-focus-outline-color - The focus outline color for the select trigger.
+ * @cssprop --dev-select-trigger-focus-outline-offset - The focus outline offset for the select trigger.
+ * @cssprop --dev-select-trigger-disabled-opacity - The opacity of the select trigger when disabled.
+ * @cssprop --dev-select-trigger-disabled-bg - The background color of the select trigger when disabled.
+ * @cssprop --dev-select-trigger-open-border-color - The border color of the select trigger when open.
+ * @cssprop --dev-select-trigger-open-shadow - The box shadow of the select trigger when open.
+ * @cssprop --dev-select-placeholder-text - The text color of the placeholder.
+ * @cssprop --dev-select-chevron-margin-left - The left margin of the chevron icon.
+ * @cssprop --dev-select-chevron-transition - The transition for the chevron icon.
+ * @cssprop --dev-select-chevron-color - The color of the chevron icon.
+ * @cssprop --dev-select-chevron-open-transform - The transform of the chevron icon when the dropdown is open.
+ * @cssprop --dev-select-dropdown-offset - The offset of the dropdown from the trigger.
+ * @cssprop --dev-select-dropdown-bg - The background color of the dropdown.
+ * @cssprop --dev-select-dropdown-border-width - The border width of the dropdown.
+ * @cssprop --dev-select-dropdown-border-color - The border color of the dropdown.
+ * @cssprop --dev-select-dropdown-radius - The border radius of the dropdown.
+ * @cssprop --dev-select-dropdown-shadow - The box shadow of the dropdown.
+ * @cssprop --dev-select-dropdown-max-height - The max height of the dropdown.
+ * @cssprop --dev-select-dropdown-z-index - The z-index of the dropdown.
+ * @cssprop --dev-select-dropdown-transition - The transition for the dropdown.
+ * @cssprop --dev-select-option-padding - The padding of dropdown options.
+ * @cssprop --dev-select-option-font-family - The font family for dropdown options.
+ * @cssprop --dev-select-option-font-size - The font size for dropdown options.
+ * @cssprop --dev-select-option-text - The text color of dropdown options.
+ * @cssprop --dev-select-option-transition - The transition for dropdown options.
+ * @cssprop --dev-select-option-hover-bg - The background color of dropdown options on hover.
+ * @cssprop --dev-select-option-active-bg - The background color of the active option.
+ * @cssprop --dev-select-option-selected-bg - The background color of the selected option.
+ * @cssprop --dev-select-option-selected-text - The text color of the selected option.
+ * @cssprop --dev-select-option-selected-font-weight - The font weight of the selected option.
+ * @cssprop --dev-select-option-gap - The gap within dropdown options.
+ * @cssprop --dev-select-option-disabled-opacity - The opacity of disabled options.
+ * @cssprop --dev-select-checkmark-font-size - The font size of the checkmark icon.
+ * @cssprop --dev-select-scrollbar-width - The width of the custom scrollbar.
+ * @cssprop --dev-select-scrollbar-track-bg - The background color of the scrollbar track.
+ * @cssprop --dev-select-scrollbar-thumb-bg - The background color of the scrollbar thumb.
+ * @cssprop --dev-select-scrollbar-thumb-radius - The border radius of the scrollbar thumb.
+ * @cssprop --dev-select-scrollbar-thumb-hover-bg - The background color of the scrollbar thumb on hover.
+ * @cssprop --dev-select-empty-state-text - The text color for the empty state message.
+ * @cssprop --dev-select-empty-state-font-size - The font size for the empty state message.
+ *
+ * @example
+ * ```html
+ * <dev-select placeholder="Choose a color">
+ *   <option value="red">Red</option>
+ *   <option value="blue">Blue</option>
+ *   <option value="green">Green</option>
+ * </dev-select>
+ *
+ * <dev-select multiple placeholder="Select multiple colors">
+ *   <option value="red">Red</option>
+ *   <option value="blue">Blue</option>
+ *   <option value="green">Green</option>
+ * </dev-select>
+ * ```
+ */
 export class Select extends BaseComponent<SelectEventMap> {
   private _open: boolean = false;
   private _value: string | string[] = '';
@@ -103,6 +186,11 @@ export class Select extends BaseComponent<SelectEventMap> {
     document.removeEventListener('click', this.handleClickOutside);
   }
 
+  /**
+   * Controls the open/closed state of the select dropdown.
+   * @type {boolean}
+   * @default false
+   */
   get open(): boolean {
     return this._open;
   }
@@ -115,6 +203,11 @@ export class Select extends BaseComponent<SelectEventMap> {
     }
   }
 
+  /**
+   * The currently selected value(s). For multiple selections, a comma-separated string.
+   * @type {string | string[]}
+   * @default ''
+   */
   get value(): string | string[] {
     return this._value;
   }
@@ -124,6 +217,11 @@ export class Select extends BaseComponent<SelectEventMap> {
     this.setAttribute('value', stringValue);
   }
 
+  /**
+   * The placeholder text displayed when no option is selected.
+   * @type {string}
+   * @default 'Select option'
+   */
   get placeholder(): string {
     return this._placeholder;
   }
@@ -132,6 +230,11 @@ export class Select extends BaseComponent<SelectEventMap> {
     this.setAttribute('placeholder', value);
   }
 
+  /**
+   * Whether the select is disabled.
+   * @type {boolean}
+   * @default false
+   */
   get disabled(): boolean {
     return this._disabled;
   }
@@ -144,6 +247,11 @@ export class Select extends BaseComponent<SelectEventMap> {
     }
   }
 
+  /**
+   * If true, allows multiple options to be selected.
+   * @type {boolean}
+   * @default false
+   */
   get multiple(): boolean {
     return this._multiple;
   }
@@ -398,6 +506,7 @@ export class Select extends BaseComponent<SelectEventMap> {
       </style>
       <div
         class="select-trigger${this._disabled ? ' disabled' : ''}${this._open ? ' open' : ''}"
+        part="trigger"
         role="combobox"
         aria-expanded="${this._open}"
         aria-haspopup="listbox"
@@ -405,10 +514,10 @@ export class Select extends BaseComponent<SelectEventMap> {
         aria-keyshortcuts="Enter Space Escape ArrowDown ArrowUp Home End"
         tabindex="${this._disabled ? '-1' : '0'}"
       >
-        <span class="${selectedOptions.length === 0 ? 'placeholder' : ''}">${displayText}</span>
-        <span class="chevron">▼</span>
+        <span class="${selectedOptions.length === 0 ? 'placeholder' : ''}" part="placeholder">${displayText}</span>
+        <span class="chevron" part="chevron">▼</span>
       </div>
-      <div class="select-dropdown" role="listbox" aria-multiselectable="${this._multiple}">
+      <div class="select-dropdown" part="dropdown" role="listbox" aria-multiselectable="${this._multiple}">
         ${this._options.length === 0 ? renderEmptyState({
           message: 'No options available',
           icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -423,13 +532,14 @@ export class Select extends BaseComponent<SelectEventMap> {
           return `
             <div
               class="select-option${isSelected ? ' selected' : ''}${isActive ? ' active' : ''}${option.disabled ? ' disabled' : ''}"
+              part="option${isSelected ? ' selected-option' : ''}${isActive ? ' active-option' : ''}"
               role="option"
               aria-selected="${isSelected}"
               data-value="${option.value}"
               data-index="${index}"
             >
               ${option.label}
-              ${isSelected && this._multiple ? '<span class="checkmark">✓</span>' : ''}
+              ${isSelected && this._multiple ? '<span class="checkmark" part="checkmark">✓</span>' : ''}
             </div>
           `;
         }).join('')}

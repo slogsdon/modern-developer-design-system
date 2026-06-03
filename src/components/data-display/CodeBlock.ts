@@ -1,9 +1,3 @@
-/**
- * CodeBlock Component
- * IDE-style code blocks with syntax highlighting and line numbers
- * Based on Flowglad's interactive code previews
- */
-
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import { escapeHtml } from '../../utils';
@@ -15,6 +9,40 @@ export interface CodeBlockProps extends BaseComponentProps {
   'show-line-numbers'?: Booleanish;
 }
 
+/**
+ * CodeBlock Component
+ * Displays a block of code with syntax highlighting.
+ *
+ * @element dev-code-block
+ *
+ * @attr {string} [language='typescript'] - The language of the code for syntax highlighting.
+ * @attr {boolean} [show-line-numbers=true] - Whether to display line numbers.
+ * @attr {string} [filename] - An optional filename to display at the top of the code block.
+ *
+ * @csspart container - The main container for the code block.
+ * @csspart filename-bar - The bar that displays the filename.
+ * @csspart filename - The text of the filename.
+ * @csspart wrapper - The wrapper for the line numbers and code content.
+ * @csspart line-numbers - The container for the line numbers.
+ * @csspart line-number - A single line number.
+ * @csspart content - The container for the code content.
+ * @csspart line - A single line of code.
+ *
+ * @cssprop --dev-code-block-bg - The background color of the code block.
+ * @cssprop --dev-code-block-radius - The border radius of the code block.
+ * @cssprop --dev-code-block-font-family - The font family of the code block.
+ * @cssprop --dev-code-block-font-size - The font size of the code block.
+ * @cssprop --dev-code-block-padding - The padding of the code block.
+ * @cssprop --dev-code-block-color - The text color of the code block.
+ * @cssprop --dev-code-block-border-color - The border color of the code block.
+ *
+ * @example
+ * ```html
+ * <dev-code-block language="javascript" filename="example.js">
+ *  const x = 1;
+ * </dev-code-block>
+ * ```
+ */
 export class CodeBlock extends BaseComponent {
   // Language hint, line-number toggle, filename label, and observer for content changes.
   private _language: string = 'typescript';
@@ -65,6 +93,11 @@ export class CodeBlock extends BaseComponent {
     this._observer?.disconnect();
   }
 
+  /**
+   * The language of the code for syntax highlighting.
+   * @type {string}
+   * @default 'typescript'
+   */
   get language(): string {
     return this._language;
   }
@@ -73,6 +106,11 @@ export class CodeBlock extends BaseComponent {
     this.setAttribute('language', value);
   }
 
+  /**
+   * Whether to display line numbers.
+   * @type {boolean}
+   * @default true
+   */
   get showLineNumbers(): boolean {
     return this._showLineNumbers;
   }
@@ -81,6 +119,11 @@ export class CodeBlock extends BaseComponent {
     this.setAttribute('show-line-numbers', String(value));
   }
 
+  /**
+   * An optional filename to display at the top of the code block.
+   * @type {string}
+   * @default ''
+   */
   get filename(): string {
     return this._filename;
   }
@@ -97,16 +140,16 @@ export class CodeBlock extends BaseComponent {
 
     const filenameBar = this._filename
       ? `
-      <div class="filename-bar">
-        <span class="filename">${this._filename}</span>
+      <div class="filename-bar" part="filename-bar">
+        <span class="filename" part="filename">${this._filename}</span>
       </div>
     `
       : '';
 
     const lineNumbersHtml = this._showLineNumbers
       ? `
-      <div class="line-numbers">
-        ${lines.map((_, i) => `<div class="line-number">${i + 1}</div>`).join('')}
+      <div class="line-numbers" part="line-numbers">
+        ${lines.map((_, i) => `<div class="line-number" part="line-number">${i + 1}</div>`).join('')}
       </div>
     `
       : '';
@@ -192,12 +235,12 @@ export class CodeBlock extends BaseComponent {
           color: ${theme.syntax.number};
         }
       </style>
-      <div class="code-container">
+      <div class="code-container" part="container">
         ${filenameBar}
-        <div class="code-wrapper">
+        <div class="code-wrapper" part="wrapper">
           ${lineNumbersHtml}
-          <div class="code-content">
-            ${highlightedLines.map(line => `<div class="code-line">${line}</div>`).join('')}
+          <div class="code-content" part="content">
+            ${highlightedLines.map(line => `<div class="code-line" part="line">${line}</div>`).join('')}
           </div>
         </div>
       </div>

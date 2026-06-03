@@ -7,6 +7,31 @@ export interface SplitProps extends BaseComponentProps {
   gap?: string;
 }
 
+/**
+ * Split Component
+ * A two-column layout that splits content with a customizable ratio.
+ * Automatically collapses to a single column on narrow viewports.
+ *
+ * @element dev-split
+ *
+ * @attr {string} [ratio='1fr 1fr'] - The column ratio using CSS grid template syntax (e.g., '1fr 2fr', '300px 1fr')
+ * @attr {string} [gap] - The gap between columns (CSS length value or design token)
+ *
+ * @slot - The content to split into columns (first two children become columns)
+ *
+ * @csspart - No parts exposed
+ *
+ * @cssprop --dev-split-gap - Gap between columns
+ * @cssprop --dev-split-ratio - Column ratio override
+ *
+ * @example
+ * ```html
+ * <dev-split ratio="1fr 2fr" gap="32px">
+ *   <aside>Sidebar content</aside>
+ *   <main>Main content</main>
+ * </dev-split>
+ * ```
+ */
 export class Split extends BaseComponent {
   // Gap between columns and grid template ratio for the split layout.
   private _gap: string = spacing[6];
@@ -16,6 +41,11 @@ export class Split extends BaseComponent {
     return [...super.observedAttributes, 'gap', 'ratio'];
   }
 
+  /**
+   * The gap between columns
+   * @type {string}
+   * @default spacing[6]
+   */
   get gap(): string {
     return this._gap;
   }
@@ -28,6 +58,11 @@ export class Split extends BaseComponent {
     }
   }
 
+  /**
+   * The column ratio using CSS grid template syntax
+   * @type {string}
+   * @default '1fr 1fr'
+   */
   get ratio(): string {
     return this._ratio;
   }

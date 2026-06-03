@@ -6,6 +6,27 @@ export interface ClusterProps extends BaseComponentProps {
   gap?: string;
 }
 
+/**
+ * Cluster Component
+ * A layout component that arranges items with a flexible gap and alignment, allowing them to wrap.
+ *
+ * @element dev-cluster
+ *
+ * @attr {string} [gap='spacing[3]'] - The space between clustered items (any valid CSS gap value).
+ * @attr {string} [align='center'] - Controls the `align-items` CSS property for vertical alignment.
+ * @attr {string} [justify='flex-start'] - Controls the `justify-content` CSS property for horizontal alignment.
+ *
+ * @slot - The items to be clustered.
+ *
+ * @example
+ * ```html
+ * <dev-cluster gap="16px" justify="center">
+ *   <dev-badge>Item 1</dev-badge>
+ *   <dev-badge>Item 2</dev-badge>
+ *   <dev-badge>Item 3</dev-badge>
+ * </dev-cluster>
+ * ```
+ */
 export class Cluster extends BaseComponent {
   // Flex gap/alignment/justification controls for clustered content.
   private _gap: string = spacing[3];
@@ -16,6 +37,11 @@ export class Cluster extends BaseComponent {
     return [...super.observedAttributes, 'gap', 'align', 'justify'];
   }
 
+  /**
+   * The space between clustered items (any valid CSS gap value).
+   * @type {string}
+   * @default 'spacing[3]'
+   */
   get gap(): string {
     return this._gap;
   }
@@ -28,6 +54,11 @@ export class Cluster extends BaseComponent {
     }
   }
 
+  /**
+   * Controls the `align-items` CSS property for vertical alignment.
+   * @type {string}
+   * @default 'center'
+   */
   get align(): string {
     return this._align;
   }
@@ -40,6 +71,11 @@ export class Cluster extends BaseComponent {
     }
   }
 
+  /**
+   * Controls the `justify-content` CSS property for horizontal alignment.
+   * @type {string}
+   * @default 'flex-start'
+   */
   get justify(): string {
     return this._justify;
   }

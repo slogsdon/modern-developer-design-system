@@ -15,6 +15,36 @@ export interface ChartProps extends BaseComponentProps {
   data?: string;
 }
 
+/**
+ * A simple chart component for visualizing data.
+ *
+ * @element dev-chart
+ *
+ * @attr {'line' | 'bar' | 'area'} [type='line'] - The type of chart to display.
+ * @attr {string} data - The data to display in the chart, as a JSON string. The data can be an array of numbers or an array of objects with `label` and `value` properties.
+ *
+ * @csspart chart - The main chart container.
+ * @csspart header - The header of the chart.
+ * @csspart title - The title of the chart.
+ * @csspart caption - The caption of the chart.
+ * @csspart labels - The container for the data labels.
+ * @csspart empty - The message displayed when there is no data.
+ *
+ * @cssprop --dev-chart-font-family - The font family of the chart.
+ * @cssprop --dev-chart-border-color - The border color of the chart.
+ * @cssprop --dev-chart-radius - The border radius of the chart.
+ * @cssprop --dev-chart-bg - The background color of the chart.
+ * @cssprop --dev-chart-padding - The padding of the chart.
+ * @cssprop --dev-chart-color - The text color of the chart.
+ * @cssprop --dev-chart-font-size - The font size of the chart.
+ * @cssprop --dev-chart-font-weight - The font weight of the chart.
+ * @cssprop --dev-chart-gap - The gap between the data labels.
+ *
+ * @example
+ * ```html
+ * <dev-chart type="bar" data='[{"label": "A", "value": 10}, {"label": "B", "value": 20}]'></dev-chart>
+ * ```
+ */
 export class Chart extends BaseComponent {
   // Chart type and parsed data set; defaults to a simple line chart.
   private _type: ChartType = 'line';
@@ -206,18 +236,18 @@ export class Chart extends BaseComponent {
           color: var(--dev-chart-color, ${theme.text.secondary});
         }
       </style>
-      <div class="chart" role="img" aria-label="${escapeHtml(
+      <div class="chart" part="chart" role="img" aria-label="${escapeHtml(
         this._type.charAt(0).toUpperCase() + this._type.slice(1)
       )} chart">
-        <div class="header">
-          <p class="title">${escapeHtml(
+        <div class="header" part="header">
+          <p class="title" part="title">${escapeHtml(
             this._type === 'bar'
               ? 'Bar Chart'
               : this._type === 'area'
               ? 'Area Chart'
               : 'Line Chart'
           )}</p>
-          <p class="caption">${hasData ? `${data.length} data points` : 'No data'}</p>
+          <p class="caption" part="caption">${hasData ? `${data.length} data points` : 'No data'}</p>
         </div>
         ${
           hasData
@@ -250,7 +280,7 @@ export class Chart extends BaseComponent {
                     : ''
                 }
               </svg>
-              <div class="labels">
+              <div class="labels" part="labels">
                 ${data
                   .map(
                     point =>
@@ -261,7 +291,7 @@ export class Chart extends BaseComponent {
                   .join('')}
               </div>
             `
-            : `<p class="empty">Provide data via the \`data\` attribute.</p>`
+            : `<p class="empty" part="empty">Provide data via the \`data\` attribute.</p>`
         }
       </div>
     `;

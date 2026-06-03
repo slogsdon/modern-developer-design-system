@@ -19,6 +19,75 @@ type CalendarDay = {
 
 const DAYS_IN_GRID = 42; // 6 weeks to keep layout stable across months.
 
+/**
+ * A calendar component for date selection.
+ *
+ * @element dev-calendar
+ *
+ * @fires {CustomEvent<SelectionPayload>} dev-calendar:select - Fired when a date is selected. The payload depends on the `mode`.
+ *
+ * @attr {'single' | 'multiple' | 'range'} [mode='single'] - The selection mode.
+ * @attr {string} [selected] - The selected date(s) in ISO 8601 format. For `multiple` or `range` mode, this should be a JSON string array.
+ * @attr {string} [month] - The month to display in `YYYY-MM` format.
+ *
+ * @csspart calendar - The main calendar container.
+ * @csspart header - The header containing the title and navigation buttons.
+ * @csspart title - The title displaying the current month and year.
+ * @csspart prev-button - The button to navigate to the previous month.
+ * @csspart next-button - The button to navigate to the next month.
+ * @csspart grid - The grid containing the days of the month.
+ * @csspart weekday - A weekday name in the calendar grid.
+ * @csspart day - A day in the calendar grid.
+ *
+ * @cssprop --dev-calendar-font-family - Font family for the calendar.
+ * @cssprop --dev-calendar-text - Default text color.
+ * @cssprop --dev-calendar-border-width - Border width for the calendar.
+ * @cssprop --dev-calendar-border-color - Border color for the calendar.
+ * @cssprop --dev-calendar-radius - Border radius for the calendar.
+ * @cssprop --dev-calendar-bg - Background color for the calendar.
+ * @cssprop --dev-calendar-padding - Padding for the calendar.
+ * @cssprop --dev-calendar-gap - Gap between elements in the calendar.
+ * @cssprop --dev-calendar-header-gap - Gap in the header.
+ * @cssprop --dev-calendar-title-font-size - Font size for the title.
+ * @cssprop --dev-calendar-title-font-weight - Font weight for the title.
+ * @cssprop --dev-calendar-nav-gap - Gap for the navigation buttons.
+ * @cssprop --dev-calendar-button-bg - Background for buttons.
+ * @cssprop --dev-calendar-button-text - Text color for buttons.
+ * @cssprop --dev-calendar-button-border-width - Border width for buttons.
+ * @cssprop --dev-calendar-button-border-color - Border color for buttons.
+ * @cssprop --dev-calendar-button-radius - Border radius for buttons.
+ * @cssprop --dev-calendar-button-padding - Padding for buttons.
+ * @cssprop --dev-calendar-button-transition - Transition for buttons.
+ * @cssprop --dev-calendar-button-hover-opacity - Opacity for buttons on hover.
+ * @cssprop --dev-calendar-button-focus-outline-width - Focus outline width for buttons.
+ * @cssprop --dev-calendar-button-focus-outline-color - Focus outline color for buttons.
+ * @cssprop --dev-calendar-button-focus-outline-offset - Focus outline offset for buttons.
+ * @cssprop --dev-calendar-grid-gap - Gap in the grid.
+ * @cssprop --dev-calendar-weekday-font-size - Font size for weekdays.
+ * @cssprop --dev-calendar-weekday-text - Text color for weekdays.
+ * @cssprop --dev-calendar-day-bg - Background for a day.
+ * @cssprop --dev-calendar-day-border-width - Border width for a day.
+ * @cssprop --dev-calendar-day-border-color - Border color for a day.
+ * @cssprop --dev-calendar-day-text - Text color for a day.
+ * @cssprop --dev-calendar-day-radius - Border radius for a day.
+ * @cssprop --dev-calendar-day-outside-text - Text color for a day outside the current month.
+ * @cssprop --dev-calendar-day-outside-opacity - Opacity for a day outside the current month.
+ * @cssprop --dev-calendar-day-today-dot-bottom - Position of the 'today' dot.
+ * @cssprop --dev-calendar-day-today-dot-size - Size of the 'today' dot.
+ * @cssprop --dev-calendar-day-today-dot-color - Color of the 'today' dot.
+ * @cssprop --dev-calendar-day-today-dot-opacity - Opacity of the 'today' dot.
+ * @cssprop --dev-calendar-day-selected-bg - Background for a selected day.
+ * @cssprop --dev-calendar-day-selected-text - Text color for a selected day.
+ * @cssprop --dev-calendar-day-selected-border - Border color for a selected day.
+ * @cssprop --dev-calendar-day-in-range-bg - Background for a day in a selected range.
+ * @cssprop --dev-calendar-day-in-range-text - Text color for a day in a selected range.
+ * @cssprop --dev-calendar-day-in-range-border - Border color for a day in a selected range.
+ *
+ * @example
+ * ```html
+ * <dev-calendar mode="single" selected="2023-12-25"></dev-calendar>
+ * ```
+ */
 export interface CalendarProps extends BaseComponentProps {
   mode?: CalendarMode | string;
   month?: string;
@@ -113,7 +182,7 @@ export class Calendar extends BaseComponent<CalendarEventMap> {
   // Parse `YYYY-MM` or any date string to anchor the visible month.
   private parseMonth(value: string | null): Date | null {
     if (!value) return null;
-    if (/^\\d{4}-\\d{2}$/.test(value)) {
+    if (/^\d{4}-\d{2}$/.test(value)) {
       const [year, month] = value.split('-').map(part => parseInt(part, 10));
       return new Date(year, month - 1, 1);
     }
@@ -266,18 +335,18 @@ export class Calendar extends BaseComponent<CalendarEventMap> {
           border-color: var(--dev-calendar-day-in-range-border, ${theme.border.subtle});
         }
       </style>
-      <div class="calendar" role="grid" aria-label="Calendar">
-        <div class="header">
-          <button type="button" class="prev" aria-label="Previous month">&larr;</button>
-          <p class="title">${escapeHtml(monthLabel)}</p>
-          <button type="button" class="next" aria-label="Next month">&rarr;</button>
+      <div class="calendar" part="calendar" role="grid" aria-label="Calendar">
+        <div class="header" part="header">
+          <button type="button" class="prev" part="prev-button" aria-label="Previous month">&larr;</button>
+          <p class="title" part="title">${escapeHtml(monthLabel)}</p>
+          <button type="button" class="next" part="next-button" aria-label="Next month">&rarr;</button>
         </div>
-        <div class="grid" aria-hidden="true">
+        <div class="grid" part="grid" aria-hidden="true">
           ${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
-            .map(day => `<span class="weekday">${day}</span>`)
+            .map(day => `<span class="weekday" part="weekday">${day}</span>`)
             .join('')}
         </div>
-        <div class="grid">
+        <div class="grid" part="grid">
           ${days
             .map(day => {
               const state = this.getDayState(day.date);
@@ -285,6 +354,7 @@ export class Calendar extends BaseComponent<CalendarEventMap> {
                 <button
                   type="button"
                   class="day"
+                  part="day"
                   data-date="${day.iso}"
                   data-outside="${!day.inCurrentMonth}"
                   data-today="${day.isToday}"

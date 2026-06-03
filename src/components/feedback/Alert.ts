@@ -15,6 +15,42 @@ export interface AlertEventMap extends ComponentEventMap {
   'dev-alert:close': CustomEvent<{ reason: 'button' }>;
 }
 
+/**
+ * Alert component to display important messages to the user.
+ *
+ * @element dev-alert
+ *
+ * @fires {CustomEvent<{ reason: 'button' }>} dev-alert:close - Emitted when the alert is dismissed via the close button.
+ *
+ * @attr {'info' | 'success' | 'warning' | 'danger' | 'neutral'} [variant='info'] - The visual style of the alert, mapping to status colors.
+ * @attr {string} [heading] - A prominent heading for the alert message.
+ * @attr {boolean} [closable=false] - If true, a close button is displayed, allowing the user to dismiss the alert.
+ *
+ * @slot - The main content of the alert message.
+ *
+ * @csspart alert - The main container for the alert.
+ * @csspart content - The content area for the heading and slot.
+ * @csspart heading - The heading element of the alert.
+ * @csspart body - The body content area (where the default slot is).
+ * @csspart dismiss-button - The button to dismiss the alert.
+ *
+ * @cssprop --dev-alert-font-family - The font family for the alert.
+ * @cssprop --dev-alert-gap - The gap between elements within the alert.
+ * @cssprop --dev-alert-padding - The padding of the alert.
+ * @cssprop --dev-alert-radius - The border radius of the alert.
+ * @cssprop --dev-alert-font-size - The font size for the heading and body.
+ * @cssprop --dev-alert-font-weight - The font weight for the heading.
+ *
+ * @example
+ * ```html
+ * <dev-alert variant="info" heading="Information">
+ *   This is an informational message.
+ * </dev-alert>
+ * <dev-alert variant="success" closable>
+ *   This operation was successful.
+ * </dev-alert>
+ * ```
+ */
 export class Alert extends BaseComponent<AlertEventMap> {
   // Variant controls palette selection from status tokens.
   private _variant: AlertVariant = 'info';
@@ -45,6 +81,11 @@ export class Alert extends BaseComponent<AlertEventMap> {
     }
   }
 
+  /**
+   * The visual style of the alert, mapping to status colors.
+   * @type {AlertVariant}
+   * @default 'info'
+   */
   get variant(): AlertVariant {
     return this._variant;
   }
@@ -53,6 +94,11 @@ export class Alert extends BaseComponent<AlertEventMap> {
     this.setAttribute('variant', val);
   }
 
+  /**
+   * If true, a close button is displayed, allowing the user to dismiss the alert.
+   * @type {boolean}
+   * @default false
+   */
   get closable(): boolean {
     return this._closable;
   }
@@ -65,6 +111,11 @@ export class Alert extends BaseComponent<AlertEventMap> {
     }
   }
 
+  /**
+   * A prominent heading for the alert message.
+   * @type {string}
+   * @default ''
+   */
   get heading(): string {
     return this._heading;
   }
@@ -140,12 +191,12 @@ export class Alert extends BaseComponent<AlertEventMap> {
           outline-offset: 2px;
         }
       </style>
-      <div class="alert">
-        <div class="content">
-          ${this._heading ? `<p class="heading">${escapeHtml(this._heading)}</p>` : ''}
-          <div class="body"><slot></slot></div>
+      <div class="alert" part="alert">
+        <div class="content" part="content">
+          ${this._heading ? `<p class="heading" part="heading">${escapeHtml(this._heading)}</p>` : ''}
+          <div class="body" part="body"><slot></slot></div>
         </div>
-        ${this._closable ? `<button class="dismiss" aria-label="Dismiss alert" type="button">&times;</button>` : ''}
+        ${this._closable ? `<button class="dismiss" part="dismiss-button" aria-label="Dismiss alert" type="button">&times;</button>` : ''}
       </div>
     `;
 

@@ -13,6 +13,42 @@ export interface CheckboxEventMap extends ComponentEventMap {
   'dev-checkbox:change': CustomEvent<{ checked: boolean }>;
 }
 
+/**
+ * Checkbox Component
+ * A custom-styled checkbox that is form-associable.
+ *
+ * @element dev-checkbox
+ *
+ * @fires {CustomEvent<{ checked: boolean }>} dev-checkbox:change - Emitted when the checkbox's checked state changes.
+ *
+ * @attr {boolean} [checked=false] - Whether the checkbox is checked.
+ * @attr {string} [name] - The name of the checkbox, used in form submission.
+ * @attr {string} [value='on'] - The value of the checkbox, used in form submission.
+ * @attr {boolean} [disabled=false] - Whether the checkbox is disabled.
+ *
+ * @slot - The label for the checkbox.
+ *
+ * @csspart label - The label container.
+ * @csspart box - The visible checkbox box.
+ * @csspart check - The checkmark icon.
+ * @csspart text - The text label for the checkbox.
+ *
+ * @cssprop --dev-checkbox-font-family - The font family for the checkbox label.
+ * @cssprop --dev-checkbox-gap - The gap between the checkbox and its label.
+ * @cssprop --dev-checkbox-color - The text color of the checkbox label.
+ * @cssprop --dev-checkbox-radius - The border radius of the checkbox box.
+ * @cssprop --dev-checkbox-border-color - The border color of the checkbox box.
+ * @cssprop --dev-checkbox-bg - The background color of the checkbox box.
+ * @cssprop --dev-checkbox-font-size - The font size of the checkbox label.
+ *
+ * @example
+ * ```html
+ * <form>
+ *   <dev-checkbox name="subscribe" value="yes">Subscribe to newsletter</dev-checkbox>
+ *   <button type="submit">Submit</button>
+ * </form>
+ * ```
+ */
 export class Checkbox extends BaseComponent<CheckboxEventMap> {
   static formAssociated = true;
 
@@ -46,6 +82,11 @@ export class Checkbox extends BaseComponent<CheckboxEventMap> {
     }
   }
 
+  /**
+   * Whether the checkbox is checked.
+   * @type {boolean}
+   * @default false
+   */
   get checked(): boolean {
     return this._checked;
   }
@@ -59,6 +100,11 @@ export class Checkbox extends BaseComponent<CheckboxEventMap> {
     this._internals.setFormValue(val ? 'on' : null);
   }
 
+  /**
+   * Whether the checkbox is disabled.
+   * @type {boolean}
+   * @default false
+   */
   get disabled(): boolean {
     return this._disabled;
   }
@@ -144,10 +190,10 @@ export class Checkbox extends BaseComponent<CheckboxEventMap> {
           cursor: not-allowed;
         }
       </style>
-      <label>
+      <label part="label">
         <input class="native" type="checkbox" ${this._checked ? 'checked' : ''} ${this._disabled ? 'disabled' : ''} />
-        <span class="box"><span class="check"></span></span>
-        <span class="label"><slot></slot></span>
+        <span class="box" part="box"><span class="check" part="check"></span></span>
+        <span class="label" part="text"><slot></slot></span>
       </label>
     `;
 

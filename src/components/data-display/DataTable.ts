@@ -17,6 +17,45 @@ export interface DataTableProps extends BaseComponentProps {
   'page-size'?: Numberish;
 }
 
+/**
+ * A data table component with sorting, searching, and pagination.
+ *
+ * @element dev-data-table
+ *
+ * @attr {string} columns - A JSON string representing the column configuration.
+ * @attr {string} rows - A JSON string representing the row data.
+ * @attr {boolean} [loading] - Whether the table is in a loading state.
+ * @attr {string} [empty-text='No results found'] - The text to display when there are no rows.
+ * @attr {number} [page-size=5] - The number of rows to display per page.
+ *
+ * @slot empty-action - A slot for an action to be displayed when the table is empty.
+ *
+ * @csspart wrapper - The main wrapper for the data table.
+ * @csspart toolbar - The toolbar containing the search input and item count.
+ * @csspart search - The search input container.
+ * @csspart table - The table element.
+ * @csspart status-row - The row displayed for loading or empty states.
+ * @csspart pagination - The pagination container.
+ * @csspart pager - The container for the previous/next buttons.
+ * @csspart count - The text displaying the item count or page information.
+ *
+ * @cssprop --dev-data-table-font-family - The font family for the data table.
+ * @cssprop --dev-data-table-border-color - The border color for the data table.
+ * @cssprop --dev-data-table-radius - The border radius for the data table.
+ * @cssprop --dev-data-table-bg - The background color for the data table.
+ * @cssprop --dev-data-table-color - The text color for the data table.
+ * @cssprop --dev-data-table-padding - The padding for the data table.
+ * @cssprop --dev-data-table-gap - The gap between elements in the data table.
+ * @cssprop --dev-data-table-font-size - The font size for the data table.
+ *
+ * @example
+ * ```html
+ * <dev-data-table
+ *   columns='[{"key": "name", "label": "Name", "sortable": true}]'
+ *   rows='[{"name": "John Doe"}, {"name": "Jane Doe"}]'
+ * ></dev-data-table>
+ * ```
+ */
 export class DataTable extends BaseComponent {
   // Column definitions, rows, search/sort state, and pagination size.
   private _columns: ColumnConfig[] = [];
@@ -112,7 +151,7 @@ export class DataTable extends BaseComponent {
             color: var(--dev-data-table-color, ${theme.text.secondary});
           }
         </style>
-        <div class="wrapper">
+        <div class="wrapper" part="wrapper">
           ${renderEmptyState({
             message: this._emptyText,
             icon: tableIcon,
@@ -147,11 +186,6 @@ export class DataTable extends BaseComponent {
           align-items: center;
           justify-content: space-between;
           flex-wrap: wrap;
-        }
-
-        .search {
-          width: min(360px, 100%);
-          position: relative;
         }
 
         .search input {
@@ -242,9 +276,9 @@ export class DataTable extends BaseComponent {
           font-size: var(--dev-data-table-font-size, ${typography.sizes.sm});
         }
       </style>
-      <div class="wrapper">
-        <div class="toolbar">
-          <div class="search">
+      <div class="wrapper" part="wrapper">
+        <div class="toolbar" part="toolbar">
+          <div class="search" part="search">
             <input
               type="search"
               placeholder="Search..."
@@ -252,9 +286,9 @@ export class DataTable extends BaseComponent {
               aria-label="Filter rows"
             />
           </div>
-          <p class="count">${sorted.length} items</p>
+          <p class="count" part="count">${sorted.length} items</p>
         </div>
-        <table class="table" role="table">
+        <table class="table" part="table" role="table">
           <thead>
             <tr>
               ${this._columns
@@ -282,12 +316,12 @@ export class DataTable extends BaseComponent {
             ${this.renderBody(pageRows)}
           </tbody>
         </table>
-        <div class="pagination">
-          <div class="pager">
+        <div class="pagination" part="pagination">
+          <div class="pager" part="pager">
             <button type="button" class="prev" ${this._page === 1 ? 'disabled' : ''}>Previous</button>
             <button type="button" class="next" ${this._page >= totalPages ? 'disabled' : ''}>Next</button>
           </div>
-          <p class="count">Page ${this._page} of ${totalPages}</p>
+          <p class="count" part="count">Page ${this._page} of ${totalPages}</p>
         </div>
       </div>
     `;
@@ -297,11 +331,11 @@ export class DataTable extends BaseComponent {
 
   private renderBody(rows: Record<string, unknown>[]): string {
     if (this._loading) {
-      return `<tr><td class="status-row" colspan="${this._columns.length}">Loading...</td></tr>`;
+      return `<tr><td class="status-row" part="status-row" colspan="${this._columns.length}">Loading...</td></tr>`;
     }
 
     if (!rows.length) {
-      return `<tr><td class="status-row" colspan="${this._columns.length}">${escapeHtml(
+      return `<tr><td class="status-row" part="status-row" colspan="${this._columns.length}">${escapeHtml(
         this._emptyText
       )}</td></tr>`;
     }

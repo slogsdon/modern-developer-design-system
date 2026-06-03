@@ -1,11 +1,3 @@
-/**
- * Input Group Component
- * Groups an input with other elements like icons, buttons, or text addons
- * - Supports prefix and suffix slots
- * - Seamless visual integration
- * - Maintains focus states
- */
-
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import type { BaseComponentProps, Booleanish } from '../props';
@@ -14,6 +6,43 @@ export interface InputGroupProps extends BaseComponentProps {
   disabled?: Booleanish;
 }
 
+/**
+ * Input Group Component
+ * Groups an input with other elements like icons, buttons, or text addons.
+ *
+ * @element dev-input-group
+ *
+ * @attr {boolean} [disabled=false] - Whether the input group is disabled.
+ *
+ * @slot - The main input element (`dev-input` or native `input`).
+ * @slot prefix - Content to be placed before the input.
+ * @slot suffix - Content to be placed after the input.
+ *
+ * @csspart group - The main container for the input group.
+ * @csspart prefix - The container for the prefix content.
+ * @csspart control - The container for the main input control.
+ * @csspart suffix - The container for the suffix content.
+ *
+ * @cssprop --dev-input-group-bg - The background color of the input group.
+ * @cssprop --dev-input-group-border-color - The border color of the input group.
+ * @cssprop --dev-input-group-radius - The border radius of the input group.
+ * @cssprop --dev-input-group-color - The text color for the prefix and suffix.
+ * @cssprop --dev-input-group-font-family - The font family for the prefix and suffix.
+ * @cssprop --dev-input-group-font-size - The font size for the prefix and suffix.
+ *
+ * @example
+ * ```html
+ * <dev-input-group>
+ *   <span slot="prefix">@</span>
+ *   <dev-input placeholder="username"></dev-input>
+ * </dev-input-group>
+ *
+ * <dev-input-group>
+ *   <dev-input type="password"></dev-input>
+ *   <dev-button slot="suffix">Show</dev-button>
+ * </dev-input-group>
+ * ```
+ */
 export class InputGroup extends BaseComponent {
   private _disabled: boolean = false;
 
@@ -30,6 +59,11 @@ export class InputGroup extends BaseComponent {
     }
   }
 
+  /**
+   * Whether the input group is disabled.
+   * @type {boolean}
+   * @default false
+   */
   get disabled(): boolean {
     return this._disabled;
   }
@@ -121,14 +155,14 @@ export class InputGroup extends BaseComponent {
           flex-shrink: 0;
         }
       </style>
-      <div class="input-group${this._disabled ? ' disabled' : ''}">
-        <div class="prefix">
+      <div class="input-group${this._disabled ? ' disabled' : ''}" part="group">
+        <div class="prefix" part="prefix">
           <slot name="prefix"></slot>
         </div>
-        <div class="control">
+        <div class="control" part="control">
           <slot></slot>
         </div>
-        <div class="suffix">
+        <div class="suffix" part="suffix">
           <slot name="suffix"></slot>
         </div>
       </div>

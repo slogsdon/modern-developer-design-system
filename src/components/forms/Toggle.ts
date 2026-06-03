@@ -13,6 +13,42 @@ export interface ToggleEventMap extends ComponentEventMap {
   'dev-toggle:change': CustomEvent<{ checked: boolean }>;
 }
 
+/**
+ * Toggle Component
+ * A custom-styled switch that allows users to toggle between two states.
+ *
+ * @element dev-toggle
+ *
+ * @fires {CustomEvent<{ checked: boolean }>} dev-toggle:change - Emitted when the toggle's checked state changes.
+ *
+ * @attr {boolean} [checked=false] - Whether the toggle is checked (on).
+ * @attr {string} [name] - The name of the toggle, used in form submission.
+ * @attr {string} [value='on'] - The value of the toggle when checked, used in form submission.
+ * @attr {boolean} [disabled=false] - Whether the toggle is disabled.
+ *
+ * @slot - The label for the toggle.
+ *
+ * @csspart label - The label container.
+ * @csspart track - The visual track of the toggle switch.
+ * @csspart thumb - The draggable thumb of the toggle switch.
+ * @csspart text - The text label for the toggle.
+ *
+ * @cssprop --dev-toggle-font-family - The font family for the toggle label.
+ * @cssprop --dev-toggle-gap - The gap between the toggle switch and its label.
+ * @cssprop --dev-toggle-color - The text color of the toggle label.
+ * @cssprop --dev-toggle-radius - The border radius of the toggle track and thumb.
+ * @cssprop --dev-toggle-bg - The background color of the toggle track and thumb.
+ * @cssprop --dev-toggle-border-color - The border color of the toggle track and thumb.
+ * @cssprop --dev-toggle-font-size - The font size of the toggle label.
+ *
+ * @example
+ * ```html
+ * <form>
+ *   <dev-toggle name="notifications" value="enabled">Enable Notifications</dev-toggle>
+ *   <button type="submit">Save Settings</button>
+ * </form>
+ * ```
+ */
 export class Toggle extends BaseComponent<ToggleEventMap> {
   static formAssociated = true;
 
@@ -46,6 +82,11 @@ export class Toggle extends BaseComponent<ToggleEventMap> {
     }
   }
 
+  /**
+   * Whether the toggle is checked (on).
+   * @type {boolean}
+   * @default false
+   */
   get checked(): boolean {
     return this._checked;
   }
@@ -59,6 +100,11 @@ export class Toggle extends BaseComponent<ToggleEventMap> {
     this._internals.setFormValue(val ? 'on' : null);
   }
 
+  /**
+   * Whether the toggle is disabled.
+   * @type {boolean}
+   * @default false
+   */
   get disabled(): boolean {
     return this._disabled;
   }
@@ -147,10 +193,10 @@ export class Toggle extends BaseComponent<ToggleEventMap> {
           cursor: not-allowed;
         }
       </style>
-      <label>
+      <label part="label">
         <input class="native" type="checkbox" ${this._checked ? 'checked' : ''} ${this._disabled ? 'disabled' : ''} />
-        <span class="track"><span class="thumb"></span></span>
-        <span class="label"><slot></slot></span>
+        <span class="track" part="track"><span class="thumb" part="thumb"></span></span>
+        <span class="label" part="text"><slot></slot></span>
       </label>
     `;
 

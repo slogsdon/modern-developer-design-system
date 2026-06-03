@@ -1,12 +1,3 @@
-/**
- * Aspect Ratio Component
- * Maintains a consistent aspect ratio for content
- * - Supports common ratios (16/9, 4/3, 1/1, etc.)
- * - Custom ratio support
- * - Responsive scaling
- * - Prevents content overflow
- */
-
 import { BaseComponent } from '../../base';
 import { colors } from '../../tokens';
 import type { BaseComponentProps } from '../props';
@@ -17,6 +8,28 @@ export interface AspectRatioProps extends BaseComponentProps {
   ratio?: string;
 }
 
+/**
+ * Aspect Ratio Component
+ * Maintains a consistent aspect ratio for content.
+ *
+ * @element dev-aspect-ratio
+ *
+ * @attr {string} ratio - The aspect ratio of the component, written as a string (e.g., "16/9", "1.77"). Defaults to "16/9".
+ *
+ * @slot - The content to be rendered within the aspect ratio container.
+ *
+ * @csspart container - The main container element that maintains the aspect ratio.
+ * @csspart content - The content wrapper inside the container.
+ *
+ * @cssprop --dev-aspect-ratio-bg - The background color of the aspect ratio container.
+ *
+ * @example
+ * ```html
+ * <dev-aspect-ratio ratio="16/9">
+ *   <img src="https://via.placeholder.com/1600x900" alt="Placeholder">
+ * </dev-aspect-ratio>
+ * ```
+ */
 export class AspectRatio extends BaseComponent {
   private _ratio: number = 16 / 9;
 
@@ -33,6 +46,11 @@ export class AspectRatio extends BaseComponent {
     }
   }
 
+  /**
+   * The aspect ratio of the component.
+   * @type {string}
+   * @default '16/9'
+   */
   get ratio(): string {
     return this.getAttribute('ratio') || '16/9';
   }
@@ -105,8 +123,8 @@ export class AspectRatio extends BaseComponent {
           object-fit: cover;
         }
       </style>
-      <div class="aspect-ratio-container">
-        <div class="aspect-ratio-content">
+      <div class="aspect-ratio-container" part="container">
+        <div class="aspect-ratio-content" part="content">
           <slot></slot>
         </div>
       </div>

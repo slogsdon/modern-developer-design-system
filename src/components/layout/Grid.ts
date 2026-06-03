@@ -7,6 +7,33 @@ export interface GridProps extends BaseComponentProps {
   min?: string;
 }
 
+/**
+ * Grid Component
+ * A responsive grid layout using CSS Grid auto-fit.
+ * Automatically creates columns based on the minimum width constraint.
+ *
+ * @element dev-grid
+ *
+ * @attr {number} [columns=3] - Suggested number of columns (hint for layout)
+ * @attr {string} [gap] - The gap between grid items (CSS length value or design token)
+ * @attr {string} [min='240px'] - Minimum column width before wrapping
+ *
+ * @slot - The items to arrange in a grid
+ *
+ * @csspart - No parts exposed
+ *
+ * @cssprop --dev-grid-gap - Gap between grid items
+ * @cssprop --dev-grid-min - Minimum column width
+ *
+ * @example
+ * ```html
+ * <dev-grid min="200px" gap="24px">
+ *   <dev-card>Card 1</dev-card>
+ *   <dev-card>Card 2</dev-card>
+ *   <dev-card>Card 3</dev-card>
+ * </dev-grid>
+ * ```
+ */
 export class Grid extends BaseComponent {
   // Column count hint, gap, and min column width for the responsive grid.
   private _columns: number = 3;
@@ -17,6 +44,11 @@ export class Grid extends BaseComponent {
     return [...super.observedAttributes, 'columns', 'gap', 'min'];
   }
 
+  /**
+   * Suggested number of columns
+   * @type {number}
+   * @default 3
+   */
   get columns(): number {
     return this._columns;
   }
@@ -25,6 +57,11 @@ export class Grid extends BaseComponent {
     this.setAttribute('columns', String(value));
   }
 
+  /**
+   * The gap between grid items
+   * @type {string}
+   * @default spacing[4]
+   */
   get gap(): string {
     return this._gap;
   }
@@ -37,6 +74,11 @@ export class Grid extends BaseComponent {
     }
   }
 
+  /**
+   * Minimum column width before wrapping
+   * @type {string}
+   * @default '240px'
+   */
   get min(): string {
     return this._min;
   }

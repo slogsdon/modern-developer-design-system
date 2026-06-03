@@ -19,6 +19,46 @@ export interface TableProps extends BaseComponentProps {
   'empty-text'?: string;
 }
 
+/**
+ * A simple table component for displaying tabular data.
+ *
+ * @element dev-table
+ *
+ * @attr {string} columns - A JSON string representing the column configuration.
+ * @attr {string} rows - A JSON string representing the row data.
+ * @attr {boolean} [loading=false] - Whether the table is in a loading state.
+ * @attr {string} [empty-text='No data available'] - The text to display when there is no data.
+ *
+ * @slot empty-action - A slot for an action to be displayed when the table is empty.
+ *
+ * @csspart table - The main table element.
+ * @csspart thead - The table header.
+ * @csspart th - A table header cell.
+ * @csspart sort-button - The sort button in a table header cell.
+ * @csspart sort-arrow - The sort arrow icon.
+ * @csspart tbody - The table body.
+ * @csspart tr - A table row.
+ * @csspart td - A table data cell.
+ * @csspart status-row - A row used to display loading or empty messages.
+ * @csspart pill - A pill-shaped element for displaying default values in empty cells.
+ *
+ * @cssprop --dev-table-font-family - The font family for the table.
+ * @cssprop --dev-table-bg - The background color for the table.
+ * @cssprop --dev-table-color - The text color for the table.
+ * @cssprop --dev-table-font-size - The font size for the table.
+ * @cssprop --dev-table-padding - The padding for table cells.
+ * @cssprop --dev-table-border-color - The border color for the table and cells.
+ * @cssprop --dev-table-radius - The border radius for the empty state.
+ * @cssprop --dev-table-gap - The gap for sort icons.
+ *
+ * @example
+ * ```html
+ * <dev-table
+ *   columns='[{"key": "name", "label": "Name", "sortable": true}, {"key": "age", "label": "Age", "type": "number"}]'
+ *   rows='[{"name": "John Doe", "age": 30}, {"name": "Jane Smith", "age": 24}]'
+ * ></dev-table>
+ * ```
+ */
 export class Table extends BaseComponent {
   // Column definitions, row data, loading/empty states, and current sort state.
   private _columns: ColumnConfig[] = [];

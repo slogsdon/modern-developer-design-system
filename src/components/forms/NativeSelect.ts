@@ -1,11 +1,3 @@
-/**
- * Native Select Component
- * Styled wrapper around native HTML select element
- * - Maintains native browser behavior and accessibility
- * - Custom styled appearance
- * - Support for validation states
- */
-
 import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import { escapeHtml } from '../../utils';
@@ -30,6 +22,45 @@ export interface NativeSelectEventMap extends ComponentEventMap {
   'dev-native-select:blur': CustomEvent<{ value: string }>;
 }
 
+/**
+ * Native Select Component
+ * A styled wrapper around the native HTML select element.
+ *
+ * @element dev-native-select
+ *
+ * @fires {CustomEvent<{ value: string }>} dev-native-select:change - Emitted when the value of the select changes.
+ * @fires {CustomEvent<{ value: string }>} dev-native-select:focus - Emitted when the select receives focus.
+ * @fires {CustomEvent<{ value: string }>} dev-native-select:blur - Emitted when the select loses focus.
+ *
+ * @attr {'default' | 'success' | 'error'} [state='default'] - The visual state of the select.
+ * @attr {'sm' | 'md' | 'lg'} [size='md'] - The size of the select.
+ * @attr {boolean} [disabled=false] - Whether the select is disabled.
+ * @attr {boolean} [required=false] - Whether the select is required.
+ * @attr {string} [value] - The current value of the select.
+ * @attr {string} [name] - The name of the select, used in form submission.
+ * @attr {string} [placeholder] - A placeholder option to display when no value is selected.
+ *
+ * @slot - The `option` elements to populate the select.
+ *
+ * @csspart wrapper - The main wrapper for the select and its arrow.
+ * @csspart select - The native select element.
+ * @csspart arrow - The custom dropdown arrow.
+ *
+ * @cssprop --dev-native-select-font-family - The font family for the select.
+ * @cssprop --dev-native-select-radius - The border radius of the select.
+ * @cssprop --dev-native-select-bg - The background color of the select.
+ * @cssprop --dev-native-select-color - The text color of the select.
+ * @cssprop --dev-native-select-font-size - The font size for the select text.
+ * @cssprop --dev-native-select-padding - The padding of the select.
+ *
+ * @example
+ * ```html
+ * <dev-native-select placeholder="Select an option...">
+ *   <option value="1">Option 1</option>
+ *   <option value="2">Option 2</option>
+ * </dev-native-select>
+ * ```
+ */
 export class NativeSelect extends BaseComponent<NativeSelectEventMap> {
   private _state: NativeSelectState = 'default';
   private _size: NativeSelectSize = 'md';
@@ -87,6 +118,11 @@ export class NativeSelect extends BaseComponent<NativeSelectEventMap> {
     }
   }
 
+  /**
+   * The current value of the select.
+   * @type {string}
+   * @default ''
+   */
   get value(): string {
     return this._value;
   }
@@ -96,6 +132,11 @@ export class NativeSelect extends BaseComponent<NativeSelectEventMap> {
     this.setAttribute('value', val);
   }
 
+  /**
+   * The visual state of the select.
+   * @type {NativeSelectState}
+   * @default 'default'
+   */
   get state(): NativeSelectState {
     return this._state;
   }
@@ -104,6 +145,11 @@ export class NativeSelect extends BaseComponent<NativeSelectEventMap> {
     this.setAttribute('state', val);
   }
 
+  /**
+   * Whether the select is disabled.
+   * @type {boolean}
+   * @default false
+   */
   get disabled(): boolean {
     return this._disabled;
   }
@@ -116,6 +162,11 @@ export class NativeSelect extends BaseComponent<NativeSelectEventMap> {
     }
   }
 
+  /**
+   * Whether the select is required.
+   * @type {boolean}
+   * @default false
+   */
   get required(): boolean {
     return this._required;
   }
@@ -199,8 +250,9 @@ export class NativeSelect extends BaseComponent<NativeSelectEventMap> {
           color: var(--dev-native-select-color, ${theme.text.primary});
         }
       </style>
-      <div class="select-wrapper">
+      <div class="select-wrapper" part="wrapper">
         <select
+          part="select"
           ${this._disabled ? 'disabled' : ''}
           ${this._required ? 'required' : ''}
           ${this._name ? `name="${escapeHtml(this._name)}"` : ''}
@@ -209,7 +261,7 @@ export class NativeSelect extends BaseComponent<NativeSelectEventMap> {
           ${this._placeholder ? `<option value="" disabled ${!this._value ? 'selected' : ''}>${escapeHtml(this._placeholder)}</option>` : ''}
           <slot></slot>
         </select>
-        <div class="arrow"></div>
+        <div class="arrow" part="arrow"></div>
       </div>
     `;
 

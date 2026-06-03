@@ -23,6 +23,47 @@ export interface ModalEventMap extends ComponentEventMap {
   }>;
 }
 
+/**
+ * Modal Component
+ * A flexible, customizable dialog window that appears on top of the current page content.
+ *
+ * @element dev-modal
+ *
+ * @fires {CustomEvent<{ reason: 'escape' | 'overlay' | 'button' | 'programmatic' }>} dev-modal:close - Emitted when the modal is closed.
+ *
+ * @attr {string} [title] - The title of the modal, displayed in the header.
+ * @attr {boolean} [open=false] - Controls the visibility of the modal.
+ * @attr {'sm' | 'md' | 'lg'} [size='md'] - The size variant of the modal.
+ * @attr {boolean} [closable=true] - If true, the modal can be closed by clicking the overlay, pressing Escape, or clicking a close button.
+ *
+ * @slot - The main content of the modal.
+ *
+ * @csspart overlay - The background overlay that covers the page when the modal is open.
+ * @csspart dialog - The main dialog container.
+ * @csspart header - The header section of the modal, containing the title and close button.
+ * @csspart title - The title element within the modal header.
+ * @csspart close-button - The close button in the modal header.
+ * @csspart content - The main content area of the modal.
+ *
+ * @cssprop --dev-modal-font-family - The font family for the modal.
+ * @cssprop --dev-modal-bg - The background color of the modal.
+ * @cssprop --dev-modal-color - The text color of the modal.
+ * @cssprop --dev-modal-radius - The border radius of the modal.
+ * @cssprop --dev-modal-padding - The padding of the modal.
+ * @cssprop --dev-modal-shadow - The box shadow of the modal.
+ * @cssprop --dev-modal-border-color - The border color of the modal.
+ * @cssprop --dev-modal-gap - The gap between elements within the modal.
+ * @cssprop --dev-modal-font-weight - The font weight for the title.
+ * @cssprop --dev-modal-font-size - The font size for the content.
+ *
+ * @example
+ * ```html
+ * <dev-modal title="Welcome to the Modal" open>
+ *   <p>This is the content of the modal. You can put any HTML here.</p>
+ *   <dev-button onclick="this.closest('dev-modal').open = false">Close Modal</dev-button>
+ * </dev-modal>
+ * ```
+ */
 export class Modal extends BaseComponent<ModalEventMap> {
   // Visibility, sizing, dismissability, title text, and id for aria labeling.
   private _open: boolean = false;
@@ -69,6 +110,11 @@ export class Modal extends BaseComponent<ModalEventMap> {
     this.removeClickOutside();
   }
 
+  /**
+   * Controls the visibility of the modal.
+   * @type {boolean}
+   * @default false
+   */
   get open(): boolean {
     return this._open;
   }
@@ -81,6 +127,11 @@ export class Modal extends BaseComponent<ModalEventMap> {
     }
   }
 
+  /**
+   * The size variant of the modal.
+   * @type {ModalSize}
+   * @default 'md'
+   */
   get size(): ModalSize {
     return this._size;
   }
@@ -89,6 +140,11 @@ export class Modal extends BaseComponent<ModalEventMap> {
     this.setAttribute('size', value);
   }
 
+  /**
+   * If true, the modal can be closed by clicking the overlay, pressing Escape, or clicking a close button.
+   * @type {boolean}
+   * @default true
+   */
   get closable(): boolean {
     return this._closable;
   }
@@ -101,6 +157,11 @@ export class Modal extends BaseComponent<ModalEventMap> {
     }
   }
 
+  /**
+   * The title of the modal, displayed in the header.
+   * @type {string}
+   * @default ''
+   */
   get title(): string {
     return this._title;
   }
@@ -209,9 +270,9 @@ export class Modal extends BaseComponent<ModalEventMap> {
         ${reducedMotionStyles()}
       </style>
       <div class="overlay" part="overlay"></div>
-      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="${this._title ? `${this._id}-title` : ''}">
-        ${this._title ? `<div class="header"><h2 class="title" id="${this._id}-title">${escapeHtml(this._title)}</h2>${this.renderClose()}</div>` : `<div class="header" style="justify-content: flex-end;">${this.renderClose()}</div>`}
-        <div class="content">
+      <div class="dialog" part="dialog" role="dialog" aria-modal="true" aria-labelledby="${this._title ? `${this._id}-title` : ''}">
+        ${this._title ? `<div class="header" part="header"><h2 class="title" part="title" id="${this._id}-title">${escapeHtml(this._title)}</h2>${this.renderClose()}</div>` : `<div class="header" part="header" style="justify-content: flex-end;">${this.renderClose()}</div>`}
+        <div class="content" part="content">
           <slot></slot>
         </div>
       </div>

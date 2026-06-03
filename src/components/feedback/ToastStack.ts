@@ -17,6 +17,51 @@ type ToastItem = {
   duration: number;
 };
 
+/**
+ * ToastStack Component
+ * Manages and displays a stack of toast notifications.
+ *
+ * @element dev-toast-stack
+ *
+ * @attr {'top' | 'bottom'} [placement='top'] - The vertical placement of the toast stack.
+ *
+ * @csspart toast - A single toast notification.
+ * @csspart header - The header of a toast.
+ * @csspart title - The title of a toast.
+ * @csspart message - The message body of a toast.
+ * @csspart close-button - The close button of a toast.
+ * @csspart progress-bar - The progress bar indicating the remaining duration of a toast.
+ *
+ * @cssprop --dev-toast-stack-gap - The gap between toasts in the stack.
+ * @cssprop --dev-toast-stack-radius - The border radius of toasts.
+ * @cssprop --dev-toast-stack-padding - The padding of toasts.
+ * @cssprop --dev-toast-stack-border-color - The border color of toasts.
+ * @cssprop --dev-toast-stack-bg - The background color of toasts.
+ * @cssprop --dev-toast-stack-color - The text color of toasts.
+ * @cssprop --dev-toast-stack-shadow - The box shadow of toasts.
+ * @cssprop --dev-toast-stack-font-family - The font family for toasts.
+ * @cssprop --dev-toast-stack-font-size - The font size for toast content.
+ * @cssprop --dev-toast-stack-font-weight - The font weight for toast titles.
+ *
+ * @example
+ * ```html
+ * <dev-toast-stack></dev-toast-stack>
+ *
+ * <script>
+ *   // To add a toast, dispatch a custom event
+ *   document.dispatchEvent(new CustomEvent('queue-toast', {
+ *     bubbles: true,
+ *     composed: true,
+ *     detail: {
+ *       title: 'Success!',
+ *       message: 'Your profile has been updated.',
+ *       variant: 'success',
+ *       duration: 5000,
+ *     }
+ *   }));
+ * </script>
+ * ```
+ */
 export class ToastStack extends BaseComponent {
   // In-memory queue of toast items and timeout handles for auto-dismiss.
   private _toasts: ToastItem[] = [];
@@ -46,6 +91,10 @@ export class ToastStack extends BaseComponent {
     );
   }
 
+  /**
+   * Adds a new toast to the stack.
+   * @param toast - The toast object to add.
+   */
   pushToast(toast: Partial<ToastItem>): void {
     const item: ToastItem = {
       id: `toast-${Math.random().toString(36).slice(2)}`,
@@ -155,20 +204,21 @@ export class ToastStack extends BaseComponent {
           toast => `
             <div
               class="toast"
+              part="toast"
               data-id="${toast.id}"
               data-variant="${toast.variant}"
               role="${toast.variant === 'danger' ? 'alert' : 'status'}"
               aria-live="${toast.variant === 'danger' ? 'assertive' : 'polite'}"
               aria-atomic="true"
             >
-              <div class="header">
-                <p class="title">${escapeHtml(
+              <div class="header" part="header">
+                <p class="title" part="title">${escapeHtml(
                   toast.title || toast.variant.toUpperCase()
                 )}</p>
-                <button class="close" type="button" aria-label="Dismiss notification" data-id="${toast.id}">&times;</button>
+                <button class="close" part="close-button" type="button" aria-label="Dismiss notification" data-id="${toast.id}">&times;</button>
               </div>
-              <p class="message">${escapeHtml(toast.message)}</p>
-              <span class="bar" aria-hidden="true"></span>
+              <p class="message" part="message">${escapeHtml(toast.message)}</p>
+              <span class="bar" part="progress-bar" aria-hidden="true"></span>
             </div>
           `
         )

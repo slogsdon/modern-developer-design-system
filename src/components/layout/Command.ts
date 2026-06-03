@@ -1,12 +1,3 @@
-/**
- * Command Component
- * Command palette for keyboard-driven navigation and actions
- * - Search/filter functionality
- * - Keyboard navigation
- * - Grouped commands
- * - Icon and shortcut support
- */
-
 import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors, typography, spacing, borderRadius, getShadow } from '../../tokens';
 import type { BaseComponentProps, Booleanish } from '../props';
@@ -30,6 +21,62 @@ export interface CommandEventMap extends ComponentEventMap {
   'dev-command:select': CustomEvent<{ item: CommandItem }>;
 }
 
+/**
+ * Command Component
+ * A command palette for keyboard-driven navigation and actions.
+ *
+ * @element dev-command
+ *
+ * @fires {CustomEvent<{ item: CommandItem }>} dev-command:select - Emitted when a command item is selected.
+ *
+ * @attr {string} [placeholder='Type a command...'] - The placeholder text for the command input.
+ * @attr {boolean} [open=false] - Controls the open/closed state of the command palette.
+ *
+ * @slot - Allows for declarative definition of command items using `div` elements with `data-id`, `data-label`, `data-icon`, `data-shortcut`, `data-group`, and `data-disabled` attributes.
+ *
+ * @csspart backdrop - The overlay that darkens the background when the command palette is open.
+ * @csspart palette - The main container for the command palette.
+ * @csspart input - The input field for searching commands.
+ * @csspart list - The list container for command items.
+ * @csspart group - A container for a group of command items.
+ * @csspart group-title - The title of a command group.
+ * @csspart item - A single command item.
+ * @csspart active-item - The currently active (highlighted) command item.
+ * @csspart disabled-item - A disabled command item.
+ * @csspart icon - The icon associated with a command item.
+ * @csspart label - The label of a command item.
+ * @csspart shortcut - The shortcut text of a command item.
+ * @csspart key - An individual key within a shortcut.
+ * @csspart empty - The message shown when no commands are found.
+ *
+ * @cssprop --dev-command-bg - The background color of the command palette.
+ * @cssprop --dev-command-border-color - The border color of the command palette.
+ * @cssprop --dev-command-radius - The border radius of the command palette.
+ * @cssprop --dev-command-shadow - The box shadow of the command palette.
+ * @cssprop --dev-command-padding - The padding used within the command palette.
+ * @cssprop --dev-command-font-family - The font family for the command palette text.
+ * @cssprop --dev-command-font-size - The font size for various text elements.
+ * @cssprop --dev-command-font-weight - The font weight for titles and labels.
+ * @cssprop --dev-command-color - The text color for the command palette.
+ * @cssprop --dev-command-gap - The gap between elements in a command item.
+ *
+ * @example
+ * ```html
+ * <dev-command>
+ *   <div data-command-item data-id="new-file" data-label="New File" data-icon="📄" data-shortcut="Cmd+N"></div>
+ *   <div data-command-item data-id="save" data-label="Save" data-group="File" data-shortcut="Cmd+S"></div>
+ *   <div data-command-item data-id="undo" data-label="Undo" data-group="Edit" data-shortcut="Cmd+Z"></div>
+ * </dev-command>
+ *
+ * <script>
+ *   const commandPalette = document.querySelector('dev-command');
+ *   commandPalette.addEventListener('dev-command:select', (event) => {
+ *     console.log('Selected command:', event.detail.item);
+ *     // Implement custom logic for each command
+ *   });
+ * </script>
+ * ```
+ */
 export class Command extends BaseComponent<CommandEventMap> {
   private _open: boolean = false;
   private _placeholder: string = 'Type a command...';
@@ -82,6 +129,11 @@ export class Command extends BaseComponent<CommandEventMap> {
     document.removeEventListener('click', this.handleClickOutside);
   }
 
+  /**
+   * Controls the open/closed state of the command palette.
+   * @type {boolean}
+   * @default false
+   */
   get open(): boolean {
     return this._open;
   }
@@ -94,6 +146,11 @@ export class Command extends BaseComponent<CommandEventMap> {
     }
   }
 
+  /**
+   * The placeholder text for the command input.
+   * @type {string}
+   * @default 'Type a command...'
+   */
   get placeholder(): string {
     return this._placeholder;
   }
@@ -102,12 +159,19 @@ export class Command extends BaseComponent<CommandEventMap> {
     this.setAttribute('placeholder', value);
   }
 
+  /**
+   * Adds a new command item to the palette.
+   * @param {CommandItem} item - The command item to add.
+   */
   public addItem(item: CommandItem) {
     this._items.push(item);
     this.filterItems(this._searchQuery);
     this.render();
   }
 
+  /**
+   * Clears all command items from the palette.
+   */
   public clearItems() {
     this._items = [];
     this._filteredItems = [];

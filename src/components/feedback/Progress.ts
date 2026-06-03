@@ -10,6 +10,36 @@ export interface ProgressProps extends BaseComponentProps {
   'show-value'?: Booleanish | string;
 }
 
+/**
+ * Progress Component
+ * A visual indicator of a task's progress.
+ *
+ * @element dev-progress
+ *
+ * @attr {string} [label] - An accessible label for the progress bar.
+ * @attr {number} [value=0] - The current value of the progress bar.
+ * @attr {number} [max=100] - The maximum value of the progress bar.
+ * @attr {boolean} [show-value=true] - Whether to display the current value as a percentage.
+ *
+ * @csspart label-row - The container for the label and value.
+ * @csspart label - The label element.
+ * @csspart value - The value element.
+ * @csspart track - The background track of the progress bar.
+ * @csspart fill - The foreground fill of the progress bar.
+ *
+ * @cssprop --dev-progress-font-family - The font family for the progress bar text.
+ * @cssprop --dev-progress-color - The text color for the progress bar.
+ * @cssprop --dev-progress-font-size - The font size for the label and value.
+ * @cssprop --dev-progress-font-weight - The font weight for the label and value.
+ * @cssprop --dev-progress-radius - The border radius of the progress bar track.
+ * @cssprop --dev-progress-bg - The background color of the progress bar track.
+ * @cssprop --dev-progress-border-color - The border color of the progress bar track.
+ *
+ * @example
+ * ```html
+ * <dev-progress label="Uploading files..." value="50" max="100"></dev-progress>
+ * ```
+ */
 export class Progress extends BaseComponent {
   // Numeric progress state and optional label/value display flag.
   private _value: number = 0;
@@ -58,6 +88,11 @@ export class Progress extends BaseComponent {
     }
   }
 
+  /**
+   * The current value of the progress bar.
+   * @type {number}
+   * @default 0
+   */
   get value(): number {
     return this._value;
   }
@@ -66,6 +101,11 @@ export class Progress extends BaseComponent {
     this.setAttribute('value', String(val));
   }
 
+  /**
+   * The maximum value of the progress bar.
+   * @type {number}
+   * @default 100
+   */
   get max(): number {
     return this._max;
   }
@@ -74,6 +114,11 @@ export class Progress extends BaseComponent {
     this.setAttribute('max', String(val));
   }
 
+  /**
+   * An accessible label for the progress bar.
+   * @type {string}
+   * @default ''
+   */
   get label(): string {
     return this._label;
   }
@@ -82,6 +127,11 @@ export class Progress extends BaseComponent {
     this.setAttribute('label', val);
   }
 
+  /**
+   * Whether to display the current value as a percentage.
+   * @type {boolean}
+   * @default true
+   */
   get showValue(): boolean {
     return this._showValue;
   }
@@ -148,20 +198,20 @@ export class Progress extends BaseComponent {
         aria-valuenow="${clampedValue}"
         aria-label="${escapeHtml(this._label || 'Progress')}"
       >
-        <div class="label-row">
+        <div class="label-row" part="label-row">
           ${
             this._label
-              ? `<span class="label">${escapeHtml(this._label)}</span>`
+              ? `<span class="label" part="label">${escapeHtml(this._label)}</span>`
               : '<span></span>'
           }
           ${
             this._showValue
-              ? `<span class="value">${formatted}%</span>`
+              ? `<span class="value" part="value">${formatted}%</span>`
               : ''
           }
         </div>
-        <div class="track">
-          <div class="fill"></div>
+        <div class="track" part="track">
+          <div class="fill" part="fill"></div>
         </div>
       </div>
     `;

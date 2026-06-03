@@ -1,11 +1,3 @@
-/**
- * Button Group Component
- * Groups multiple buttons together with connected styling
- * - Removes gaps between buttons
- * - Adjusts border radius for connected appearance
- * - Supports vertical/horizontal orientation
- */
-
 import { BaseComponent } from '../../base';
 import { borderRadius } from '../../tokens';
 import type { BaseComponentProps } from '../props';
@@ -16,6 +8,35 @@ export interface ButtonGroupProps extends BaseComponentProps {
   orientation?: ButtonGroupOrientation;
 }
 
+/**
+ * Button Group Component
+ * Groups multiple buttons together with connected styling.
+ *
+ * @element dev-button-group
+ *
+ * @attr {'horizontal' | 'vertical'} [orientation='horizontal'] - The orientation of the button group.
+ *
+ * @slot - The `dev-button` elements to be grouped.
+ *
+ * @csspart group - The main container for the button group.
+ *
+ * @cssprop --dev-button-group-radius - The border radius for the first and last buttons in the group.
+ *
+ * @example
+ * ```html
+ * <dev-button-group>
+ *   <dev-button>Left</dev-button>
+ *   <dev-button>Middle</dev-button>
+ *   <dev-button>Right</dev-button>
+ * </dev-button-group>
+ *
+ * <dev-button-group orientation="vertical">
+ *   <dev-button>Top</dev-button>
+ *   <dev-button>Middle</dev-button>
+ *   <dev-button>Bottom</dev-button>
+ * </dev-button-group>
+ * ```
+ */
 export class ButtonGroup extends BaseComponent {
   private _orientation: ButtonGroupOrientation = 'horizontal';
 
@@ -32,6 +53,11 @@ export class ButtonGroup extends BaseComponent {
     }
   }
 
+  /**
+   * The orientation of the button group.
+   * @type {ButtonGroupOrientation}
+   * @default 'horizontal'
+   */
   get orientation(): ButtonGroupOrientation {
     return this._orientation;
   }
@@ -101,7 +127,7 @@ export class ButtonGroup extends BaseComponent {
           z-index: 1;
         }
       </style>
-      <div class="button-group" role="group">
+      <div class="button-group" part="group" role="group">
         <slot></slot>
       </div>
     `;

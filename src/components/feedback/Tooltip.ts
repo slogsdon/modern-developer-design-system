@@ -11,6 +11,43 @@ export interface TooltipProps extends BaseComponentProps {
   open?: Booleanish;
 }
 
+/**
+ * Tooltip Component
+ * Displays a small, informational pop-up when an element is hovered or focused.
+ *
+ * @element dev-tooltip
+ *
+ * @attr {string} [text] - The text content of the tooltip.
+ * @attr {'top' | 'bottom' | 'left' | 'right'} [placement='top'] - The placement of the tooltip relative to its trigger.
+ * @attr {boolean} [open=false] - Controls the open/closed state of the tooltip.
+ *
+ * @slot trigger - The element that triggers the tooltip.
+ * @slot - The content of the tooltip (if `text` attribute is not used).
+ *
+ * @csspart trigger - The container for the trigger element.
+ * @csspart tooltip - The main tooltip content container.
+ *
+ * @cssprop --dev-tooltip-padding - The padding of the tooltip.
+ * @cssprop --dev-tooltip-bg - The background color of the tooltip.
+ * @cssprop --dev-tooltip-color - The text color of the tooltip.
+ * @cssprop --dev-tooltip-radius - The border radius of the tooltip.
+ * @cssprop --dev-tooltip-font-family - The font family for the tooltip text.
+ * @cssprop --dev-tooltip-font-size - The font size for the tooltip text.
+ * @cssprop --dev-tooltip-border-color - The border color of the tooltip.
+ * @cssprop --dev-tooltip-shadow - The box shadow of the tooltip.
+ *
+ * @example
+ * ```html
+ * <dev-tooltip text="This is a tooltip">
+ *   <dev-button slot="trigger">Hover me</dev-button>
+ * </dev-tooltip>
+ *
+ * <dev-tooltip placement="bottom">
+ *   <dev-button slot="trigger">Another trigger</dev-button>
+ *   <div style="padding: 8px;">Rich <b>HTML</b> content</div>
+ * </dev-tooltip>
+ * ```
+ */
 export class Tooltip extends BaseComponent {
   // Tooltip content, placement, open flag, and id for aria-describedby wiring.
   private _text: string = '';
@@ -101,7 +138,7 @@ export class Tooltip extends BaseComponent {
       <span class="trigger" part="trigger">
         <slot name="trigger"></slot>
       </span>
-      <div class="tooltip${this._open ? ' open' : ''}" role="tooltip" id="${this._id}" aria-hidden="${this._open ? 'false' : 'true'}">
+      <div class="tooltip${this._open ? ' open' : ''}" part="tooltip" role="tooltip" id="${this._id}" aria-hidden="${this._open ? 'false' : 'true'}">
         ${this._text ? escapeHtml(this._text) : '<slot></slot>'}
       </div>
     `;

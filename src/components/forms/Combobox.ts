@@ -1,12 +1,3 @@
-/**
- * Combobox Component
- * Searchable select component with filtering
- * - Text input with dropdown suggestions
- * - Real-time filtering of options
- * - Keyboard navigation support
- * - Accessible ARIA combobox pattern
- */
-
 import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors, typography, spacing, borderRadius, getShadow } from '../../tokens';
 import { renderEmptyState } from '../../utils';
@@ -28,6 +19,75 @@ export interface ComboboxEventMap extends ComponentEventMap {
   'dev-combobox:change': CustomEvent<{ value: string; label: string }>;
 }
 
+/**
+ * Combobox Component
+ * A searchable select component that allows users to filter and select from a list of options.
+ *
+ * @element dev-combobox
+ *
+ * @fires {CustomEvent<{ value: string; label: string }>} dev-combobox:change - Emitted when an option is selected.
+ *
+ * @attr {string} [placeholder='Search...'] - The placeholder text for the input field.
+ * @attr {string} [value] - The current value of the combobox.
+ * @attr {boolean} [disabled=false] - Whether the combobox is disabled.
+ *
+ * @slot - `option` elements to populate the dropdown.
+ *
+ * @csspart input - The main input field.
+ * @csspart dropdown - The dropdown container for the options.
+ * @csspart option - A single option in the dropdown.
+ * @csspart active-option - The currently active (highlighted) option.
+ * @csspart selected-option - The currently selected option.
+ * @csspart empty-state - The message shown when no options match the search query.
+ *
+ * @cssprop --dev-combobox-input-padding - The padding of the input field.
+ * @cssprop --dev-combobox-input-bg - The background color of the input field.
+ * @cssprop --dev-combobox-input-border-width - The border width of the input field.
+ * @cssprop --dev-combobox-input-border-color - The border color of the input field.
+ * @cssprop --dev-combobox-input-radius - The border radius of the input field.
+ * @cssprop --dev-combobox-input-font-family - The font family for the input field.
+ * @cssprop --dev-combobox-input-font-size - The font size for the input field.
+ * @cssprop --dev-combobox-input-text - The text color of the input field.
+ * @cssprop --dev-combobox-input-transition - The transition for the input field.
+ * @cssprop --dev-combobox-input-hover-border-color - The border color on hover.
+ * @cssprop --dev-combobox-input-focus-border-color - The border color on focus.
+ * @cssprop --dev-combobox-input-focus-shadow - The box shadow on focus.
+ * @cssprop --dev-combobox-input-disabled-opacity - The opacity when disabled.
+ * @cssprop --dev-combobox-input-disabled-bg - The background color when disabled.
+ * @cssprop --dev-combobox-input-placeholder-text - The color of the placeholder text.
+ * @cssprop --dev-combobox-dropdown-offset - The offset of the dropdown from the input.
+ * @cssprop --dev-combobox-dropdown-bg - The background color of the dropdown.
+ * @cssprop --dev-combobox-dropdown-border-width - The border width of the dropdown.
+ * @cssprop --dev-combobox-dropdown-border-color - The border color of the dropdown.
+ * @cssprop --dev-combobox-dropdown-radius - The border radius of the dropdown.
+ * @cssprop --dev-combobox-dropdown-shadow - The box shadow of the dropdown.
+ * @cssprop --dev-combobox-dropdown-max-height - The max height of the dropdown.
+ * @cssprop --dev-combobox-dropdown-z-index - The z-index of the dropdown.
+ * @cssprop --dev-combobox-dropdown-transition - The transition for the dropdown.
+ * @cssprop --dev-combobox-option-padding - The padding of dropdown options.
+ * @cssprop --dev-combobox-option-font-family - The font family for dropdown options.
+ * @cssprop --dev-combobox-option-font-size - The font size for dropdown options.
+ * @cssprop --dev-combobox-option-text - The text color of dropdown options.
+ * @cssprop --dev-combobox-option-transition - The transition for dropdown options.
+ * @cssprop --dev-combobox-option-hover-bg - The background color on hover.
+ * @cssprop --dev-combobox-option-active-bg - The background color of the active option.
+ * @cssprop --dev-combobox-option-selected-bg - The background color of the selected option.
+ * @cssprop --dev-combobox-option-selected-text - The text color of the selected option.
+ * @cssprop --dev-combobox-option-selected-font-weight - The font weight of the selected option.
+ * @cssprop --dev-combobox-option-disabled-opacity - The opacity of disabled options.
+ * @cssprop --dev-combobox-empty-text - The text color for the empty state.
+ * @cssprop --dev-combobox-empty-font-family - The font family for the empty state.
+ * @cssprop --dev-combobox-empty-font-size - The font size for the empty state.
+ *
+ * @example
+ * ```html
+ * <dev-combobox placeholder="Select a fruit...">
+ *   <option value="apple">Apple</option>
+ *   <option value="banana">Banana</option>
+ *   <option value="orange">Orange</option>
+ * </dev-combobox>
+ * ```
+ */
 export class Combobox extends BaseComponent<ComboboxEventMap> {
   private _open: boolean = false;
   private _value: string = '';
@@ -97,6 +157,11 @@ export class Combobox extends BaseComponent<ComboboxEventMap> {
     document.removeEventListener('click', this.handleClickOutside);
   }
 
+  /**
+   * Whether the dropdown is open.
+   * @type {boolean}
+   * @default false
+   */
   get open(): boolean {
     return this._open;
   }
@@ -109,6 +174,11 @@ export class Combobox extends BaseComponent<ComboboxEventMap> {
     }
   }
 
+  /**
+   * The current value of the combobox.
+   * @type {string}
+   * @default ''
+   */
   get value(): string {
     return this._value;
   }
@@ -117,6 +187,11 @@ export class Combobox extends BaseComponent<ComboboxEventMap> {
     this.setAttribute('value', val);
   }
 
+  /**
+   * The placeholder text for the input field.
+   * @type {string}
+   * @default 'Search...'
+   */
   get placeholder(): string {
     return this._placeholder;
   }
@@ -125,6 +200,11 @@ export class Combobox extends BaseComponent<ComboboxEventMap> {
     this.setAttribute('placeholder', value);
   }
 
+  /**
+   * Whether the combobox is disabled.
+   * @type {boolean}
+   * @default false
+   */
   get disabled(): boolean {
     return this._disabled;
   }
@@ -362,6 +442,7 @@ export class Combobox extends BaseComponent<ComboboxEventMap> {
       <input
         type="text"
         class="combobox-input"
+        part="input"
         placeholder="${this._placeholder}"
         value="${displayValue}"
         ${this._disabled ? 'disabled' : ''}
@@ -371,7 +452,7 @@ export class Combobox extends BaseComponent<ComboboxEventMap> {
         aria-controls="combobox-listbox"
         aria-keyshortcuts="ArrowDown ArrowUp Enter Escape Home End"
       />
-      <div class="combobox-dropdown" role="listbox" id="combobox-listbox">
+      <div class="combobox-dropdown" part="dropdown" role="listbox" id="combobox-listbox">
         ${this._filteredOptions.length === 0 ? renderEmptyState({
           message: 'No options found',
           icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -385,6 +466,7 @@ export class Combobox extends BaseComponent<ComboboxEventMap> {
           return `
             <div
               class="combobox-option${isSelected ? ' selected' : ''}${isActive ? ' active' : ''}${option.disabled ? ' disabled' : ''}"
+              part="option${isSelected ? ' selected-option' : ''}${isActive ? ' active-option' : ''}"
               role="option"
               aria-selected="${isSelected}"
               data-value="${option.value}"

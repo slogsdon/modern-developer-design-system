@@ -1,11 +1,3 @@
-/**
- * Label Component
- * Accessible form label component
- * - Properly styled labels for form controls
- * - Support for required indicator
- * - Optional variant for disabled state
- */
-
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing } from '../../tokens';
 import type { BaseComponentProps } from '../props';
@@ -14,6 +6,35 @@ export interface LabelProps extends BaseComponentProps {
   for?: string;
 }
 
+/**
+ * Label Component
+ * An accessible label for form controls.
+ *
+ * @element dev-label
+ *
+ * @attr {string} for - The ID of the form control this label is associated with.
+ * @attr {boolean} [required=false] - Whether the label indicates a required field.
+ * @attr {boolean} [disabled=false] - Whether the label is in a disabled state.
+ *
+ * @slot - The text content of the label.
+ *
+ * @csspart label - The main label element.
+ * @csspart required - The asterisk indicating a required field.
+ *
+ * @cssprop --dev-label-font-family - The font family for the label.
+ * @cssprop --dev-label-font-size - The font size for the label.
+ * @cssprop --dev-label-font-weight - The font weight for the label.
+ * @cssprop --dev-label-gap - The gap between the label and the required indicator.
+ *
+ * @example
+ * ```html
+ * <dev-label for="my-input">My Input</dev-label>
+ * <input id="my-input" type="text" />
+ *
+ * <dev-label for="my-checkbox" required>Accept Terms</dev-label>
+ * <input id="my-checkbox" type="checkbox" />
+ * ```
+ */
 export class Label extends BaseComponent {
   private _required: boolean = false;
   private _disabled: boolean = false;
@@ -40,6 +61,11 @@ export class Label extends BaseComponent {
     }
   }
 
+  /**
+   * The ID of the form control this label is associated with.
+   * @type {string}
+   * @default ''
+   */
   get htmlFor(): string {
     return this.getAttribute('for') || '';
   }
@@ -48,6 +74,11 @@ export class Label extends BaseComponent {
     this.setAttribute('for', value);
   }
 
+  /**
+   * Whether the label indicates a required field.
+   * @type {boolean}
+   * @default false
+   */
   get required(): boolean {
     return this._required;
   }
@@ -60,6 +91,11 @@ export class Label extends BaseComponent {
     }
   }
 
+  /**
+   * Whether the label is in a disabled state.
+   * @type {boolean}
+   * @default false
+   */
   get disabled(): boolean {
     return this._disabled;
   }
@@ -132,9 +168,9 @@ export class Label extends BaseComponent {
           margin: 0;
         }
       </style>
-      <label>
+      <label part="label">
         <slot></slot>
-        ${this._required ? '<span class="required" aria-label="required">*</span>' : ''}
+        ${this._required ? '<span class="required" part="required" aria-label="required">*</span>' : ''}
       </label>
     `;
   }

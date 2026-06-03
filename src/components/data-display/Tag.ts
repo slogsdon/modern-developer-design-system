@@ -16,6 +16,40 @@ export interface TagEventMap extends ComponentEventMap {
   'dev-tag:toggle': CustomEvent<{ selected: boolean }>;
 }
 
+/**
+ * Tag component for displaying short, interactive labels.
+ *
+ * @element dev-tag
+ *
+ * @fires {CustomEvent<Record<string, never>>} dev-tag:dismiss - Emitted when the dismiss button is clicked.
+ * @fires {CustomEvent<{ selected: boolean }>} dev-tag:toggle - Emitted when a filter tag's selection state changes.
+ *
+ * @attr {'solid' | 'outline'} [variant='solid'] - The visual style of the tag.
+ * @attr {boolean} [filter=false] - If true, the tag acts as a toggleable filter.
+ * @attr {boolean} [selected=false] - The selection state for filter tags.
+ * @attr {boolean} [dismissible=false] - If true, a dismiss button is shown.
+ *
+ * @slot - The content of the tag.
+ *
+ * @csspart tag - The main tag element.
+ * @csspart remove - The dismiss button.
+ *
+ * @cssprop --dev-tag-gap - The gap between elements inside the tag.
+ * @cssprop --dev-tag-padding - The padding of the tag.
+ * @cssprop --dev-tag-radius - The border radius of the tag.
+ * @cssprop --dev-tag-font-family - The font family of the tag.
+ * @cssprop --dev-tag-font-size - The font size of the tag.
+ * @cssprop --dev-tag-bg - The background color of the tag.
+ * @cssprop --dev-tag-color - The text color of the tag.
+ * @cssprop --dev-tag-border-color - The border color of the tag.
+ *
+ * @example
+ * ```html
+ * <dev-tag variant="solid">Solid Tag</dev-tag>
+ * <dev-tag variant="outline" dismissible>Outline Dismissible Tag</dev-tag>
+ * <dev-tag filter selected>Filter Tag</dev-tag>
+ * ```
+ */
 export class Tag extends BaseComponent<TagEventMap> {
   // Visual style, dismiss affordance, selection state, and filter behavior flag.
   private _variant: TagVariant = 'solid';
@@ -90,7 +124,7 @@ export class Tag extends BaseComponent<TagEventMap> {
           display: inline-flex;
           align-items: center;
           gap: var(--dev-tag-gap, ${spacing[2]});
-          padding: var(--dev-tag-padding, ${spacing[2]}) ${spacing[3]};
+          padding: var(--dev-tag-padding, ${spacing[2]}) ${spacing[3]});
           border-radius: var(--dev-tag-radius, ${borderRadius.full});
           font-family: var(--dev-tag-font-family, ${typography.fonts.serif});
           font-size: var(--dev-tag-font-size, ${typography.sizes.sm});
@@ -120,9 +154,9 @@ export class Tag extends BaseComponent<TagEventMap> {
           outline-offset: 2px;
         }
       </style>
-      <div class="tag" role="${this._filter ? 'switch' : 'status'}" aria-checked="${this._filter ? this._selected : ''}">
+      <div class="tag" part="tag" role="${this._filter ? 'switch' : 'status'}" aria-checked="${this._filter ? this._selected : ''}">
         <slot></slot>
-        ${this._dismissible ? '<button class="remove" aria-label="Remove tag" type="button">&times;</button>' : ''}
+        ${this._dismissible ? '<button class="remove" part="remove" aria-label="Remove tag" type="button">&times;</button>' : ''}
       </div>
     `;
 

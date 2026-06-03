@@ -15,6 +15,34 @@ export interface AvatarGroupProps extends BaseComponentProps {
   max?: Numberish;
 }
 
+/**
+ * Avatar component to display a user's image or initials.
+ *
+ * @element dev-avatar
+ *
+ * @attr {string} src - The URL of the image to display.
+ * @attr {string} name - The name of the user. Used for initials fallback and ARIA label.
+ * @attr {'sm' | 'md' | 'lg'} size - The size of the avatar.
+ *
+ * @csspart avatar - The main avatar container.
+ * @csspart initials - The container for the initials text.
+ *
+ * @cssprop --dev-avatar-size - The width and height of the avatar.
+ * @cssprop --dev-avatar-radius - The border radius of the avatar.
+ * @cssprop --dev-avatar-border-color - The border color of the avatar.
+ * @cssprop --dev-avatar-bg - The background color of the avatar.
+ * @cssprop --dev-avatar-color - The text color for the initials.
+ * @cssprop --dev-avatar-font-family - The font family for the initials.
+ * @cssprop --dev-avatar-font-size - The font size for the initials.
+ * @cssprop --dev-avatar-font-weight - The font weight for the initials.
+ * @cssprop --dev-avatar-shadow - The box shadow for the avatar.
+ *
+ * @example
+ * ```html
+ * <dev-avatar name="John Doe" src="https://example.com/avatar.png"></dev-avatar>
+ * <dev-avatar name="Jane Doe"></dev-avatar>
+ * ```
+ */
 export class Avatar extends BaseComponent {
   // Source image, fallback name for initials/aria, and size token.
   private _src: string = '';
@@ -92,8 +120,8 @@ export class Avatar extends BaseComponent {
           letter-spacing: var(--dev-avatar-letter-spacing, 0.02em);
         }
       </style>
-      <div class="avatar" aria-label="${escapeHtml(this._name)}">
-        ${this._src ? `<img src="${escapeHtml(this._src)}" alt="${escapeHtml(this._name)}">` : `<span class="initials">${this.initials()}</span>`}
+      <div class="avatar" part="avatar" aria-label="${escapeHtml(this._name)}">
+        ${this._src ? `<img src="${escapeHtml(this._src)}" alt="${escapeHtml(this._name)}">` : `<span class="initials" part="initials">${this.initials()}</span>`}
       </div>
     `;
 
@@ -115,6 +143,39 @@ export class Avatar extends BaseComponent {
   }
 }
 
+/**
+ * AvatarGroup component to display a stack of avatars.
+ *
+ * @element dev-avatar-group
+ *
+ * @attr {number} max - The maximum number of avatars to display before showing a count.
+ *
+ * @slot - The `dev-avatar` elements to be displayed in the group.
+ *
+ * @csspart group - The main container for the avatar group.
+ * @csspart count - The element that displays the count of hidden avatars.
+ *
+ * @cssprop --dev-avatar-group-overlap - The amount of overlap between avatars.
+ * @cssprop --dev-avatar-group-shadow - The box shadow for the avatars in the group.
+ * @cssprop --dev-avatar-group-count-overlap - The overlap of the count element.
+ * @cssprop --dev-avatar-group-count-size - The width and height of the count element.
+ * @cssprop --dev-avatar-group-count-radius - The border radius of the count element.
+ * @cssprop --dev-avatar-group-count-bg - The background color of the count element.
+ * @cssprop --dev-avatar-group-count-border-color - The border color of the count element.
+ * @cssprop --dev-avatar-group-count-font-family - The font family of the count element.
+ * @cssprop --dev-avatar-group-count-font-size - The font size of the count element.
+ * @cssprop --dev-avatar-group-count-color - The text color of the count element.
+ *
+ * @example
+ * ```html
+ * <dev-avatar-group max="3">
+ *   <dev-avatar name="User 1"></dev-avatar>
+ *   <dev-avatar name="User 2"></dev-avatar>
+ *   <dev-avatar name="User 3"></dev-avatar>
+ *   <dev-avatar name="User 4"></dev-avatar>
+ * </dev-avatar-group>
+ * ```
+ */
 export class AvatarGroup extends BaseComponent {
   // Maximum avatars to display before showing a "+N" counter.
   private _max: number = 4;
@@ -191,9 +252,9 @@ export class AvatarGroup extends BaseComponent {
           color: var(--dev-avatar-group-count-color, ${theme.text.secondary});
         }
       </style>
-      <div class="group">
+      <div class="group" part="group">
         <slot></slot>
-        ${remaining > 0 ? `<span class="count">+${remaining}</span>` : ''}
+        ${remaining > 0 ? `<span class="count" part="count">+${remaining}</span>` : ''}
       </div>
     `;
   }

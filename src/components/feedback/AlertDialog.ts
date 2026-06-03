@@ -1,11 +1,3 @@
-/**
- * Alert Dialog Component
- * Modal dialog for destructive or critical actions
- * - Requires explicit user confirmation
- * - Backdrop overlay prevents interaction with page
- * - Accessible with keyboard navigation and focus trapping
- */
-
 import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors, spacing, borderRadius, typography } from '../../tokens';
 import { createFocusTrap, onClickOutside, reducedMotionStyles } from '../../utils';
@@ -18,6 +10,52 @@ export interface AlertDialogEventMap extends ComponentEventMap {
   }>;
 }
 
+/**
+ * Alert Dialog Component
+ * A modal dialog for critical or destructive actions that requires explicit user confirmation.
+ *
+ * @element dev-alert-dialog
+ *
+ * @fires {CustomEvent<{ reason: 'escape' | 'backdrop' | 'programmatic' }>} dev-alert-dialog:close - Emitted when the dialog is closed.
+ *
+ * @attr {boolean} [open=false] - Controls the visibility of the dialog.
+ * @attr {'default' | 'destructive' | 'warning'} [variant='default'] - Visual variant for the dialog, often indicating severity.
+ * @attr {boolean} [close-on-backdrop=false] - If true, the dialog closes when the backdrop is clicked. Default is false for alert dialogs.
+ * @attr {boolean} [close-on-escape=true] - If true, the dialog closes when the Escape key is pressed.
+ *
+ * @slot title - The title of the alert dialog.
+ * @slot description - A more detailed description or message for the alert dialog.
+ * @slot - Default slot for main content.
+ * @slot actions - Slot for action buttons (e.g., confirm, cancel).
+ *
+ * @csspart backdrop - The overlay that darkens the background and prevents interaction.
+ * @csspart dialog - The main dialog container.
+ * @csspart header - The header section of the dialog.
+ * @csspart content - The main content section of the dialog.
+ * @csspart footer - The footer section of the dialog, typically for action buttons.
+ *
+ * @cssprop --dev-alert-dialog-padding - The padding used around various sections of the dialog.
+ * @cssprop --dev-alert-dialog-bg - The background color of the dialog.
+ * @cssprop --dev-alert-dialog-radius - The border radius of the dialog.
+ * @cssprop --dev-alert-dialog-gap - The gap between elements in the footer.
+ * @cssprop --dev-alert-dialog-font-family - The font family for dialog text.
+ * @cssprop --dev-alert-dialog-font-size - The font size for title and description.
+ * @cssprop --dev-alert-dialog-font-weight - The font weight for the title.
+ * @cssprop --dev-alert-dialog-color - The text color for dialog content.
+ *
+ * @example
+ * ```html
+ * <dev-alert-dialog open variant="destructive">
+ *   <h3 slot="title">Delete Item</h3>
+ *   <p slot="description">Are you sure you want to delete this item? This action cannot be undone.</p>
+ *   <p>Additional content or details about the action.</p>
+ *   <div slot="actions">
+ *     <dev-button variant="ghost" onclick="this.closest('dev-alert-dialog').open = false">Cancel</dev-button>
+ *     <dev-button variant="danger" onclick="this.closest('dev-alert-dialog').open = false">Delete</dev-button>
+ *   </div>
+ * </dev-alert-dialog>
+ * ```
+ */
 export class AlertDialog extends BaseComponent<AlertDialogEventMap> {
   private _open: boolean = false;
   private _variant: AlertDialogVariant = 'default';
@@ -67,6 +105,11 @@ export class AlertDialog extends BaseComponent<AlertDialogEventMap> {
     }
   }
 
+  /**
+   * Controls the visibility of the dialog.
+   * @type {boolean}
+   * @default false
+   */
   get open(): boolean {
     return this._open;
   }
@@ -79,6 +122,11 @@ export class AlertDialog extends BaseComponent<AlertDialogEventMap> {
     }
   }
 
+  /**
+   * Visual variant for the dialog, often indicating severity.
+   * @type {AlertDialogVariant}
+   * @default 'default'
+   */
   get variant(): AlertDialogVariant {
     return this._variant;
   }
@@ -223,16 +271,16 @@ export class AlertDialog extends BaseComponent<AlertDialogEventMap> {
         }
         ${reducedMotionStyles()}
       </style>
-      <div class="backdrop">
-        <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dialog-title">
-          <div class="dialog-header">
+      <div class="backdrop" part="backdrop">
+        <div class="dialog" part="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dialog-title">
+          <div class="dialog-header" part="header">
             <slot name="title"></slot>
             <slot name="description"></slot>
           </div>
-          <div class="dialog-content">
+          <div class="dialog-content" part="content">
             <slot></slot>
           </div>
-          <div class="dialog-footer">
+          <div class="dialog-footer" part="footer">
             <slot name="actions"></slot>
           </div>
         </div>

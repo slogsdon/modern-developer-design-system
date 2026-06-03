@@ -1,12 +1,3 @@
-/**
- * Popover Component
- * Displays floating content anchored to a trigger element
- * - Supports multiple placement positions
- * - Automatic positioning adjustment
- * - Click outside to close
- * - Keyboard support (Escape to close)
- */
-
 import { BaseComponent } from '../../base';
 import { colors, spacing, borderRadius, getShadow } from '../../tokens';
 import { onClickOutside, reducedMotionStyles } from '../../utils';
@@ -31,6 +22,41 @@ export interface PopoverProps extends BaseComponentProps {
   open?: Booleanish;
 }
 
+/**
+ * Popover Component
+ * Displays floating content anchored to a trigger element.
+ *
+ * @element dev-popover
+ *
+ * @attr {'top' | 'bottom' | 'left' | 'right' | 'top-start' | ...} [placement='bottom'] - The placement of the popover relative to its trigger.
+ * @attr {boolean} [open=false] - Controls the open/closed state of the popover.
+ * @attr {number} [offset=8] - The distance in pixels between the popover and its trigger.
+ *
+ * @slot - The content to be displayed inside the popover.
+ *
+ * @csspart content - The main popover content container.
+ *
+ * @cssprop --dev-popover-bg - The background color of the popover.
+ * @cssprop --dev-popover-border-color - The border color of the popover.
+ * @cssprop --dev-popover-radius - The border radius of the popover.
+ * @cssprop --dev-popover-shadow - The box shadow of the popover.
+ * @cssprop --dev-popover-padding - The padding of the popover content.
+ *
+ * @example
+ * ```html
+ * <button id="popover-trigger">Toggle Popover</button>
+ * <dev-popover placement="bottom-start">
+ *   <p>This is the popover content.</p>
+ * </dev-popover>
+ *
+ * <script>
+ *   const popover = document.querySelector('dev-popover');
+ *   const trigger = document.getElementById('popover-trigger');
+ *   popover.setTrigger(trigger);
+ *   trigger.addEventListener('click', () => popover.toggle());
+ * </script>
+ * ```
+ */
 export class Popover extends BaseComponent {
   private _open: boolean = false;
   private _placement: PopoverPlacement = 'bottom';
@@ -82,6 +108,11 @@ export class Popover extends BaseComponent {
     this.removeClickOutside();
   }
 
+  /**
+   * Controls the open/closed state of the popover.
+   * @type {boolean}
+   * @default false
+   */
   get open(): boolean {
     return this._open;
   }
@@ -94,6 +125,11 @@ export class Popover extends BaseComponent {
     }
   }
 
+  /**
+   * The placement of the popover relative to its trigger.
+   * @type {PopoverPlacement}
+   * @default 'bottom'
+   */
   get placement(): PopoverPlacement {
     return this._placement;
   }
@@ -102,6 +138,11 @@ export class Popover extends BaseComponent {
     this.setAttribute('placement', value);
   }
 
+  /**
+   * The distance in pixels between the popover and its trigger.
+   * @type {number}
+   * @default 8
+   */
   get offset(): number {
     return this._offset;
   }
@@ -254,6 +295,7 @@ export class Popover extends BaseComponent {
       </style>
       <div
         class="popover-content"
+        part="content"
         role="dialog"
         aria-modal="false"
         tabindex="-1"

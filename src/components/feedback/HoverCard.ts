@@ -1,12 +1,3 @@
-/**
- * Hover Card Component
- * Displays rich content when hovering over a trigger element
- * - Appears on hover with delay
- * - Supports multiple placement positions
- * - Automatic positioning adjustment
- * - Stays open when hovering the card itself
- */
-
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius, getShadow } from '../../tokens';
 import { onClickOutside, reducedMotionStyles } from '../../utils';
@@ -21,6 +12,48 @@ export interface HoverCardProps extends BaseComponentProps {
   'close-delay'?: Numberish;
 }
 
+/**
+ * Hover Card Component
+ * Displays rich content in a popover when hovering over a trigger element.
+ *
+ * @element dev-hover-card
+ *
+ * @attr {'top' | 'bottom' | 'left' | 'right'} [placement='top'] - The preferred placement of the hover card relative to the trigger.
+ * @attr {boolean} [open=false] - Controls the open/closed state of the hover card.
+ * @attr {number} [open-delay=200] - The delay in milliseconds before the hover card opens after hovering the trigger.
+ * @attr {number} [close-delay=300] - The delay in milliseconds before the hover card closes after leaving the trigger or card.
+ *
+ * @slot trigger - The element that triggers the hover card when hovered.
+ * @slot title - A title to display within the hover card.
+ * @slot description - A description to display within the hover card.
+ * @slot - The main content of the hover card.
+ *
+ * @csspart trigger - The container for the trigger element.
+ * @csspart content - The main container for the hover card content.
+ * @csspart header - The header section of the hover card.
+ * @csspart title - The title element within the hover card.
+ * @csspart description - The description element within the hover card.
+ *
+ * @cssprop --dev-hover-card-bg - The background color of the hover card.
+ * @cssprop --dev-hover-card-border-color - The border color of the hover card.
+ * @cssprop --dev-hover-card-radius - The border radius of the hover card.
+ * @cssprop --dev-hover-card-shadow - The box shadow of the hover card.
+ * @cssprop --dev-hover-card-padding - The padding of the hover card content.
+ * @cssprop --dev-hover-card-font-family - The font family for the hover card text.
+ * @cssprop --dev-hover-card-font-size - The font size for title and description.
+ * @cssprop --dev-hover-card-font-weight - The font weight for the title.
+ * @cssprop --dev-hover-card-color - The text color for hover card content.
+ *
+ * @example
+ * ```html
+ * <dev-hover-card placement="bottom">
+ *   <dev-button slot="trigger">Hover me</dev-button>
+ *   <h4 slot="title">User Profile</h4>
+ *   <p slot="description">This is a user profile hover card.</p>
+ *   <img src="https://via.placeholder.com/150" alt="User Avatar">
+ * </dev-hover-card>
+ * ```
+ */
 export class HoverCard extends BaseComponent {
   private _open: boolean = false;
   private _placement: HoverCardPlacement = 'top';
@@ -80,6 +113,11 @@ export class HoverCard extends BaseComponent {
     this.removeClickOutside();
   }
 
+  /**
+   * Controls the open/closed state of the hover card.
+   * @type {boolean}
+   * @default false
+   */
   get open(): boolean {
     return this._open;
   }
@@ -92,6 +130,11 @@ export class HoverCard extends BaseComponent {
     }
   }
 
+  /**
+   * The preferred placement of the hover card relative to the trigger.
+   * @type {HoverCardPlacement}
+   * @default 'top'
+   */
   get placement(): HoverCardPlacement {
     return this._placement;
   }
@@ -100,6 +143,11 @@ export class HoverCard extends BaseComponent {
     this.setAttribute('placement', value);
   }
 
+  /**
+   * The delay in milliseconds before the hover card opens after hovering the trigger.
+   * @type {number}
+   * @default 200
+   */
   get openDelay(): number {
     return this._openDelay;
   }
@@ -108,6 +156,11 @@ export class HoverCard extends BaseComponent {
     this.setAttribute('open-delay', String(value));
   }
 
+  /**
+   * The delay in milliseconds before the hover card closes after leaving the trigger or card.
+   * @type {number}
+   * @default 300
+   */
   get closeDelay(): number {
     return this._closeDelay;
   }
@@ -268,14 +321,15 @@ export class HoverCard extends BaseComponent {
         }
         ${reducedMotionStyles()}
       </style>
-      <div class="hover-card-trigger">
+      <div class="hover-card-trigger" part="trigger">
         <slot name="trigger"></slot>
       </div>
       <div
         class="hover-card-content"
+        part="content"
         role="tooltip"
       >
-        <div class="hover-card-header">
+        <div class="hover-card-header" part="header">
           <slot name="title"></slot>
           <slot name="description"></slot>
         </div>

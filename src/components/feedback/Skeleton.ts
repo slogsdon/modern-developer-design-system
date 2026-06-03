@@ -1,11 +1,3 @@
-/**
- * Skeleton Component
- * Animated placeholder for loading content
- * - Multiple shape variants (rectangle, circle, text)
- * - Configurable dimensions
- * - Smooth shimmer animation
- */
-
 import { BaseComponent } from '../../base';
 import { colors, spacing, borderRadius } from '../../tokens';
 import type { BaseComponentProps, Numberish } from '../props';
@@ -21,6 +13,29 @@ export interface SkeletonProps extends BaseComponentProps {
   count?: Numberish;
 }
 
+/**
+ * Skeleton Component
+ * An animated placeholder for loading content.
+ *
+ * @element dev-skeleton
+ *
+ * @attr {'rectangle' | 'circle' | 'text'} [variant='rectangle'] - The shape of the skeleton placeholder.
+ * @attr {'pulse' | 'wave' | 'none'} [animation='wave'] - The animation style of the skeleton.
+ * @attr {string} [width='100%'] - The width of the skeleton.
+ * @attr {string} [height='spacing[4]'] - The height of the skeleton.
+ * @attr {number} [count=1] - The number of skeleton items to render.
+ *
+ * @csspart container - The container for the skeleton items.
+ * @csspart skeleton - A single skeleton item.
+ *
+ * @cssprop --dev-skeleton-radius - The border radius of the skeleton.
+ *
+ * @example
+ * ```html
+ * <dev-skeleton variant="circle" width="64px"></dev-skeleton>
+ * <dev-skeleton variant="text" count="3"></dev-skeleton>
+ * ```
+ */
 export class Skeleton extends BaseComponent {
   private _variant: SkeletonVariant = 'rectangle';
   private _animation: SkeletonAnimation = 'wave';
@@ -70,6 +85,11 @@ export class Skeleton extends BaseComponent {
     }
   }
 
+  /**
+   * The shape of the skeleton placeholder.
+   * @type {SkeletonVariant}
+   * @default 'rectangle'
+   */
   get variant(): SkeletonVariant {
     return this._variant;
   }
@@ -78,6 +98,11 @@ export class Skeleton extends BaseComponent {
     this.setAttribute('variant', value);
   }
 
+  /**
+   * The animation style of the skeleton.
+   * @type {SkeletonAnimation}
+   * @default 'wave'
+   */
   get animation(): SkeletonAnimation {
     return this._animation;
   }
@@ -94,7 +119,7 @@ export class Skeleton extends BaseComponent {
     // Generate multiple skeleton items if count > 1
     const items = Array.from({ length: this._count }, (_, i) => {
       const marginBottom = i < this._count - 1 ? `margin-bottom: ${spacing[2]};` : '';
-      return `<div class="skeleton ${animationClass}" style="${marginBottom}"></div>`;
+      return `<div class="skeleton ${animationClass}" part="skeleton" style="${marginBottom}"></div>`;
     }).join('');
 
     this._shadowRoot.innerHTML = `
@@ -156,7 +181,7 @@ export class Skeleton extends BaseComponent {
           animation: wave 2s ease-in-out infinite;
         }
       </style>
-      <div class="skeleton-container">
+      <div class="skeleton-container" part="container">
         ${items}
       </div>
     `;

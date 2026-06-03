@@ -7,6 +7,28 @@ export interface StackProps extends BaseComponentProps {
   align?: 'start' | 'center' | 'end' | 'stretch' | string;
 }
 
+/**
+ * Stack Component
+ * A vertical layout container that stacks children with consistent spacing.
+ *
+ * @element dev-stack
+ *
+ * @attr {string} [gap] - The gap between stacked items (CSS length value or design token)
+ * @attr {'start' | 'center' | 'end' | 'stretch'} [align='stretch'] - Alignment of items within the stack
+ *
+ * @slot - The items to stack vertically
+ *
+ * @cssprop --dev-stack-gap - Gap between stacked items
+ *
+ * @example
+ * ```html
+ * <dev-stack gap="16px" align="center">
+ *   <div>Item 1</div>
+ *   <div>Item 2</div>
+ *   <div>Item 3</div>
+ * </dev-stack>
+ * ```
+ */
 export class Stack extends BaseComponent {
   // Gap and alignment controls for the grid-based stack.
   private _gap: string = spacing[4];
@@ -16,6 +38,11 @@ export class Stack extends BaseComponent {
     return [...super.observedAttributes, 'gap', 'align'];
   }
 
+  /**
+   * The gap between stacked items
+   * @type {string}
+   * @default spacing[4]
+   */
   get gap(): string {
     return this._gap;
   }
@@ -28,6 +55,11 @@ export class Stack extends BaseComponent {
     }
   }
 
+  /**
+   * Alignment of items within the stack
+   * @type {string}
+   * @default 'stretch'
+   */
   get align(): string {
     return this._align;
   }

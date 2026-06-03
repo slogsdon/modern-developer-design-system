@@ -15,6 +15,38 @@ export interface SliderEventMap extends ComponentEventMap {
   'dev-slider:change': CustomEvent<{ value: number }>;
 }
 
+/**
+ * Slider Component
+ * A customizable range input slider that supports form association.
+ *
+ * @element dev-slider
+ *
+ * @fires {CustomEvent<{ value: number }>} dev-slider:change - Emitted when the slider's value changes.
+ *
+ * @attr {string} [label] - An accessible label for the slider.
+ * @attr {number} [min=0] - The minimum allowed value for the slider.
+ * @attr {number} [max=100] - The maximum allowed value for the slider.
+ * @attr {number} [step=1] - The step interval for the slider's value.
+ * @attr {number} [value=50] - The current value of the slider.
+ *
+ * @csspart label - The label for the slider.
+ * @csspart track - The track of the slider.
+ * @csspart fill - The colored fill portion of the track.
+ * @csspart input - The native range input element.
+ * @csspart value - The displayed current value.
+ *
+ * @cssprop --dev-slider-font-family - The font family for the slider.
+ * @cssprop --dev-slider-gap - The gap between elements in the slider.
+ * @cssprop --dev-slider-color - The text color for the slider.
+ * @cssprop --dev-slider-font-size - The font size for the label and value.
+ * @cssprop --dev-slider-bg - The background color of the slider track.
+ * @cssprop --dev-slider-radius - The border radius of the slider track and thumb.
+ *
+ * @example
+ * ```html
+ * <dev-slider label="Volume" min="0" max="100" value="75"></dev-slider>
+ * ```
+ */
 export class Slider extends BaseComponent<SliderEventMap> {
   static formAssociated = true;
 
@@ -152,13 +184,13 @@ export class Slider extends BaseComponent<SliderEventMap> {
           justify-self: end;
         }
       </style>
-      <label>
+      <label part="label">
         ${this._label ? escapeHtml(this._label) : ''}
-        <div class="track">
-          <span class="fill"></span>
-          <input type="range" min="${this._min}" max="${this._max}" step="${this._step}" value="${this._value}" aria-valuemin="${this._min}" aria-valuemax="${this._max}" aria-valuenow="${this._value}">
+        <div class="track" part="track">
+          <span class="fill" part="fill"></span>
+          <input type="range" part="input" min="${this._min}" max="${this._max}" step="${this._step}" value="${this._value}" aria-valuemin="${this._min}" aria-valuemax="${this._max}" aria-valuenow="${this._value}">
         </div>
-        <span class="value">${this._value}</span>
+        <span class="value" part="value">${this._value}</span>
       </label>
     `;
 

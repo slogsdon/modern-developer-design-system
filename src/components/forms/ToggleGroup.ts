@@ -1,11 +1,3 @@
-/**
- * Toggle Group Component
- * Group of toggle buttons with single or multiple selection
- * - Supports single and multiple selection modes
- * - Connected button styling
- * - Keyboard navigation support
- */
-
 import { BaseComponent, ComponentEventMap } from '../../base/BaseComponent';
 
 
@@ -26,6 +18,50 @@ export interface ToggleGroupEventMap extends ComponentEventMap {
   'dev-toggle-group:change': CustomEvent<{ value: string | string[] }>;
 }
 
+/**
+ * Toggle Group Component
+ * A group of toggle buttons for single or multiple selection.
+ *
+ * @element dev-toggle-group
+ *
+ * @fires {CustomEvent<{ value: string | string[] }>} dev-toggle-group:change - Emitted when the selected value(s) change.
+ *
+ * @attr {'single' | 'multiple'} [type='single'] - The selection type (single or multiple).
+ * @attr {'horizontal' | 'vertical'} [orientation='horizontal'] - The orientation of the toggle buttons.
+ * @attr {string | string[]} [value] - The currently selected value(s). For multiple selections, a comma-separated string.
+ * @attr {boolean} [disabled=false] - Whether the toggle group is disabled.
+ *
+ * @slot - Button-like elements with a `value` attribute to serve as toggles.
+ *
+ * @csspart group - The main container for the toggle group.
+ * @csspart button - An individual toggle button.
+ * @csspart active-button - An active (selected) toggle button.
+ *
+ * @cssprop --dev-toggle-group-font-family - The font family for the toggle buttons.
+ * @cssprop --dev-toggle-group-font-size - The font size for the toggle buttons.
+ * @cssprop --dev-toggle-group-font-weight - The font weight for the toggle buttons.
+ * @cssprop --dev-toggle-group-padding - The padding of the toggle buttons.
+ * @cssprop --dev-toggle-group-border-color - The border color of the toggle buttons.
+ * @cssprop --dev-toggle-group-bg - The background color of the toggle buttons.
+ * @cssprop --dev-toggle-group-color - The text color of the toggle buttons.
+ * @cssprop --dev-toggle-group-radius - The border radius of the toggle group buttons.
+ * @cssprop --dev-toggle-group-bg - The background color of the toggle buttons on hover.
+ *
+ * @example
+ * ```html
+ * <dev-toggle-group type="single" value="option1">
+ *   <button value="option1">Option 1</button>
+ *   <button value="option2">Option 2</button>
+ *   <button value="option3">Option 3</button>
+ * </dev-toggle-group>
+ *
+ * <dev-toggle-group type="multiple" orientation="vertical" value="optionA,optionC">
+ *   <button value="optionA">Option A</button>
+ *   <button value="optionB">Option B</button>
+ *   <button value="optionC">Option C</button>
+ * </dev-toggle-group>
+ * ```
+ */
 export class ToggleGroup extends BaseComponent<ToggleGroupEventMap> {
   private _type: ToggleGroupType = 'single';
   private _orientation: ToggleGroupOrientation = 'horizontal';
@@ -84,6 +120,11 @@ export class ToggleGroup extends BaseComponent<ToggleGroupEventMap> {
     this._shadowRoot.addEventListener('keydown', (e) => this.handleKeyDown(e as KeyboardEvent));
   }
 
+  /**
+   * The selection type of the toggle group (single or multiple).
+   * @type {ToggleGroupType}
+   * @default 'single'
+   */
   get type(): ToggleGroupType {
     return this._type;
   }
@@ -92,6 +133,11 @@ export class ToggleGroup extends BaseComponent<ToggleGroupEventMap> {
     this.setAttribute('type', value);
   }
 
+  /**
+   * The orientation of the toggle buttons (horizontal or vertical).
+   * @type {ToggleGroupOrientation}
+   * @default 'horizontal'
+   */
   get orientation(): ToggleGroupOrientation {
     return this._orientation;
   }
@@ -100,6 +146,11 @@ export class ToggleGroup extends BaseComponent<ToggleGroupEventMap> {
     this.setAttribute('orientation', value);
   }
 
+  /**
+   * The currently selected value(s). For multiple selections, a comma-separated string.
+   * @type {string | string[]}
+   * @default ''
+   */
   get value(): string | string[] {
     return this._value;
   }
@@ -109,6 +160,11 @@ export class ToggleGroup extends BaseComponent<ToggleGroupEventMap> {
     this.setAttribute('value', stringValue);
   }
 
+  /**
+   * Whether the toggle group is disabled.
+   * @type {boolean}
+   * @default false
+   */
   get disabled(): boolean {
     return this._disabled;
   }
@@ -294,6 +350,7 @@ export class ToggleGroup extends BaseComponent<ToggleGroupEventMap> {
       </style>
       <div
         class="toggle-group"
+        part="group"
         role="${this._type === 'single' ? 'radiogroup' : 'group'}"
         aria-orientation="${this._orientation}"
       ></div>
@@ -309,6 +366,7 @@ export class ToggleGroup extends BaseComponent<ToggleGroupEventMap> {
 
       button.dataset.value = value;
       button.type = 'button';
+      button.setAttribute('part', `button${isActive ? ' active-button' : ''}`);
       button.setAttribute(
         'role',
         this._type === 'single' ? 'radio' : 'checkbox'

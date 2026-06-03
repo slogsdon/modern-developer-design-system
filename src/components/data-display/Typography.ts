@@ -1,11 +1,3 @@
-/**
- * Typography Component
- * Standardized text styles for consistent typography
- * - Multiple element variants (h1-h6, p, span, etc.)
- * - Size and weight variants
- * - Color variants
- */
-
 import { BaseComponent } from '../../base';
 import { colors, typography } from '../../tokens';
 import type { BaseComponentProps } from '../props';
@@ -23,6 +15,35 @@ export interface TypographyProps extends BaseComponentProps {
   color?: string;
 }
 
+/**
+ * Typography Component
+ * Standardized text styles for consistent typography.
+ *
+ * @element dev-typography
+ *
+ * @attr {'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'span' | 'div' | 'blockquote' | 'code'} [as='p'] - The HTML element to render as.
+ * @attr {'display' | 'heading' | 'body' | 'caption' | 'overline'} [variant='body'] - The visual style variant of the text.
+ * @attr {'normal' | 'medium' | 'semibold' | 'bold'} [weight='normal'] - The font weight of the text.
+ * @attr {'left' | 'center' | 'right' | 'justify'} [align='left'] - The text alignment.
+ * @attr {string} [color] - Custom color for the text (e.g., 'red', '#ff0000', 'var(--my-color)').
+ * @attr {boolean} [truncate=false] - If true, text will truncate with ellipsis if it overflows.
+ *
+ * @slot - The content of the typography component.
+ *
+ * @csspart typography - The root element of the typography component.
+ *
+ * @cssprop --dev-typography-font-family - The font family of the text.
+ * @cssprop --dev-typography-font-size - The font size of the text.
+ * @cssprop --dev-typography-color - The color of the text.
+ * @cssprop --dev-typography-bg - The background color for inline code.
+ * @cssprop --dev-typography-font-weight - The font weight for bold text.
+ *
+ * @example
+ * ```html
+ * <dev-typography as="h1" variant="display">Display Title</dev-typography>
+ * <dev-typography as="p" variant="body" truncate>This is a very long paragraph that will be truncated.</dev-typography>
+ * ```
+ */
 export class Typography extends BaseComponent {
   private _as: TypographyElement = 'p';
   private _variant: TypographyVariant = 'body';
@@ -74,6 +95,11 @@ export class Typography extends BaseComponent {
     }
   }
 
+  /**
+   * The HTML element to render as.
+   * @type {TypographyElement}
+   * @default 'p'
+   */
   get as(): TypographyElement {
     return this._as;
   }
@@ -82,6 +108,11 @@ export class Typography extends BaseComponent {
     this.setAttribute('as', value);
   }
 
+  /**
+   * The visual style variant of the text.
+   * @type {TypographyVariant}
+   * @default 'body'
+   */
   get variant(): TypographyVariant {
     return this._variant;
   }
@@ -160,7 +191,7 @@ export class Typography extends BaseComponent {
           font-size: 0.9em;
         }
       </style>
-      <${this._as} class="typography">
+      <${this._as} class="typography" part="typography">
         <slot></slot>
       </${this._as}>
     `;

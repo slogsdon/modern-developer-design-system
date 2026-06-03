@@ -19,6 +19,42 @@ export interface AccordionEventMap extends ComponentEventMap {
   'dev-accordion:toggle': CustomEvent<{ index: number; open: boolean }>;
 }
 
+/**
+ * Accordion component for vertically stacked, collapsible content sections.
+ *
+ * @element dev-accordion
+ *
+ * @fires {CustomEvent<{ index: number; open: boolean }>} dev-accordion:toggle - Emitted when an accordion item is opened or closed.
+ *
+ * @attr {boolean} multiple - Allows multiple accordion items to be open simultaneously.
+ * @attr {string} open-indexes - A comma-separated string of numbers representing the indexes of initially open items.
+ *
+ * @slot - Default slot for accordion items. Each direct child element is treated as an item. Use `data-label` attribute on children to set the header text.
+ *
+ * @csspart item - The container for each accordion item (header and panel).
+ * @csspart trigger - The button element that toggles the accordion item.
+ * @csspart panel - The container for the content of the accordion item.
+ * @csspart chevron - The chevron icon indicating the open/closed state.
+ *
+ * @cssprop --dev-accordion-gap - The gap between accordion items.
+ * @cssprop --dev-accordion-item-border-width - The border width of each item.
+ * @cssprop --dev-accordion-item-border-color - The border color of each item.
+ * @cssprop --dev-accordion-item-radius - The border radius of each item.
+ * @cssprop --dev-accordion-item-bg - The background color of each item.
+ * @cssprop --dev-accordion-trigger-bg - The background color of the trigger button.
+ * @cssprop --dev-accordion-trigger-text - The text color of the trigger button.
+ * @cssprop --dev-accordion-trigger-padding - The padding of the trigger button.
+ * @cssprop --dev-accordion-trigger-font-size - The font size of the trigger button.
+ * @cssprop --dev-accordion-trigger-font-weight - The font weight of the trigger button.
+ *
+ * @example
+ * ```html
+ * <dev-accordion>
+ *   <div data-label="Section 1">Content for section 1.</div>
+ *   <div data-label="Section 2">Content for section 2.</div>
+ * </dev-accordion>
+ * ```
+ */
 export class Accordion extends BaseComponent<AccordionEventMap> {
   // Controls whether multiple sections can be open and which indexes are expanded.
   private _allowMultiple: boolean = false;
@@ -65,6 +101,11 @@ export class Accordion extends BaseComponent<AccordionEventMap> {
     }
   }
 
+  /**
+   * Allows multiple accordion items to be open simultaneously.
+   * @type {boolean}
+   * @default false
+   */
   get multiple(): boolean {
     return this._allowMultiple;
   }
@@ -77,6 +118,11 @@ export class Accordion extends BaseComponent<AccordionEventMap> {
     }
   }
 
+  /**
+   * An array of numbers representing the indexes of initially open items.
+   * @type {number[]}
+   * @default [0]
+   */
   get openIndexes(): number[] {
     return Array.from(this._openItems);
   }
@@ -170,7 +216,7 @@ export class Accordion extends BaseComponent<AccordionEventMap> {
           .map((item, index) => {
             const isOpen = this._openItems.has(index);
             return `
-              <div class="item ${isOpen ? 'open' : ''}">
+              <div class="item ${isOpen ? 'open' : ''}" part="item">
                 <button
                   class="trigger"
                   type="button"
@@ -179,9 +225,10 @@ export class Accordion extends BaseComponent<AccordionEventMap> {
                   id="${item.triggerId}"
                   data-index="${index}"
                   aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Home End"
+                  part="trigger"
                 >
                   <span>${escapeHtml(item.label)}</span>
-                  <span class="chevron">></span>
+                  <span class="chevron" part="chevron">></span>
                 </button>
                 <div
                   class="panel ${isOpen ? 'open' : ''}"
@@ -189,6 +236,7 @@ export class Accordion extends BaseComponent<AccordionEventMap> {
                   role="region"
                   aria-labelledby="${item.triggerId}"
                   ${isOpen ? '' : 'aria-hidden="true"'}
+                  part="panel"
                 >
                   <div class="panel-content">
                     <slot name="${item.slotName}"></slot>

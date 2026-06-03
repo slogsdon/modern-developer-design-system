@@ -1,12 +1,3 @@
-/**
- * Form Component
- * Form wrapper with validation and state management
- * - Submit/reset handling
- * - Validation state tracking
- * - Loading/disabled states
- * - Event dispatching for form lifecycle
- */
-
 import { BaseComponent, ComponentEventMap } from '../../base';
 import { typography } from '../../tokens';
 import type { BaseComponentProps, Booleanish } from '../props';
@@ -22,6 +13,35 @@ export interface FormEventMap extends ComponentEventMap {
   'dev-form:reset': CustomEvent<Record<string, never>>;
 }
 
+/**
+ * Form Component
+ * A wrapper for form elements that provides validation and state management.
+ *
+ * @element dev-form
+ *
+ * @fires {CustomEvent<{ data: Record<string, FormDataEntryValue>; formData: FormData }>} dev-form:submit - Emitted when the form is submitted.
+ * @fires {CustomEvent<Record<string, never>>} dev-form:reset - Emitted when the form is reset.
+ *
+ * @attr {boolean} [disabled=false] - Whether the form is disabled.
+ * @attr {boolean} [loading=false] - Whether the form is in a loading state.
+ * @attr {boolean} [novalidate=false] - If true, the browser's built-in validation is disabled.
+ *
+ * @slot - The form elements and content.
+ *
+ * @csspart form - The main form element.
+ *
+ * @cssprop --dev-form-font-family - The font family for the form.
+ * @cssprop --dev-form-font-size - The font size for the form.
+ *
+ * @example
+ * ```html
+ * <dev-form>
+ *   <dev-input label="Name" name="name" required></dev-input>
+ *   <dev-input label="Email" name="email" type="email" required></dev-input>
+ *   <dev-button type="submit">Submit</dev-button>
+ * </dev-form>
+ * ```
+ */
 export class Form extends BaseComponent<FormEventMap> {
   private _disabled: boolean = false;
   private _loading: boolean = false;
@@ -56,6 +76,11 @@ export class Form extends BaseComponent<FormEventMap> {
     super.connectedCallback();
   }
 
+  /**
+   * Whether the form is disabled.
+   * @type {boolean}
+   * @default false
+   */
   get disabled(): boolean {
     return this._disabled;
   }
@@ -68,6 +93,11 @@ export class Form extends BaseComponent<FormEventMap> {
     }
   }
 
+  /**
+   * Whether the form is in a loading state.
+   * @type {boolean}
+   * @default false
+   */
   get loading(): boolean {
     return this._loading;
   }
@@ -80,6 +110,11 @@ export class Form extends BaseComponent<FormEventMap> {
     }
   }
 
+  /**
+   * If true, the browser's built-in validation is disabled.
+   * @type {boolean}
+   * @default false
+   */
   get novalidate(): boolean {
     return this._novalidate;
   }
@@ -182,7 +217,7 @@ export class Form extends BaseComponent<FormEventMap> {
           margin: 0;
         }
       </style>
-      <form class="form-wrapper" novalidate="${this._novalidate}">
+      <form class="form-wrapper" part="form" novalidate="${this._novalidate}">
         <slot></slot>
       </form>
     `;

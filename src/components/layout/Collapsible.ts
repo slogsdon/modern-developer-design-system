@@ -1,11 +1,3 @@
-/**
- * Collapsible Component
- * Show/hide content with smooth animation
- * - Controlled or uncontrolled mode
- * - Smooth height transitions
- * - Trigger slot for custom toggle buttons
- */
-
 import { BaseComponent, ComponentEventMap } from '../../base';
 import { spacing } from '../../tokens';
 import type { BaseComponentProps, Booleanish } from '../props';
@@ -21,6 +13,36 @@ export interface CollapsibleEventMap extends ComponentEventMap {
   'dev-collapsible:change': CustomEvent<{ open: boolean }>;
 }
 
+/**
+ * Collapsible Component
+ * A component that shows and hides content with a smooth animation.
+ *
+ * @element dev-collapsible
+ *
+ * @fires {CustomEvent<{ open: boolean }>} dev-collapsible:change - Emitted when the open state changes.
+ *
+ * @attr {boolean} [open=false] - Controls the open/closed state of the collapsible.
+ * @attr {boolean} [default-open=false] - Sets the initial open state when the `open` attribute is not provided.
+ * @attr {boolean} [disabled=false] - Whether the collapsible is disabled.
+ * @attr {boolean} [animated=true] - Whether to animate the opening and closing of the content.
+ *
+ * @slot trigger - The element that toggles the collapsible content.
+ * @slot - The content to be shown or hidden.
+ *
+ * @csspart root - The main container for the collapsible component.
+ * @csspart trigger - The wrapper for the trigger slot.
+ * @csspart content-wrapper - The wrapper around the collapsible content, handling the animation.
+ *
+ * @example
+ * ```html
+ * <dev-collapsible>
+ *   <dev-button slot="trigger">Toggle Content</dev-button>
+ *   <div>
+ *     <p>This is the collapsible content.</p>
+ *   </div>
+ * </dev-collapsible>
+ * ```
+ */
 export class Collapsible extends BaseComponent<CollapsibleEventMap> {
   private _open: boolean = false;
   private _defaultOpen: boolean = false;
@@ -73,6 +95,11 @@ export class Collapsible extends BaseComponent<CollapsibleEventMap> {
     }
   }
 
+  /**
+   * Controls the open/closed state of the collapsible.
+   * @type {boolean}
+   * @default false
+   */
   get open(): boolean {
     return this._open;
   }
@@ -85,6 +112,11 @@ export class Collapsible extends BaseComponent<CollapsibleEventMap> {
     }
   }
 
+  /**
+   * Whether the collapsible is disabled.
+   * @type {boolean}
+   * @default false
+   */
   get disabled(): boolean {
     return this._disabled;
   }
@@ -147,7 +179,7 @@ export class Collapsible extends BaseComponent<CollapsibleEventMap> {
           opacity: ${this._disabled ? '0.5' : '1'};
         }
       </style>
-      <div class="collapsible-root">
+      <div class="collapsible-root" part="root">
         <div class="trigger-wrapper" part="trigger">
           <slot name="trigger"></slot>
         </div>
@@ -208,7 +240,8 @@ export class Collapsible extends BaseComponent<CollapsibleEventMap> {
 
         // Animate to 0
         contentWrapper.style.height = '0';
-      } else {
+      }
+      else {
         contentWrapper.style.height = '0';
       }
       contentWrapper.classList.remove('open');

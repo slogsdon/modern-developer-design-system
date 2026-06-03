@@ -1,11 +1,3 @@
-/**
- * Drawer Component
- * Slide-out panel from screen edge
- * - Multiple side options (left, right, top, bottom)
- * - Backdrop overlay with click-outside-to-close
- * - Smooth slide animations
- */
-
 import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors, spacing } from '../../tokens';
 import { createFocusTrap, onClickOutside, reducedMotionStyles } from '../../utils';
@@ -16,6 +8,38 @@ export interface DrawerEventMap extends ComponentEventMap {
   'dev-drawer:close': CustomEvent<{ reason: 'backdrop' | 'escape' | 'programmatic' }>;
 }
 
+/**
+ * Drawer Component
+ * A slide-out panel that appears from an edge of the screen.
+ *
+ * @element dev-drawer
+ *
+ * @fires {CustomEvent<{ reason: 'backdrop' | 'escape' | 'programmatic' }>} dev-drawer:close - Emitted when the drawer is closed.
+ *
+ * @attr {boolean} [open=false] - Controls the open/closed state of the drawer.
+ * @attr {'left' | 'right' | 'top' | 'bottom'} [side='right'] - The side of the screen the drawer slides out from.
+ * @attr {boolean} [close-on-backdrop=true] - If true, the drawer closes when the backdrop is clicked.
+ * @attr {boolean} [show-backdrop=true] - If true, a backdrop overlay is shown behind the drawer.
+ *
+ * @slot - The main content of the drawer.
+ * @slot close - A slot for a close button, typically positioned inside the drawer.
+ *
+ * @csspart backdrop - The overlay that darkens the background and prevents interaction.
+ * @csspart drawer - The main drawer panel container.
+ * @csspart content - The content area within the drawer.
+ *
+ * @cssprop --dev-drawer-bg - The background color of the drawer.
+ * @cssprop --dev-drawer-padding - The padding of the drawer content.
+ *
+ * @example
+ * ```html
+ * <dev-drawer side="right" open>
+ *   <h3>Drawer Title</h3>
+ *   <p>This is the content of the drawer.</p>
+ *   <dev-button slot="close" onclick="this.closest('dev-drawer').open = false">Close</dev-button>
+ * </dev-drawer>
+ * ```
+ */
 export class Drawer extends BaseComponent<DrawerEventMap> {
   private _open: boolean = false;
   private _side: DrawerSide = 'right';
@@ -66,6 +90,11 @@ export class Drawer extends BaseComponent<DrawerEventMap> {
     }
   }
 
+  /**
+   * Controls the open/closed state of the drawer.
+   * @type {boolean}
+   * @default false
+   */
   get open(): boolean {
     return this._open;
   }
@@ -78,6 +107,11 @@ export class Drawer extends BaseComponent<DrawerEventMap> {
     }
   }
 
+  /**
+   * The side of the screen the drawer slides out from.
+   * @type {DrawerSide}
+   * @default 'right'
+   */
   get side(): DrawerSide {
     return this._side;
   }
@@ -199,10 +233,10 @@ export class Drawer extends BaseComponent<DrawerEventMap> {
         }
         ${reducedMotionStyles()}
       </style>
-      ${this._showBackdrop ? '<div class="backdrop"></div>' : ''}
-      <div class="drawer" role="dialog" aria-modal="true">
+      ${this._showBackdrop ? '<div class="backdrop" part="backdrop"></div>' : ''}
+      <div class="drawer" part="drawer" role="dialog" aria-modal="true">
         <slot name="close"></slot>
-        <div class="drawer-content">
+        <div class="drawer-content" part="content">
           <slot></slot>
         </div>
       </div>

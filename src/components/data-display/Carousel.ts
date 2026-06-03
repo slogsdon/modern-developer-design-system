@@ -1,13 +1,3 @@
-/**
- * Carousel Component
- * Content slider/carousel for cycling through items
- * - Previous/next navigation
- * - Indicator dots
- * - Auto-play support
- * - Keyboard navigation
- * - Swipe support
- */
-
 import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors, typography, spacing, borderRadius, getShadow } from '../../tokens';
 import type { BaseComponentProps, Booleanish, Numberish } from '../props';
@@ -28,6 +18,55 @@ export interface CarouselEventMap extends ComponentEventMap {
   }>;
 }
 
+/**
+ * Carousel Component
+ * Content slider/carousel for cycling through items.
+ *
+ * @element dev-carousel
+ *
+ * @fires {CustomEvent<{ currentIndex: number; slideCount: number; }>} dev-carousel:change - Fired when the current slide changes.
+ *
+ * @attr {number} [current-index=0] - The index of the currently active slide.
+ * @attr {boolean} [auto-play=false] - Whether the carousel should automatically advance to the next slide.
+ * @attr {number} [interval=3000] - The time in milliseconds between automatic slide transitions.
+ * @attr {boolean} [loop=false] - Whether the carousel should loop back to the beginning when it reaches the end.
+ * @attr {boolean} [show-indicators=true] - Whether to display the slide indicators.
+ * @attr {boolean} [show-controls=true] - Whether to display the next/previous slide controls.
+ *
+ * @slot - The slides of the carousel. Each direct child element is treated as a slide.
+ *
+ * @csspart container - The main container of the carousel.
+ * @csspart track - The track that holds the slides.
+ * @csspart controls - The container for the next/previous buttons.
+ * @csspart prev-button - The button to go to the previous slide.
+ * @csspart next-button - The button to go to the next slide.
+ * @csspart indicators - The container for the slide indicators.
+ * @csspart indicator - A single slide indicator.
+ *
+ * @cssprop --dev-carousel-radius - The border radius of the carousel.
+ * @cssprop --dev-carousel-bg - The background color of the carousel.
+ * @cssprop --dev-carousel-button-size - The size of the next/previous buttons.
+ * @cssprop --dev-carousel-button-bg - The background color of the next/previous buttons.
+ * @cssprop --dev-carousel-button-border-color - The border color of the next/previous buttons.
+ * @cssprop --dev-carousel-button-radius - The border radius of the next/previous buttons.
+ * @cssprop --dev-carousel-button-color - The text color of the next/previous buttons.
+ * @cssprop --dev-carousel-button-font-size - The font size of the next/previous buttons.
+ * @cssprop --dev-carousel-button-transition - The transition for the next/previous buttons.
+ * @cssprop --dev-carousel-button-shadow - The box shadow for the next/previous buttons.
+ * @cssprop --dev-carousel-button-hover-bg - The background color of the next/previous buttons on hover.
+ * @cssprop --dev-carousel-button-hover-color - The text color of the next/previous buttons on hover.
+ * @cssprop --dev-carousel-button-hover-border-color - The border color of the next/previous buttons on hover.
+ * @cssprop --dev-carousel-gap - The gap between the slide indicators.
+ *
+ * @example
+ * ```html
+ * <dev-carousel auto-play loop>
+ *   <div>Slide 1</div>
+ *   <div>Slide 2</div>
+ *   <div>Slide 3</div>
+ * </dev-carousel>
+ * ```
+ */
 export class Carousel extends BaseComponent<CarouselEventMap> {
   private _currentIndex: number = 0;
   private _autoPlay: boolean = false;
@@ -105,6 +144,11 @@ export class Carousel extends BaseComponent<CarouselEventMap> {
     document.removeEventListener('keydown', this.handleKeyDown);
   }
 
+  /**
+   * The index of the currently active slide.
+   * @type {number}
+   * @default 0
+   */
   get currentIndex(): number {
     return this._currentIndex;
   }
@@ -113,6 +157,11 @@ export class Carousel extends BaseComponent<CarouselEventMap> {
     this.setAttribute('current-index', String(value));
   }
 
+  /**
+   * Whether the carousel should automatically advance to the next slide.
+   * @type {boolean}
+   * @default false
+   */
   get autoPlay(): boolean {
     return this._autoPlay;
   }
@@ -125,6 +174,11 @@ export class Carousel extends BaseComponent<CarouselEventMap> {
     }
   }
 
+  /**
+   * The time in milliseconds between automatic slide transitions.
+   * @type {number}
+   * @default 3000
+   */
   get interval(): number {
     return this._interval;
   }
@@ -133,6 +187,11 @@ export class Carousel extends BaseComponent<CarouselEventMap> {
     this.setAttribute('interval', String(value));
   }
 
+  /**
+   * Whether the carousel should loop back to the beginning when it reaches the end.
+   * @type {boolean}
+   * @default false
+   */
   get loop(): boolean {
     return this._loop;
   }
@@ -354,14 +413,15 @@ export class Carousel extends BaseComponent<CarouselEventMap> {
           background: ${theme.text.secondary};
         }
       </style>
-      <div class="carousel-container">
-        <div class="carousel-track">
+      <div class="carousel-container" part="container">
+        <div class="carousel-track" part="track">
           <slot></slot>
         </div>
 
-        <div class="carousel-controls">
+        <div class="carousel-controls" part="controls">
           <button
             class="carousel-button carousel-prev"
+            part="prev-button"
             aria-label="Previous slide"
             ${!canGoPrevious ? 'disabled' : ''}
           >
@@ -369,6 +429,7 @@ export class Carousel extends BaseComponent<CarouselEventMap> {
           </button>
           <button
             class="carousel-button carousel-next"
+            part="next-button"
             aria-label="Next slide"
             ${!canGoNext ? 'disabled' : ''}
           >
@@ -376,10 +437,11 @@ export class Carousel extends BaseComponent<CarouselEventMap> {
           </button>
         </div>
 
-        <div class="carousel-indicators">
+        <div class="carousel-indicators" part="indicators">
           ${Array.from({ length: this.slideCount }, (_, i) => `
             <button
               class="carousel-indicator${i === this._currentIndex ? ' active' : ''}"
+              part="indicator"
               aria-label="Go to slide ${i + 1}"
               data-index="${i}"
             ></button>

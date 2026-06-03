@@ -31,6 +31,51 @@ export interface InputProps extends BaseComponentProps {
   disabled?: Booleanish;
 }
 
+/**
+ * Input Component
+ * A customizable input field that can be a single line or a multiline textarea.
+ *
+ * @element dev-input
+ *
+ * @fires {CustomEvent<{ value: string; name: string }>} dev-input:input - Emitted when the value of the input changes.
+ * @fires {CustomEvent<{ value: string; name: string }>} dev-input:change - Emitted when the value of the input is committed by the user.
+ *
+ * @attr {string} [label] - The label for the input.
+ * @attr {string} [placeholder] - The placeholder text.
+ * @attr {boolean} [required=false] - Whether the input is required.
+ * @attr {string} [description] - A description to display below the input.
+ * @attr {string} [help-text] - Additional help text to display below the input.
+ * @attr {string} [error] - An error message to display. When set, the input enters an error state.
+ * @attr {boolean} [multiline=false] - If true, a textarea is rendered instead of a single-line input.
+ * @attr {number} [rows=3] - The number of rows for a multiline input.
+ * @attr {string} [type='text'] - The type of the input (e.g., 'text', 'password', 'email').
+ * @attr {string} [name] - The name of the input, used in form submission.
+ * @attr {string} [value] - The value of the input.
+ * @attr {'default' | 'success' | 'error'} [state='default'] - The visual state of the input.
+ * @attr {boolean} [disabled=false] - Whether the input is disabled.
+ *
+ * @csspart field - The main container for the input field and its label/help text.
+ * @csspart label - The label element.
+ * @csspart required - The asterisk indicating a required field.
+ * @csspart control - The input or textarea element.
+ * @csspart help - The container for the help text, description, or error message.
+ *
+ * @cssprop --dev-input-font-family - The font family for the input.
+ * @cssprop --dev-input-gap - The gap between elements in the field.
+ * @cssprop --dev-input-font-size - The font size for the label, input, and help text.
+ * @cssprop --dev-input-font-weight - The font weight for the label.
+ * @cssprop --dev-input-radius - The border radius of the input.
+ * @cssprop --dev-input-color - The text color of the input.
+ * @cssprop --dev-input-padding - The padding of the input.
+ * @cssprop --dev-input-bg - The background color of the input.
+ *
+ * @example
+ * ```html
+ * <dev-input label="Full Name" placeholder="John Doe" required></dev-input>
+ * <dev-input type="password" label="Password" error="Password is too short."></dev-input>
+ * <dev-input multiline label="Your Message" rows="5"></dev-input>
+ * ```
+ */
 export class Input extends BaseComponent<InputEventMap> {
   static formAssociated = true;
 
@@ -150,6 +195,11 @@ export class Input extends BaseComponent<InputEventMap> {
     }
   }
 
+  /**
+   * The value of the input.
+   * @type {string}
+   * @default ''
+   */
   get value(): string {
     return this._value;
   }
@@ -160,6 +210,11 @@ export class Input extends BaseComponent<InputEventMap> {
     this._internals.setFormValue(val);
   }
 
+  /**
+   * The visual state of the input.
+   * @type {InputState}
+   * @default 'default'
+   */
   get state(): InputState {
     return this._state;
   }
@@ -168,6 +223,11 @@ export class Input extends BaseComponent<InputEventMap> {
     this.setAttribute('state', val);
   }
 
+  /**
+   * A description to display below the input.
+   * @type {string}
+   * @default ''
+   */
   get description(): string {
     return this._description;
   }
@@ -176,6 +236,11 @@ export class Input extends BaseComponent<InputEventMap> {
     this.setAttribute('description', val);
   }
 
+  /**
+   * An error message to display. When set, the input enters an error state.
+   * @type {string}
+   * @default ''
+   */
   get error(): string {
     return this._error;
   }
@@ -184,6 +249,11 @@ export class Input extends BaseComponent<InputEventMap> {
     this.setAttribute('error', val);
   }
 
+  /**
+   * Whether the input is required.
+   * @type {boolean}
+   * @default false
+   */
   get required(): boolean {
     return this._required;
   }
@@ -196,6 +266,11 @@ export class Input extends BaseComponent<InputEventMap> {
     }
   }
 
+  /**
+   * The type of the input (e.g., 'text', 'password', 'email').
+   * @type {string}
+   * @default 'text'
+   */
   get type(): string {
     return this._type;
   }
@@ -204,6 +279,11 @@ export class Input extends BaseComponent<InputEventMap> {
     this.setAttribute('type', val);
   }
 
+  /**
+   * The name of the input, used in form submission.
+   * @type {string}
+   * @default ''
+   */
   get name(): string {
     return this._name;
   }
@@ -212,6 +292,11 @@ export class Input extends BaseComponent<InputEventMap> {
     this.setAttribute('name', val);
   }
 
+  /**
+   * If true, a textarea is rendered instead of a single-line input.
+   * @type {boolean}
+   * @default false
+   */
   get multiline(): boolean {
     return this._multiline;
   }
@@ -224,6 +309,11 @@ export class Input extends BaseComponent<InputEventMap> {
     }
   }
 
+  /**
+   * Whether the input is disabled.
+   * @type {boolean}
+   * @default false
+   */
   get disabled(): boolean {
     return this._disabled;
   }
@@ -363,12 +453,12 @@ export class Input extends BaseComponent<InputEventMap> {
           font-weight: var(--dev-input-font-weight, ${typography.weights.semibold});
         }
       </style>
-      <div class="field">
-        ${this._label ? `<label>${escapeHtml(this._label)}${this._required ? `<span class="required" aria-label="required">*</span>` : ''}</label>` : ''}
+      <div class="field" part="field">
+        ${this._label ? `<label part="label">${escapeHtml(this._label)}${this._required ? `<span class="required" part="required" aria-label="required">*</span>` : ''}</label>` : ''}
         ${this._multiline
-          ? `<textarea class="control" name="${escapeHtml(this._name)}" rows="${this._rows}" ${this._disabled ? 'disabled' : ''} ${this._required ? 'required' : ''} placeholder="${escapeHtml(this._placeholder)}">${escapeHtml(this._value)}</textarea>`
-          : `<input class="control" type="${escapeHtml(this._type)}" name="${escapeHtml(this._name)}" ${this._disabled ? 'disabled' : ''} ${this._required ? 'required' : ''} placeholder="${escapeHtml(this._placeholder)}" value="${escapeHtml(this._value)}" />`}
-        ${helperText ? `<div class="help${this._error ? ' error' : ''}"${this._error ? ' role="alert"' : ''}>${escapeHtml(helperText)}</div>` : ''}
+          ? `<textarea class="control" part="control" name="${escapeHtml(this._name)}" rows="${this._rows}" ${this._disabled ? 'disabled' : ''} ${this._required ? 'required' : ''} placeholder="${escapeHtml(this._placeholder)}">${escapeHtml(this._value)}</textarea>`
+          : `<input class="control" part="control" type="${escapeHtml(this._type)}" name="${escapeHtml(this._name)}" ${this._disabled ? 'disabled' : ''} ${this._required ? 'required' : ''} placeholder="${escapeHtml(this._placeholder)}" value="${escapeHtml(this._value)}" />`}
+        ${helperText ? `<div class="help${this._error ? ' error' : ''}" part="help"${this._error ? ' role="alert"' : ''}>${escapeHtml(helperText)}</div>` : ''}
       </div>
     `;
 

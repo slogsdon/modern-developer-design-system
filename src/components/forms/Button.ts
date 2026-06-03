@@ -1,11 +1,3 @@
-/**
- * Button Component
- * Based on Flowglad/Zed design patterns
- * - Accent colored fills with proper contrast
- * - Multiple size variants
- * - Smooth transitions
- */
-
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import type { BaseComponentProps, Booleanish } from '../props';
@@ -21,6 +13,34 @@ export interface ButtonProps extends BaseComponentProps {
   loading?: Booleanish;
 }
 
+/**
+ * Button component with multiple variants and sizes
+ *
+ * @element dev-button
+ *
+ * @fires {CustomEvent<void>} click - Emitted when button is clicked
+ *
+ * @attr {ButtonVariant} variant - Visual style (primary | secondary | ghost)
+ * @attr {ButtonSize} size - Size preset (sm | md | lg)
+ * @attr {boolean} disabled - Disables interaction
+ * @attr {boolean} loading - Shows loading state with spinner
+ *
+ * @slot - Button content (text or icons)
+ * @slot prefix - Content before main slot
+ * @slot suffix - Content after main slot
+ *
+ * @csspart button - The underlying button element
+ *
+ * @cssprop --dev-button-bg - Background color override
+ * @cssprop --dev-button-text - Text color override
+ *
+ * @example
+ * ```html
+ * <dev-button variant="primary" size="lg">
+ *   Click me
+ * </dev-button>
+ * ```
+ */
 export class Button extends BaseComponent {
   // Visual variant and size defaults; synced to attributes for styling decisions.
   private _variant: ButtonVariant = 'primary';
@@ -57,26 +77,44 @@ export class Button extends BaseComponent {
     }
   }
 
+  /**
+   * Visual variant of the button
+   * @type {ButtonVariant}
+   * @default 'primary'
+   */
   get variant(): ButtonVariant {
     return this._variant;
   }
 
+  /** @param {ButtonVariant} value - primary, secondary, or ghost */
   set variant(value: ButtonVariant) {
     this.setAttribute('variant', value);
   }
 
+  /**
+   * Size of the button
+   * @type {ButtonSize}
+   * @default 'md'
+   */
   get size(): ButtonSize {
     return this._size;
   }
 
+  /** @param {ButtonSize} value - sm, md, or lg */
   set size(value: ButtonSize) {
     this.setAttribute('size', value);
   }
 
+  /**
+   * Disabled state of the button
+   * @type {boolean}
+   * @default false
+   */
   get disabled(): boolean {
     return this._disabled;
   }
 
+  /** @param {boolean} value */
   set disabled(value: boolean) {
     if (value) {
       this.setAttribute('disabled', '');
@@ -85,10 +123,16 @@ export class Button extends BaseComponent {
     }
   }
 
+  /**
+   * Loading state of the button
+   * @type {boolean}
+   * @default false
+   */
   get loading(): boolean {
     return this._loading;
   }
 
+  /** @param {boolean} value */
   set loading(value: boolean) {
     if (value) {
       this.setAttribute('loading', '');
@@ -158,10 +202,12 @@ export class Button extends BaseComponent {
           pointer-events: none;
         }
       </style>
-      <button ${this._disabled || this._loading ? 'disabled' : ''} aria-disabled="${this._disabled}" aria-busy="${this._loading}">
+      <button part="button" ${this._disabled || this._loading ? 'disabled' : ''} aria-disabled="${this._disabled}" aria-busy="${this._loading}">
         ${this._loading ? '<span class="spinner" aria-hidden="true"></span>' : ''}
         <span class="content" style="${this._loading ? 'opacity: 0.7;' : ''}">
+          <slot name="prefix"></slot>
           <slot></slot>
+          <slot name="suffix"></slot>
         </span>
       </button>
     `;
@@ -242,7 +288,7 @@ export class Button extends BaseComponent {
       `,
     };
 
-    return variants[this._variant] + hoverVariants[this._variant];
+    return variants[this._variant] + hoverVariants[this.variant];
   }
 }
 

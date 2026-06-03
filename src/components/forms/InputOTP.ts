@@ -1,12 +1,3 @@
-/**
- * Input OTP Component
- * Multi-slot input for one-time passwords
- * - Individual character slots
- * - Auto-focus next/previous on input
- * - Paste support
- * - Keyboard navigation
- */
-
 import { BaseComponent, ComponentEventMap } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import type { BaseComponentProps, Booleanish, Numberish } from '../props';
@@ -23,6 +14,38 @@ export interface InputOtpEventMap extends ComponentEventMap {
   'dev-input-otp:complete': CustomEvent<{ value: string }>;
 }
 
+/**
+ * Input OTP Component
+ * A multi-slot input for one-time passwords.
+ *
+ * @element dev-input-otp
+ *
+ * @fires {CustomEvent<{ value: string }>} dev-input-otp:change - Emitted when the value of the input changes.
+ * @fires {CustomEvent<{ value: string }>} dev-input-otp:complete - Emitted when all input slots are filled.
+ *
+ * @attr {number} [length=6] - The number of input slots.
+ * @attr {'text' | 'number'} [type='number'] - The type of input, either 'text' or 'number'.
+ * @attr {string} [value] - The current value of the OTP input.
+ * @attr {boolean} [disabled=false] - Whether the input is disabled.
+ *
+ * @csspart container - The main container for the OTP inputs.
+ * @csspart input - An individual OTP input slot.
+ * @csspart separator - The separator element between input groups.
+ *
+ * @cssprop --dev-input-o-t-p-gap - The gap between input slots.
+ * @cssprop --dev-input-o-t-p-font-family - The font family for the input text.
+ * @cssprop --dev-input-o-t-p-font-size - The font size for the input text.
+ * @cssprop --dev-input-o-t-p-font-weight - The font weight for the input text.
+ * @cssprop --dev-input-o-t-p-color - The text color of the input.
+ * @cssprop --dev-input-o-t-p-bg - The background color of the input.
+ * @cssprop --dev-input-o-t-p-border-color - The border color of the input.
+ * @cssprop --dev-input-o-t-p-radius - The border radius of the input.
+ *
+ * @example
+ * ```html
+ * <dev-input-otp length="6" type="number"></dev-input-otp>
+ * ```
+ */
 export class InputOTP extends BaseComponent<InputOtpEventMap> {
   private _length: number = 6;
   private _value: string = '';
@@ -62,6 +85,11 @@ export class InputOTP extends BaseComponent<InputOtpEventMap> {
     }
   }
 
+  /**
+   * The number of input slots.
+   * @type {number}
+   * @default 6
+   */
   get length(): number {
     return this._length;
   }
@@ -70,6 +98,11 @@ export class InputOTP extends BaseComponent<InputOtpEventMap> {
     this.setAttribute('length', String(value));
   }
 
+  /**
+   * The current value of the OTP input.
+   * @type {string}
+   * @default ''
+   */
   get value(): string {
     return this._value;
   }
@@ -78,6 +111,11 @@ export class InputOTP extends BaseComponent<InputOtpEventMap> {
     this.setAttribute('value', val);
   }
 
+  /**
+   * Whether the input is disabled.
+   * @type {boolean}
+   * @default false
+   */
   get disabled(): boolean {
     return this._disabled;
   }
@@ -90,6 +128,11 @@ export class InputOTP extends BaseComponent<InputOtpEventMap> {
     }
   }
 
+  /**
+   * The type of input, either 'text' or 'number'.
+   * @type {'text' | 'number'}
+   * @default 'number'
+   */
   get type(): 'text' | 'number' {
     return this._type;
   }
@@ -278,15 +321,16 @@ export class InputOTP extends BaseComponent<InputOtpEventMap> {
           -moz-appearance: textfield;
         }
       </style>
-      <div class="otp-container">
+      <div class="otp-container" part="container">
         ${Array.from({ length: this._length }, (_, i) => {
           const showSeparator = i === Math.floor(this._length / 2) && this._length % 2 === 0;
           return `
-            ${showSeparator ? '<span class="otp-separator">-</span>' : ''}
+            ${showSeparator ? '<span class="otp-separator" part="separator">-</span>' : ''}
             <input
               type="text"
               inputmode="${this._type === 'number' ? 'numeric' : 'text'}"
               class="otp-input"
+              part="input"
               maxlength="1"
               data-index="${i}"
               value="${valueArray[i] === ' ' ? '' : valueArray[i]}"

@@ -6,6 +6,22 @@ export interface SpinnerProps extends BaseComponentProps {
   size?: string;
 }
 
+/**
+ * A loading spinner component.
+ *
+ * @element dev-spinner
+ *
+ * @attr {string} [size='spacing[6]'] - The diameter of the spinner (any valid CSS length unit).
+ *
+ * @csspart spinner - The main spinner element.
+ *
+ * @cssprop --dev-loader-border-color - The color of the spinner's track.
+ *
+ * @example
+ * ```html
+ * <dev-spinner size="32px"></dev-spinner>
+ * ```
+ */
 export class Spinner extends BaseComponent {
   // Diameter of the spinner; accepts any CSS length string.
   private _size: string = spacing[6];
@@ -51,7 +67,7 @@ export class Spinner extends BaseComponent {
           to { transform: rotate(360deg); }
         }
       </style>
-      <div class="spinner" role="status" aria-live="polite" aria-label="Loading"></div>
+      <div class="spinner" part="spinner" role="status" aria-live="polite" aria-label="Loading"></div>
     `;
   }
 }

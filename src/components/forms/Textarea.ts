@@ -1,11 +1,3 @@
-/**
- * Textarea Component
- * Multi-line text input component
- * - Supports auto-resize functionality
- * - Configurable rows and max rows
- * - State variants for validation feedback
- */
-
 import { BaseComponent, ComponentEventMap } from '../../base/BaseComponent';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import { escapeHtml } from '../../utils';
@@ -34,6 +26,46 @@ export interface TextareaEventMap extends ComponentEventMap {
   'dev-textarea:blur': CustomEvent<{ value: string; name: string }>;
 }
 
+/**
+ * Textarea Component
+ * A multi-line text input component that supports auto-resizing and form association.
+ *
+ * @element dev-textarea
+ *
+ * @fires {CustomEvent<{ value: string; name: string }>} dev-textarea:input - Emitted when the value of the textarea changes.
+ * @fires {CustomEvent<{ value: string; name: string }>} dev-textarea:change - Emitted when the value of the textarea is committed by the user.
+ * @fires {CustomEvent<{ value: string; name: string }>} dev-textarea:focus - Emitted when the textarea receives focus.
+ * @fires {CustomEvent<{ value: string; name: string }>} dev-textarea:blur - Emitted when the textarea loses focus.
+ *
+ * @attr {'default' | 'success' | 'error'} [state='default'] - The visual state of the textarea.
+ * @attr {boolean} [disabled=false] - Whether the textarea is disabled.
+ * @attr {boolean} [readonly=false] - Whether the textarea is read-only.
+ * @attr {boolean} [required=false] - Whether the textarea is required.
+ * @attr {number} [rows=3] - The initial number of visible rows.
+ * @attr {number} [max-rows] - The maximum number of visible rows for auto-resizing.
+ * @attr {string} [placeholder] - The placeholder text.
+ * @attr {string} [value] - The value of the textarea.
+ * @attr {'none' | 'vertical' | 'horizontal' | 'both' | 'auto'} [resize='vertical'] - Specifies how the textarea can be resized. 'auto' enables auto-resizing based on content.
+ * @attr {string} [name] - The name of the textarea, used in form submission.
+ *
+ * @slot char-count - A slot for a character count indicator.
+ *
+ * @csspart wrapper - The main container for the textarea.
+ * @csspart textarea - The native textarea element.
+ *
+ * @cssprop --dev-textarea-font-family - The font family for the textarea.
+ * @cssprop --dev-textarea-radius - The border radius of the textarea.
+ * @cssprop --dev-textarea-bg - The background color of the textarea.
+ * @cssprop --dev-textarea-color - The text color of the textarea.
+ * @cssprop --dev-textarea-font-size - The font size of the textarea.
+ * @cssprop --dev-textarea-padding - The padding of the textarea.
+ *
+ * @example
+ * ```html
+ * <dev-textarea placeholder="Enter your message..." rows="5"></dev-textarea>
+ * <dev-textarea value="Initial text" resize="auto" max-rows="10"></dev-textarea>
+ * ```
+ */
 export class Textarea extends BaseComponent<TextareaEventMap> {
   static formAssociated = true;
 
@@ -127,6 +159,11 @@ export class Textarea extends BaseComponent<TextareaEventMap> {
     }
   }
 
+  /**
+   * The value of the textarea.
+   * @type {string}
+   * @default ''
+   */
   get value(): string {
     return this._value;
   }
@@ -137,6 +174,11 @@ export class Textarea extends BaseComponent<TextareaEventMap> {
     this._internals.setFormValue(val);
   }
 
+  /**
+   * The visual state of the textarea.
+   * @type {TextareaState}
+   * @default 'default'
+   */
   get state(): TextareaState {
     return this._state;
   }
@@ -145,6 +187,11 @@ export class Textarea extends BaseComponent<TextareaEventMap> {
     this.setAttribute('state', val);
   }
 
+  /**
+   * Whether the textarea is disabled.
+   * @type {boolean}
+   * @default false
+   */
   get disabled(): boolean {
     return this._disabled;
   }
@@ -157,6 +204,11 @@ export class Textarea extends BaseComponent<TextareaEventMap> {
     }
   }
 
+  /**
+   * Whether the textarea is read-only.
+   * @type {boolean}
+   * @default false
+   */
   get readonly(): boolean {
     return this._readonly;
   }
@@ -169,6 +221,11 @@ export class Textarea extends BaseComponent<TextareaEventMap> {
     }
   }
 
+  /**
+   * Whether the textarea is required.
+   * @type {boolean}
+   * @default false
+   */
   get required(): boolean {
     return this._required;
   }
@@ -208,7 +265,7 @@ export class Textarea extends BaseComponent<TextareaEventMap> {
           color: var(--dev-textarea-color, ${theme.text.primary});
           font-size: var(--dev-textarea-font-size, ${typography.sizes.base});
           line-height: ${typography.lineHeights.normal};
-          padding: var(--dev-textarea-padding, ${spacing[3]}) ${spacing[4]};
+          padding: var(--dev-textarea-padding, ${spacing[3]}) ${spacing[4]});
           transition: border-color 0.15s ease, background-color 0.15s ease;
           box-sizing: border-box;
           font-family: var(--dev-textarea-font-family, ${typography.fonts.serif});
@@ -246,13 +303,15 @@ export class Textarea extends BaseComponent<TextareaEventMap> {
           font-size: var(--dev-textarea-font-size, ${typography.sizes.xs});
           color: var(--dev-textarea-color, ${theme.text.secondary});
           background: var(--dev-textarea-bg, ${theme.background.primary});
-          padding: var(--dev-textarea-padding, ${spacing[1]}) ${spacing[2]};
+          padding: var(--dev-textarea-padding, ${spacing[1]}) ${spacing[2]});
           border-radius: var(--dev-textarea-radius, ${borderRadius.sm});
           pointer-events: none;
         }
       </style>
-      <div class="textarea-wrapper">
+      <div class="textarea-wrapper" part="wrapper">
         <textarea
+          class="textarea"
+          part="textarea"
           rows="${this._rows}"
           ${this._disabled ? 'disabled' : ''}
           ${this._readonly ? 'readonly' : ''}

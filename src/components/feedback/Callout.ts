@@ -10,6 +10,34 @@ export interface CalloutProps extends BaseComponentProps {
   title?: string;
 }
 
+/**
+ * Callout component to highlight important information.
+ *
+ * @element dev-callout
+ *
+ * @attr {'info' | 'success' | 'warning' | 'danger' | 'neutral'} [tone='info'] - The visual tone of the callout, mapping to status colors.
+ * @attr {string} [title] - An optional title to display at the top of the callout.
+ *
+ * @slot - The main content of the callout.
+ *
+ * @csspart callout - The main container for the callout.
+ * @csspart title - The title element of the callout.
+ * @csspart body - The body content area (where the default slot is).
+ *
+ * @cssprop --dev-callout-font-family - The font family for the callout.
+ * @cssprop --dev-callout-radius - The border radius of the callout.
+ * @cssprop --dev-callout-padding - The padding of the callout.
+ * @cssprop --dev-callout-gap - The gap between elements within the callout.
+ * @cssprop --dev-callout-font-weight - The font weight for the title.
+ * @cssprop --dev-callout-font-size - The font size for the body.
+ *
+ * @example
+ * ```html
+ * <dev-callout tone="info" title="Heads up!">
+ *   This is an important message for the user.
+ * </dev-callout>
+ * ```
+ */
 export class Callout extends BaseComponent {
   // Tone drives status palette selection.
   private _tone: CalloutTone = 'info';
@@ -71,9 +99,9 @@ export class Callout extends BaseComponent {
           line-height: ${typography.lineHeights.normal};
         }
       </style>
-      <section class="callout" role="status">
-        ${this._title ? `<h2 class="title">${escapeHtml(this._title)}</h2>` : ''}
-        <div class="body"><slot></slot></div>
+      <section class="callout" part="callout" role="status">
+        ${this._title ? `<h2 class="title" part="title">${escapeHtml(this._title)}</h2>` : ''}
+        <div class="body" part="body"><slot></slot></div>
       </section>
     `;
 

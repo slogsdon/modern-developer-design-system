@@ -8,6 +8,35 @@ export interface CardLayoutProps extends BaseComponentProps {
   masonry?: Booleanish;
 }
 
+/**
+ * Card Layout Component
+ * A layout component for arranging cards in a grid or masonry style.
+ *
+ * @element dev-card-layout
+ *
+ * @attr {string} [gap='spacing[4]'] - The space between cards (any valid CSS gap value).
+ * @attr {number} [columns=3] - The number of columns to display when `masonry` is true.
+ * @attr {boolean} [masonry=false] - If true, uses a CSS column-count layout, otherwise uses CSS grid.
+ *
+ * @slot - The card elements to be laid out.
+ *
+ * @csspart layout - The main container for the card layout.
+ *
+ * @example
+ * ```html
+ * <dev-card-layout gap="20px" columns="3">
+ *   <dev-card>Card 1</dev-card>
+ *   <dev-card>Card 2</dev-card>
+ *   <dev-card>Card 3</dev-card>
+ * </dev-card-layout>
+ *
+ * <dev-card-layout masonry gap="10px" columns="2">
+ *   <dev-card>Masonry Card 1 (tall)</dev-card>
+ *   <dev-card>Masonry Card 2</dev-card>
+ *   <dev-card>Masonry Card 3 (taller)</dev-card>
+ * </dev-card-layout>
+ * ```
+ */
 export class CardLayout extends BaseComponent {
   // Gap between cards, column count hint, and masonry toggle.
   private _gap: string = spacing[4];
@@ -62,7 +91,7 @@ export class CardLayout extends BaseComponent {
           margin-bottom: ${this._masonry ? this._gap : '0'};
         }
       </style>
-      <div class="layout">
+      <div class="layout" part="layout">
         <slot></slot>
       </div>
     `;

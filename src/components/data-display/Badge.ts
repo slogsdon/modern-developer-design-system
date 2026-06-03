@@ -14,6 +14,34 @@ export interface BadgeProps extends BaseComponentProps {
   variant?: BadgeVariant | string;
 }
 
+/**
+ * Badge component for displaying status or labels.
+ *
+ * @element dev-badge
+ *
+ * @attr {BadgeVariant} variant - The color variant of the badge.
+ *
+ * @slot - The content to be displayed inside the badge.
+ *
+ * @csspart badge - The main badge element.
+ *
+ * @cssprop --dev-badge-font-family - The font family of the badge.
+ * @cssprop --dev-badge-gap - The gap between the content and the badge's border.
+ * @cssprop --dev-badge-padding-y - The vertical padding of the badge.
+ * @cssprop --dev-badge-padding-x - The horizontal padding of the badge.
+ * @cssprop --dev-badge-radius - The border radius of the badge.
+ * @cssprop --dev-badge-bg - The background color of the badge.
+ * @cssprop --dev-badge-border-color - The border color of the badge.
+ * @cssprop --dev-badge-text - The text color of the badge.
+ * @cssprop --dev-badge-font-size - The font size of the badge.
+ * @cssprop --dev-badge-font-weight - The font weight of the badge.
+ * @cssprop --dev-badge-line-height - The line height of the badge.
+ *
+ * @example
+ * ```html
+ * <dev-badge variant="success">Active</dev-badge>
+ * ```
+ */
 export class Badge extends BaseComponent {
   // Visual tone of the badge surface/text.
   private _variant: BadgeVariant = 'neutral';
@@ -30,6 +58,11 @@ export class Badge extends BaseComponent {
     }
   }
 
+  /**
+   * The color variant of the badge.
+   * @type {BadgeVariant}
+   * @default 'neutral'
+   */
   get variant(): BadgeVariant {
     return this._variant;
   }
@@ -64,7 +97,7 @@ export class Badge extends BaseComponent {
           white-space: nowrap;
         }
       </style>
-      <span class="badge">
+      <span class="badge" part="badge">
         <slot></slot>
       </span>
     `;
@@ -79,9 +112,9 @@ export class Badge extends BaseComponent {
     const map = {
       neutral: theme.status.neutral,
       accent: {
-        background: theme.status.success.background,
-        border: theme.status.success.border,
-        text: theme.accent.primary,
+        background: theme.accent.primary,
+        border: theme.accent.primary,
+        text: '#FFFFFF',
       },
       info: theme.status.info,
       success: theme.status.success,

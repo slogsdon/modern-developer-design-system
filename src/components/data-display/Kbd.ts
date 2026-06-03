@@ -1,11 +1,3 @@
-/**
- * Kbd (Keyboard) Component
- * Displays keyboard shortcuts and key combinations
- * - Styled to look like physical keyboard keys
- * - Support for modifier keys (Cmd, Ctrl, Alt, Shift)
- * - Platform-aware rendering (Mac vs Windows/Linux)
- */
-
 import { BaseComponent } from '../../base';
 import { colors, typography, spacing, borderRadius } from '../../tokens';
 import type { BaseComponentProps } from '../props';
@@ -17,6 +9,34 @@ export interface KbdProps extends BaseComponentProps {
   keys?: string;
 }
 
+/**
+ * Kbd (Keyboard) Component
+ * Displays keyboard shortcuts and key combinations.
+ *
+ * @element dev-kbd
+ *
+ * @attr {'sm' | 'md' | 'lg'} [size='md'] - The size of the key.
+ * @attr {string} [keys] - A `+` separated list of keys to display.
+ *
+ * @csspart container - The main container for the keys.
+ * @csspart key - A single key.
+ * @csspart separator - The separator between keys.
+ *
+ * @cssprop --dev-kbd-gap - The gap between keys.
+ * @cssprop --dev-kbd-font-family - The font family for the keys.
+ * @cssprop --dev-kbd-font-weight - The font weight for the keys.
+ * @cssprop --dev-kbd-color - The text color of the keys.
+ * @cssprop --dev-kbd-bg - The background color of the keys.
+ * @cssprop --dev-kbd-border-color - The border color of the keys.
+ * @cssprop --dev-kbd-radius - The border radius of the keys.
+ * @cssprop --dev-kbd-padding - The padding of the keys.
+ * @cssprop --dev-kbd-font-size - The font size of the keys.
+ *
+ * @example
+ * ```html
+ * <dev-kbd keys="cmd+k"></dev-kbd>
+ * ```
+ */
 export class Kbd extends BaseComponent {
   private _size: KbdSize = 'md';
   private _keys: string[] = [];
@@ -40,6 +60,11 @@ export class Kbd extends BaseComponent {
     }
   }
 
+  /**
+   * The size of the key.
+   * @type {KbdSize}
+   * @default 'md'
+   */
   get size(): KbdSize {
     return this._size;
   }
@@ -48,6 +73,11 @@ export class Kbd extends BaseComponent {
     this.setAttribute('size', value);
   }
 
+  /**
+   * A `+` separated list of keys to display.
+   * @type {string}
+   * @default ''
+   */
   get keys(): string {
     return this._keys.join('+');
   }
@@ -147,13 +177,13 @@ export class Kbd extends BaseComponent {
           user-select: none;
         }
       </style>
-      <span class="kbd-container">
+      <span class="kbd-container" part="container">
         ${displayKeys
           .map((key, index) => {
             const separator = index < displayKeys.length - 1
-              ? '<span class="separator">+</span>'
+              ? '<span class="separator" part="separator">+</span>'
               : '';
-            return `<kbd class="key">${key}</kbd>${separator}`;
+            return `<kbd class="key" part="key">${key}</kbd>${separator}`;
           })
           .join('')}
       </span>
